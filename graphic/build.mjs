@@ -86,27 +86,25 @@ L.forEach((l, i) => {
   sfx.push({ t: Math.max(0, start), cat: 'whoosh', n: i, g: 0.35, lead: 0.22 });
   let css = '', html = '', js = '';
   if (l.scene === 'hook') {
-    css = `#${id} .tag{position:absolute;top:330px;width:100%;text-align:center}
+    css = `#${id} .tag{position:absolute;top:340px;width:100%;text-align:center}
       #${id} .tag span{display:inline-block;padding:14px 34px;border:3px solid ${ACC2};border-radius:60px;font:800 38px Montserrat;letter-spacing:.18em;color:${ACC2}}
-      #${id} .big{position:absolute;top:420px;width:100%;text-align:center;font:400 520px/1 'Archivo Black';color:${ACC};text-shadow:0 0 60px ${ACC}88,0 0 140px ${ACC}44}
-      #${id} .sub{position:absolute;top:960px;width:100%;text-align:center;font:900 92px/1.05 Montserrat;letter-spacing:.02em}
+      #${id} .big{position:absolute;top:430px;width:100%;text-align:center;font:400 520px/1 'Archivo Black';color:${ACC};text-shadow:0 0 60px ${ACC}88,0 0 140px ${ACC}44}
+      #${id} .sub{position:absolute;top:970px;width:100%;text-align:center;font:900 92px/1.05 Montserrat;letter-spacing:.02em}
       #${id} .sub span{display:inline-block}
-      #${id} .wave{top:1100px;opacity:.0}`;
+`;
     const sub = (l.sub || '').split(' ').map((w, k) => `<span id="${id}-w${k}">${esc(w)}&nbsp;</span>`).join('');
-    html = `<div id="${id}-root"><div class="tag" id="${id}-tag"><span>BUSINESS HACK</span></div><div class="big" id="${id}-big">${esc(l.big || '')}</div><div class="sub">${sub}</div>${bars(id + '-wv')}</div>`;
+    html = `<div id="${id}-root"><div class="tag" id="${id}-tag"><span>BUSINESS HACK</span></div><div class="big" id="${id}-big">${esc(l.big || '')}</div><div class="sub">${sub}</div></div>`;
     js = `tl.fromTo('#${id}-big',{scale:.9},{scale:1,duration:.5,ease:'back.out(2)'},0);
       tl.fromTo('#${id}-big',{rotation:-4},{rotation:0,duration:.6,ease:'power2.out'},0);
       tl.fromTo('#${id}-tag',{y:-40,opacity:0},{y:0,opacity:1,duration:.35,ease:'power3.out'},.15);
       ${(l.sub || '').split(' ').map((w, k) => `tl.fromTo('#${id}-w${k}',{y:60,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.3,ease:'power3.out'},${r2(0.35 + k * 0.12)});`).join('\n      ')}
       tl.fromTo('#${id}-big',{scale:1},{scale:1.08,duration:.25,yoyo:true,repeat:1,ease:'power1.inOut'},${rel(wordAt(l, /^teen$/))});
-      tl.fromTo('#${id} .wave',{opacity:0},{opacity:.9,duration:.4},.6);
-      ${waveJS(id + '-wv', start, dur)}
       tl.to('#${id}-root',{y:-120,opacity:0,filter:'blur(12px)',duration:.22,ease:'power2.in'},${r2(dur - 0.24)});`;
   } else if (l.scene === 'tool') {
-    css = `#${id} .lab{position:absolute;top:310px;width:100%;text-align:center;font:700 34px 'JetBrains Mono',monospace;letter-spacing:.3em;color:${ACC2}}
-      #${id} .name{position:absolute;top:360px;width:100%;text-align:center;font:900 132px/1.05 Montserrat}
+    css = `#${id} .lab{position:absolute;top:330px;width:100%;text-align:center;font:700 34px 'JetBrains Mono',monospace;letter-spacing:.3em;color:${ACC2}}
+      #${id} .name{position:absolute;top:378px;width:100%;text-align:center;font:900 132px/1.05 Montserrat}
       #${id} .name b{color:${ACC}}
-      #${id} .card{position:absolute;left:150px;right:150px;top:560px;height:470px;border-radius:36px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden}
+      #${id} .card{position:absolute;left:150px;right:150px;top:560px;height:450px;border-radius:36px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden}
       #${id} .bar{height:64px;display:flex;align-items:center;gap:12px;padding:0 26px;background:rgba(255,255,255,.06);font:700 28px Montserrat;color:#cfd6e4}
       #${id} .bar i{width:16px;height:16px;border-radius:50%;background:#ff5f57;display:inline-block}#${id} .bar i+i{background:#febc2e}#${id} .bar i+i+i{background:#28c840}
       #${id} .msg{position:absolute;max-width:600px;padding:20px 26px;border-radius:26px;font:600 32px/1.3 Montserrat}
@@ -115,7 +113,7 @@ L.forEach((l, i) => {
       #${id} .ln{height:18px;border-radius:9px;background:rgba(255,255,255,.35);margin:10px 0;transform-origin:left}
       #${id} .grid{position:absolute;left:28px;right:28px;top:92px;bottom:28px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
       #${id} .tile{border-radius:22px;display:flex;align-items:flex-end;padding:18px;font:800 30px Montserrat;color:#111}
-      #${id} .chips{position:absolute;top:1060px;width:100%;display:flex;justify-content:center;gap:18px}
+      #${id} .chips{position:absolute;top:1036px;width:100%;display:flex;justify-content:center;gap:18px}
       #${id} .chip{padding:14px 28px;border-radius:50px;background:rgba(56,225,198,.12);border:2px solid ${ACC2};font:800 34px Montserrat;color:#fff}`;
     const nm = esc(l.name).replace(/AI$/, '<b>AI</b>');
     let ui = '';
@@ -186,8 +184,8 @@ files['compositions/captions.html'] = `<template id="captions-template">
   <div id="captions" data-composition-id="captions" data-width="${WD}" data-height="${HT}" data-duration="${D}">
     <style>${BASE_CSS}
       #captions{position:absolute;inset:0}
-      #captions .cg{position:absolute;left:0;right:0;top:1130px;text-align:center;visibility:hidden;font:900 70px/1.15 Montserrat;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.55),0 0 30px rgba(0,0,0,.6);padding:0 120px}
-      #captions .cg span{display:inline-block;transform-origin:50% 80%}
+      #captions .cg{position:absolute;left:0;right:0;top:1150px;text-align:center;visibility:hidden;font:900 70px/1.15 Montserrat;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.55),0 0 30px rgba(0,0,0,.6);padding:0 120px}
+      #captions .cg span{display:inline-block;transform-origin:50% 80%;margin:0 .12em}
       #captions .cg span.k{color:${ACC}}
     </style>
     ${capHtml.join('\n    ')}
@@ -215,13 +213,15 @@ const index = `<!doctype html>
       #glow1{position:absolute;width:900px;height:900px;left:-200px;top:200px;border-radius:50%;background:radial-gradient(${ACC}33,transparent 65%)}
       #glow2{position:absolute;width:1000px;height:1000px;left:400px;top:900px;border-radius:50%;background:radial-gradient(${ACC2}2a,transparent 65%)}
       #prog{position:absolute;left:0;top:0;height:10px;width:${WD}px;background:linear-gradient(90deg,${ACC},${ACC2});transform-origin:left;transform:scaleX(0)}
+      #gw{position:absolute;left:120px;right:120px;top:1330px;height:220px;display:flex;align-items:center;justify-content:space-between;opacity:.5}
+      #gw i{display:block;width:14px;height:220px;border-radius:7px;background:linear-gradient(${ACC},${ACC2});transform:scaleY(.06)}
       #wm{position:absolute;right:60px;top:1780px;font:700 28px Montserrat;color:rgba(255,255,255,.5)}
     </style>
   </head>
   <body>
     <div id="main" data-composition-id="main" data-start="0" data-width="${WD}" data-height="${HT}" data-duration="${D}" data-fps="${FPS}">
       <div id="bgwrap" class="clip" data-start="0" data-duration="${D}" data-track-index="0" style="position:absolute;inset:0">
-        <div id="bg"></div><div id="grid"></div><div id="glow1"></div><div id="glow2"></div><div id="prog"></div><div id="wm">© Studio Kiwtech</div>
+        <div id="bg"></div><div id="grid"></div><div id="glow1"></div><div id="glow2"></div><div id="prog"></div>${bars('gw', 34).replace('class="wave"', '')}<div id="wm">© Studio Kiwtech</div>
       </div>
       ${hosts.join('\n      ')}
       <div id="captions" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${D}" data-track-index="2" data-track-kind="captions"></div>
@@ -233,6 +233,8 @@ const index = `<!doctype html>
         tl.fromTo('#glow1',{x:0,y:0},{x:260,y:-140,duration:${D},ease:'sine.inOut'},0);
         tl.fromTo('#glow2',{x:0,y:0},{x:-300,y:-260,duration:${D},ease:'sine.inOut'},0);
         tl.fromTo('#prog',{scaleX:0},{scaleX:1,duration:${D},ease:'none'},0);
+        ${waveJS('gw', 0, L[L.length - 1].s - 0.12, 34)}
+        tl.to('#gw',{opacity:0,duration:.3},${r2(L[L.length - 1].s - 0.3)});
         window.__timelines["main"] = tl;
       </script>
     </div>

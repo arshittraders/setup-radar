@@ -30,7 +30,7 @@ jobs:
           python3 -c "import json;d=json.load(open('../${{ inputs.script }}'));json.dump(d['lines'],open('lines.json','w'),ensure_ascii=False)"
           N=$(python3 -c "import json;print(len(json.load(open('lines.json'))))")
           python3 ../kanjoos/segs.py voice.mp3 $N lines.json
-          (timeout 900 npx -y hyperframes@latest transcribe voice.mp3 --model small --language hi --json > words.raw 2> tr.log && cp words.raw words.json) || echo "[]" > words.json
+          (timeout 900 npx -y hyperframes@latest transcribe voice.mp3 --model small --language hi --json > words.raw 2> tr.log && cp transcript.json words.json) || echo "[]" > words.json
           head -c 600 words.json; echo; tail -3 tr.log || true
       - name: Build project + mix
         run: |
