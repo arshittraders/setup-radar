@@ -1,0 +1,21 @@
+{
+ "title": "3 FREE AI TOOLS",
+ "accent": "#FFD23F",
+ "lines": [
+  {"scene":"hook","hi":"[excited] बिज़नेस छोटा हो या बड़ा... ये तीन फ्री AI टूल्स आपका काम बहुत आसान कर देंगे!",
+   "text":"Business chhota ho ya bada... yeh teen free AI tools aapka kaam bahut aasaan kar denge!",
+   "key":["teen","free","AI","aasaan"], "big":"3", "sub":"FREE AI TOOLS"},
+  {"scene":"tool","n":"01","name":"ChatGPT","ui":"chat","hi":"पहला: ChatGPT. पोस्ट लिखना हो, कस्टमर को रिप्लाई देना हो... सब एक मिनट में।",
+   "text":"Pehla: ChatGPT. Post likhna ho, customer ko reply dena ho... sab ek minute mein.",
+   "key":["ChatGPT","Post","reply","minute"], "items":["Post likho","Reply do","1 minute"]},
+  {"scene":"tool","n":"02","name":"Canva","ui":"grid","hi":"दूसरा: Canva. पोस्टर, रील, विज़िटिंग कार्ड... AI खुद डिज़ाइन बना देता है।",
+   "text":"Doosra: Canva. Poster, reel, visiting card... AI khud design bana deta hai.",
+   "key":["Canva","Poster","reel","design"], "items":["Poster","Reel","Card"]},
+  {"scene":"tool","n":"03","name":"Meta AI","ui":"whatsapp","hi":"तीसरा: WhatsApp पर Meta AI. चैट के अंदर ही सवाल पूछो, आइडिया लो, तुरंत।",
+   "text":"Teesra: WhatsApp par Meta AI. Chat ke andar hi sawaal poocho, idea lo, turant.",
+   "key":["WhatsApp","Meta","AI","idea","turant"], "items":["Sawaal poocho","Idea lo","Turant"]},
+  {"scene":"end","hi":"[warm] तीनों फ्री हैं। कल से शुरू करो... और ऐसे ही टिप्स के लिए फ़ॉलो करो!",
+   "text":"Teeno free hain. Kal se shuru karo... aur aise hi tips ke liye follow karo!",
+   "key":["free","shuru","follow"]}
+ ]
+}

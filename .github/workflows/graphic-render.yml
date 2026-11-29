@@ -1,0 +1,50 @@
+name: Graphic video (HyperFrames)
+# Voice (clone) + script → motion-graphics reel rendered from HTML by HyperFrames (Apache-2.0) → release studio-debug/<tag>.mp4
+on:
+  workflow_dispatch:
+    inputs:
+      voice_url: { description: "direct mp3 link of the voiceover", required: true }
+      script: { default: "graphic/script-ai3tools.json" }
+      tag: { default: "graphic-test" }
+      quality: { description: "draft | looks | delivery", default: "delivery" }
+permissions: { contents: write }
+env: { HYPERFRAMES_NO_TELEMETRY: "1", DO_NOT_TRACK: "1", HYPERFRAMES_NO_UPDATE_CHECK: "1" }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "graphic\nkanjoos/segs.py\nsfx" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy
+          npx -y hyperframes@latest --version || true
+      - name: Voice, timings, words
+        env: { VOICE_URL: "${{ inputs.voice_url }}" }
+        run: |
+          mkdir -p w && cd w && curl -sSfL -o voice.mp3 "$VOICE_URL" && ls -la voice.mp3
+          python3 -c "import json;d=json.load(open('../${{ inputs.script }}'));json.dump(d['lines'],open('lines.json','w'),ensure_ascii=False)"
+          N=$(python3 -c "import json;print(len(json.load(open('lines.json'))))")
+          python3 ../kanjoos/segs.py voice.mp3 $N lines.json
+          (timeout 900 npx -y hyperframes@latest transcribe voice.mp3 --model small --language hi --json > words.raw 2> tr.log && cp words.raw words.json) || echo "[]" > words.json
+          head -c 600 words.json; echo; tail -3 tr.log || true
+      - name: Build project + mix
+        run: |
+          cd w && rm -f sfx.json
+          python3 ../graphic/mix.py voice.mp3 sfx.json mix.wav amp.json
+          node ../graphic/build.mjs ../${{ inputs.script }} segs.json words.json amp.json proj
+          cp proj/sfx.json sfx.json && python3 ../graphic/mix.py voice.mp3 sfx.json mix.wav amp.json
+          mkdir -p proj/assets && cp mix.wav proj/assets/mix.wav
+          cd proj && (npx -y hyperframes@latest check --json > ../check.json 2>&1 || true); head -c 3000 ../check.json; echo
+      - name: Render
+        run: |
+          cd w/proj && npx -y hyperframes@latest render --quality ${{ inputs.quality }} -o ../out.mp4 2>&1 | tail -25
+          cd .. && ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 out.mp4
+          cp out.mp4 "../${{ inputs.tag }}.mp4"
+      - name: Upload
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload studio-debug "${{ inputs.tag }}.mp4" --clobber
