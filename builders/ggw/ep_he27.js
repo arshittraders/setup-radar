@@ -1,0 +1,26 @@
+// Victoria Memorial, Kolkata: white marble, central dome + angel weathervane
+function angel(cx,cy,s,rot=0){x.save();x.translate(cx,cy);x.scale(s,s);x.rotate(rot);x.fillStyle='#4a3a2a';x.beginPath();x.arc(0,-70,14,0,7);x.fill();x.fillRect(-10,-56,20,60);x.beginPath();x.moveTo(-10,-40);x.lineTo(-70,-90);x.lineTo(-40,-30);x.fill();x.beginPath();x.moveTo(10,-40);x.lineTo(70,-90);x.lineTo(40,-30);x.fill();x.fillRect(-26,4,52,10);x.fillStyle='#8a7050';x.fillRect(16,-110,5,70);x.restore()}
+function vm(cx,by,s,t=0,p=1,glow=0){x.save();x.translate(cx,by);x.scale(s,s);const wh=glow?'#fff8ec':'#f4efe6',sh='#d8d0c4';const h=Math.max(0,Math.min(1,p));
+ x.save();x.beginPath();x.rect(-700,-1000*h,1400,1000*h+10);x.clip();
+ x.fillStyle=wh;x.fillRect(-460,-200,920,200);x.fillStyle=sh;for(let q=-430;q<440;q+=70)x.fillRect(q,-180,26,170);x.fillStyle=wh;x.fillRect(-480,-230,960,34);
+ [-400,400].forEach(px=>{x.fillStyle=wh;x.fillRect(px-50,-330,100,130);x.beginPath();x.arc(px,-330,50,Math.PI,0);x.fill();x.fillStyle=sh;x.fillRect(px-4,-420,8,40)});
+ x.fillStyle=wh;x.fillRect(-170,-380,340,160);x.fillStyle=sh;for(let q=-150;q<160;q+=50)x.fillRect(q,-370,18,130);x.fillStyle=wh;x.beginPath();x.ellipse(0,-380,190,200,0,Math.PI,0);x.fill();x.fillStyle='rgba(0,0,0,.08)';x.beginPath();x.ellipse(40,-380,130,190,0,Math.PI,0);x.fill();
+ x.fillStyle=wh;x.fillRect(-26,-640,52,70);x.fillStyle='#3a3a3a';x.beginPath();x.arc(0,-650,22,0,7);x.fill();x.restore();
+ if(p>=1)angel(0,-670,1.1,Math.sin(t*.7)*.25);x.restore()}
+function lawn(y){x.fillStyle='#3f8a3a';x.fillRect(-W,y,W*3,H);x.fillStyle='#7ab0d8';x.fillRect(-W,y+60,W*3,80);x.fillStyle='rgba(255,255,255,.35)';for(let k=0;k<8;k++)x.fillRect(k*150,y+90,80,5)}
+function frame(cx,cy,w,h,c1,c2,a=1){x.save();x.globalAlpha=a;x.fillStyle='#c89a3a';x.fillRect(cx-w/2-16,cy-h/2-16,w+32,h+32);const g=x.createLinearGradient(cx-w/2,cy-h/2,cx+w/2,cy+h/2);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(cx-w/2,cy-h/2,w,h);x.restore()}
+window.EP={title:'विक्टोरिया<br>मेमोरियल! 🤍',badges:['1906 नींव 🧱','1921 खुला 🎉'],badgeScene:3,em:'सफ़ेद|संगमरमर|परी,|विक्टोरिया|मेमोरियल,|कोलकाता|रानी|कर्ज़न|उन्नीस|छह|पंद्रह|इक्कीस|मकराना|ताजमहल|काँसे|विजय|गुंबद|म्यूज़ियम|हज़ारों',capTop:{},SC:[
+ (u,d,t)=>{cam(1.14-.1*eo(cl(u/d)));sky(t,'#0a0c24','#2a1a40','#c46b2c');lawn(1650);vm(540,1650,.95,t,1,1);rays(t,540,950,'255,230,200',.1)},
+ (u,d,t)=>{cam(1.04);sky(t,'#3a7ac0','#b0d0f0','#f0f0e8');lawn(1600);vm(540,1600,.9,t);x.setTransform(1,0,0,1,0,0);txt('कोलकाता 📍',540,360,110,'#ffd23f',pr(u,.3,.4));txt('रानी विक्टोरिया की याद 👑',540,500,72,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.03);sky(t,'#3a7ac0','#b0d0f0','#f0f0e8');x.fillStyle='#a08a60';x.fillRect(-W,1500,W*3,H);for(let k=0;k<5;k++){x.fillStyle=k%2?'#e8e0d0':'#d8d0c0';const p=pr(u,.4+k*.25,.3);x.fillRect(300+k*100,1500-120*p-(k%2)*30*p,90,120*p)}paper(540,1050,1,[['नींव रखी गई',80],['1906',130]],pr(u,.6,.5));
+   x.setTransform(1,0,0,1,0,0);txt('लॉर्ड कर्ज़न का आइडिया 💡',540,360,80,'#ffd23f',pr(u,.3,.4));txt('1906 में नींव 🧱',540,500,84,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.03+.04*eo(cl(u/d)));sky(t,'#3a7ac0','#b0d0f0','#f0f0e8');lawn(1650);vm(540,1650,.9,t,pr(u,.2,d*.75));const n=Math.round(15*eo(pr(u,.2,d*.75)));x.setTransform(1,0,0,1,0,0);txt(n+' साल ⏳',540,960,110,'#fff',pr(u,.3,.4))},
+ (u,d,t)=>{cam(1.04);sky(t,'#f0a060','#f8c890','#f0e8d8');x.fillStyle='#e8e0d0';x.fillRect(-W,1450,W*3,H);for(let k=0;k<6;k++){const p=pr(u,.3+k*.2,.4),px=180+(k%3)*360,py=1550+Math.floor(k/3)*170;x.globalAlpha=p;x.fillStyle='#f6f2ea';x.fillRect(px-150,py-70-60*(1-p),300,130);x.strokeStyle='#cfc6b8';x.lineWidth=4;x.beginPath();x.moveTo(px-120,py-40);x.quadraticCurveTo(px,py-10,px+120,py-50);x.stroke();x.globalAlpha=1}
+   emo('🕌',540,1100,170,pr(u,1.4,.4));x.setTransform(1,0,0,1,0,0);txt('मकराना संगमरमर 🤍',540,360,90,'#ffd23f',pr(u,.3,.4));txt('= ताजमहल वाला पत्थर!',540,500,72,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.02+.05*eo(cl(u/d)));sky(t,'#3a7ac0','#b0d0f0','#f0f0e8');x.fillStyle='#f4efe6';x.beginPath();x.ellipse(540,1900,520,700,0,Math.PI,0);x.fill();x.fillRect(470,1080,140,140);angel(540,1060,4,Math.sin(t*1.1)*.5);
+   x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=6;for(let k=0;k<4;k++){const y=760+k*90,o=((t*300+k*200)%1300)-200;x.beginPath();x.moveTo(o,y);x.lineTo(o+160,y);x.stroke()}x.setTransform(1,0,0,1,0,0);txt('विजय की परी 👼',540,360,96,'#ffd23f',pr(u,.3,.4));txt('हवा से घूमती 🌬️',540,500,80,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.04);x.fillStyle='#5a2a2a';x.fillRect(-W,-H,W*3,H*3);x.fillStyle='#3a1a1a';x.fillRect(-W,1500,W*3,H);[[260,820,280,200,'#3a6a8a','#c8a060'],[800,820,300,220,'#6a3a2a','#e0b070'],[260,1180,260,300,'#2a4a2a','#9ab060'],[800,1180,300,240,'#4a3a6a','#d0a0b0']].forEach((f,k)=>frame(f[0],f[1],f[2],f[3],f[4],f[5],pr(u,.3+k*.3,.4)));
+   x.setTransform(1,0,0,1,0,0);txt('आज म्यूज़ियम 🖼️',540,360,100,'#ffd23f',pr(u,.3,.4));txt('हज़ारों पेंटिंग्स',540,500,80,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.04);sky(t,'#0a0c24','#2a1a40','#c46b2c');lawn(1650);vm(540,1650,.85,t,1,1);x.setTransform(1,0,0,1,0,0);
+   txt('पता था? 👇',540,330,110,'#ffd23f',pr(u,.3,.4));const p=pr(u,1.2,.4);x.globalAlpha=p;x.fillStyle='#fff';x.beginPath();x.roundRect(240,430,600,120,60);x.fill();x.font='800 60px BD';x.textAlign='center';x.fillStyle='#b5341a';x.fillText('🔔 Follow करो',540,510);x.globalAlpha=1}
+]};

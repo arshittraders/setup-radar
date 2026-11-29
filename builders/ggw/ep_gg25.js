@@ -1,0 +1,21 @@
+// Mary Celeste: abandoned brigantine adrift
+function brig(cx,cy,s,t,ok=1,a=1){x.save();x.globalAlpha=a;x.translate(cx,cy+Math.sin(t*1.6)*8);x.rotate(Math.sin(t*1.2)*.04);x.scale(s,s);
+ x.fillStyle='#3a2414';x.beginPath();x.moveTo(-260,0);x.lineTo(280,0);x.lineTo(220,90);x.lineTo(-220,90);x.closePath();x.fill();x.fillStyle='#e8dcc0';x.fillRect(-250,8,520,10);
+ [[-90,-420],[110,-460]].forEach(([mx,top])=>{x.fillStyle='#2a1a0e';x.fillRect(mx-7,top,14,-top);x.fillStyle=ok?'#efe6d0':'rgba(239,230,208,.85)';for(let k=0;k<3;k++){const y=top+30+k*110,w=150-k*14;x.beginPath();x.moveTo(mx-w/2,y);x.quadraticCurveTo(mx,y+20+Math.sin(t*2+k)*8,mx+w/2,y);x.lineTo(mx+w/2-10,y+90);x.lineTo(mx-w/2+10,y+90);x.fill()}if(!ok){x.fillStyle='#0a1530';x.fillRect(mx+20,top+150,50,40)}});
+ x.strokeStyle='#2a1a0e';x.lineWidth=4;x.beginPath();x.moveTo(280,0);x.lineTo(110,-460);x.moveTo(-260,0);x.lineTo(-90,-420);x.stroke();x.restore()}
+function sea(y,t){x.fillStyle='#16325a';x.fillRect(-W,y,W*3,H);x.fillStyle='rgba(255,255,255,.18)';for(let k=0;k<14;k++)x.fillRect(((t*50+k*140)%(W+200))-100,y+30+(k%5)*70,100,6)}
+function fog(t,a=.35){for(let k=0;k<6;k++){const g=x.createRadialGradient(((k*260+t*30)%(W+600))-300,900+k*130,0,((k*260+t*30)%(W+600))-300,900+k*130,420);g.addColorStop(0,`rgba(200,210,230,${a})`);g.addColorStop(1,'rgba(200,210,230,0)');x.fillStyle=g;x.fillRect(-W,0,W*3,H)}}
+function barrel(cx,cy,s){x.save();x.translate(cx,cy);x.scale(s,s);x.fillStyle='#8a5a2a';x.beginPath();x.ellipse(0,0,50,70,0,0,7);x.fill();x.fillStyle='#4a3020';x.fillRect(-50,-36,100,10);x.fillRect(-50,26,100,10);x.restore()}
+function person(px,py,s,col){x.fillStyle=col;x.beginPath();x.arc(px,py-60*s,22*s,0,7);x.fill();x.beginPath();x.roundRect(px-26*s,py-36*s,52*s,76*s,14*s);x.fill()}
+window.EP={title:'मैरी सेलेस्ट:<br>भूतिया जहाज़! 🚢',badges:['6 महीने का खाना 🍞','10 लोग ग़ायब ❓'],badgeScene:5,em:'जहाज़...|इंसान|मैरी|सेलेस्ट...|अठारह|बहत्तर|न्यूयॉर्क|जेनोआ|ब्रिग्स,|बेटी,|सात|दस|महीने|देई|ग्रेशिया|अटलांटिक|छह|सत्रह|पीपे,|लाइफ़बोट|ग़ायब|सुराग|धुआँ,|तूफ़ान...|रहस्य',capTop:{},SC:[
+ (u,d,t)=>{cam(1.14-.1*eo(cl(u/d)));ocean(t,'#050a1a','#0d2140');sea(1500,t);brig(540,1460,1.25,t,0);fog(t,.3)},
+ (u,d,t)=>{cam(1.04);ocean(t,'#3a7ac0','#9ac0e0');sea(1450,t);brig(540,1420,1.05,t,1);x.setTransform(1,0,0,1,0,0);txt('1872 ⚓',540,360,120,'#ffd23f',pr(u,.3,.4));txt('न्यूयॉर्क ➜ जेनोआ 🇮🇹',540,500,80,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.03);ocean(t,'#2a4a7a','#6a8ab0');x.fillStyle='#6a4a2a';x.fillRect(-W,1250,W*3,H);const C=['#c0392b','#e0a080','#f0c0c0','#2a4a8a','#2a4a8a','#2a4a8a','#2a4a8a','#2a4a8a','#2a4a8a','#2a4a8a'];C.forEach((c,k)=>{const p=pr(u,.3+k*.18,.3);if(p>0)person(140+(k%5)*200,1450+Math.floor(k/5)*230,(k===2?.7:1)*p,c)});
+   x.setTransform(1,0,0,1,0,0);const n=Math.min(10,Math.floor(pr(u,.3,1.8)*10));txt('कुल '+n+' लोग 👥',540,360,104,'#ffd23f',pr(u,.3,.4));txt('कप्तान + परिवार + 7 नाविक',540,500,66,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.04);ocean(t,'#7a90a8','#3a5a80');sea(1450,t);brig(330,1430,.75,t,0);brig(900+200*(1-pr(u,.2,d*.6)),1440,.6,t,1);fog(t,.25);x.setTransform(1,0,0,1,0,0);txt('अकेला बहता मिला 🌊',540,360,90,'#ffd23f',pr(u,.3,.4));txt('अटलांटिक महासागर',540,500,76,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.03+.04*eo(cl(u/d)));x.fillStyle='#2a1a10';x.fillRect(-W,-H,W*3,H*3);x.fillStyle='#4a3020';x.fillRect(-W,1500,W*3,H);for(let k=0;k<12;k++){const p=pr(u,.2+k*.08,.3);if(p>0)barrel(170+(k%6)*150,1640-Math.floor(k/6)*150,p*.95)}emo('🍞',300,1150,110,pr(u,1.2,.4));emo('💧',780,1150,110,pr(u,1.5,.4));
+   x.setTransform(1,0,0,1,0,0);const n=Math.round(1701*eo(pr(u,.4,1.6)));txt(n+' पीपे 🛢️',540,360,104,'#ffd23f',pr(u,.3,.4));txt('सब लगभग सही-सलामत',540,500,72,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.02+.03*eo(cl(u/d)));ocean(t,'#050a1a','#0d2140');sea(1500,t);brig(540,1470,1.1,t,0);x.setTransform(1,0,0,1,0,0);const p=pr(u,.4,.6);x.strokeStyle='#ff3b3b';x.lineWidth=10;x.setLineDash([20,14]);x.strokeRect(160,1560,300,90);x.setLineDash([]);txt('लाइफ़बोट ❌',310,1700,64,'#ff6b6b',p)},
+ (u,d,t)=>{cam(1.04);ocean(t,'#050a1a','#1a1040');storm(t,.6);sea(1500,t);brig(540,1470,1,t,0);fog(t,.35);x.setTransform(1,0,0,1,0,0);txt('अल्कोहल का धुआँ? 💨',540,360,88,'#ffd23f',pr(u,.3,.4));txt('या समुद्री तूफ़ान? 🌪️',540,500,80,'#fff',pr(u,1,.4))},
+ (u,d,t)=>vs(u,t,['डर कर भागे','😱'],['कुछ और','❓'],['#0e2a4b','#1f5ab0'],['#4a0e2a','#b01f5a'])
+]};
