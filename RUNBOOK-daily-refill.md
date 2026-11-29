@@ -77,3 +77,10 @@ anything that failed. If something could not be fixed, say so plainly.
   Check restriction: diag-rf22.sql (net._http_response 402 count, stuck ready jobs).
 - 28 Nov: final-mission VOD 2936183180 scanned 12000-22000 (kreek-fm2) + 22000-32000 (kreek-fm3). Used: fm2 kc1 (alwaysbroke), kc2 (backdoor), kc3 (itsfine), kc6 (bestending); fm3 kc5 (libertycity, cut 5-27 s before swear), kc8 (moneyglitch).
   Skip: fm2 kc7/kc8 (story spoilers + swearing), fm3 kc1/kc3/kc6 (crude), fm3 kc4/kc7 (giveaway). Unused weak: fm2 kc4 (coffee/speedrun), kc5 (dogs), fm3 kc2 (workout). Next: 2936183180 from 32000 (spoiler risk high near end) or rescan older VODs in chat mode.
+- 29 Nov: NEW GTA 6 VODs (kreek-vods): 2938831767 "STREAM ENDS WHEN I'M BANNED" (9425 s) + 2940796044 "GTA 6 JUPITER INCIDENT" (6011 s).
+  Scanned kreek-jup (2940796044 600-6000) + kreek-ban (2938831767 900-9400; picker only found peaks 6500-9400 → 900-6500 still unscanned).
+  These VODs have a DIFFERENT layout: facecam bottom-right → streamer_short.py FACE=420:273:860:350 (jup) / 420:273:850:360 (ban), GX=255-290.
+  Used: jup kc2 (abducted; cut 28.3-31.2 + 17.95-20.8 of the clip — in-game subtitles "What the... f***"/"Oh sh*t"), jup kc1 (mysterysound, end 45.8 before "swear to god"),
+  ban kc7 (mythnpc), ban kc2 (sniperhunt), d2d kc1 (towerjump), d2d kc5 (shoeheist, cut at 37.2 — game subtitle swear after). Skip: jup kc6/kc7 (crude), jup kc8 (giveaway),
+  ban kc6 (music/copyright talk), ban kc8 (private dance), d3b kc5 (shower), d2c kc5/d2d kc3/kc4 (menus/dark). Unused weak: jup kc3/kc4 (sleep), ban kc1 (sniper shop), d3a kc2.
+  TIP: game subtitles can swear even when whisper misses it → OCR the subtitle band: ffmpeg fps=2,crop=1080:110:0:1740,scale=2160:-1,format=gray,negate + tesseract --psm 6.
