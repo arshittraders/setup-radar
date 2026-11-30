@@ -253,7 +253,7 @@ for fi in range(N):
     recent = [x for x in kills if t - x < 2.2]
     if kills and kills[-1] == t: say('combo' if len(recent) >= 2 and 'combo' in LINES else 'kill', t, True)
     if not was_king[0] and t > 3 and sorted(snakes, key=lambda s: -s.len)[0] is hero: was_king[0] = True; say('king', t)
-    if t > 2.5 and t - busy[0] > 3.2 and killer is None and t < DUR - 4 and RC.random() < 0.04: say(RC.choice(['eat', 'chase', 'chase', 'escape']), t)
+    if t > 2.5 and t - busy[0] > 3.2 and killer is None and t < min(DUR - 4, TWIST - 2.8) and RC.random() < 0.04: say(RC.choice(['eat', 'chase', 'chase', 'escape']), t)
     if not DO_TWIST and abs(t - (DUR - 3.0)) < 0.5 / FPS: say('clear', t, True); events.append((t, 'riser')); events.append((t + 0.6, 'coin'))
     if CTA_VOICE and abs(t - (min(DUR, (over_t + 2.0) if over_t is not None else DUR) - 2.4)) < 0.5 / FPS: say('cta', t, 2)
     if kills and kills[-1] == t and len(recent) >= 2:
@@ -388,7 +388,7 @@ if comm:
     mix *= 0.7
     for (t0, l) in comm:
         a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(VOICE, l['file']), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
-        i = int(t0 * SR); seg = mix[i:i + len(a)]; seg *= 0.55; seg += a[:len(seg)] * 1.15
+        i = int(t0 * SR); seg = mix[i:i + len(a)]; seg *= 0.4; seg += a[:len(seg)] * 1.2
 mix = np.clip(mix / max(1.0, np.abs(mix).max() * 1.05), -1, 1); mix.tofile(f'/tmp/snake_audio_{SEED}.raw')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{frames}/f%05d.jpg', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', f'/tmp/snake_audio_{SEED}.raw',
                 '-t', str(DUR), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', os.environ.get('CRF', '19'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT], check=True)
