@@ -1,11 +1,11 @@
 name: Snake Daily (Saanp Sigma — 1 long episode + 2 shorts)
-# Every 2 h: claim the queued Studio bundle of kind "snake" (1 long 16:9 episode + 2 shorts, made by studio.ts snakeAuto)
+# Nightly: claim the queued Studio bundle of kind "snake" (1 long 16:9 episode + 2 shorts, made by studio.ts snakeAuto)
 # → render 10 rounds in parallel (snake/render.py, commentary voice) → snake/long.py joins them → the 2 funniest rounds are
 # re-rendered 9:16 (same seed = same fight) as shorts → hand all 3 to Studio (w_upload / w_done). Studio posts at post_at.
 # Manual run with sample=<seed>: no Studio job; outputs go to release studio-debug (snake-sample-*) for checking.
 on:
   schedule:
-    - cron: '25 */2 * * *'
+    - cron: '25 19,21,23 * * *'   # 00:55, 02:55, 04:55 IST — render at night
   workflow_dispatch:
     inputs:
       sample: { description: 'sample seed (empty = take queued Studio jobs)', required: false, default: '' }
