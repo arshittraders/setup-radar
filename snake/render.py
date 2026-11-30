@@ -332,4 +332,6 @@ for b in range(int(DUR / beat)):
 mix = np.clip(mix / max(1.0, np.abs(mix).max() * 1.05), -1, 1); mix.tofile('/tmp/snake_audio.raw')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{frames}/f%05d.jpg', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '/tmp/snake_audio.raw',
                 '-t', str(DUR), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT], check=True)
+import json as _j
+_j.dump({'kills': kills, 'twist': next((t for t, k in events if k == 'whoosh'), None), 'over': over_t, 'dur': DUR}, open(OUT + '.json', 'w'))
 print('done', OUT, 'kills', len(kills), 'final', score)
