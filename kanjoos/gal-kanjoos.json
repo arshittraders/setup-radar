@@ -1,0 +1,16 @@
+[
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "[grumpy] मैं हूँ कंजूस अंकल! चाय में चीनी? [scoffs] अरे, चीनी को देखते-देखते पी लो... अपने आप मीठी लगेगी!",
+  "text": "Main hoon Kanjoos Uncle! Chai mein cheeni? Arey, cheeni ko dekhte-dekhte pee lo... apne aap meethi lagegi!",
+  "cap": "Chai mein cheeni? DEKHTE-DEKHTE pee lo... meethi lagegi!",
+  "shot": "med",
+  "sfx": [
+   {
+    "at": 0.0,
+    "cat": "whoosh",
+    "n": 1
+   }
+  ]
+ }
+]

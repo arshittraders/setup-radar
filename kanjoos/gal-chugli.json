@@ -1,0 +1,16 @@
+[
+ {
+  "anim": "Talk_Passionately",
+  "hi": "[whispering] मैं हूँ चुगली आंटी! किसी को बताना मत... [excited] पर शर्मा जी की बहू... [gasps] हाय राम! मेरे पेट में कोई बात हज़म ही नहीं होती!",
+  "text": "Main hoon Chugli Aunty! Kisi ko batana mat... par Sharma ji ki bahu... haaye Ram! Mere pet mein koi baat hazam hi nahi hoti!",
+  "cap": "Kisi ko batana mat... mere pet mein koi baat HAZAM nahi hoti!",
+  "shot": "med",
+  "sfx": [
+   {
+    "at": 0.0,
+    "cat": "whoosh",
+    "n": 1
+   }
+  ]
+ }
+]
