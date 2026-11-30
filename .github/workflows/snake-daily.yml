@@ -86,7 +86,7 @@ jobs:
           python3 snake/long.py work/plan.json rd out $V
           EP=$(jq -r .episode work/plan.json)
           for k in 0 1; do R=$(jq -c ".[$k]" out/best.json); mkdir -p s$k
-            HERO=SIGMA VOICE=$V CTA="Full episode channel par dekho" CTA_VOICE=1 FIRST=1 TWIST=$(echo "$R" | jq -r 'if .twist then 1 else 0 end') \
+            CRF=23 HERO=SIGMA VOICE=$V CTA="Full episode channel par dekho" CTA_VOICE=1 FIRST=1 TWIST=$(echo "$R" | jq -r 'if .twist then 1 else 0 end') \
               python3 snake/render.py s$k/out.mp4 $(echo "$R" | jq -r .seed) $(echo "$R" | jq -r .dur) | tail -n 1
             D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 s$k/out.mp4); echo "{\"duration\": $D}" > s$k/meta.json; : > s$k/chapters.txt
             ffmpeg -v error -y -ss 1.5 -i s$k/out.mp4 -frames:v 1 s$k/thumb.jpg; done

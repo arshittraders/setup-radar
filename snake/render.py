@@ -391,7 +391,7 @@ if comm:
         i = int(t0 * SR); seg = mix[i:i + len(a)]; seg *= 0.55; seg += a[:len(seg)] * 1.15
 mix = np.clip(mix / max(1.0, np.abs(mix).max() * 1.05), -1, 1); mix.tofile(f'/tmp/snake_audio_{SEED}.raw')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{frames}/f%05d.jpg', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', f'/tmp/snake_audio_{SEED}.raw',
-                '-t', str(DUR), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT], check=True)
+                '-t', str(DUR), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', os.environ.get('CRF', '19'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT], check=True)
 import json as _j
 _j.dump({'lines': [(round(t0, 2), l['text']) for t0, l in comm], 'score': score, 'kills': kills, 'twist': next((t for t, k in events if k == 'whoosh'), None), 'over': over_t, 'dur': DUR}, open(OUT + '.json', 'w'))
 print('done', OUT, 'kills', len(kills), 'final', score)
