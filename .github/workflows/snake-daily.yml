@@ -1,0 +1,117 @@
+name: Snake Daily (Saanp Sigma — 1 long episode + 2 shorts)
+# Every 2 h: claim the queued Studio bundle of kind "snake" (1 long 16:9 episode + 2 shorts, made by studio.ts snakeAuto)
+# → render 10 rounds in parallel (snake/render.py, commentary voice) → snake/long.py joins them → the 2 funniest rounds are
+# re-rendered 9:16 (same seed = same fight) as shorts → hand all 3 to Studio (w_upload / w_done). Studio posts at post_at.
+# Manual run with sample=<seed>: no Studio job; outputs go to release studio-debug (snake-sample-*) for checking.
+on:
+  schedule:
+    - cron: '25 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      sample: { description: 'sample seed (empty = take queued Studio jobs)', required: false, default: '' }
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: snake-daily
+  cancel-in-progress: false
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      go: ${{ steps.p.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - id: p
+        env: { KIND: snake }
+        run: |
+          mkdir -p work; SAMPLE="${{ inputs.sample }}"; echo '[]' > work/jobs.json
+          if [ -z "$SAMPLE" ]; then
+            for k in 1 2 3; do node long/studio_io.js claim > /tmp/c.json || echo '{"job":null}' > /tmp/c.json
+              jq -e '.job.id' /tmp/c.json >/dev/null || break
+              jq -s '.[0] + [.[1].job]' work/jobs.json /tmp/c.json > /tmp/j.json && mv /tmp/j.json work/jobs.json; done
+            N=$(jq length work/jobs.json); [ "$N" = "0" ] && { echo "no queued snake job"; echo "go=0" >> $GITHUB_OUTPUT; exit 0; }
+            SEED=$(jq -r '.[0].plan.seed' work/jobs.json); EP=$(jq -r '.[0].plan.episode // 1' work/jobs.json)
+            jq -r '.[] | "\(.id) \(.plan.role) \(.plan.idx // "-") \(.plan.bundle)"' work/jobs.json
+          else SEED="$SAMPLE"; EP=1; fi
+          python3 snake/plan.py "$SEED" "$EP" > work/plan.json; jq -c '[.rounds[] | [.twist, .dur]]' work/plan.json
+          echo "go=1" >> $GITHUB_OUTPUT
+      - if: steps.p.outputs.go == '1'
+        uses: actions/upload-artifact@v4
+        with: { name: snake-work, path: work, retention-days: 1 }
+
+  round:
+    needs: prep
+    if: needs.prep.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: snake-work, path: work }
+      - name: Render round ${{ matrix.i }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy pillow
+          R=$(jq -c ".rounds[${{ matrix.i }}]" work/plan.json); EP=$(jq -r .episode work/plan.json); mkdir -p rd
+          V=snake/voice2; [ -f $V/lines.json ] || V=snake/voice
+          FMT=long HERO=SIGMA VOICE=$V ROUND="ROUND $(( ${{ matrix.i }} + 1 ))/10" TITLE="SAANP SIGMA  |  EPISODE $EP" \
+          TWIST=$(echo "$R" | jq -r 'if .twist then 1 else 0 end') FIRST=$([ ${{ matrix.i }} = 0 ] && echo 1 || echo 0) CTA="Agla round aa raha hai..." \
+            timeout 1500 python3 snake/render.py rd/r${{ matrix.i }}.mp4 $(echo "$R" | jq -r .seed) $(echo "$R" | jq -r .dur) | tail -n 1
+      - uses: actions/upload-artifact@v4
+        with: { name: 'rd-${{ matrix.i }}', path: rd, retention-days: 1, compression-level: 0 }
+
+  finish:
+    needs: [prep, round]
+    if: always() && needs.prep.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/download-artifact@v4
+        with: { name: snake-work, path: work }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'rd-*', path: rd, merge-multiple: true }
+      - name: Compose episode + render 2 shorts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy pillow
+          V=snake/voice2; [ -f $V/lines.json ] || V=snake/voice; ls rd
+          python3 snake/long.py work/plan.json rd out $V
+          EP=$(jq -r .episode work/plan.json)
+          for k in 0 1; do R=$(jq -c ".[$k]" out/best.json); mkdir -p s$k
+            HERO=SIGMA VOICE=$V CTA="Full episode channel par dekho" CTA_VOICE=1 FIRST=1 TWIST=$(echo "$R" | jq -r 'if .twist then 1 else 0 end') \
+              python3 snake/render.py s$k/out.mp4 $(echo "$R" | jq -r .seed) $(echo "$R" | jq -r .dur) | tail -n 1
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 s$k/out.mp4); echo "{\"duration\": $D}" > s$k/meta.json; : > s$k/chapters.txt
+            ffmpeg -v error -y -ss 1.5 -i s$k/out.mp4 -frames:v 1 s$k/thumb.jpg; done
+          cat out/chapters.txt
+      - name: Sample → release studio-debug
+        if: inputs.sample != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          S=${{ inputs.sample }}; cp out/out.mp4 snake-sample-$S-long.mp4; cp out/thumb.jpg snake-sample-$S-thumb.jpg; cp out/chapters.txt snake-sample-$S-chapters.txt
+          cp s0/out.mp4 snake-sample-$S-s0.mp4; cp s1/out.mp4 snake-sample-$S-s1.mp4
+          gh release upload studio-debug snake-sample-$S-* --clobber -R ${{ github.repository }}
+      - name: Publish episode file (public GitHub release — too big for Supabase storage)
+        if: inputs.sample == ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          TAG=snake-${{ github.run_id }}-${{ github.run_attempt }}; cp out/out.mp4 out/episode.mp4
+          gh release create "$TAG" out/episode.mp4 -R ${{ github.repository }} --title "Saanp Sigma $TAG" --notes "Auto-rendered snake episode" --latest=false
+          echo "VIDEO_URL=https://github.com/${{ github.repository }}/releases/download/$TAG/episode.mp4" >> $GITHUB_ENV
+      - name: Hand to Studio
+        if: inputs.sample == ''
+        run: |
+          for row in $(jq -r '.[] | "\(.id)|\(.plan.role)|\(.plan.idx // 0)"' work/jobs.json); do
+            ID=${row%%|*}; REST=${row#*|}; ROLE=${REST%%|*}; IDX=${REST#*|}
+            if [ "$ROLE" = "long" ]; then node long/studio_io.js done "$ID" out; else VIDEO_URL= node long/studio_io.js done "$ID" s$IDX; fi
+          done
+      - name: Mark Studio jobs failed
+        if: failure() && inputs.sample == ''
+        run: for ID in $(jq -r '.[].id' work/jobs.json); do node long/studio_io.js fail "$ID" "snake render failed (run ${{ github.run_id }})" || true; done

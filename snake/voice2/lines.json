@@ -1,0 +1,415 @@
+[
+ {
+  "id": 1,
+  "cat": "intro",
+  "text": "Namaste doston, Saanp Sigma hazir hai, aaj phir lobby ki band bajegi.",
+  "file": "l01.mp3",
+  "dur": 5.62
+ },
+ {
+  "id": 2,
+  "cat": "intro",
+  "text": "Aaj ka target simple hai, jo dikhe usko kha jao.",
+  "file": "l02.mp3",
+  "dur": 3.0
+ },
+ {
+  "id": 3,
+  "cat": "intro",
+  "text": "Bhai log, seat belt baandh lo, sigma mode on.",
+  "file": "l03.mp3",
+  "dur": 3.27
+ },
+ {
+  "id": 4,
+  "cat": "intro",
+  "text": "Chalo shuru karte hain, mummy ko bata do main busy hoon.",
+  "file": "l04.mp3",
+  "dur": 3.66
+ },
+ {
+  "id": 5,
+  "cat": "intro",
+  "text": "Aaj main kisi pe daya nahi karunga, sorry not sorry.",
+  "file": "l05.mp3",
+  "dur": 2.9
+ },
+ {
+  "id": 6,
+  "cat": "eat",
+  "text": "Ye dane free ke hain, to khaana to banta hai.",
+  "file": "l06.mp3",
+  "dur": 2.32
+ },
+ {
+  "id": 7,
+  "cat": "eat",
+  "text": "Gym nahi jaata, bas dane khaata hoon, body dekho.",
+  "file": "l07.mp3",
+  "dur": 3.29
+ },
+ {
+  "id": 8,
+  "cat": "eat",
+  "text": "Om nom nom, diet kal se.",
+  "file": "l08.mp3",
+  "dur": 2.17
+ },
+ {
+  "id": 9,
+  "cat": "eat",
+  "text": "Itne dane, lagta hai shaadi ka buffet hai.",
+  "file": "l09.mp3",
+  "dur": 2.61
+ },
+ {
+  "id": 10,
+  "cat": "eat",
+  "text": "Thoda aur, thoda aur, bas last wala.",
+  "file": "l10.mp3",
+  "dur": 2.4
+ },
+ {
+  "id": 11,
+  "cat": "chase",
+  "text": "Bhaag le beta, jitna bhaag sakta hai.",
+  "file": "l11.mp3",
+  "dur": 1.96
+ },
+ {
+  "id": 12,
+  "cat": "chase",
+  "text": "Arey ruk na, sirf baat karni hai.",
+  "file": "l12.mp3",
+  "dur": 2.3
+ },
+ {
+  "id": 13,
+  "cat": "chase",
+  "text": "Ye apne aap ko Usain Bolt samajh raha hai.",
+  "file": "l13.mp3",
+  "dur": 2.09
+ },
+ {
+  "id": 14,
+  "cat": "chase",
+  "text": "Gher liya, ab kahan jayega mere bhai?",
+  "file": "l14.mp3",
+  "dur": 2.27
+ },
+ {
+  "id": 15,
+  "cat": "chase",
+  "text": "Isko pyaar se pakadte hain.",
+  "file": "l15.mp3",
+  "dur": 1.46
+ },
+ {
+  "id": 16,
+  "cat": "chase",
+  "text": "Bhai tu ghoom ghoom ke thak jayega, main nahi.",
+  "file": "l16.mp3",
+  "dur": 2.61
+ },
+ {
+  "id": 17,
+  "cat": "kill",
+  "text": "Kat gaya! Bye bye, tata, goodbye.",
+  "file": "l17.mp3",
+  "dur": 2.77
+ },
+ {
+  "id": 18,
+  "cat": "kill",
+  "text": "Ek aur gaya, agla kaun hai line mein?",
+  "file": "l18.mp3",
+  "dur": 2.17
+ },
+ {
+  "id": 19,
+  "cat": "kill",
+  "text": "Haha, isko to pata bhi nahi chala.",
+  "file": "l19.mp3",
+  "dur": 1.88
+ },
+ {
+  "id": 20,
+  "cat": "kill",
+  "text": "Rest in peace bhai, achha khel raha tha.",
+  "file": "l20.mp3",
+  "dur": 2.38
+ },
+ {
+  "id": 21,
+  "cat": "kill",
+  "text": "Uff, ye to bahut aasaan tha.",
+  "file": "l21.mp3",
+  "dur": 2.06
+ },
+ {
+  "id": 22,
+  "cat": "kill",
+  "text": "Seedha mooh mein, emotional damage.",
+  "file": "l22.mp3",
+  "dur": 2.53
+ },
+ {
+  "id": 23,
+  "cat": "kill",
+  "text": "Ho gaya kaam tamaam.",
+  "file": "l23.mp3",
+  "dur": 1.96
+ },
+ {
+  "id": 24,
+  "cat": "kill",
+  "text": "Bhai ne try kiya, bas try hi kiya.",
+  "file": "l24.mp3",
+  "dur": 2.85
+ },
+ {
+  "id": 25,
+  "cat": "kill",
+  "text": "Chal nikal, NPC kahin ka.",
+  "file": "l25.mp3",
+  "dur": 1.93
+ },
+ {
+  "id": 26,
+  "cat": "kill",
+  "text": "Maza aa gaya, ek aur do.",
+  "file": "l26.mp3",
+  "dur": 1.59
+ },
+ {
+  "id": 27,
+  "cat": "combo",
+  "text": "Double kill! Aaj to main ruk nahi sakta.",
+  "file": "l27.mp3",
+  "dur": 2.61
+ },
+ {
+  "id": 28,
+  "cat": "combo",
+  "text": "Triple! Koi mujhe rok lo please.",
+  "file": "l28.mp3",
+  "dur": 2.32
+ },
+ {
+  "id": 29,
+  "cat": "combo",
+  "text": "Ye kya ho raha hai, main to god mode mein hoon.",
+  "file": "l29.mp3",
+  "dur": 2.46
+ },
+ {
+  "id": 30,
+  "cat": "combo",
+  "text": "Back to back, ekdum lit.",
+  "file": "l30.mp3",
+  "dur": 2.12
+ },
+ {
+  "id": 31,
+  "cat": "escape",
+  "text": "Uff! Bal bal bacha bhai.",
+  "file": "l31.mp3",
+  "dur": 1.85
+ },
+ {
+  "id": 32,
+  "cat": "escape",
+  "text": "Mummy! Ye kya tha yaar.",
+  "file": "l32.mp3",
+  "dur": 1.93
+ },
+ {
+  "id": 33,
+  "cat": "escape",
+  "text": "Dil ki dhadkan dekho, dhak dhak dhak.",
+  "file": "l33.mp3",
+  "dur": 2.56
+ },
+ {
+  "id": 34,
+  "cat": "escape",
+  "text": "Chalo chalo, kuch nahi hua, sab normal hai.",
+  "file": "l34.mp3",
+  "dur": 2.48
+ },
+ {
+  "id": 35,
+  "cat": "king",
+  "text": "Number one! Autograph chahiye kisi ko?",
+  "file": "l35.mp3",
+  "dur": 2.38
+ },
+ {
+  "id": 36,
+  "cat": "king",
+  "text": "Poora server mera hai ab.",
+  "file": "l36.mp3",
+  "dur": 1.99
+ },
+ {
+  "id": 37,
+  "cat": "king",
+  "text": "Itna bada ho gaya, ab to screen mein nahi aata.",
+  "file": "l37.mp3",
+  "dur": 2.46
+ },
+ {
+  "id": 38,
+  "cat": "king",
+  "text": "Raja ka darbaar lagega aaj.",
+  "file": "l38.mp3",
+  "dur": 2.12
+ },
+ {
+  "id": 39,
+  "cat": "twist",
+  "text": "Ek minute, ye chhota sa kaun aa gaya?",
+  "file": "l39.mp3",
+  "dur": 1.83
+ },
+ {
+  "id": 40,
+  "cat": "twist",
+  "text": "Arey arey, side mein dekh, side mein!",
+  "file": "l40.mp3",
+  "dur": 1.96
+ },
+ {
+  "id": 41,
+  "cat": "twist",
+  "text": "Nahi nahi nahi nahi nahi!",
+  "file": "l41.mp3",
+  "dur": 1.28
+ },
+ {
+  "id": 42,
+  "cat": "twist",
+  "text": "Ye chhotu mere saamne kya kar raha hai?",
+  "file": "l42.mp3",
+  "dur": 1.65
+ },
+ {
+  "id": 43,
+  "cat": "twist",
+  "text": "Ruk ruk ruk, galat jagah aa gaya main.",
+  "file": "l43.mp3",
+  "dur": 1.72
+ },
+ {
+  "id": 44,
+  "cat": "over",
+  "text": "Bas! Khatam, tata, bye bye.",
+  "file": "l44.mp3",
+  "dur": 2.43
+ },
+ {
+  "id": 45,
+  "cat": "over",
+  "text": "Itna bada saanp, aur chhote se mar gaya, sharam aani chahiye.",
+  "file": "l45.mp3",
+  "dur": 3.58
+ },
+ {
+  "id": 46,
+  "cat": "over",
+  "text": "Ye game hi fixed hai yaar.",
+  "file": "l46.mp3",
+  "dur": 1.38
+ },
+ {
+  "id": 47,
+  "cat": "over",
+  "text": "Main nahi khelta, main ghar ja raha hoon.",
+  "file": "l47.mp3",
+  "dur": 1.7
+ },
+ {
+  "id": 48,
+  "cat": "over",
+  "text": "Mera saara mehnat paani mein.",
+  "file": "l48.mp3",
+  "dur": 2.48
+ },
+ {
+  "id": 49,
+  "cat": "over",
+  "text": "Noob ne pro ko maar diya, history ban gayi.",
+  "file": "l49.mp3",
+  "dur": 2.66
+ },
+ {
+  "id": 50,
+  "cat": "clear",
+  "text": "Round clear! Sab saaf, ekdum chakachak.",
+  "file": "l50.mp3",
+  "dur": 2.98
+ },
+ {
+  "id": 51,
+  "cat": "clear",
+  "text": "Ye round bhi apna, next round lao.",
+  "file": "l51.mp3",
+  "dur": 2.06
+ },
+ {
+  "id": 52,
+  "cat": "clear",
+  "text": "Koi nahi bacha, bas main hoon.",
+  "file": "l52.mp3",
+  "dur": 1.88
+ },
+ {
+  "id": 53,
+  "cat": "round",
+  "text": "Next round, chalo phir se.",
+  "file": "l53.mp3",
+  "dur": 1.54
+ },
+ {
+  "id": 54,
+  "cat": "round",
+  "text": "Naya round, naye shikaar.",
+  "file": "l54.mp3",
+  "dur": 1.75
+ },
+ {
+  "id": 55,
+  "cat": "round",
+  "text": "Pichli baar ka badla lena hai.",
+  "file": "l55.mp3",
+  "dur": 1.75
+ },
+ {
+  "id": 56,
+  "cat": "cta",
+  "text": "Agar maza aaya to subscribe kar do, saanp ki kasam.",
+  "file": "l56.mp3",
+  "dur": 2.77
+ },
+ {
+  "id": 57,
+  "cat": "cta",
+  "text": "Full video channel pe hai, abhi dekho.",
+  "file": "l57.mp3",
+  "dur": 2.25
+ },
+ {
+  "id": 58,
+  "cat": "cta",
+  "text": "Comment mein batao, tum kitne kill karte?",
+  "file": "l58.mp3",
+  "dur": 2.25
+ },
+ {
+  "id": 59,
+  "cat": "cta",
+  "text": "Like nahi kiya to saanp kaat lega, dekh lo.",
+  "file": "l59.mp3",
+  "dur": 2.61
+ }
+]

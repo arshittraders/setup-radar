@@ -24,7 +24,7 @@ async function put(url, file, ct) {
 }
 (async () => {
   const [cmd, a, b] = process.argv.slice(2);
-  if (cmd === 'claim') { const j = await sup({ action: 'w_claim', kind: 'long' }); console.log(JSON.stringify({ job: j.job || null })); return; }
+  if (cmd === 'claim') { const j = await sup({ action: 'w_claim', kind: process.env.KIND || 'long' }); console.log(JSON.stringify({ job: j.job || null })); return; }
   if (cmd === 'done') {
     const u = await sup({ action: 'w_upload', job_id: a });
     // 8-10 min episodes are ~200 MB → too big for Supabase storage; VIDEO_URL = public GitHub release asset (Studio's pub() accepts full URLs, ytUpload streams it)
