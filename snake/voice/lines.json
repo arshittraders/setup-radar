@@ -1,0 +1,380 @@
+[
+ {
+  "id": 1,
+  "cat": "intro",
+  "text": "Chalo bro, aaj poora lobby saaf karna hai.",
+  "file": "l01.mp3",
+  "dur": 2.9
+ },
+ {
+  "id": 2,
+  "cat": "intro",
+  "text": "Main character entry, sab side ho jao.",
+  "file": "l02.mp3",
+  "dur": 2.6
+ },
+ {
+  "id": 3,
+  "cat": "intro",
+  "text": "Aaj ka mood? Sabko khaana hai, no cap.",
+  "file": "l03.mp3",
+  "dur": 3.3
+ },
+ {
+  "id": 4,
+  "cat": "intro",
+  "text": "Lobby mein NPCs hi NPCs hain yaar.",
+  "file": "l04.mp3",
+  "dur": 2.44
+ },
+ {
+  "id": 5,
+  "cat": "intro",
+  "text": "Sigma saanp is here, aura full on.",
+  "file": "l05.mp3",
+  "dur": 3.44
+ },
+ {
+  "id": 6,
+  "cat": "intro",
+  "text": "Aaj mera din hai, likh ke le lo.",
+  "file": "l06.mp3",
+  "dur": 2.36
+ },
+ {
+  "id": 7,
+  "cat": "eat",
+  "text": "Yum yum, protein shake chal raha hai.",
+  "file": "l07.mp3",
+  "dur": 2.56
+ },
+ {
+  "id": 8,
+  "cat": "eat",
+  "text": "Ye dane bussin hain bhai.",
+  "file": "l08.mp3",
+  "dur": 1.58
+ },
+ {
+  "id": 9,
+  "cat": "eat",
+  "text": "Glow up loading...",
+  "file": "l09.mp3",
+  "dur": 1.4
+ },
+ {
+  "id": 10,
+  "cat": "eat",
+  "text": "Thoda aur khaunga, gym baad mein.",
+  "file": "l10.mp3",
+  "dur": 1.78
+ },
+ {
+  "id": 11,
+  "cat": "eat",
+  "text": "Size dekho mera, it's giving anaconda.",
+  "file": "l11.mp3",
+  "dur": 3.0
+ },
+ {
+  "id": 12,
+  "cat": "eat",
+  "text": "Khaate jao, badhte jao.",
+  "file": "l12.mp3",
+  "dur": 2.08
+ },
+ {
+  "id": 13,
+  "cat": "chase",
+  "text": "Ruk ja bhai, kahan bhaag raha hai?",
+  "file": "l13.mp3",
+  "dur": 1.82
+ },
+ {
+  "id": 14,
+  "cat": "chase",
+  "text": "Isko to main gherta hoon.",
+  "file": "l14.mp3",
+  "dur": 1.46
+ },
+ {
+  "id": 15,
+  "cat": "chase",
+  "text": "Target lock ho gaya.",
+  "file": "l15.mp3",
+  "dur": 1.12
+ },
+ {
+  "id": 16,
+  "cat": "chase",
+  "text": "Bhaag le jitna bhaagna hai.",
+  "file": "l16.mp3",
+  "dur": 1.64
+ },
+ {
+  "id": 17,
+  "cat": "chase",
+  "text": "Aaja aaja, darr mat.",
+  "file": "l17.mp3",
+  "dur": 1.54
+ },
+ {
+  "id": 18,
+  "cat": "chase",
+  "text": "Chupke chupke... pakad liya!",
+  "file": "l18.mp3",
+  "dur": 2.54
+ },
+ {
+  "id": 19,
+  "cat": "kill",
+  "text": "Gaya! Skill issue bro.",
+  "file": "l19.mp3",
+  "dur": 2.32
+ },
+ {
+  "id": 20,
+  "cat": "kill",
+  "text": "Ate and left no crumbs.",
+  "file": "l20.mp3",
+  "dur": 1.84
+ },
+ {
+  "id": 21,
+  "cat": "kill",
+  "text": "Bye bye, NPC.",
+  "file": "l21.mp3",
+  "dur": 1.16
+ },
+ {
+  "id": 22,
+  "cat": "kill",
+  "text": "Aura plus thousand.",
+  "file": "l22.mp3",
+  "dur": 1.86
+ },
+ {
+  "id": 23,
+  "cat": "kill",
+  "text": "Easy W.",
+  "file": "l23.mp3",
+  "dur": 1.14
+ },
+ {
+  "id": 24,
+  "cat": "kill",
+  "text": "Ye to L ho gaya uska.",
+  "file": "l24.mp3",
+  "dur": 1.54
+ },
+ {
+  "id": 25,
+  "cat": "kill",
+  "text": "Kya hua bro, lag gaya kya?",
+  "file": "l25.mp3",
+  "dur": 1.2
+ },
+ {
+  "id": 26,
+  "cat": "kill",
+  "text": "Ek aur gaya, next please.",
+  "file": "l26.mp3",
+  "dur": 1.96
+ },
+ {
+  "id": 27,
+  "cat": "combo",
+  "text": "Double kill! Main to fire hoon.",
+  "file": "l27.mp3",
+  "dur": 2.38
+ },
+ {
+  "id": 28,
+  "cat": "combo",
+  "text": "Triple kill! Rok sako to rok lo.",
+  "file": "l28.mp3",
+  "dur": 2.68
+ },
+ {
+  "id": 29,
+  "cat": "combo",
+  "text": "Combo pe combo, ye to cinema hai.",
+  "file": "l29.mp3",
+  "dur": 2.86
+ },
+ {
+  "id": 30,
+  "cat": "combo",
+  "text": "Lobby khaali ho rahi hai bhai.",
+  "file": "l30.mp3",
+  "dur": 1.14
+ },
+ {
+  "id": 31,
+  "cat": "escape",
+  "text": "Arey arey arey! Bach gaya.",
+  "file": "l31.mp3",
+  "dur": 1.78
+ },
+ {
+  "id": 32,
+  "cat": "escape",
+  "text": "Ye to heart attack tha bro.",
+  "file": "l32.mp3",
+  "dur": 1.62
+ },
+ {
+  "id": 33,
+  "cat": "escape",
+  "text": "Bal bal bacha, phew.",
+  "file": "l33.mp3",
+  "dur": 2.44
+ },
+ {
+  "id": 34,
+  "cat": "escape",
+  "text": "Nahi nahi nahi... okay theek hai.",
+  "file": "l34.mp3",
+  "dur": 2.32
+ },
+ {
+  "id": 35,
+  "cat": "king",
+  "text": "Ab to main hi raja hoon.",
+  "file": "l35.mp3",
+  "dur": 1.72
+ },
+ {
+  "id": 36,
+  "cat": "king",
+  "text": "Leaderboard pe number one, obviously.",
+  "file": "l36.mp3",
+  "dur": 2.38
+ },
+ {
+  "id": 37,
+  "cat": "king",
+  "text": "Main character energy, full on.",
+  "file": "l37.mp3",
+  "dur": 2.48
+ },
+ {
+  "id": 38,
+  "cat": "king",
+  "text": "Mujhse bada koi nahi is lobby mein.",
+  "file": "l38.mp3",
+  "dur": 1.94
+ },
+ {
+  "id": 39,
+  "cat": "king",
+  "text": "Haters bolenge edited hai.",
+  "file": "l39.mp3",
+  "dur": 1.72
+ },
+ {
+  "id": 40,
+  "cat": "twist",
+  "text": "Arey! Ye chhotu kahan se aa gaya?",
+  "file": "l40.mp3",
+  "dur": 2.32
+ },
+ {
+  "id": 41,
+  "cat": "twist",
+  "text": "Ruk... ye kaun hai?",
+  "file": "l41.mp3",
+  "dur": 1.56
+ },
+ {
+  "id": 42,
+  "cat": "twist",
+  "text": "Bhai ye delulu hai kya?",
+  "file": "l42.mp3",
+  "dur": 1.38
+ },
+ {
+  "id": 43,
+  "cat": "twist",
+  "text": "Abhi batata hoon isko.",
+  "file": "l43.mp3",
+  "dur": 1.6
+ },
+ {
+  "id": 44,
+  "cat": "twist",
+  "text": "Chhotu, side ho ja warna...",
+  "file": "l44.mp3",
+  "dur": 2.1
+ },
+ {
+  "id": 45,
+  "cat": "over",
+  "text": "Ohh teri! Chhote se mar gaya.",
+  "file": "l45.mp3",
+  "dur": 1.84
+ },
+ {
+  "id": 46,
+  "cat": "over",
+  "text": "Nahi yaar... ye kya ho gaya?",
+  "file": "l46.mp3",
+  "dur": 2.38
+ },
+ {
+  "id": 47,
+  "cat": "over",
+  "text": "Bro got cooked.",
+  "file": "l47.mp3",
+  "dur": 1.62
+ },
+ {
+  "id": 48,
+  "cat": "over",
+  "text": "Itna bada hoke bhi L... sad.",
+  "file": "l48.mp3",
+  "dur": 3.14
+ },
+ {
+  "id": 49,
+  "cat": "over",
+  "text": "Emotional damage.",
+  "file": "l49.mp3",
+  "dur": 2.06
+ },
+ {
+  "id": 50,
+  "cat": "over",
+  "text": "Main to ro dunga ab.",
+  "file": "l50.mp3",
+  "dur": 1.54
+ },
+ {
+  "id": 51,
+  "cat": "cta",
+  "text": "Tum hote to bach jaate? Comment karo.",
+  "file": "l51.mp3",
+  "dur": 2.14
+ },
+ {
+  "id": 52,
+  "cat": "cta",
+  "text": "Part two chahiye? Follow karo.",
+  "file": "l52.mp3",
+  "dur": 1.8
+ },
+ {
+  "id": 53,
+  "cat": "cta",
+  "text": "Ye noob kaun tha? Comment mein batao.",
+  "file": "l53.mp3",
+  "dur": 2.18
+ },
+ {
+  "id": 54,
+  "cat": "cta",
+  "text": "Agli baar badla lunga, follow kar lo.",
+  "file": "l54.mp3",
+  "dur": 2.34
+ }
+]
