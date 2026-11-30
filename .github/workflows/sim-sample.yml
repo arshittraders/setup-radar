@@ -1,0 +1,23 @@
+name: Sim sample (any ballsim format → release studio-debug)
+on:
+  workflow_dispatch:
+    inputs:
+      fmt: { required: true, default: 'wyr' }
+      seeds: { description: 'space separated', required: true, default: '101' }
+      brand: { required: false, default: '' }
+      langx: { required: false, default: '' }
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - env: { GH_TOKEN: '${{ github.token }}', BRAND: '${{ inputs.brand }}', LANGX: '${{ inputs.langx }}' }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          npm i --no-save playwright@1.48.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          for S in ${{ inputs.seeds }}; do node ballsim/render.js sim-${{ inputs.fmt }}-$S.mp4 ${{ inputs.fmt }} $S | tail -n 2; done
+          gh release upload studio-debug sim-${{ inputs.fmt }}-*.mp4 --clobber
