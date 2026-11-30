@@ -129,11 +129,14 @@ def die(s, t, by_hero):
     if by_hero:
         gain = int(s.len * 0.8); pops.append([s.x, s.y, f'+{gain}', 1.0]); kills.append(t)
         events.append((t, 'impact')); events.append((t + 0.05, 'coin'))
-def hits(head, o, rad):
-    hx, hy = head
-    for (bx, by) in o.body()[4:]:
-        if (hx - bx) ** 2 + (hy - by) ** 2 < (rad + o.r * 0.75) ** 2: return True
-    return False
+def hits(s, o):
+    """only the MOUTH counts: the point just in front of s's head must enter o's body (moving into it)"""
+    fx, fy = s.x + math.cos(s.a) * s.r * 0.95, s.y + math.sin(s.a) * s.r * 0.95
+    for (bx, by) in o.body()[3:]:
+        dx, dy = bx - s.x, by - s.y
+        if (fx - bx) ** 2 + (fy - by) ** 2 < (o.r * 0.62) ** 2 and dx * math.cos(s.a) + dy * math.sin(s.a) > 0:
+            return (bx, by)
+    return None
 
 F_TITLE, F_SCORE, F_POP, F_COMBO, F_OVER, F_SUB, F_LB = font(66), font(84), font(64), font(92), font(158), font(54, False), font(30, False)
 frames = f'/tmp/snake_frames_{SEED}'; os.makedirs(frames, exist_ok=True)
@@ -202,13 +205,17 @@ for fi in range(N):
         if not s.alive: continue
         for o in snakes:
             if o is s or not o.alive: continue
-            if hits((s.x, s.y), o, s.r * 0.7):
+            hp = hits(s, o)
+            if hp:
                 if s.hero and t < TWIST: continue
                 if s is killer: continue
                 if o.hero and t < next_kill:          # pacing: one kill every ~2.5 s, otherwise the victim swerves away
                     s.a += math.pi * 0.8; continue
                 if o.hero: next_kill = t + R.uniform(2.0, 2.8)
                 die(s, t, o.hero)
+                for _ in range(18):
+                    a2 = R.uniform(0, 2 * math.pi); v2 = R.uniform(6, 14)
+                    parts.append([hp[0], hp[1], math.cos(a2) * v2, math.sin(a2) * v2, 1.0, (255, 255, 255)])
                 if o.hero: shake = 1.0; flash = 0.6
                 if s.hero: over_t = t; shake = 2.0; flash = 1.0; events.append((t, 'glitch')); events.append((t + 0.3, 'fail'))
                 break
