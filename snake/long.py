@@ -2,7 +2,7 @@
 python3 snake/long.py plan.json ROUNDS_DIR OUT_DIR VOICE_DIR
 ROUNDS_DIR has r<i>.mp4 + r<i>.mp4.json. Writes OUT_DIR/out.mp4, thumb.jpg, chapters.txt, meta.json, best.json (2 funniest rounds for shorts)."""
 import sys, os, json, subprocess, random
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 plan = json.load(open(sys.argv[1])); RD, OUT, VOICE = sys.argv[2], sys.argv[3], sys.argv[4]
 os.makedirs(OUT, exist_ok=True); HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1920, 1080; EP = plan['episode']; R = random.Random(plan['seed'])
@@ -65,13 +65,19 @@ ch.append(f'{ts(t)} Outro')
 open(os.path.join(OUT, 'chapters.txt'), 'w').write('\n'.join(ch) + '\n')
 D = dur(os.path.join(OUT, 'out.mp4')); json.dump({'duration': round(D, 2), 'rounds': len(rounds)}, open(os.path.join(OUT, 'meta.json'), 'w'))
 
-# thumbnail 1280x720: action frame + huge text
-th = bg.crop((200, 175, 1640, 985)).resize((1280, 720)); th = Image.blend(th, Image.new('RGB', th.size, (0, 0, 0)), 0.15); d = ImageDraw.Draw(th)
-top = R.choice(['SIGMA vs 9 NOOBS', 'NOOB NE MAAR DIYA', '10 ROUNDS, 1 SAANP', 'SABKO KHA GAYA'])
-def tt(y, txt, sz, fill):
-    f = font(sz); w = d.textlength(txt, font=f); d.text(((1280 - w) / 2, y), txt, font=f, fill=fill, stroke_width=10, stroke_fill=(0, 0, 0))
-tt(40, top, 110, (255, 225, 60)); tt(560, f'EP {EP}', 90, (90, 255, 140))
-th.save(os.path.join(OUT, 'thumb.jpg'), quality=92)
+# thumbnail 1280x720: action frame + channel mascot + huge text
+th = bg.crop((200, 175, 1640, 985)).resize((1280, 720)); th = ImageEnhance.Brightness(th.filter(ImageFilter.GaussianBlur(5))).enhance(0.55); d = ImageDraw.Draw(th)
+top = R.choice([('SIGMA vs', '9 NOOBS'), ('NOOB NE', 'MAAR DIYA'), ('10 ROUNDS', '1 SAANP'), ('SABKO', 'KHA GAYA'), ('END DEKHO', 'HASTE RAHOGE')])
+mp = os.path.join(HERE, 'brand', 'mascot.png')
+if os.path.exists(mp):
+    m = Image.open(mp).resize((520, 520)); glow = Image.new('RGBA', (580, 580), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([0, 0, 579, 579], fill=(255, 200, 40, 200))
+    glow = glow.filter(ImageFilter.GaussianBlur(18)); th.paste(glow, (-20, 170), glow); th.paste(m, (10, 200), m)
+def tt(x, y, txt, sz, fill):
+    f = font(sz); w = d.textlength(txt, font=f); x = (1280 - w) / 2 if x is None else x - w / 2
+    d.text((x, y), txt, font=f, fill=fill, stroke_width=11, stroke_fill=(0, 0, 0))
+tt(820, 120, top[0], 104, (255, 255, 255)); tt(820, 250, top[1], 118, (255, 215, 40))
+tt(820, 470, f'EPISODE {EP}', 80, (90, 255, 140))
+th.save(os.path.join(OUT, 'thumb.jpg'), quality=90)
 
 # 2 funniest rounds -> shorts (prefer twist rounds: the noob ending is the funniest part)
 pick = sorted(rounds, key=lambda r: -((4 if r['meta'].get('over') is not None else 0) + len(r['meta']['kills']) + len(r['meta'].get('lines', [])) * 0.3))[:2]
