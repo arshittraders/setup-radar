@@ -1,0 +1,30 @@
+name: transcribe-words
+# Word timestamps for a repo audio file (faster-whisper small, CPU) -> release studio-debug/<name>.words.json
+on:
+  workflow_dispatch:
+    inputs:
+      path: { required: true }
+      lang: { default: "en" }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q faster-whisper
+      - name: Transcribe
+        env: { P: "${{ inputs.path }}", LANG_: "${{ inputs.lang }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", device="cpu", compute_type="int8")
+          segs, info = m.transcribe(os.environ["P"], language=os.environ["LANG_"] or None, word_timestamps=True, vad_filter=False)
+          words = [{"w": w.word, "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
+          out = os.path.basename(os.environ["P"]) + ".words.json"
+          json.dump(words, open(out, "w"), ensure_ascii=False); print(len(words), "words")
+          PY
+          gh release upload studio-debug "$(basename "$P").words.json" --clobber
