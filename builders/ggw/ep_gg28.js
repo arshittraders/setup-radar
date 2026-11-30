@@ -1,0 +1,19 @@
+// Darvaza gas crater ("Door to Hell"), Karakum desert, Turkmenistan: ~70 m wide, burning; origin story undocumented
+function crater(cx,cy,s,t,heat=1){x.save();x.translate(cx,cy);x.scale(s,s);x.fillStyle='#3a2418';x.beginPath();x.ellipse(0,0,440,150,0,0,7);x.fill();const g=x.createRadialGradient(0,30,10,0,30,400);g.addColorStop(0,`rgba(255,230,140,${heat})`);g.addColorStop(.4,`rgba(255,120,30,${heat})`);g.addColorStop(1,`rgba(120,30,10,${heat*.8})`);x.fillStyle=g;x.beginPath();x.ellipse(0,14,400,120,0,0,7);x.fill();
+ x.globalCompositeOperation='lighter';for(let k=0;k<46;k++){const a=k*2.4,r=(k*53%360),px=Math.cos(a)*r,py=14+Math.sin(a)*r*.28,fh=(30+((k*31)%40))*(.7+.3*Math.sin(t*9+k))*heat;x.fillStyle=`rgba(255,${150+(k*7)%80},40,.55)`;x.beginPath();x.moveTo(px-10,py);x.quadraticCurveTo(px-4,py-fh*.6,px+Math.sin(t*5+k)*6,py-fh);x.quadraticCurveTo(px+6,py-fh*.5,px+10,py);x.fill()}
+ x.fillStyle=`rgba(255,120,40,${.14*heat})`;x.beginPath();x.ellipse(0,-60,560,320,0,0,7);x.fill();x.restore()}
+function sandn(by,col='#6a4a30'){x.fillStyle=col;x.beginPath();x.moveTo(-W,by);for(let k=0;k<=8;k++)x.quadraticCurveTo(-W+k*400+200,by-40,-W+(k+1)*400,by);x.lineTo(W*2,H);x.lineTo(-W,H);x.fill()}
+function rig(cx,by,s,ang=0){x.save();x.translate(cx,by);x.rotate(ang);x.scale(s,s);x.strokeStyle='#cfcfcf';x.lineWidth=8;x.beginPath();x.moveTo(-60,0);x.lineTo(0,-260);x.lineTo(60,0);x.moveTo(-45,-60);x.lineTo(45,-60);x.moveTo(-30,-130);x.lineTo(30,-130);x.moveTo(-15,-200);x.lineTo(15,-200);x.stroke();x.fillStyle='#8a8a8a';x.fillRect(-80,-10,160,20);x.restore()}
+window.EP={title:'नरक का<br>दरवाज़ा? 🔥',badges:['1971 ⛏️','ज़मीन धँसी! 🕳️'],badgeScene:3,em:'गड्ढा...|आग,|पचास|दरवाज़ा|तुर्कमेनिस्तान|काराकुम|नरक|सत्तर|सैकड़ों|लपटें,|इकहत्तर,|सोवियत|धँस|ज़हरीली|हफ़्तों|पक्का|रिकॉर्ड|साठ|बाईस,|राष्ट्रपति|बुझाने',capTop:{},SC:[
+ (u,d,t)=>{cam(1.14-.1*eo(cl(u/d)));desert(t,'#05071a','#2a1430');sandn(1500,'#3a2418');crater(540,1560,1.2,t);embers(t)},
+ (u,d,t)=>{cam(1.04);desert(t,'#0b1026','#3a2440');sandn(1500,'#4a3020');crater(540,1600,.9,t);x.setTransform(1,0,0,1,0,0);txt('तुर्कमेनिस्तान 📍',540,360,100,'#ffd23f',pr(u,.3,.4));txt('काराकुम रेगिस्तान 🏜️',540,500,76,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.06+.04*eo(cl(u/d)));desert(t,'#05071a','#2a1430');sandn(1400,'#3a2418');crater(540,1560,1.4,t);const p=eo(pr(u,.5,.8));x.strokeStyle='#ffd23f';x.lineWidth=8;x.beginPath();x.moveTo(540-560*p,1880);x.lineTo(540+560*p,1880);x.stroke();
+   x.setTransform(1,0,0,1,0,0);txt('≈ 70 मीटर चौड़ा ↔️',540,360,92,'#ffd23f',pr(u,.3,.4));txt('सैकड़ों लपटें 🔥',540,500,84,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.03);plain(t,'#5a7ab0','#d8b080');sandn(1500,'#b08a5a');const p=eo(pr(u,1.2,1.2));x.fillStyle='#2a1a10';x.beginPath();x.ellipse(540,1700,420*p+1,140*p+1,0,0,7);x.fill();rig(540,1560+260*p,1.6,p*.5);man(240,1560,3);man(860,1560,3,.2)},
+ (u,d,t)=>{cam(1.04);desert(t,'#05071a','#2a1430');sandn(1450,'#3a2418');const p=pr(u,1,.8);crater(540,1620,1.1,t,p);man(160,1500,3.2,-.1);emo('🔥',230,1260,90,1-p);const wk=Math.round(1+3*pr(u,1.8,1.5));
+   x.setTransform(1,0,0,1,0,0);txt('आग लगा दी 🔥',540,360,104,'#ffd23f',pr(u,.3,.4));txt('"बस '+wk+' हफ़्ते..." ⏳',540,500,80,'#fff',pr(u,.9,.4))},
+ (u,d,t)=>{cam(1.03);x.fillStyle='#1a1208';x.fillRect(-W,-H,W*3,H*3);paper(540,1050,1.05,[['रिकॉर्ड? ❓',90],['1971?  60s?',80]],pr(u,.4,.5),.04);for(let k=0;k<5;k++)emo('❓',160+k*190,800+Math.sin(t*2+k)*20,90,pr(u,1.2+k*.15,.3)*.8);
+   x.setTransform(1,0,0,1,0,0);txt('पक्का सबूत नहीं 📜',540,360,96,'#ffd23f',pr(u,.3,.4));txt('60 के दशक में?',540,500,82,'#fff',pr(u,1,.4))},
+ (u,d,t)=>{cam(1.04);desert(t,'#05071a','#2a1430');sandn(1500,'#3a2418');crater(540,1600,1,t,1-.4*pr(u,1.5,2));emo('🏛️',540,1200,140,pr(u,.8,.4));x.setTransform(1,0,0,1,0,0);txt('2022 📢',540,360,120,'#ffd23f',pr(u,.3,.4));txt('बुझाने का आदेश',540,500,84,'#fff',pr(u,1,.4))},
+ (u,d,t)=>vs(u,t,['इंसान की ग़लती','⛏️'],['धरती का राज़','🌍'],['#4a2e0e','#b07a1f'],['#2a0e4a','#6a1fb0'])
+]};

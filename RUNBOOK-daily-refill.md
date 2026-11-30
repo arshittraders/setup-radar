@@ -84,3 +84,6 @@ anything that failed. If something could not be fixed, say so plainly.
   ban kc7 (mythnpc), ban kc2 (sniperhunt), d2d kc1 (towerjump), d2d kc5 (shoeheist, cut at 37.2 — game subtitle swear after). Skip: jup kc6/kc7 (crude), jup kc8 (giveaway),
   ban kc6 (music/copyright talk), ban kc8 (private dance), d3b kc5 (shower), d2c kc5/d2d kc3/kc4 (menus/dark). Unused weak: jup kc3/kc4 (sleep), ban kc1 (sniper shop), d3a kc2.
   TIP: game subtitles can swear even when whisper misses it → OCR the subtitle band: ffmpeg fps=2,crop=1080:110:0:1740,scale=2160:-1,format=gray,negate + tesseract --psm 6.
+- 30 Nov (Claude-2): no new GTA 6 VODs (only Jupiter Incident/Roblox/Dandy). Scanned kreek-ban2 (2938831767 900-6500 → ban VOD fully scanned) + kreek-fm4 (2936183180 32000-35300).
+  Used: fm4 kc1 (itworked 7.5-47), kc3 (lootrespawn 20-42), kc4 (longnight 24.5-47), kc5 (farmplan); ban2 kc7 (invincible 15-48; game subtitle "f***ing" at 11.5-14.5), kc8 (imdead 24.8-54; subtitle "Sh*t/damn" 21-24.5).
+  Skip: ban2 kc1 (shower), kc3 (insulting "cousins" joke), kc4/kc5/kc6 (radio/music), fm4 kc6 + kc2 (narcotics menu / body on floor). Pool is nearly empty → next: chat-mode rescan of older VODs or ask Himanshu for new source.
