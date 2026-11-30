@@ -1,244 +1,328 @@
-"""Snake Arena shorts — original code-made snake battle (no game footage, no copied skins/logos).
+"""Snake Arena shorts v2 — original code-made snake battle (no game footage, no copied skins/logos).
 python3 snake/render.py OUT.mp4 SEED [SECONDS]
-Every seed = different arena, skins, fights and ending. CC0 sfx from ../sfx. Frames: PIL, 2x supersampled."""
-import sys, os, math, random, subprocess, json, colorsys
+Seed = new arena, skins, fights, ending. Hook in 1 s, kills on screen (coil traps), glow sprites, particles,
++score popups, combo callouts, leaderboard, slow-mo twist ending. CC0 sfx from ../sfx + code-made beat."""
+import sys, os, math, random, subprocess, colorsys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-OUT = sys.argv[1]; SEED = int(sys.argv[2]); DUR = float(sys.argv[3]) if len(sys.argv) > 3 else 22
+OUT = sys.argv[1]; SEED = int(sys.argv[2]); DUR = float(sys.argv[3]) if len(sys.argv) > 3 else 20
 R = random.Random(SEED)
-W, H, SS, FPS = 1080, 1920, 2, 30
-WW, WH = W * SS, H * SS
+W, H, FPS = 1080, 1920, 30
 N = int(DUR * FPS)
-WORLD = 2600
+WORLD = 2000
 HERE = os.path.dirname(os.path.abspath(__file__)); SFX = os.path.join(HERE, '..', 'sfx')
-FONT = next((p for p in ['/usr/share/fonts/truetype/google-fonts/Poppins-Black.ttf', '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',
-                         '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'] if os.path.exists(p)))
-
+def font(sz, black=True):
+    for p in (['/usr/share/fonts/truetype/google-fonts/Poppins-Black.ttf'] if black else []) + ['/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']:
+        if os.path.exists(p): return ImageFont.truetype(p, sz)
 def hsv(h, s, v): return tuple(int(c * 255) for c in colorsys.hsv_to_rgb(h % 1, s, v))
 
-# ---------- skins: original patterns ----------
-def make_skin(kind):
+# ---------------- sprites (cached) ----------------
+_spr = {}
+def ball(rgb, r):
+    """shaded glossy segment: dark rim, body gradient, specular highlight"""
+    r = max(4, int(r)); key = (rgb, r)
+    if key in _spr: return _spr[key]
+    S = 2 * r + 6; im = Image.new('RGBA', (S * 2, S * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    c = (S, S); R2 = r * 2
+    d.ellipse([c[0] - R2 - 4, c[1] - R2 - 4, c[0] + R2 + 4, c[1] + R2 + 4], fill=tuple(int(v * 0.45) for v in rgb) + (255,))
+    for k in range(10, 0, -1):
+        f = k / 10; col = tuple(min(255, int(v * (0.75 + 0.35 * (1 - f)))) for v in rgb)
+        rr = R2 * f; d.ellipse([c[0] - rr - R2 * 0.12 * (1 - f), c[1] - rr - R2 * 0.12 * (1 - f), c[0] + rr - R2 * 0.12 * (1 - f), c[1] + rr - R2 * 0.12 * (1 - f)], fill=col + (255,))
+    hr = R2 * 0.32; hx, hy = c[0] - R2 * 0.38, c[1] - R2 * 0.42
+    d.ellipse([hx - hr, hy - hr * 0.7, hx + hr, hy + hr * 0.7], fill=(255, 255, 255, 120))
+    im = im.resize((S, S), Image.LANCZOS); _spr[key] = im; return im
+def glow(rgb, r):
+    r = max(3, int(r)); key = ('g', rgb, r)
+    if key in _spr: return _spr[key]
+    S = r * 6; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse([S / 2 - r * 2.2, S / 2 - r * 2.2, S / 2 + r * 2.2, S / 2 + r * 2.2], fill=rgb + (90,))
+    im = im.filter(ImageFilter.GaussianBlur(r * 0.9)); d = ImageDraw.Draw(im)
+    d.ellipse([S / 2 - r, S / 2 - r, S / 2 + r, S / 2 + r], fill=rgb + (255,))
+    d.ellipse([S / 2 - r * 0.45, S / 2 - r * 0.6, S / 2 + r * 0.1, S / 2 - r * 0.05], fill=(255, 255, 255, 170))
+    _spr[key] = im; return im
+
+# ---------------- background: dark hex arena ----------------
+def hex_tile():
+    a = 70; w = int(a * math.sqrt(3)); h = int(a * 3)
+    im = Image.new('RGB', (w, h), (18, 22, 34)); d = ImageDraw.Draw(im)
+    def hexa(cx, cy):
+        pts = [(cx + a * 0.93 * math.cos(math.radians(60 * i + 30)), cy + a * 0.93 * math.sin(math.radians(60 * i + 30))) for i in range(6)]
+        d.polygon(pts, fill=(26, 32, 48), outline=(34, 42, 62))
+    for cx, cy in ((0, 0), (w, 0), (w / 2, a * 1.5), (0, a * 3), (w, a * 3)): hexa(cx, cy)
+    return im
+TILE = hex_tile()
+BGW = Image.new('RGB', (W + TILE.width * 2, H + TILE.height * 2))
+for x in range(0, BGW.width, TILE.width):
+    for y in range(0, BGW.height, TILE.height): BGW.paste(TILE, (x, y))
+VIGN = Image.new('L', (W, H), 0); dv = ImageDraw.Draw(VIGN)
+for k in range(40):
+    dv.rectangle([k * 9, k * 16, W - k * 9, H - k * 16], outline=int(180 * (1 - k / 40) ** 2), width=10)
+VIGN = VIGN.filter(ImageFilter.GaussianBlur(60))
+
+# ---------------- skins ----------------
+def skin(hero=False):
     h = R.random()
-    if kind == 'hero':
-        style = R.choice(['rainbow', 'mono', 'galaxy'])
-    else:
-        style = R.choice(['stripe', 'dots', 'duo', 'mono', 'rainbow'])
-    return {'style': style, 'h': h, 'h2': (h + R.uniform(0.25, 0.6)) % 1}
+    st = R.choice(['rainbow', 'neon', 'galaxy']) if hero else R.choice(['stripe', 'dots', 'duo', 'mono', 'candy'])
+    return {'st': st, 'h': h, 'h2': (h + R.uniform(0.3, 0.6)) % 1}
+def segc(sk, i, t):
+    s = sk['st']; q = lambda v: round(v * 12) / 12          # quantise hue => sprite cache hits
+    if s == 'rainbow': return hsv(q((sk['h'] + i * 0.03 - t * 0.25) % 1), 0.8, 1)
+    if s == 'neon': return hsv(sk['h'], 0.85, 1) if (i // 3) % 2 else (240, 250, 255)
+    if s == 'galaxy': return hsv(q(0.72 + 0.1 * ((i // 3) % 3) / 3), 0.75, 0.95 if (i // 2) % 2 else 0.6)
+    if s == 'stripe': return hsv(sk['h'], 0.85, 1) if (i // 2) % 3 else hsv(sk['h2'], 0.8, 0.55)
+    if s == 'dots': return hsv(sk['h'], 0.6, 1) if i % 4 else (255, 255, 255)
+    if s == 'candy': return (255, 255, 255) if (i // 2) % 2 else hsv(sk['h'], 0.8, 1)
+    return hsv(sk['h'], 0.8, 1) if (i // 4) % 2 == 0 else hsv(sk['h2'], 0.8, 1)
 
-def seg_color(sk, i, t):
-    s = sk['style']
-    if s == 'rainbow': return hsv(sk['h'] + i * 0.035 - t * 0.2, 0.75, 1)
-    if s == 'mono': return (245, 245, 245) if (i // 3) % 2 == 0 else (60, 62, 70)
-    if s == 'galaxy': return hsv(0.7 + 0.08 * math.sin(i * 0.4 + t * 3), 0.6, 0.55 + 0.35 * ((i // 2) % 2))
-    if s == 'stripe': return hsv(sk['h'], 0.8, 0.95) if (i // 2) % 3 else hsv(sk['h2'], 0.7, 0.4)
-    if s == 'dots': return hsv(sk['h'], 0.55, 0.95) if i % 4 else (255, 255, 255)
-    return hsv(sk['h'], 0.75, 0.95) if (i // 4) % 2 == 0 else hsv(sk['h2'], 0.75, 0.95)
-
+NAMES = ['Raju_OP', 'ShadowKing', 'Nagin_007', 'BabluGamer', 'TurboTinku', 'Pinky_Pro', 'DesiDragon', 'KobraKaka', 'Gopi_xD', 'SnakeSultan', 'Chotu99', 'MasterJi']
 class Snake:
-    def __init__(s, x, y, length, sk, hero=False, speed=None):
-        s.x, s.y, s.a = x, y, R.uniform(0, 2 * math.pi)
-        s.len = length; s.sk = sk; s.hero = hero; s.alive = True
-        s.sp = speed or (7.5 if hero else R.uniform(5.5, 7))
-        s.trail = [(x - math.cos(s.a) * k, y - math.sin(s.a) * k) for k in range(0, 600, 3)]
-        s.turn = 0; s.target = None; s.dead_t = None
+    def __init__(s, x, y, length, sk, hero=False, speed=None, name=''):
+        s.x, s.y, s.a = x, y, R.uniform(0, 2 * math.pi); s.len = length; s.sk = sk; s.hero = hero
+        s.alive = True; s.sp = speed or (8.0 if hero else R.uniform(5.8, 7.2)); s.target = None; s.boost = 0; s.name = name
+        s.trail = [(x - math.cos(s.a) * k, y - math.sin(s.a) * k) for k in range(0, 900, 2)]
     @property
-    def r(s): return 13 + min(30, s.len / 45)
-    def body(s, step=None):
-        step = step or max(6, s.r * 0.55)
-        pts, acc, out = s.trail, 0, [(s.x, s.y)]
-        for i in range(1, len(pts)):
-            d = math.dist(pts[i], pts[i - 1]); acc += d
+    def r(s): return 16 + min(34, s.len / 40)
+    def body(s):
+        step = max(5, s.r * 0.5); out = [(s.x, s.y)]; acc = 0
+        for i in range(1, len(s.trail)):
+            acc += math.dist(s.trail[i], s.trail[i - 1])
             if acc >= step:
-                out.append(pts[i]); acc = 0
-            if len(out) * step > s.len: break
+                out.append(s.trail[i]); acc = 0
+                if len(out) * step > s.len: break
         return out
-    def step(s, steer):
-        s.a += max(-0.11, min(0.11, steer))
-        s.x += math.cos(s.a) * s.sp; s.y += math.sin(s.a) * s.sp
-        s.x = max(40, min(WORLD - 40, s.x)); s.y = max(40, min(WORLD - 40, s.y))
-        if s.x in (40, WORLD - 40) or s.y in (40, WORLD - 40): s.a += 0.15
+    def step(s, steer, k):
+        s.a += max(-0.14, min(0.14, steer)) * k
+        v = s.sp * (1.7 if s.boost > 0 else 1) * k; s.boost -= 1
+        s.x += math.cos(s.a) * v; s.y += math.sin(s.a) * v
+        if not (60 < s.x < WORLD - 60 and 60 < s.y < WORLD - 60):
+            s.a += 0.25 * k; s.x = max(60, min(WORLD - 60, s.x)); s.y = max(60, min(WORLD - 60, s.y))
         s.trail.insert(0, (s.x, s.y))
-        if len(s.trail) > 1200: s.trail.pop()
+        if len(s.trail) > 1800: s.trail.pop()
+def ang(s, tx, ty):
+    d = math.atan2(ty - s.y, tx - s.x) - s.a; return (d + math.pi) % (2 * math.pi) - math.pi
 
-def ang_to(s, tx, ty):
-    d = math.atan2(ty - s.y, tx - s.x) - s.a
-    return (d + math.pi) % (2 * math.pi) - math.pi
-
-# ---------- world ----------
-pellets = [[R.uniform(0, WORLD), R.uniform(0, WORLD), R.uniform(5, 9), hsv(R.random(), 0.7, 1)] for _ in range(900)]
-hero = Snake(WORLD / 2, WORLD / 2, 520, make_skin('hero'), hero=True)
+# ---------------- world ----------------
+pel = [[R.uniform(0, WORLD), R.uniform(0, WORLD), R.uniform(5, 9), hsv(round(R.random() * 12) / 12, 0.7, 1)] for _ in range(650)]
+hero = Snake(WORLD / 2, WORLD / 2, 1300, skin(True), hero=True, name='YOU')
+names = R.sample(NAMES, 8)
 enemies = []
-for _ in range(9):
-    a = R.uniform(0, 2 * math.pi); d = R.uniform(260, 900)
-    enemies.append(Snake(WORLD / 2 + math.cos(a) * d, WORLD / 2 + math.sin(a) * d, R.uniform(300, 1500), make_skin('e')))
+for i in range(8):
+    a = i / 8 * 2 * math.pi + R.uniform(-0.3, 0.3); d = R.uniform(520, 900)
+    e = Snake(WORLD / 2 + math.cos(a) * d, WORLD / 2 + math.sin(a) * d, R.uniform(260, 800), skin(), name=names[i]); e.a = a + math.pi * 0.5
+    enemies.append(e)
 snakes = [hero] + enemies
-events = []   # (t, kind)
-score = int(hero.len)
-cam = [hero.x, hero.y]; shake = 0.0
-END_T = DUR - 4.2                 # twist starts
-killer = None; over_t = None
-title = R.choice(['WAIT FOR THE END', 'END DEKHNA MAT BHOOLNA', 'LAST 3 SECONDS...', 'IS SNAKE KA END DEKHO'])
+events, pops, parts = [], [], []
+kills = []; combo_txt = None
+victim = None; orbit = 0.0
+TWIST = DUR - 4.6; next_kill = 1.2; killer = None; over_t = None; slow = 1.0
+title = R.choice(['WAIT FOR THE END', 'END DEKHNA MAT BHOOLNA', 'LAST 3 SECOND DEKHO', 'YEH END KISI NE NAHI SOCHA'])
+cam = [hero.x, hero.y]; shake = 0.0; flash = 0.0; zoom_s = 0.85
 
-def die(s, t):
-    s.alive = False; s.dead_t = t
+def die(s, t, by_hero):
+    s.alive = False
     for (bx, by) in s.body()[::2]:
-        pellets.append([bx + R.uniform(-8, 8), by + R.uniform(-8, 8), R.uniform(9, 15), seg_color(s.sk, R.randint(0, 40), t)])
-    events.append((t, 'impact'))
-
-def hits_body(head, other, rad):
+        pel.append([bx + R.uniform(-10, 10), by + R.uniform(-10, 10), R.uniform(10, 16), segc(s.sk, R.randint(0, 30), t)])
+    for _ in range(40):
+        a = R.uniform(0, 2 * math.pi); v = R.uniform(4, 16)
+        parts.append([s.x, s.y, math.cos(a) * v, math.sin(a) * v, 1.0, segc(s.sk, R.randint(0, 30), t)])
+    if by_hero:
+        gain = int(s.len * 0.8); pops.append([s.x, s.y, f'+{gain}', 1.0]); kills.append(t)
+        events.append((t, 'impact')); events.append((t + 0.05, 'coin'))
+def hits(head, o, rad):
     hx, hy = head
-    for (bx, by) in other.body()[3:]:
-        if (hx - bx) ** 2 + (hy - by) ** 2 < (rad + other.r * 0.8) ** 2: return True
+    for (bx, by) in o.body()[4:]:
+        if (hx - bx) ** 2 + (hy - by) ** 2 < (rad + o.r * 0.75) ** 2: return True
     return False
 
-# ---------- fonts ----------
-def F(sz): return ImageFont.truetype(FONT, sz * SS)
-f_title, f_score, f_over = F(64), F(56), F(150)
-
-frames_dir = '/tmp/snake_frames_%d' % SEED; os.makedirs(frames_dir, exist_ok=True)
-bg_tile = None
-
-def draw_bg(dr, ox, oy):
-    dr.rectangle([0, 0, WW, WH], fill=(232, 234, 238))
-    g = 90 * SS
-    sx = -((ox * SS) % g); sy = -((oy * SS) % g)
-    for i in range(int(WW / g) + 2):
-        x = sx + i * g; dr.line([(x, 0), (x, WH)], fill=(220, 222, 228), width=2 * SS)
-    for j in range(int(WH / g) + 2):
-        y = sy + j * g; dr.line([(0, y), (WW, y)], fill=(220, 222, 228), width=2 * SS)
+F_TITLE, F_SCORE, F_POP, F_COMBO, F_OVER, F_SUB, F_LB = font(66), font(84), font(64), font(92), font(158), font(54, False), font(30, False)
+frames = f'/tmp/snake_frames_{SEED}'; os.makedirs(frames, exist_ok=True)
+for f in os.listdir(frames): os.remove(os.path.join(frames, f))
+score = int(hero.len)
 
 for fi in range(N):
     t = fi / FPS
-    # --- AI ---
+    # slow-mo ramp before the crash
+    if killer is not None and over_t is None: slow = max(0.3, slow - 0.04)
+    elif over_t is not None: slow = min(1.0, slow + 0.05)
+    k = slow
+    # ---------- AI ----------
+    alive_e = [e for e in enemies if e.alive]
     for s in snakes:
         if not s.alive: continue
         if s.hero:
-            if t < END_T:
-                alive_e = [e for e in enemies if e.alive]
-                if alive_e:
-                    e = min(alive_e, key=lambda e: math.dist((e.x, e.y), (s.x, s.y)))
-                    # cut in front of the enemy's head so it crashes into the hero's body
-                    lead = 160 + e.r * 3
-                    tx, ty = e.x + math.cos(e.a) * lead, e.y + math.sin(e.a) * lead
-                    steer = ang_to(s, tx, ty) * 0.35
+            if t < TWIST:
+                if victim is None or not victim.alive:
+                    victim = min(alive_e, key=lambda e: math.dist((e.x, e.y), (s.x, s.y))) if alive_e else None; orbit = 0
+                if victim is not None:
+                    d = math.dist((victim.x, victim.y), (s.x, s.y))
+                    if d > 330:
+                        lead = 120 + victim.r * 2
+                        steer = ang(s, victim.x + math.cos(victim.a) * lead, victim.y + math.sin(victim.a) * lead) * 0.5; s.boost = 2
+                    else:   # coil: circle the victim and tighten
+                        orbit += 0.09 * k; rad = max(victim.r * 3.2, 300 - orbit * 40)
+                        tx, ty = victim.x + math.cos(orbit * 2.2) * rad, victim.y + math.sin(orbit * 2.2) * rad
+                        steer = ang(s, tx, ty) * 0.6
                 else:
-                    near = min(pellets, key=lambda p: (p[0] - s.x) ** 2 + (p[1] - s.y) ** 2)
-                    steer = ang_to(s, near[0], near[1]) * 0.3
+                    nb = min(pel, key=lambda p: (p[0] - s.x) ** 2 + (p[1] - s.y) ** 2); steer = ang(s, nb[0], nb[1]) * 0.3
             else:
                 if killer is None:
-                    # a tiny snake appears right across the hero's path
-                    px, py = s.x + math.cos(s.a) * 230, s.y + math.sin(s.a) * 230
-                    killer = Snake(px - math.cos(s.a + math.pi / 2) * 160, py - math.sin(s.a + math.pi / 2) * 160, 180, make_skin('e'), speed=9)
-                    killer.a = s.a + math.pi / 2; killer.trail = [(killer.x - math.cos(killer.a) * k, killer.y - math.sin(killer.a) * k) for k in range(0, 300, 3)]
+                    px, py = s.x + math.cos(s.a) * 260, s.y + math.sin(s.a) * 260
+                    pa = s.a + math.pi / 2
+                    killer = Snake(px - math.cos(pa) * 170, py - math.sin(pa) * 170, 160, skin(), speed=10, name='noob_123'); killer.a = pa
+                    killer.trail = [(killer.x - math.cos(pa) * k2, killer.y - math.sin(pa) * k2) for k2 in range(0, 400, 2)]
                     snakes.append(killer); events.append((t, 'whoosh'))
                 steer = 0.0
-            s.step(steer)
+            s.step(steer, k)
+        elif s is killer:
+            s.step(0, k)
         else:
-            if s is killer:
-                s.step(0.0); continue
-            if s.target is None or R.random() < 0.02:
-                s.target = R.choice(pellets)[:2]
-            steer = ang_to(s, *s.target) * 0.25 + R.uniform(-0.05, 0.05)
-            s.step(steer)
-    # --- eat ---
+            if s is victim and t >= next_kill and t < TWIST:
+                hb = hero.body(); bx, by = hb[min(len(hb) - 1, len(hb) // 3)]
+                steer = ang(s, bx, by) * 0.6; s.boost = 1          # victim panics straight into the hero's body
+            elif s is victim and math.dist((s.x, s.y), (hero.x, hero.y)) < 360:
+                steer = ang(s, hero.x, hero.y) * -0.2 + R.uniform(-0.12, 0.12)   # panic
+            else:
+                if s.target is None or R.random() < 0.02: s.target = R.choice(pel)[:2]
+                steer = ang(s, *s.target) * 0.25 + R.uniform(-0.05, 0.05)
+            s.step(steer, k)
+    # ---------- eat ----------
     for s in snakes:
         if not s.alive: continue
-        keep = []
-        for p in pellets:
-            if (p[0] - s.x) ** 2 + (p[1] - s.y) ** 2 < (s.r + p[2] + 6) ** 2:
-                s.len += p[2] * 0.9
-                if s.hero and R.random() < 0.08: events.append((t, 'pop'))
+        rr = (s.r + 14) ** 2; keep = []
+        for p in pel:
+            if (p[0] - s.x) ** 2 + (p[1] - s.y) ** 2 < rr:
+                s.len += p[2] * 1.1
+                if s.hero and R.random() < 0.12: events.append((t, 'pop'))
             else: keep.append(p)
-        pellets[:] = keep
-    while len(pellets) < 700:
-        pellets.append([R.uniform(0, WORLD), R.uniform(0, WORLD), R.uniform(5, 9), hsv(R.random(), 0.7, 1)])
-    # --- collisions ---
+        pel[:] = keep
+    while len(pel) < 600: pel.append([R.uniform(0, WORLD), R.uniform(0, WORLD), R.uniform(5, 9), hsv(round(R.random() * 12) / 12, 0.7, 1)])
+    # ---------- collisions ----------
     for s in snakes:
         if not s.alive: continue
         for o in snakes:
             if o is s or not o.alive: continue
-            if hits_body((s.x, s.y), o, s.r * 0.7):
-                if s.hero and t < END_T: continue     # hero is invincible until the twist
-                die(s, t)
-                if o.hero: shake = 1.0
-                if s.hero: over_t = t; shake = 1.6; events.append((t, 'glitch'))
+            if hits((s.x, s.y), o, s.r * 0.7):
+                if s.hero and t < TWIST: continue
+                if s is killer: continue
+                if o.hero and t < next_kill:          # pacing: one kill every ~2.5 s, otherwise the victim swerves away
+                    s.a += math.pi * 0.8; continue
+                if o.hero: next_kill = t + R.uniform(2.0, 2.8)
+                die(s, t, o.hero)
+                if o.hero: shake = 1.0; flash = 0.6
+                if s.hero: over_t = t; shake = 2.0; flash = 1.0; events.append((t, 'glitch')); events.append((t + 0.3, 'fail'))
                 break
+    # combos
+    recent = [x for x in kills if t - x < 2.2]
+    if kills and kills[-1] == t and len(recent) >= 2:
+        combo_txt = [('DOUBLE KILL!', 'TRIPLE KILL!', 'MEGA KILL!', 'UNSTOPPABLE!')[min(3, len(recent) - 2)], t]; events.append((t, 'riser'))
     if hero.alive: score = int(hero.len)
-    # --- camera ---
-    if hero.alive: cam[0] += (hero.x - cam[0]) * 0.18; cam[1] += (hero.y - cam[1]) * 0.18
-    zoom = 1.0 / (1 + min(0.6, hero.len / 6000))
-    shake *= 0.88
-    ox = cam[0] - (W / 2) / zoom + R.uniform(-1, 1) * 18 * shake; oy = cam[1] - (H / 2) / zoom + R.uniform(-1, 1) * 18 * shake
-    def P(x, y): return ((x - ox) * zoom * SS, (y - oy) * zoom * SS)
-    # --- draw ---
-    img = Image.new('RGB', (WW, WH)); dr = ImageDraw.Draw(img)
-    draw_bg(dr, ox * zoom, oy * zoom)
-    for (x, y, r, c) in pellets:
+    # ---------- camera ----------
+    focus = (hero.x, hero.y)
+    if killer is not None and over_t is None: focus = ((hero.x + killer.x) / 2, (hero.y + killer.y) / 2)
+    cam[0] += (focus[0] - cam[0]) * 0.2; cam[1] += (focus[1] - cam[1]) * 0.2
+    zt = 0.95 / (1 + min(0.55, hero.len / 5000))
+    if killer is not None and over_t is None: zt *= 1.35
+    zoom_s += (zt - zoom_s) * 0.08; z = zoom_s
+    shake *= 0.86; flash *= 0.8
+    ox = cam[0] - W / 2 / z + R.uniform(-1, 1) * 22 * shake; oy = cam[1] - H / 2 / z + R.uniform(-1, 1) * 22 * shake
+    P = lambda x, y: ((x - ox) * z, (y - oy) * z)
+    # ---------- draw ----------
+    tx = int((ox * z) % TILE.width); ty = int((oy * z) % TILE.height)
+    img = BGW.crop((tx, ty, tx + W, ty + H)).convert('RGBA')
+    for (x, y, r, c) in pel:
         X, Y = P(x, y)
-        if -40 < X < WW + 40 and -40 < Y < WH + 40:
-            rr = r * zoom * SS * (1 + 0.15 * math.sin(t * 6 + x)); dr.ellipse([X - rr, Y - rr, X + rr, Y + rr], fill=c)
-    for s in sorted(snakes, key=lambda s: s.hero):
-        if not s.alive: continue
-        b = s.body(); rr = s.r * zoom * SS
+        if -30 < X < W + 30 and -30 < Y < H + 30:
+            g = glow(c, r * z * (1 + 0.12 * math.sin(t * 7 + x))); img.alpha_composite(g, (int(X - g.width / 2), int(Y - g.height / 2)))
+    for p in parts:
+        p[0] += p[2] * k; p[1] += p[3] * k; p[4] -= 0.03 * k
+        if p[4] > 0:
+            X, Y = P(p[0], p[1]); g = glow(p[5], 7 * z * p[4] + 2); img.alpha_composite(g, (int(X - g.width / 2), int(Y - g.height / 2)))
+    parts[:] = [p for p in parts if p[4] > 0]
+    for s in sorted([s for s in snakes if s.alive], key=lambda s: s.hero):
+        b = s.body(); rr = s.r * z
+        if s.hero:   # neon aura
+            for (bx, by) in b[::4]:
+                X, Y = P(bx, by); g = glow(segc(s.sk, 0, t), rr * 0.9); img.alpha_composite(g, (int(X - g.width / 2), int(Y - g.height / 2)))
         for i in range(len(b) - 1, -1, -1):
             X, Y = P(*b[i])
-            if -80 < X < WW + 80 and -80 < Y < WH + 80:
-                c = seg_color(s.sk, i, t)
-                dr.ellipse([X - rr - 2 * SS, Y - rr - 2 * SS, X + rr + 2 * SS, Y + rr + 2 * SS], fill=tuple(int(v * 0.6) for v in c))
-                dr.ellipse([X - rr, Y - rr, X + rr, Y + rr], fill=c)
-        X, Y = P(s.x, s.y)
+            if -100 < X < W + 100 and -100 < Y < H + 100:
+                sp = ball(segc(s.sk, i, t), rr); img.alpha_composite(sp, (int(X - sp.width / 2), int(Y - sp.height / 2)))
+        X, Y = P(s.x, s.y); d = ImageDraw.Draw(img)
         for side in (-1, 1):
-            ex = X + math.cos(s.a + side * 0.6) * rr * 0.55; ey = Y + math.sin(s.a + side * 0.6) * rr * 0.55
-            er = rr * 0.38; dr.ellipse([ex - er, ey - er, ex + er, ey + er], fill=(255, 255, 255))
-            pr = er * 0.55; px = ex + math.cos(s.a) * er * 0.35; py = ey + math.sin(s.a) * er * 0.35
-            dr.ellipse([px - pr, py - pr, px + pr, py + pr], fill=(20, 20, 25))
-    img = img.resize((W, H), Image.LANCZOS)
-    if over_t is not None and t >= over_t:
-        k = t - over_t
-        img = img.filter(ImageFilter.GaussianBlur(min(6, k * 10)))
-        ov = Image.new('RGBA', (W, H), (0, 0, 0, int(min(150, k * 300)))); img = Image.alpha_composite(img.convert('RGBA'), ov).convert('RGB')
-    d2 = ImageDraw.Draw(img)
-    # top banner
-    d2.rectangle([0, 0, W, 150], fill=(17, 17, 20))
-    fT = ImageFont.truetype(FONT, 62)
-    tw = d2.textlength(title, font=fT); d2.text(((W - tw) / 2, 40), title, font=fT, fill=(255, 255, 255))
-    # score
-    fS = ImageFont.truetype(FONT, 58); st = f'{score:,}'
-    sw = d2.textlength(st, font=fS); d2.text(((W - sw) / 2 + 3, H - 300 + 3), st, font=fS, fill=(0, 0, 0)); d2.text(((W - sw) / 2, H - 300), st, font=fS, fill=(255, 255, 255))
-    if over_t is not None and t >= over_t:
-        k = t - over_t; fO = ImageFont.truetype(FONT, 150); txt = 'GAME OVER'
-        tw = d2.textlength(txt, font=fO); x0 = (W - tw) / 2; y0 = H / 2 - 120 + (1 - min(1, k * 4)) * -200
-        for dx, col in ((-8, (255, 40, 90)), (8, (40, 220, 255))):
-            d2.text((x0 + dx * (1 + math.sin(k * 40)), y0), txt, font=fO, fill=col)
-        d2.text((x0, y0), txt, font=fO, fill=(255, 255, 255))
-        fK = ImageFont.truetype(FONT, 54); kt = 'Itna bada... aur chhote se haar gaya 😅'.replace('😅', '')
-        kw = d2.textlength(kt, font=fK); d2.text(((W - kw) / 2, y0 + 200), kt, font=fK, fill=(255, 230, 90))
-    img.save(f'{frames_dir}/f{fi:05d}.jpg', quality=90)
-    if fi % 60 == 0: print('frame', fi, '/', N, 'len', int(hero.len), 'alive', sum(e.alive for e in enemies), flush=True)
+            ex = X + math.cos(s.a + side * 0.62) * rr * 0.55; ey = Y + math.sin(s.a + side * 0.62) * rr * 0.55; er = rr * 0.36
+            d.ellipse([ex - er, ey - er, ex + er, ey + er], fill=(255, 255, 255)); pr = er * 0.56
+            px, py = ex + math.cos(s.a) * er * 0.38, ey + math.sin(s.a) * er * 0.38
+            d.ellipse([px - pr, py - pr, px + pr, py + pr], fill=(15, 15, 20))
+        if not s.hero and rr > 8:
+            nw = d.textlength(s.name, font=F_LB); d.text((X - nw / 2, Y - rr - 46), s.name, font=F_LB, fill=(255, 255, 255, 200))
+    d = ImageDraw.Draw(img)
+    # popups
+    for p in pops:
+        X, Y = P(p[0], p[1]); Y -= (1 - p[3]) * 160; p[3] -= 0.025
+        a = int(255 * max(0, min(1, p[3] * 2)))
+        tw = d.textlength(p[2], font=F_POP); d.text((X - tw / 2 + 4, Y + 4), p[2], font=F_POP, fill=(0, 0, 0, a)); d.text((X - tw / 2, Y), p[2], font=F_POP, fill=(255, 225, 60, a))
+    pops[:] = [p for p in pops if p[3] > 0]
+    img = img.convert('RGB')
+    if over_t is not None:
+        kk = t - over_t; img = img.filter(ImageFilter.GaussianBlur(min(7, kk * 12)))
+        img = Image.blend(img, Image.new('RGB', (W, H), (0, 0, 0)), min(0.55, kk * 1.2))
+    img = Image.composite(Image.new('RGB', (W, H), (0, 0, 0)), img, VIGN)
+    if flash > 0.02: img = Image.blend(img, Image.new('RGB', (W, H), (255, 255, 255)), flash * 0.35)
+    d = ImageDraw.Draw(img)
+    # top: title + red progress bar (makes people wait for the end)
+    d.rectangle([0, 0, W, 170], fill=(10, 10, 14))
+    tw = d.textlength(title, font=F_TITLE); d.text(((W - tw) / 2, 34), title, font=F_TITLE, fill=(255, 255, 255))
+    d.rectangle([0, 160, W, 170], fill=(50, 50, 60)); d.rectangle([0, 160, int(W * t / DUR), 170], fill=(255, 50, 70))
+    # leaderboard
+    board = sorted([s for s in snakes if s.alive or s.hero], key=lambda s: -s.len)[:5]
+    d.rounded_rectangle([W - 360, 200, W - 24, 200 + 46 * len(board) + 24], radius=18, fill=(0, 0, 0))
+    for i, s in enumerate(board):
+        col = (255, 225, 60) if s.hero else (220, 225, 235)
+        d.text((W - 344, 214 + i * 46), f'#{i + 1} {s.name[:9]}', font=F_LB, fill=col)
+        lv = f'{int(s.len):,}'; lw = d.textlength(lv, font=F_LB); d.text((W - 44 - lw, 214 + i * 46), lv, font=F_LB, fill=col)
+    # score + kills
+    st = f'{score:,}'; sw = d.textlength(st, font=F_SCORE)
+    d.text(((W - sw) / 2 + 5, H - 330 + 5), st, font=F_SCORE, fill=(0, 0, 0)); d.text(((W - sw) / 2, H - 330), st, font=F_SCORE, fill=(255, 255, 255))
+    kt = f'KILLS {len(kills)}'; kw = d.textlength(kt, font=F_SUB); d.text(((W - kw) / 2, H - 235), kt, font=F_SUB, fill=(255, 90, 110))
+    if combo_txt and t - combo_txt[1] < 1.3:
+        kk = t - combo_txt[1]; fC = font(int(92 * (1.25 - 0.25 * min(1, kk * 5))))
+        cw = d.textlength(combo_txt[0], font=fC); y = H * 0.36
+        d.text(((W - cw) / 2 + 6, y + 6), combo_txt[0], font=fC, fill=(0, 0, 0)); d.text(((W - cw) / 2, y), combo_txt[0], font=fC, fill=(255, 70, 90))
+    if killer is not None and over_t is None:
+        wt = 'WAIT...'; ww = d.textlength(wt, font=F_COMBO); d.text(((W - ww) / 2, H * 0.3), wt, font=F_COMBO, fill=(255, 255, 255))
+    if over_t is not None:
+        kk = t - over_t; txt = 'GAME OVER'; tw = d.textlength(txt, font=F_OVER); x0 = (W - tw) / 2; y0 = H / 2 - 150 + (1 - min(1, kk * 5)) * -260
+        for dx, col in ((-9, (255, 40, 90)), (9, (40, 220, 255))): d.text((x0 + dx * (1 + math.sin(kk * 45)), y0), txt, font=F_OVER, fill=col)
+        d.text((x0, y0), txt, font=F_OVER, fill=(255, 255, 255))
+        sub = R.choice(['Itna bada... noob se haar gaya'] if fi % 1000 else ['Itna bada... noob se haar gaya'])
+        sw2 = d.textlength(sub, font=F_SUB); d.text(((W - sw2) / 2, y0 + 210), sub, font=F_SUB, fill=(255, 225, 60))
+        if kk > 1.2:
+            q = 'Tum hote to bach jaate? Comment karo'; fq = font(42, False); qw = d.textlength(q, font=fq); d.text(((W - qw) / 2, y0 + 300), q, font=fq, fill=(255, 255, 255))
+    img.save(f'{frames}/f{fi:05d}.jpg', quality=90)
+    if fi % 90 == 0: print('frame', fi, '/', N, 'len', int(hero.len), 'kills', len(kills), flush=True)
 
-# ---------- audio ----------
-SR = 44100
-mix = np.zeros(int(SR * (DUR + 1)), np.float32)
+# ---------------- audio ----------------
+SR = 44100; mix = np.zeros(int(SR * (DUR + 2)), np.float32)
 def load(cat):
-    d = os.path.join(SFX, cat); f = os.path.join(d, R.choice([x for x in os.listdir(d) if x.endswith('.mp3')]))
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
-    return np.frombuffer(raw, np.float32)
-gain = {'pop': 0.25, 'impact': 0.7, 'whoosh': 0.6, 'glitch': 0.8}
+    d = os.path.join(SFX, cat); f = os.path.join(d, R.choice(sorted(x for x in os.listdir(d) if x.endswith('.mp3'))))
+    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+gain = {'pop': 0.22, 'impact': 0.8, 'coin': 0.35, 'whoosh': 0.7, 'glitch': 0.9, 'fail': 0.7, 'riser': 0.5}
 last = {}
-for (t, k) in events:
-    if k == 'pop' and t - last.get(k, -9) < 0.25: continue
-    last[k] = t; a = load(k) * gain[k]; i = int(t * SR); mix[i:i + len(a)] += a[:len(mix) - i]
-# soft code-made beat (no copyrighted music)
-bpm = 128; beat = 60 / bpm
+for (t, kd) in sorted(events):
+    if kd == 'pop' and t - last.get(kd, -9) < 0.18: continue
+    last[kd] = t; a = load(kd) * gain[kd]; i = int(t * SR); mix[i:i + len(a)] += a[:max(0, len(mix) - i)]
+bpm = 140; beat = 60 / bpm; tw_end = (over_t or DUR)
 for b in range(int(DUR / beat)):
     t0 = b * beat
+    if killer and t0 > TWIST and over_t is None and b % 2: continue
     if over_t and t0 > over_t: break
-    n = int(0.12 * SR); env = np.exp(-np.linspace(0, 8, n)); f0 = 55 if b % 2 == 0 else 82
-    mix[int(t0 * SR):int(t0 * SR) + n] += 0.22 * np.sin(2 * np.pi * f0 * np.arange(n) / SR) * env
-mix = np.clip(mix / max(1.0, np.abs(mix).max() * 1.1), -1, 1)
-mix.astype(np.float32).tofile('/tmp/snake_audio.raw')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{frames_dir}/f%05d.jpg', '-f', 'f32le', '-ar', str(SR), '-ac', '1',
-                '-i', '/tmp/snake_audio.raw', '-shortest', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
-                '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT], check=True)
-print('done', OUT, 'events', len(events), 'final len', score)
+    n = int(0.14 * SR); e = np.exp(-np.linspace(0, 7, n)); f0 = 50 if b % 4 in (0, 2) else 70
+    kick = np.sin(2 * np.pi * f0 * np.arange(n) / SR * (1 + 2 * e)) * e
+    mix[int(t0 * SR):int(t0 * SR) + n] += 0.32 * kick
+    if b % 2 == 1:
+        m = int(0.05 * SR); mix[int(t0 * SR):int(t0 * SR) + m] += 0.06 * np.random.default_rng(b).standard_normal(m) * np.exp(-np.linspace(0, 6, m))
+mix = np.clip(mix / max(1.0, np.abs(mix).max() * 1.05), -1, 1); mix.tofile('/tmp/snake_audio.raw')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{frames}/f%05d.jpg', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '/tmp/snake_audio.raw',
+                '-t', str(DUR), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT], check=True)
+print('done', OUT, 'kills', len(kills), 'final', score)
