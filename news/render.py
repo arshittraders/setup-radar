@@ -2,7 +2,7 @@
 Cards are code-drawn (no third-party photos). Voice clips from news/tts.py. Music bed is code-made."""
 import sys, os, json, math, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-S = json.load(open(sys.argv[1])); VD, OUT = sys.argv[2], sys.argv[3]; BRAND = sys.argv[4] if len(sys.argv) > 4 else 'LOCAL NEWS'; REGION = sys.argv[5] if len(sys.argv) > 5 else ''
+S = json.load(open(sys.argv[1])); VD, OUT = sys.argv[2], sys.argv[3]; LOGO = os.environ.get('LOGO', ''); BRAND = sys.argv[4] if len(sys.argv) > 4 else 'LOCAL NEWS'; REGION = sys.argv[5] if len(sys.argv) > 5 else ''
 HERE = os.path.dirname(os.path.abspath(__file__)); W, H, FPS, SR = 1080, 1920, 30, 44100
 FB = os.path.join(HERE, 'fonts', 'Poppins-Bold.ttf'); FM = os.path.join(HERE, 'fonts', 'Poppins-Medium.ttf')
 def F(s, b=True): return ImageFont.truetype(FB if b else FM, s, layout_engine=ImageFont.Layout.RAQM)
@@ -23,14 +23,22 @@ def wrap(d, txt, f, maxw):
     return out + [ln] if ln else out
 BG = Image.new('RGB', (W, H), NAVY); bd = ImageDraw.Draw(BG)
 for i in range(0, H, 4): bd.line([(0, i), (W, i)], fill=(12 + int(8 * math.sin(i / 120)), 22 + int(6 * math.sin(i / 200)), 50))
+LG = None
+if LOGO and os.path.exists(LOGO):
+    LG = Image.open(LOGO).convert('RGB'); LG = LG.resize((int(LG.width * 215 / LG.height), 215))
+CY0 = 360 if LG is not None else 330
 tick = '   •   '.join([f"{it['city']}: {it['headline']}" for it in S['items']]) + '   •   '
 os.makedirs('/tmp/news_f', exist_ok=True)
 for fi in range(N):
     t = fi / FPS; im = BG.copy(); d = ImageDraw.Draw(im)
     for k in range(7):
         x = (k * 210 + t * 35) % (W + 500) - 250; d.polygon([(x, 0), (x + 70, 0), (x - 320, H), (x - 390, H)], fill=(18, 30, 64))
-    d.rectangle([0, 0, W, 170], fill=(6, 12, 30)); bw = d.textlength(BRAND, font=F(58)); d.text(((W - bw) / 2, 22), BRAND, font=F(58), fill=GOLD)
-    sub = (S.get('date_hi', '') + '  •  आज की बड़ी खबरें').strip(' •'); sw = d.textlength(sub, font=F(36, False)); d.text(((W - sw) / 2, 100), sub, font=F(36, False), fill=(220, 225, 240))
+    if LG is not None:
+        d.rectangle([0, 0, W, 250], fill=(255, 255, 255)); im.paste(LG, ((W - LG.width) // 2, 18)); d.rectangle([0, 250, W, 310], fill=(6, 12, 30))
+        sub = (S.get('date_hi', '') + '  •  आज की बड़ी खबरें').strip(' •'); sw = d.textlength(sub, font=F(36, False)); d.text(((W - sw) / 2, 256), sub, font=F(36, False), fill=(255, 255, 255))
+    else:
+        d.rectangle([0, 0, W, 170], fill=(6, 12, 30)); bw = d.textlength(BRAND, font=F(58)); d.text(((W - bw) / 2, 22), BRAND, font=F(58), fill=GOLD)
+        sub = (S.get('date_hi', '') + '  •  आज की बड़ी खबरें').strip(' •'); sw = d.textlength(sub, font=F(36, False)); d.text(((W - sw) / 2, 100), sub, font=F(36, False), fill=(220, 225, 240))
     # ticker
     d.rectangle([0, 1650, W, 1740], fill=RED); tf = F(40, False); tw = max(1, d.textlength(tick, font=tf)); tim = Image.new('RGB', (W - 250, 90), RED); td = ImageDraw.Draw(tim)
     x0 = -((t * 150) % tw); td.text((x0, 18), tick + tick, font=tf, fill=(255, 255, 255)); im.paste(tim, (250, 1650)); d.rectangle([0, 1650, 250, 1740], fill=(255, 255, 255)); d.text((22, 1666), 'BREAKING', font=F(42), fill=RED)
@@ -59,8 +67,8 @@ for fi in range(N):
         y += 30; cd.line([(120, y), (840, y)], fill=(225, 228, 238), width=4); y += 40
         for ln in wrap(cd, it['text'], F(48, False), 840): cc(y, ln, F(48, False), (40, 44, 70)); y += 68
         if it.get('src'): cc(1120, 'स्रोत: ' + it['src'], F(30, False), (140, 140, 160))
-        d.text((60, 1560), f"{k + 1} / {len(S['items'])}", font=F(48), fill=(255, 255, 255))
-    cs = card.resize((max(1, int(960 * sc)), max(1, int(1200 * sc)))); im.paste(cs, (int((W - cs.width) / 2), int(330 + (1200 - cs.height) / 2)), cs)
+        d.text((60, CY0 + 1215), f"{k + 1} / {len(S['items'])}", font=F(44), fill=(255, 255, 255))
+    cs = card.resize((max(1, int(960 * sc)), max(1, int(1200 * sc)))); im.paste(cs, (int((W - cs.width) / 2), int(CY0 + (1200 - cs.height) / 2)), cs)
     im.save(f'/tmp/news_f/f{fi:05d}.jpg', quality=88)
 mix = np.zeros(int(DUR * SR) + SR, np.float32)
 for t0, a in aud: i = int(t0 * SR); mix[i:i + len(a)] += a
