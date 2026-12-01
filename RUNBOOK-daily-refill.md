@@ -87,3 +87,8 @@ anything that failed. If something could not be fixed, say so plainly.
 - 30 Nov (Claude-2): no new GTA 6 VODs (only Jupiter Incident/Roblox/Dandy). Scanned kreek-ban2 (2938831767 900-6500 → ban VOD fully scanned) + kreek-fm4 (2936183180 32000-35300).
   Used: fm4 kc1 (itworked 7.5-47), kc3 (lootrespawn 20-42), kc4 (longnight 24.5-47), kc5 (farmplan); ban2 kc7 (invincible 15-48; game subtitle "f***ing" at 11.5-14.5), kc8 (imdead 24.8-54; subtitle "Sh*t/damn" 21-24.5).
   Skip: ban2 kc1 (shower), kc3 (insulting "cousins" joke), kc4/kc5/kc6 (radio/music), fm4 kc6 + kc2 (narcotics menu / body on floor). Pool is nearly empty → next: chat-mode rescan of older VODs or ask Himanshu for new source.
+- 1 Dec (Claude-2): new VODs: 2944924498 "GTA 6 JUPITER INCIDENT (PART 2)" (6801 s) — scanned 600-6700 (kreek-jup2). Layout: facecam BOTTOM-LEFT →
+  FACE=462:300:10:380 GX=430. Game subtitles sit at y≈625-660 (crop 900:44:190:622 for checks). Used: jup2 kc1 (bunkercode 3.5-35.4, game "Damn it" at 36.5),
+  kc3 (monitorcode), kc4 (jupitermoon), kc5 (darkpanel), kc6 (behinddoor); ban kc1 (sniperpick 21.3-53.2). Skip: jup2 kc2 (bed/clothes), kc7 (cutscene, swear + slur subtitle), kc8 (giveaway).
+  2944542001 "JUPITER 2011 INCIDENT (MOVIE)" scanned 600-8600 (kreek-jmov) = ROBLOX games, not GTA 6 → unusable. 2945664633 (with wife) not scanned.
+  GTA 6 pool is basically EMPTY again → next run: check kreek-vods for new GTA 6 VODs first, else tell Himanshu a new source is needed.
