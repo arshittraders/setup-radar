@@ -24,8 +24,10 @@ jobs:
           mkdir -p work/v out
           python3 news/fetch.py "${{ inputs.towns }}" work/items.json
           python3 - <<'PY'
-          import json; it = json.load(open('work/items.json'))
-          json.dump({'items': it[:40], 'region': "${{ inputs.towns }}", 'n': 6}, open('work/req.json', 'w'), ensure_ascii=False)
+          import json; it = json.load(open('work/items.json')); towns = [t.strip() for t in "${{ inputs.towns }}".split(',')]
+          pick = []
+          for i, tw in enumerate(towns): pick += [x for x in it if x['city'] == tw and tw.split()[0].lower() in (x['title'] + ' ' + x['snippet']).lower()][: 8 if i == 0 else 4]
+          json.dump({'items': pick[:40], 'region': "${{ inputs.towns }}", 'n': 5}, open('work/req.json', 'w'), ensure_ascii=False); print(len(pick), 'picked')
           PY
           node news/call.js w_news work/req.json > work/resp.json
           python3 -c "import json; s=json.load(open('work/resp.json'))['script']; json.dump(s, open('work/script.json','w'), ensure_ascii=False, indent=1); print(len(s['items']), 'stories')"
