@@ -15,7 +15,7 @@ function recipe(r) {
   if (kind === 'cog' || kind === 'escape' || kind === 'glass' || kind === 'growglass') o.shape = 'circle', o.sides = 0;
   const N = { 2: 'two', 3: 'three' }[split];
   o.hook = {
-    claws: [['Each '], ['broken', 1], [' ball splits into ' + N + ',\nwhile the claws ' + (o.speedUp ? 'keep ' : 'stay ')], [o.speedUp ? 'speeding up' : 'perfectly still', 2], ['.']],
+    claws: [['Each '], ['broken', 1], [' ball splits into ' + N + ',\nwhile the claws ' + (o.speedUp ? 'keep ' : 'stay ')], [o.speedUp ? 'speeding up' : 'spinning', 2], ['.']],
     cog: [['Every '], ['crushed', 1], [' ball makes the cog '], ['bigger', 2], ['...\nuntil it fits perfectly']],
     glass: [['Every '], [o.every + ' broken glass', 1], [' add a new ball.\nCan they break '], ['all ' + 0, 2], [' pieces?']],
     escape: [['Every ball that '], ['escapes', 1], ['\nbrings back '], [N + ' more', 2], ['.']],
@@ -33,7 +33,7 @@ window.init = (cfg) => {
   if (k === 'glass' || k === 'growglass') {   // concentric rings of glass bricks, each ring spinning its own way
     const rings = 5 + Math.floor(rnd() * 4), seg0 = 22 + Math.floor(rnd() * 12);
     for (let i = 0; i < rings; i++) { const rr = 110 + i * (R - 160) / (rings - 1), n = Math.round(seg0 * rr / 200), sp = (rnd() < .5 ? -1 : 1) * (0.2 + rnd() * 0.5), gap = Math.floor(rnd() * n);
-      for (let j = 0; j < n; j++) if (j !== gap || i === 0) S.glass.push({ ring: i, rr, a0: j / n * 6.283, a1: (j + .82) / n * 6.283, sp, alive: true, hp: k === 'glass' ? 3 : 1, col: RC.pal[(i + j) % RC.pal.length] }); }
+      for (let j = 0; j < n; j++) if (j !== gap || i === 0) S.glass.push({ ring: i, rr, a0: j / n * 6.283, a1: (j + .82) / n * 6.283, sp, alive: true, hp: k === 'glass' ? 3 : 1, hp0: k === 'glass' ? 3 : 1, col: RC.pal[(i + j) % RC.pal.length] }); }
     RC.hook = RC.hook.map(([s, c]) => [s.replace('all 0', 'all ' + S.glass.length), c]);
     S.glassN = S.glass.length;
   }
@@ -44,7 +44,7 @@ function burst(x, y, col, n) { for (let i = 0; i < n; i++) { const a = rnd() * 6
 function kill(b, i) {   // destroy ball → rule fires
   S.balls.splice(i, 1); S.kills++; burst(b.x, b.y, b.col, 6); if (S.t - S.lastPop > 0.045) { EV.push({ t: S.t, k: 'pop' }); S.lastPop = S.t; }
   const k = RC.kind;
-  if (k === 'cog') S.haz.size += (R - 40 - S.haz.size) * 0.0016 + 0.1;
+  if (k === 'cog') S.haz.size += (R - 40 - S.haz.size) * 0.0011 + 0.07;
   if (RC.speedUp && (k === 'claws' || k === 'spike')) S.haz.rpm = Math.min(120, S.haz.rpm + 0.25);
   if (k === 'gravity') S.g = Math.min(5000, S.g * 1.004);
   for (let j = 0; j < RC.split; j++) S.queue.push({ t: S.t + RC.delay * (0.7 + rnd() * 0.6), x: CX + (rnd() - .5) * 140, y: CY - R * .4 + (rnd() - .5) * 90 });
@@ -116,7 +116,7 @@ function draw() {
   else X.arc(CX, CY, R, 0, 6.283);
   X.stroke(); X.shadowBlur = 0;
   // glass
-  for (const g of S.glass) { if (!g.alive) continue; X.strokeStyle = g.col; X.globalAlpha = g.hp >= 3 ? .95 : g.hp === 2 ? .6 : .32; X.lineWidth = 16; X.beginPath(); X.arc(CX, CY, g.rr, g.a0 + g.sp * t, g.a1 + g.sp * t); X.stroke(); } X.globalAlpha = 1;
+  for (const g of S.glass) { if (!g.alive) continue; X.strokeStyle = g.col; X.globalAlpha = g.hp === g.hp0 ? .95 : g.hp === 2 ? .6 : .35; X.lineWidth = 16; X.beginPath(); X.arc(CX, CY, g.rr, g.a0 + g.sp * t, g.a1 + g.sp * t); X.stroke(); } X.globalAlpha = 1;
   // hazards
   if (k === 'claws') for (let c = 0; c < 2 * RC.hz; c++) { const a = hz.ang + c * Math.PI / RC.hz; X.save(); X.translate(CX + Math.cos(a) * (R - 70), CY + Math.sin(a) * (R - 70)); X.rotate(a + Math.PI / 2 + (c % 2 ? .5 : -.5));
     X.strokeStyle = '#fff'; X.lineWidth = 14; X.lineCap = 'round'; X.shadowColor = '#fff'; X.shadowBlur = 12; X.beginPath(); X.moveTo(-60, -30); X.lineTo(0, 30); X.lineTo(60, -30); X.stroke(); X.restore(); X.shadowBlur = 0; }
