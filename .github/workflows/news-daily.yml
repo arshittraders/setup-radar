@@ -1,0 +1,40 @@
+name: Local News Daily (Hindi bulletin, free voice)
+# Sample: workflow_dispatch with sample=1 → video to release studio-debug (news-sample-<run>.mp4).
+# Daily (later): claim Studio job of kind "news" → same pipeline → hand to Studio (posts at 08:00 IST).
+on:
+  workflow_dispatch:
+    inputs:
+      towns: { description: 'comma separated', required: false, default: 'Bathinda,Mansa,Sangrur,Barnala,Ludhiana,Patiala,Ambala,Maur Mandi,Rampura Phul,Rama Mandi' }
+      region: { required: false, default: 'बठिंडा • मानसा • संगरूर • बरनाला • लुधियाना • पटियाला • अंबाला • मौड़ मंडी • रामपुरा • रामा मंडी' }
+      brand: { required: false, default: 'MALWA NEWS 24' }
+      sample: { required: false, default: '1' }
+permissions: { contents: write, id-token: write }
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Build bulletin
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null; pip install -q numpy pillow edge-tts
+          mkdir -p work/v out
+          python3 news/fetch.py "${{ inputs.towns }}" work/items.json
+          python3 - <<'PY'
+          import json; it = json.load(open('work/items.json'))
+          json.dump({'items': it[:40], 'region': "${{ inputs.towns }}", 'n': 6}, open('work/req.json', 'w'), ensure_ascii=False)
+          PY
+          node news/call.js w_news work/req.json > work/resp.json
+          python3 -c "import json; s=json.load(open('work/resp.json'))['script']; json.dump(s, open('work/script.json','w'), ensure_ascii=False, indent=1); print(len(s['items']), 'stories')"
+          python3 news/tts.py work/script.json work/v
+          python3 news/render.py work/script.json work/v out/out.mp4 "${{ inputs.brand }}" "${{ inputs.region }}"
+          ffmpeg -v error -y -ss 1.2 -i out/out.mp4 -frames:v 1 out/thumb.jpg
+      - name: Sample → release studio-debug
+        if: inputs.sample == '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp out/out.mp4 news-sample-${{ github.run_id }}.mp4; cp work/script.json news-sample-${{ github.run_id }}.json
+          gh release upload studio-debug news-sample-${{ github.run_id }}.* --clobber
