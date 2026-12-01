@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="common.js"></script><script>
+// "DOMINO SONG" — a line of dominoes laid out in a shape; every domino that falls plays the next note of a public-domain
+// melody (Beethoven, Mozart, folk/christmas classics — notes typed here, sound synthesized in render.js → copyright-safe).
+// "Guess the song?" at the top, the name + the whole shape are revealed at the end.
+window.DUR = [25, 60];
+const SONGS = [   // [title, beat seconds, [[midi, beats], ...]]  (all compositions 150+ years old → public domain)
+  ['ODE TO JOY', 0.4, (() => { const A = [64, 64, 65, 67, 67, 65, 64, 62, 60, 60, 62, 64].map((m) => [m, 1]); const e1 = [[64, 1.5], [62, .5], [62, 2]], e2 = [[62, 1.5], [60, .5], [60, 2]];
+    const B = [[62, 1], [62, 1], [64, 1], [60, 1], [62, 1], [64, .5], [65, .5], [64, 1], [60, 1], [62, 1], [64, .5], [65, .5], [64, 1], [62, 1], [60, 1], [62, 1], [55, 2]];
+    return [...A, ...e1, ...A, ...e2, ...B, ...A, ...e2]; })()],
+  ['FÜR ELISE', 0.24, (() => { const a = [[76, 1], [75, 1], [76, 1], [75, 1], [76, 1], [71, 1], [74, 1], [72, 1], [69, 2], [60, 1], [64, 1], [69, 1], [71, 2]];
+    const x = [[64, 1], [68, 1], [71, 1], [72, 2]], y = [[64, 1], [72, 1], [71, 1], [69, 3]]; return [...a, ...x, ...a, ...y, ...a, ...x, ...a, ...y]; })()],
+  ['JINGLE BELLS', 0.3, (() => { const h = [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, .5], [64, 4]];
+    return [...h, [65, 1], [65, 1], [65, 1.5], [65, .5], [65, 1], [64, 1], [64, 1], [64, .5], [64, .5], [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2],
+      ...h, [65, 1], [65, 1], [65, 1.5], [65, .5], [65, 1], [64, 1], [64, 1], [64, .5], [64, .5], [67, 1], [67, 1], [65, 1], [62, 1], [60, 4]]; })()],
+  ['TWINKLE TWINKLE', 0.36, (() => { const p = (a) => a.map((m, i) => [m, i % 7 === 6 ? 2 : 1]); const A = p([60, 60, 67, 67, 69, 69, 67, 65, 65, 64, 64, 62, 62, 60]), B = p([67, 67, 65, 65, 64, 64, 62, 67, 67, 65, 65, 64, 64, 62]); return [...A, ...B, ...A]; })()],
+  ['EINE KLEINE NACHTMUSIK', 0.26, (() => { const a = [[67, 2], [62, 1], [67, 2], [62, 1], [67, 1], [62, 1], [67, 1], [71, 1], [74, 3], [72, 2], [69, 1], [72, 2], [69, 1], [72, 1], [69, 1], [66, 1], [69, 1], [62, 3]];
+    const b = [[67, 2], [67, 1], [71, 1], [69, 1], [67, 1], [67, 1], [66, 1], [66, 2], [69, 1], [72, 1], [66, 1], [69, 1], [67, 1], [67, 1], [71, 1], [69, 1], [67, 1], [66, 1], [67, 2]]; return [...a, ...b, ...a]; })()],
+];
+const SHAPES = ['spiral', 'heart', 'wave', 'star', 'infinity', 'circles'];
+function shapePt(kind, u) {   // u 0..1 → point in a ~ -1..1 box
+  const T = 6.283;
+  if (kind === 'spiral') { const a = u * T * 3.2, r = 0.12 + 0.88 * u; return [Math.cos(a) * r, Math.sin(a) * r]; }
+  if (kind === 'heart') { const a = u * T; return [16 * Math.pow(Math.sin(a), 3) / 17, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 17]; }
+  if (kind === 'wave') { const y = -1 + 2 * u; return [Math.sin(u * T * 3.5) * 0.85, y * 1.25]; }
+  if (kind === 'star') { const a = u * T, r = 0.55 + 0.45 * Math.cos(5 * a); return [Math.sin(a) * r, -Math.cos(a) * r]; }
+  if (kind === 'infinity') { const a = u * T; return [Math.sin(a) * 1.0, Math.sin(2 * a) * 0.55]; }
+  const k = Math.floor(u * 3), v = u * 3 - k, a = v * T; return [(k - 1) * 0.62 + Math.cos(a) * 0.34, Math.sin(a) * 0.34 + (k % 2 ? 0.25 : -0.25)];   // 3 circles
+}
+let D, SONG, SH, total, cam, HUES;
+window.init = (cfg) => {
+  rnd = mulberry(cfg.seed || 7); EV = [];
+  SONG = SONGS[(cfg.seed || 7) % SONGS.length]; SH = SHAPES[Math.floor(rnd() * SHAPES.length)]; HUES = rnd() * 360;
+  // dense polyline of the shape, then place one domino per note at equal arc length
+  const P = []; for (let i = 0; i <= 3000; i++) P.push(shapePt(SH, i / 3000)); const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const n = SONG[2].length, scale = 430 * Math.min(1, Math.sqrt(n / 60)) * (SH === 'wave' ? 1.1 : 1); D = []; let tt = 1.2, j = 0;
+  for (let i = 0; i < n; i++) { const want = L[L.length - 1] * (i + .5) / n; while (j < L.length - 2 && L[j + 1] < want) j++; const [x0, y0] = P[j], [x1, y1] = P[j + 1];
+    const ang = Math.atan2(y1 - y0, x1 - x0), [m, b] = SONG[2][i]; D.push({ x: x0 * scale, y: y0 * scale, ang, m, t: tt, hue: (HUES + (m - 55) * 9) % 360 }); tt += b * SONG[1]; }
+  total = tt; S = { t: 0, f: 0, endT: null, parts: [], intro: 0 }; cam = { x: D[0].x, y: D[0].y, z: 2.2 };
+  // world bbox for the final reveal
+  S.bx = [Math.min(...D.map((d) => d.x)), Math.max(...D.map((d) => d.x)), Math.min(...D.map((d) => d.y)), Math.max(...D.map((d) => d.y))];
+};
+const fallT = 0.22;
+function draw() {
+  const t = S.t, X0 = W / 2, Y0 = 1000;
+  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#120a2a'); g.addColorStop(1, '#05040c'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { X.fillStyle = `rgba(255,255,255,${0.04 + (i % 5) * 0.02})`; X.fillRect((i * 397) % W, (i * 811 + t * 12 * (i % 3 + 1)) % H, 2, 2); }
+  // camera: follow the falling front, then zoom out to reveal the whole shape
+  let cur = D.findIndex((d) => d.t > t); if (cur < 0) cur = D.length - 1; const fr = D[Math.max(0, cur - 1)];
+  const reveal = S.endT !== null ? Math.min(1, (t - S.endT) / 1.6) : 0, e = reveal * reveal * (3 - 2 * reveal);
+  const fitZ = Math.min(900 / (S.bx[1] - S.bx[0] + 120), 1100 / (S.bx[3] - S.bx[2] + 120)), cx = (S.bx[0] + S.bx[1]) / 2, cy = (S.bx[2] + S.bx[3]) / 2;
+  cam.x += (fr.x - cam.x) * 0.08; cam.y += (fr.y - cam.y) * 0.08; const z = 2.0 * (1 - e) + fitZ * e, vx = cam.x * (1 - e) + cx * e, vy = cam.y * (1 - e) + cy * e;
+  X.save(); X.translate(X0, Y0); X.scale(z, z); X.translate(-vx, -vy);
+  // path guide
+  X.strokeStyle = 'rgba(255,255,255,.06)'; X.lineWidth = 3 / z; X.beginPath(); D.forEach((d, i) => i ? X.lineTo(d.x, d.y) : X.moveTo(d.x, d.y)); X.stroke();
+  for (const d of D) { const k = Math.max(0, Math.min(1, (t - d.t) / fallT)), fall = k * k, len = 6 + 30 * Math.sin(fall * Math.PI / 2), hit = t >= d.t;
+    X.save(); X.translate(d.x, d.y); X.rotate(d.ang);
+    X.fillStyle = 'rgba(0,0,0,.45)'; X.fillRect(-2, -10, len + 4, 22);   // shadow
+    const light = hit ? 62 - 18 * Math.min(1, (t - d.t) / 1.5) : 35; X.fillStyle = `hsl(${d.hue},85%,${light}%)`;
+    if (hit && t - d.t < 0.5) { X.shadowColor = `hsl(${d.hue},100%,60%)`; X.shadowBlur = 30 * (1 - (t - d.t) / 0.5); }
+    X.fillRect(0, -12, len, 24); X.shadowBlur = 0; X.fillStyle = 'rgba(255,255,255,.35)'; X.fillRect(len - 3, -12, 3, 24);
+    if (k < 1) { X.fillStyle = 'rgba(255,255,255,.55)'; X.beginPath(); X.arc(len / 2, 0, 2.2, 0, 6.283); X.fill(); }   // pip on top face
+    X.restore(); }
+  for (const p of S.parts) { X.globalAlpha = Math.max(0, p.life); X.strokeStyle = p.col; X.lineWidth = 3 / z; X.beginPath(); X.arc(p.x, p.y, (1 - p.life) * 40, 0, 6.283); X.stroke(); } X.globalAlpha = 1;
+  X.restore();
+  // HUD
+  X.textAlign = 'center'; X.font = '900 82px Arial'; X.lineWidth = 10; X.strokeStyle = '#000';
+  const head = S.endT !== null ? SONG[0] : 'GUESS THE SONG?'; X.shadowColor = '#7b5cff'; X.shadowBlur = 28; X.strokeText(head, W / 2, 250); X.fillStyle = '#fff'; X.fillText(head, W / 2, 250); X.shadowBlur = 0;
+  X.font = '800 34px Arial'; X.fillStyle = '#b9a8ff'; X.fillText(S.endT !== null ? 'FOR ' + D.length + ' DOMINOES' : 'COMMENT BEFORE THE END 👇', W / 2, 305);
+  const pr = Math.min(1, t / total); X.fillStyle = 'rgba(255,255,255,.15)'; X.fillRect(240, 340, 600, 10); const gg = X.createLinearGradient(240, 0, 840, 0); ['#ff3b5c', '#ffd400', '#3cff8f', '#29d3ff', '#c77dff'].forEach((c, i) => gg.addColorStop(i / 4, c)); X.fillStyle = gg; X.fillRect(240, 340, 600 * pr, 10);
+  X.font = '700 44px Arial'; X.fillStyle = 'rgba(255,255,255,.85)'; X.fillText(Math.min(D.length, cur + (t >= D[D.length - 1].t ? 1 : 0)) + ' / ' + D.length, W / 2, 1700);
+  X.font = '600 28px Arial'; X.fillStyle = 'rgba(255,255,255,.35)'; X.fillText('@' + String(window.BRAND || 'DominoSong').replace(/\s+/g, ''), W / 2, 1860);
+}
+window.frame = (fast) => {
+  const t0 = S.t; S.t += 1 / FPS;
+  for (const d of D) if (d.t > t0 && d.t <= S.t) { EV.push({ t: d.t, k: 'piano', m: d.m, v: 0.24 }); if (d.m >= 64 && Math.round(d.t / SONG[1]) % 4 === 0) EV.push({ t: d.t, k: 'piano', m: d.m - 24, v: 0.12 }); S.parts.push({ x: d.x, y: d.y, life: 1, col: `hsl(${d.hue},100%,65%)` }); }
+  for (const p of S.parts) p.life -= 1 / FPS / 0.6; S.parts = S.parts.filter((p) => p.life > 0);
+  if (S.endT === null && S.t > total + 0.4) { S.endT = S.t; EV.push({ t: S.t, k: 'chime', n: 0 }); }
+  if (!fast) draw();
+  return out(fast, S.endT !== null && S.t - S.endT > 4, { ok: true });
+};
+</script></body></html>

@@ -5,7 +5,7 @@ const { spawn, execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const OUT = path.resolve(process.argv[2] || 'ball.mp4'), FPS = 30, SR = 44100; let SEED = Number(process.argv[4]) || 0;
 const HM = process.env.HMODE ? { mode: Number(process.env.HMODE) } : {};
-const FORMATS = ['country', 'floors', 'rings', 'breakout', 'hex', 'overflow', 'lastin', 'grow', 'takeover', 'plinko', 'race', 'quizgrid', 'quiztrack', 'quizmissing', 'quizflag', 'hypno', 'follow', 'oddone', 'wyr', 'lab'];
+const FORMATS = ['country', 'floors', 'rings', 'breakout', 'hex', 'overflow', 'lastin', 'grow', 'takeover', 'plinko', 'race', 'quizgrid', 'quiztrack', 'quizmissing', 'quizflag', 'hypno', 'follow', 'oddone', 'wyr', 'lab', 'domino'];
 let FMT = process.argv[3] || 'country'; if (!FORMATS.includes(FMT)) FMT = FORMATS[Math.floor(Math.random() * FORMATS.length)];
 const PAGE = FMT === 'country' ? 'sim.html' : FMT + '.html';
 
@@ -62,14 +62,17 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
   const add = (t0, len, fn) => { const s = Math.floor(t0 * SR); for (let i = 0; i < len * SR && s + i < N; i++) a[s + i] += fn(i / SR); };
   let seed = 1; const rn = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
   // soft ambient pad (two detuned sines, very quiet)
-  const MUSIC = FMT !== 'hypno' && process.env.MUSIC !== '0';
-  if (MUSIC) music(a, N, process.env.BRAND || '', SEED); else if (process.env.DRONE !== '0') for (let i = 0; i < N; i++) { const t = i / SR; a[i] += 0.025 * Math.sin(2 * Math.PI * 110 * t) * (0.6 + 0.4 * Math.sin(t * 0.5)) + 0.02 * Math.sin(2 * Math.PI * 164.8 * t); }
+  const MUSIC = FMT !== 'hypno' && FMT !== 'domino' && process.env.MUSIC !== '0';
+  if (MUSIC) music(a, N, process.env.BRAND || '', SEED); else if (process.env.DRONE !== '0' && FMT !== 'domino') for (let i = 0; i < N; i++) { const t = i / SR; a[i] += 0.025 * Math.sin(2 * Math.PI * 110 * t) * (0.6 + 0.4 * Math.sin(t * 0.5)) + 0.02 * Math.sin(2 * Math.PI * 164.8 * t); }
   let lastTick = -1;
   for (const e of events) {
     const t = e.f / FPS;
     if (e.k === 'pad' && MUSIC) continue;   // the music bed already carries the harmony
     if (e.k === 'pad') { const roots = [[220, 277.2, 329.6], [196, 246.9, 293.7], [174.6, 220, 261.6], [196, 261.6, 329.6]][e.n % 4]; add(t, 4.4, (x) => { const env = Math.min(1, x / 1.2) * Math.min(1, (4.4 - x) / 1.2); return 0.07 * env * roots.reduce((s, f) => s + Math.sin(2 * Math.PI * f * x) + 0.3 * Math.sin(2 * Math.PI * f * 2 * x + Math.sin(x * 3)), 0) * (0.8 + 0.2 * Math.sin(x * 4)); }); continue; }
     if (e.k === 'chime') { const f = 880 * Math.pow(2, [0, 3, 5, 7, 10][e.n % 5] / 12); add(t, 1.6, (x) => 0.05 * Math.sin(2 * Math.PI * f * x) * Math.exp(-x * 2.2)); continue; }
+    if (e.k === 'piano') {   // domino song: soft piano-like tone (additive partials, fast attack, long decay)
+      const f = 440 * Math.pow(2, (e.m - 69) / 12), v = e.v || 0.22; add(t, 1.8, (x) => { const env = Math.min(1, x * 400) * Math.exp(-x * 2.6);
+        return v * env * (Math.sin(2 * Math.PI * f * x) + 0.45 * Math.sin(4 * Math.PI * f * x) * Math.exp(-x * 3) + 0.2 * Math.sin(6 * Math.PI * f * x) * Math.exp(-x * 5) + 0.08 * Math.sin(8 * Math.PI * f * x) * Math.exp(-x * 8)); }); continue; }
     if (e.k === 'note') { const f = 523.25 * Math.pow(2, [0, 2, 4, 7, 9][e.n % 5] / 12 + Math.floor(e.n / 5) / 2); add(t, 0.5, (x) => 0.2 * (Math.sin(2 * Math.PI * f * x) + 0.3 * Math.sin(4 * Math.PI * f * x)) * Math.exp(-x * 7)); continue; }
     if (e.k === 'swoosh') { const L = 0.18 + 0.32 * (e.d || 1); let lp = 0; add(t, L, (x) => { lp += 0.18 * (rn() - lp); const env = Math.sin(Math.PI * Math.min(1, x / L)); return 0.22 * lp * env * env; }); continue; }
     if (e.k === 'hit' && e.soft) { add(t, 0.08, (x) => 0.2 * Math.sin(2 * Math.PI * 220 * x) * Math.exp(-x * 40)); continue; }
