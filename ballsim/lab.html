@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="common.js"></script><script>
+// "PHYSICS LAB" — every video is a NEW experiment composed from a recipe (arena × hazard × rule × goal × look),
+// with its own one-line hook, live counters and a "balls over time" graph. Seed → recipe, so no two videos repeat.
+const CX = 540, CY = 930, R = 470, SUB = 4, DT = 1 / (FPS * SUB), CAP = 850, G = 1400;
+window.DUR = [32, 58];
+const PAL = [['#ff3b5c', '#ff9f1c', '#ffe14d', '#3cff8f', '#29d3ff', '#6d6bff', '#d65cff'], ['#00f5d4', '#00bbf9', '#9b5de5', '#f15bb5', '#fee440'],
+  ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'], ['#f72585', '#b5179e', '#7209b7', '#4361ee', '#4cc9f0'], ['#ffbe0b', '#fb5607', '#ff006e', '#8338ec', '#3a86ff']];
+const RECIPES = ['claws', 'cog', 'glass', 'escape', 'spike', 'growglass', 'gravity'];
+let RC;
+function recipe(r) {
+  const kind = RECIPES[Math.floor(r() * RECIPES.length)], split = r() < .75 ? 2 : 3, pal = PAL[Math.floor(r() * PAL.length)];
+  const shape = ['circle', 'circle', 'circle', 'hex', 'oct', 'square', 'pent'][Math.floor(r() * 7)];
+  const o = { kind, split, pal, shape, sides: { circle: 0, hex: 6, oct: 8, square: 4, pent: 5 }[shape], spin: (r() < .5 ? -1 : 1) * (0.15 + r() * 0.35), r0: 9 + Math.floor(r() * 6),
+    hz: 1 + Math.floor(r() * 2), delay: 0.9 + r() * 0.8, every: 5 + Math.floor(r() * 4), speedUp: r() < .6, startBalls: 1 + Math.floor(r() * 2), grid: r() < .5, accent: ['#ff3b5c', '#ff8c1a', '#3cff8f', '#29d3ff', '#ffd400'][Math.floor(r() * 5)] };
+  if (kind === 'cog' || kind === 'escape' || kind === 'glass' || kind === 'growglass') o.shape = 'circle', o.sides = 0;
+  const N = { 2: 'two', 3: 'three' }[split];
+  o.hook = {
+    claws: [['Each '], ['broken', 1], [' ball splits into ' + N + ',\nwhile the claws ' + (o.speedUp ? 'keep ' : 'stay ')], [o.speedUp ? 'speeding up' : 'perfectly still', 2], ['.']],
+    cog: [['Every '], ['crushed', 1], [' ball makes the cog '], ['bigger', 2], ['...\nuntil it fits perfectly']],
+    glass: [['Every '], [o.every + ' broken glass', 1], [' add a new ball.\nCan they break '], ['all ' + 0, 2], [' pieces?']],
+    escape: [['Every ball that '], ['escapes', 1], ['\nbrings back '], [N + ' more', 2], ['.']],
+    spike: [['The spike '], ['pops', 1], [' every ball it touches...\nbut each one comes back as '], [N, 2], ['.']],
+    growglass: [['Every bounce makes the ball '], ['bigger', 2], ['.\nCan it '], ['break', 1], [' all the glass?']],
+    gravity: [['Every '], ['popped', 1], [' ball splits into ' + N + '\nand '], ['gravity gets stronger', 2], ['.']],
+  }[kind];
+  return o;
+}
+window.init = (cfg) => {
+  rnd = mulberry(cfg.seed || 7); RC = recipe(rnd); EV = [];
+  S = { t: 0, f: 0, balls: [], parts: [], glass: [], hist: [], kills: 0, made: 0, endT: null, intro: 0.9, rot: 0, haz: { ang: rnd() * 6.28, rpm: 10 + rnd() * 10, size: 0 }, g: G, esc: 0, flash: 0, big: null, lastTick: 0, lastPop: 0, queue: [], gN: 0 };
+  const k = RC.kind;
+  if (k === 'cog') S.haz.size = 55 + rnd() * 20;
+  if (k === 'glass' || k === 'growglass') {   // concentric rings of glass bricks, each ring spinning its own way
+    const rings = 5 + Math.floor(rnd() * 4), seg0 = 22 + Math.floor(rnd() * 12);
+    for (let i = 0; i < rings; i++) { const rr = 110 + i * (R - 160) / (rings - 1), n = Math.round(seg0 * rr / 200), sp = (rnd() < .5 ? -1 : 1) * (0.2 + rnd() * 0.5), gap = Math.floor(rnd() * n);
+      for (let j = 0; j < n; j++) if (j !== gap || i === 0) S.glass.push({ ring: i, rr, a0: j / n * 6.283, a1: (j + .82) / n * 6.283, sp, alive: true, hp: k === 'glass' ? 3 : 1, col: RC.pal[(i + j) % RC.pal.length] }); }
+    RC.hook = RC.hook.map(([s, c]) => [s.replace('all 0', 'all ' + S.glass.length), c]);
+    S.glassN = S.glass.length;
+  }
+  for (let i = 0; i < RC.startBalls; i++) spawn(CX + (rnd() - .5) * 60, CY - 120 + (rnd() - .5) * 60, k === 'growglass' ? 22 : RC.r0);
+};
+function spawn(x, y, r) { if (S.balls.length >= CAP) return null; const a = rnd() * 6.283, v = 500 + rnd() * 500; const b = { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: r || RC.r0, col: RC.pal[S.made % RC.pal.length], born: S.t }; S.made++; S.balls.push(b); return b; }
+function burst(x, y, col, n) { for (let i = 0; i < n; i++) { const a = rnd() * 6.283, v = 100 + rnd() * 500; S.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .5 + rnd() * .5, col }); } if (S.parts.length > 900) S.parts.splice(0, S.parts.length - 900); }
+function kill(b, i) {   // destroy ball → rule fires
+  S.balls.splice(i, 1); S.kills++; burst(b.x, b.y, b.col, 6); if (S.t - S.lastPop > 0.045) { EV.push({ t: S.t, k: 'pop' }); S.lastPop = S.t; }
+  const k = RC.kind;
+  if (k === 'cog') S.haz.size += (R - 40 - S.haz.size) * 0.0016 + 0.1;
+  if (RC.speedUp && (k === 'claws' || k === 'spike')) S.haz.rpm = Math.min(120, S.haz.rpm + 0.25);
+  if (k === 'gravity') S.g = Math.min(5000, S.g * 1.004);
+  for (let j = 0; j < RC.split; j++) S.queue.push({ t: S.t + RC.delay * (0.7 + rnd() * 0.6), x: CX + (rnd() - .5) * 140, y: CY - R * .4 + (rnd() - .5) * 90 });
+}
+function cogPos() { const a = S.haz.ang * 0.35, o = Math.max(0, R - S.haz.size - 14); return [CX + Math.cos(a) * o, CY + Math.sin(a) * o]; }
+function polyVerts() { const n = RC.sides, out = []; for (let i = 0; i < n; i++) { const a = S.rot + i / n * 6.283 - Math.PI / 2; out.push([CX + Math.cos(a) * R, CY + Math.sin(a) * R]); } return out; }
+function step() {
+  const k = RC.kind, hz = S.haz; S.rot += RC.spin * DT * (RC.sides ? 1 : 0); hz.ang += hz.rpm / 60 * 6.283 * DT;
+  while (S.queue.length && S.queue[0].t <= S.t) { const q = S.queue.shift(); const nb = spawn(q.x, q.y); if (nb) S.parts.push({ x: q.x, y: q.y, vx: 0, vy: 0, life: .35, col: '#fff', ring: 1 }); }
+  S.queue.sort((a, b) => a.t - b.t);
+  const verts = RC.sides ? polyVerts() : null, gapA = S.t * 0.9, gapW = 0.7;
+  // grid for ball-ball collisions
+  const cs = 2 * Math.max(RC.r0, 24), grid = new Map(), key = (x, y) => (Math.floor(x / cs) << 16) ^ Math.floor(y / cs);
+  for (const b of S.balls) { const kk = key(b.x, b.y); (grid.get(kk) || grid.set(kk, []).get(kk)).push(b); }
+  for (const b of S.balls) { const gx = Math.floor(b.x / cs), gy = Math.floor(b.y / cs);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { const L = grid.get(((gx + dx) << 16) ^ (gy + dy)); if (!L) continue;
+      for (const o of L) { if (o === b) continue; const ex = o.x - b.x, ey = o.y - b.y, d = Math.hypot(ex, ey), m = b.r + o.r; if (d > 0 && d < m) { const nx = ex / d, ny = ey / d, p = (m - d) / 2; b.x -= nx * p; b.y -= ny * p; o.x += nx * p; o.y += ny * p;
+        const rv = (o.vx - b.vx) * nx + (o.vy - b.vy) * ny; if (rv < 0) { const j = -rv * 0.9 / 2; b.vx -= j * nx; b.vy -= j * ny; o.vx += j * nx; o.vy += j * ny; } } } } }
+  for (let i = S.balls.length - 1; i >= 0; i--) { const b = S.balls[i];
+    b.vy += S.g * DT; b.x += b.vx * DT; b.y += b.vy * DT;
+    let bounced = false;
+    if (!RC.sides) { const dx = b.x - CX, dy = b.y - CY, d = Math.hypot(dx, dy);
+      if (k === 'escape') { let a = Math.atan2(dy, dx) - gapA; a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(a) < gapW / 2 && d > R - b.r - 2) { if (d > R + 40) { S.balls.splice(i, 1); S.esc++; burst(b.x, b.y, b.col, 4); EV.push({ t: S.t, k: 'note', n: S.esc % 15 }); for (let j = 0; j < RC.split; j++) spawn(CX + (rnd() - .5) * 80, CY + (rnd() - .5) * 80); } continue; } }
+      if (d > R - b.r) { const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny; b.x = CX + nx * (R - b.r); b.y = CY + ny * (R - b.r); if (vn > 0) { b.vx -= 1.95 * vn * nx; b.vy -= 1.95 * vn * ny; bounced = vn > 200; } } }
+    else { for (let e = 0; e < verts.length; e++) { const [ax, ay] = verts[e], [bx, by] = verts[(e + 1) % verts.length], ex = bx - ax, ey = by - ay, L = Math.hypot(ex, ey), nx = -ey / L, ny = ex / L;   // inward normal
+        const dist = (b.x - ax) * nx + (b.y - ay) * ny; if (dist < b.r) { b.x += nx * (b.r - dist); b.y += ny * (b.r - dist); const vn = b.vx * nx + b.vy * ny; if (vn < 0) { b.vx -= 1.95 * vn * nx; b.vy -= 1.95 * vn * ny; bounced = -vn > 200; } } } }
+    const sp = Math.hypot(b.vx, b.vy); if (sp < 650 && S.balls.length < 60) { b.vx *= 650 / Math.max(1, sp); b.vy *= 650 / Math.max(1, sp); }   // keep the first balls lively
+    if (bounced) { if (k === 'growglass') b.r = Math.min(150, b.r + 1.6); if (S.t - S.lastTick > 0.05) { EV.push({ t: S.t, k: 'tick', p: 0.8 + (S.made % 7) * 0.08 }); S.lastTick = S.t; } }
+    // glass
+    if (S.glass.length) { const dx = b.x - CX, dy = b.y - CY, d = Math.hypot(dx, dy); let a = Math.atan2(dy, dx);
+      for (const g of S.glass) { if (!g.alive || Math.abs(d - g.rr) > 9 + b.r) continue; let aa = (a - g.sp * S.t) % 6.283; if (aa < 0) aa += 6.283; if (aa < g.a0 || aa > g.a1) continue;
+        if (--g.hp <= 0) { g.alive = false; S.kills++; } const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny, s = d < g.rr ? 1 : -1; if (vn * s > 0) { b.vx -= 1.9 * vn * nx; b.vy -= 1.9 * vn * ny; }
+        burst(CX + Math.cos(a) * g.rr, CY + Math.sin(a) * g.rr, g.col, 5); EV.push({ t: S.t, k: 'note', n: S.kills % 15 }); if (k === 'glass' && !g.alive && ++S.gN % RC.every === 0) S.queue.push({ t: S.t + 0.3, x: CX, y: CY }); break; } }
+    // hazards
+    if (k === 'claws') for (let c = 0; c < 2 * RC.hz; c++) { const a = hz.ang + c * Math.PI / RC.hz, px = CX + Math.cos(a) * (R - 70), py = CY + Math.sin(a) * (R - 70); if (Math.hypot(b.x - px, b.y - py) < 40 + b.r) { kill(b, i); break; } }
+    else if (k === 'spike' || k === 'gravity') { for (let c = 0; c < RC.hz; c++) { const a = hz.ang + c * 6.283 / RC.hz, px = CX + Math.cos(a) * (R - 55), py = CY + Math.sin(a) * (R - 55); if (Math.hypot(b.x - px, b.y - py) < 32 + b.r) { kill(b, i); break; } } }
+    else if (k === 'cog') { const [gx, gy] = cogPos(), d = Math.hypot(b.x - gx, b.y - gy); if (d < hz.size + 8 + b.r) kill(b, i); }
+  }
+  for (const p of S.parts) { p.x += p.vx * DT; p.y += p.vy * DT; p.vy += 900 * DT; p.life -= DT; } S.parts = S.parts.filter((p) => p.life > 0);
+  // goals
+  const alive = S.glass.filter((g) => g.alive).length;
+  if (S.endT === null) {
+    if ((k === 'glass' || k === 'growglass') && alive === 0) end('ALL GLASS BROKEN!');
+    else if (k === 'cog' && S.haz.size > R - 30) end('IT FITS PERFECTLY!');
+    else if ((k === 'claws' || k === 'spike' || k === 'gravity' || k === 'escape') && S.balls.length >= CAP - 3) end('ARENA FULL!');
+  }
+}
+function end(msg) { S.endT = S.t; S.big = msg; EV.push({ t: S.t + .1, k: 'win' }); }
+function hook() {   // CodeCrafted-style sentence, key words coloured
+  X.textAlign = 'left'; X.font = '400 54px Arial'; const lines = [[]]; for (const [s, c] of RC.hook) { const parts = s.split('\n'); parts.forEach((p, i) => { if (i) lines.push([]); if (p) lines[lines.length - 1].push([p, c]); }); }
+  lines.forEach((ln, li) => { const w = ln.reduce((a, [s]) => a + X.measureText(s).width, 0); let x = W / 2 - w / 2; const y = 175 + li * 70;
+    for (const [s, c] of ln) { X.shadowColor = c ? (c === 1 ? '#ff3b5c' : RC.accent) : 'rgba(255,255,255,.4)'; X.shadowBlur = 16; X.fillStyle = c === 1 ? '#ff3b5c' : c === 2 ? RC.accent : '#f2f2f2'; X.fillText(s, x, y); x += X.measureText(s).width; } X.shadowBlur = 0; });
+}
+function stat(label, val, x, col) { X.textAlign = 'center'; X.font = '400 40px Arial'; X.fillStyle = 'rgba(255,255,255,.75)'; X.fillText(label, x, CY + R + 115); X.font = '400 66px Arial'; X.fillStyle = col || '#fff'; X.shadowColor = col || '#fff'; X.shadowBlur = 12; X.fillText(val, x, CY + R + 190); X.shadowBlur = 0; }
+function graph() { const h = S.hist; if (h.length < 2) return; const x0 = 330, y0 = 1720, w = 420, ht = 150, mx = Math.max(10, ...h.map((p) => p[1])), tm = Math.max(10, S.t);
+  X.strokeStyle = 'rgba(255,255,255,.15)'; X.lineWidth = 2; for (let i = 0; i <= 2; i++) { X.beginPath(); X.moveTo(x0, y0 - i * ht / 2); X.lineTo(x0 + w, y0 - i * ht / 2); X.stroke(); }
+  X.font = '400 24px Arial'; X.fillStyle = 'rgba(255,255,255,.6)'; X.textAlign = 'center'; X.fillText(RC.kind === 'glass' || RC.kind === 'growglass' ? 'Glass broken over time' : 'Balls over time', x0 + w / 2, y0 - ht - 14);
+  X.beginPath(); h.forEach(([t, v], i) => { const x = x0 + t / tm * w, y = y0 - v / mx * ht; i ? X.lineTo(x, y) : X.moveTo(x, y); }); const k = h[h.length - 1][1] / mx;
+  X.strokeStyle = k > .6 ? '#3cff8f' : k > .3 ? '#ffd400' : '#ff3b5c'; X.lineWidth = 4; X.stroke(); }
+function draw() {
+  const t = S.t, k = RC.kind, hz = S.haz;
+  X.fillStyle = '#0a0a0c'; X.fillRect(0, 0, W, H); const vg = X.createRadialGradient(CX, CY, 100, CX, CY, 1100); vg.addColorStop(0, 'rgba(40,40,48,.55)'); vg.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = vg; X.fillRect(0, 0, W, H);
+  if (RC.grid) { X.strokeStyle = 'rgba(255,255,255,.035)'; X.lineWidth = 1; for (let x = 0; x < W; x += 60) { X.beginPath(); X.moveTo(x, 0); X.lineTo(x, H); X.stroke(); } for (let y = 0; y < H; y += 60) { X.beginPath(); X.moveTo(0, y); X.lineTo(W, y); X.stroke(); } }
+  X.font = '400 30px Arial'; X.textAlign = 'center'; X.fillStyle = 'rgba(255,255,255,.22)'; X.fillText('@' + String(window.BRAND || 'PhysicsLab').replace(/\s+/g, ''), CX, CY + 10);
+  // arena
+  X.strokeStyle = '#f4f4f4'; X.lineWidth = 7; X.shadowColor = '#fff'; X.shadowBlur = 10; X.beginPath();
+  if (RC.sides) { polyVerts().forEach(([x, y], i) => i ? X.lineTo(x, y) : X.moveTo(x, y)); X.closePath(); }
+  else if (k === 'escape') { const ga = t * 0.9; X.arc(CX, CY, R, ga + 0.35, ga - 0.35 + 6.283); }
+  else X.arc(CX, CY, R, 0, 6.283);
+  X.stroke(); X.shadowBlur = 0;
+  // glass
+  for (const g of S.glass) { if (!g.alive) continue; X.strokeStyle = g.col; X.globalAlpha = g.hp >= 3 ? .95 : g.hp === 2 ? .6 : .32; X.lineWidth = 16; X.beginPath(); X.arc(CX, CY, g.rr, g.a0 + g.sp * t, g.a1 + g.sp * t); X.stroke(); } X.globalAlpha = 1;
+  // hazards
+  if (k === 'claws') for (let c = 0; c < 2 * RC.hz; c++) { const a = hz.ang + c * Math.PI / RC.hz; X.save(); X.translate(CX + Math.cos(a) * (R - 70), CY + Math.sin(a) * (R - 70)); X.rotate(a + Math.PI / 2 + (c % 2 ? .5 : -.5));
+    X.strokeStyle = '#fff'; X.lineWidth = 14; X.lineCap = 'round'; X.shadowColor = '#fff'; X.shadowBlur = 12; X.beginPath(); X.moveTo(-60, -30); X.lineTo(0, 30); X.lineTo(60, -30); X.stroke(); X.restore(); X.shadowBlur = 0; }
+  if (k === 'spike' || k === 'gravity') for (let c = 0; c < RC.hz; c++) { const a = hz.ang + c * 6.283 / RC.hz; X.save(); X.translate(CX + Math.cos(a) * (R - 40), CY + Math.sin(a) * (R - 40)); X.rotate(a); X.fillStyle = '#fff'; X.shadowColor = '#fff'; X.shadowBlur = 14; X.beginPath(); X.moveTo(35, -42); X.lineTo(-58, 0); X.lineTo(35, 42); X.closePath(); X.fill(); X.restore(); X.shadowBlur = 0; }
+  if (k === 'cog') { const n = Math.max(8, Math.round(hz.size / 9)), r0 = hz.size, [gx, gy] = cogPos(); X.save(); X.translate(gx, gy); X.rotate(hz.ang * .3); const gr = X.createRadialGradient(0, 0, r0 * .2, 0, 0, r0); gr.addColorStop(0, '#d9d9d9'); gr.addColorStop(1, '#8a8a8a'); X.fillStyle = gr; X.beginPath();
+    for (let i = 0; i < n * 2; i++) { const a0 = i / (n * 2) * 6.283, rr = i % 2 ? r0 - 14 : r0 + 10; X.lineTo(Math.cos(a0) * rr, Math.sin(a0) * rr); X.lineTo(Math.cos(a0 + 6.283 / (n * 2)) * rr, Math.sin(a0 + 6.283 / (n * 2)) * rr); } X.closePath(); X.fill(); X.fillStyle = '#666'; X.beginPath(); X.arc(0, 0, Math.max(10, r0 * .12), 0, 6.283); X.fill(); X.restore(); }
+  for (const p of S.parts) { X.globalAlpha = Math.max(0, p.life * (p.ring ? 2.5 : 1)); if (p.ring) { X.strokeStyle = '#fff'; X.lineWidth = 3; X.beginPath(); X.arc(p.x, p.y, 10 + (0.35 - p.life) * 90, 0, 6.283); X.stroke(); } else { X.fillStyle = p.col; X.fillRect(p.x - 3, p.y - 3, 6, 6); } } X.globalAlpha = 1;
+  for (const b of S.balls) { X.fillStyle = b.col; X.shadowColor = b.col; X.shadowBlur = S.balls.length < 200 ? 14 : 0; X.beginPath(); X.arc(b.x, b.y, b.r, 0, 6.283); X.fill(); } X.shadowBlur = 0;
+  hook();
+  const alive = S.glass.filter((g) => g.alive).length;
+  if (k === 'glass' || k === 'growglass') { stat('Glass left:', alive + ' / ' + S.glassN, CX - 230, alive / S.glassN < .3 ? '#3cff8f' : '#fff'); stat(k === 'glass' ? 'Balls:' : 'Ball size:', k === 'glass' ? S.balls.length : Math.round(S.balls[0] ? S.balls[0].r : 0) + ' px', CX + 230); }
+  else if (k === 'cog') { stat('Cog size:', Math.round(hz.size) + ' / ' + (R - 30) + ' px', CX - 230); stat('Balls crushed:', S.kills.toLocaleString(), CX + 230, '#3cff8f'); }
+  else if (k === 'escape') { stat('Balls:', S.balls.length, CX - 230); stat('Escaped:', S.esc.toLocaleString(), CX + 230, '#3cff8f'); }
+  else if (k === 'gravity') { stat('Balls:', S.balls.length, CX - 230); stat('Gravity:', (S.g / 980).toFixed(2) + ' g', CX + 230, RC.accent); }
+  else { stat('Balls:', S.balls.length, CX - 230); stat('RPM:', Math.round(hz.rpm), CX + 230, RC.accent); }
+  graph();
+  if (S.endT !== null) { const q = t - S.endT; X.fillStyle = `rgba(0,0,0,${Math.min(.55, q)})`; X.fillRect(0, 0, W, H); X.save(); X.translate(W / 2, CY); const s = back((q - .1) / .4); X.scale(s, s); X.textAlign = 'center';
+    X.font = '700 96px Arial'; X.fillStyle = RC.accent; X.shadowColor = RC.accent; X.shadowBlur = 30; X.fillText(S.big, 0, 0); X.shadowBlur = 0; X.font = '400 50px Arial'; X.fillStyle = '#fff'; X.fillText((RC.kind === 'cog' || RC.kind === 'glass' || RC.kind === 'growglass' ? 'Guess the time it took' : S.made.toLocaleString() + ' balls created') + ' 👇', 0, 90); X.restore(); }
+}
+window.frame = (fast) => {
+  if (S.f / FPS >= S.intro && S.endT === null) { for (let i = 0; i < SUB; i++) { step(); S.t += DT; if (S.endT !== null) break; }
+    if (S.f % 6 === 0) S.hist.push([S.t, RC.kind === 'glass' || RC.kind === 'growglass' ? S.glassN - S.glass.filter((g) => g.alive).length : RC.kind === 'cog' ? S.kills : S.balls.length]);
+    if (S.t > 56 && S.endT === null) { const k = RC.kind, left = S.glass.filter((g) => g.alive).length; end(k === 'cog' ? S.kills.toLocaleString() + ' CRUSHED!' : (k === 'glass' || k === 'growglass') ? left + ' PIECES LEFT!' : S.balls.length.toLocaleString() + ' BALLS!'); } }
+  else S.t += 1 / FPS;
+  if (!fast) draw();
+  return out(fast, S.endT !== null && S.t - S.endT > 3, { ok: S.t > 25 });
+};
+</script></body></html>
