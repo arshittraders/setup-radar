@@ -1,0 +1,9 @@
+[
+ {"id":"t0","text":"Milo... Chintu ki duniya se!","voice":"hi-IN-MadhurNeural","rate":"+5%","pitch":"+0Hz"},
+ {"id":"c1","text":"Main hoon Chintu! Tension mat lo!","voice":"hi-IN-MadhurNeural","rate":"+15%","pitch":"+45Hz"},
+ {"id":"c2","text":"Main Chutki! Sabki pol kholti hoon!","voice":"hi-IN-SwaraNeural","rate":"+15%","pitch":"+55Hz"},
+ {"id":"c3","text":"Aaj teri khair nahi, Chintu!","voice":"hi-IN-MadhurNeural","rate":"+5%","pitch":"-8Hz"},
+ {"id":"c4","text":"Mera belan kahan hai?","voice":"hi-IN-SwaraNeural","rate":"+10%","pitch":"+0Hz"},
+ {"id":"c5","text":"Are, hamare zamane mein...","voice":"hi-IN-MadhurNeural","rate":"-10%","pitch":"-25Hz"},
+ {"id":"c6","text":"Bhau bhau!","voice":"hi-IN-MadhurNeural","rate":"+20%","pitch":"+30Hz"}
+]
