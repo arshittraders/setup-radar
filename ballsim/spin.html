@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="common.js"></script><script>
+// "CAN YOU REVERSE THE SPIN?" — a sphere made only of dots, drawn with NO depth cues (front and back dots identical,
+// orthographic projection), with a symbol printed on it. The brain can't tell which way it turns, so the spin "flips".
+window.DUR = [16, 24];
+const CX = 540, CY = 900, R = 400;
+const SYMS = [['8', '8-ball'], ['7', '7-ball'], ['3', '3-ball'], ['9', '9-ball'], ['★', 'star'], ['♥', 'heart'], ['☺', 'smiley'], ['A', 'letter A'], ['K', 'letter K'], ['?', 'mystery ball'], ['$', 'coin'], ['☯', 'yin-yang']];
+const TINTS = [['#ffffff', '#8fb3ff'], ['#9ff3ff', '#29d3ff'], ['#ffd6f5', '#ff5ab4'], ['#fff1b8', '#ffc400'], ['#c8ffd8', '#3cff8f'], ['#e3d5ff', '#a37bff']];
+let P, SYM, TINT, spin, tilt, dir, twin;
+window.init = (cfg) => {
+  rnd = mulberry(cfg.seed || 7); EV = [];
+  SYM = SYMS[Math.floor(rnd() * SYMS.length)]; TINT = TINTS[Math.floor(rnd() * TINTS.length)];
+  spin = (0.55 + rnd() * 0.35) * 6.283 / 4; dir = rnd() < .5 ? 1 : -1; tilt = (rnd() - .5) * 0.5; twin = rnd() < .35;
+  // symbol mask: white disc with the glyph cut out (like a pool ball label)
+  const m = document.createElement('canvas'); m.width = m.height = 200; const g = m.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.arc(100, 100, 96, 0, 6.283); g.fill();
+  g.globalCompositeOperation = 'destination-out'; g.font = '900 150px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SYM[0], 100, 108); const mask = g.getImageData(0, 0, 200, 200).data;
+  const inMask = (u, v) => { const x = Math.round(100 + u * 100), y = Math.round(100 + v * 100); if (x < 0 || y < 0 || x > 199 || y > 199) return -1; return mask[(y * 200 + x) * 4 + 3] > 128 ? 1 : 0; };
+  // Fibonacci sphere of dots; label patch around longitude 0 (and 180 if twin) with angular radius ~36°
+  P = []; const N = 5200, ar = 0.62;
+  for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996323, x = Math.cos(a) * r, z = Math.sin(a) * r;
+    let lab = 0; for (const lon of twin ? [0, Math.PI] : [0]) { const c = Math.cos(lon), s = Math.sin(lon), lx = x * c - z * s, lz = x * s + z * c; if (lz <= 0.2) continue; const u = lx / ar, v = -y / ar; if (u * u + v * v < 1) { const k = inMask(u, v); if (k === 1) lab = 1; else if (k === 0) lab = -1; } }
+    P.push({ x, y, z, lab }); }
+  // extra density on the label so it reads clearly
+  for (let i = 0; i < 2600; i++) { const u = rnd() * 2 - 1, v = rnd() * 2 - 1; if (u * u + v * v >= 1 || inMask(u, v) !== 1) continue; const lx = u * ar, ly = -v * ar, lz = Math.sqrt(Math.max(0, 1 - lx * lx - ly * ly));
+    P.push({ x: lx, y: ly, z: lz, lab: 1 }); if (twin) P.push({ x: -lx, y: ly, z: -lz, lab: 1 }); }
+  S = { t: 0, f: 0, endT: null, intro: 0 };
+};
+function draw() {
+  const t = S.t; X.fillStyle = '#0b0b10'; X.fillRect(0, 0, W, H);
+  const vg = X.createRadialGradient(CX, CY, 50, CX, CY, 900); vg.addColorStop(0, 'rgba(60,60,80,.35)'); vg.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = vg; X.fillRect(0, 0, W, H);
+  const a = dir * spin * t, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
+  for (const p of P) { if (p.lab === -1) continue; let x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, y = p.y; const y2 = y * ct - z * st;   // orthographic, z ignored → no depth cue
+    const sx = CX + x * R, sy = CY + y2 * R; if (p.lab === 1) { X.fillStyle = TINT[0]; X.fillRect(sx - 1.6, sy - 1.6, 3.2, 3.2); } else { X.fillStyle = 'rgba(200,205,230,.55)'; X.fillRect(sx - 1.1, sy - 1.1, 2.2, 2.2); } }
+  X.textAlign = 'center'; X.font = '800 64px Arial'; X.fillStyle = '#fff'; X.fillText('Can you reverse', W / 2, 250);
+  X.fillStyle = TINT[1]; X.shadowColor = TINT[1]; X.shadowBlur = 18; X.fillText('the ' + SYM[1] + "'s spin?", W / 2, 330); X.shadowBlur = 0;
+  const tip = t < 6 ? 'It spins ' + (dir > 0 ? 'right ➜' : '⬅ left') + '... or does it? 👀' : t < 12 ? 'Focus on one edge… now imagine it the other way 🧠' : 'Did it flip for you? Comment 👇';
+  X.font = '600 40px Arial'; X.fillStyle = 'rgba(255,255,255,.8)'; X.fillText(tip, W / 2, CY + R + 150);
+  X.font = '600 28px Arial'; X.fillStyle = 'rgba(255,255,255,.3)'; X.fillText('@' + String(window.BRAND || 'IllusionLab').replace(/\s+/g, ''), W / 2, 1860);
+}
+window.frame = (fast) => { S.t += 1 / FPS; if (S.f % 60 === 0) EV.push({ t: S.t, k: 'chime', n: (S.f / 60) % 5 }); if (S.endT === null && S.t > 18 + (P.length % 4)) S.endT = S.t; if (!fast) draw(); return out(fast, S.endT !== null, { ok: true }); };
+</script></body></html>
