@@ -16,7 +16,8 @@
     "emoji": "☀️",
     "head": "8 minute purana!",
     "stamp": "REAL"
-   }
+   },
+   "hi": "[mysterious] जो सूरज अभी देख रहे हो... वो असल में आठ मिनट पुराना है!"
   },
   {
    "t": "Roshni ka *safar*",
@@ -33,7 +34,8 @@
     "suffix": " sec",
     "label": "= 8 min 20 sec",
     "sub": "SURAJ ➜ DHARTI"
-   }
+   },
+   "hi": "सूरज की रोशनी को धरती तक आने में लगभग आठ मिनट बीस सेकंड लगते हैं।"
   },
   {
    "t": "Suraj *gayab* ho jaaye?",
@@ -55,7 +57,8 @@
       "Humein pata chala"
      ]
     ]
-   }
+   },
+   "hi": "[whispers] मतलब अगर सूरज अभी ग़ायब हो जाए, तो हमें आठ मिनट तक पता ही नहीं चलेगा।"
   },
   {
    "t": "Space mein *awaaz* nahi",
@@ -70,7 +73,8 @@
     "emoji": "🔇",
     "head": "0 awaaz",
     "body": "Hawa nahi, toh awaaz nahi"
-   }
+   },
+   "hi": "और एक बात — स्पेस में कोई आवाज़ नहीं होती, क्योंकि वहाँ हवा ही नहीं है।"
   },
   {
    "t": "Space ke *facts*",
@@ -83,7 +87,8 @@
     "emoji": "🪐",
     "name": "studio.kiwtech.in",
     "sub": "Roz ek space fact"
-   }
+   },
+   "hi": "[excited] स्पेस के ऐसे फ़ैक्ट्स के लिए फ़ॉलो करो।"
   }
  ],
  "handle": "studio.kiwtech.in"

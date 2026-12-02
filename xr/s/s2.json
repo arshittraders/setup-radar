@@ -27,7 +27,8 @@
       "Eiffel Tower"
      ]
     ]
-   }
+   },
+   "hi": "[curious] तीन बातें जो शायद आपको नहीं पता।"
   },
   {
    "t": "Shahad *kabhi* kharab nahi",
@@ -43,7 +44,8 @@
     "head": "3000+ saal purana",
     "body": "Egypt ke maqbaron mein mila",
     "stamp": "STILL OK!"
-   }
+   },
+   "hi": "एक — शहद कभी ख़राब नहीं होता। [amazed] मिस्र के पुराने मक़बरों में हज़ारों साल पुराना शहद मिला है!"
   },
   {
    "t": "Octopus ke *3 dil*",
@@ -58,7 +60,8 @@
     "to": 3,
     "label": "dil ❤️ ek octopus mein",
     "sub": "OCTOPUS"
-   }
+   },
+   "hi": "दो — ऑक्टोपस के एक नहीं, तीन दिल होते हैं।"
   },
   {
    "t": "Eiffel Tower *lamba* ho jaata hai",
@@ -82,7 +85,8 @@
      "value": "+15cm",
      "sub": "loha failta hai"
     }
-   }
+   },
+   "hi": "तीन — गर्मी में एफ़िल टावर लगभग पंद्रह सेंटीमीटर लंबा हो जाता है, क्योंकि लोहा गरम होकर फैलता है।"
   },
   {
    "t": "Kaunsi baat ne *chaunkaya?*",
@@ -96,7 +100,8 @@
     "emoji": "🤯",
     "name": "studio.kiwtech.in",
     "sub": "Roz naye facts"
-   }
+   },
+   "hi": "[excited] कौन सी बात ने चौंकाया? कमेंट करो, और फ़ॉलो करो ऐसे ही फ़ैक्ट्स के लिए।"
   }
  ],
  "handle": "studio.kiwtech.in"

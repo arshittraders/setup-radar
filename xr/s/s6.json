@@ -16,7 +16,8 @@
     "emoji": "🧠",
     "head": "Dimaag ka raaz",
     "stamp": "WHY?"
-   }
+   },
+   "hi": "[curious] अधूरा काम दिमाग़ से जाता क्यों नहीं?"
   },
   {
    "t": "*Zeigarnik* effect",
@@ -30,7 +31,8 @@
     "emoji": "🔁",
     "head": "Zeigarnik Effect",
     "body": "Adhoora kaam = baar-baar yaad"
-   }
+   },
+   "hi": "इसे कहते हैं ज़ाइगार्निक इफ़ेक्ट।"
   },
   {
    "t": "Poora vs *adhoora*",
@@ -53,7 +55,8 @@
      "value": "Yaad!",
      "sub": "baar-baar"
     }
-   }
+   },
+   "hi": "हमारा दिमाग़ पूरे हुए काम भूल जाता है, पर अधूरे काम बार-बार याद दिलाता है।"
   },
   {
    "t": "Bas *2 minute*",
@@ -71,7 +74,8 @@
      "Dimaag yaad dilayega",
      "Kaam poora ✓"
     ]
-   }
+   },
+   "hi": "[excited] इसको अपने फ़ायदे के लिए यूज़ करो — काम को बस दो मिनट के लिए शुरू कर दो। एक बार शुरू हुआ, तो दिमाग़ ख़ुद तुम्हें उसे पूरा करने को कहेगा।"
   },
   {
    "t": "Dimaag ke *raaz*",
@@ -84,7 +88,8 @@
     "emoji": "🧠",
     "name": "studio.kiwtech.in",
     "sub": "Dimaag ke raaz"
-   }
+   },
+   "hi": "फ़ॉलो करो, दिमाग़ के ऐसे ही राज़ के लिए।"
   }
  ],
  "handle": "studio.kiwtech.in"

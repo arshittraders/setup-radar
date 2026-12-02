@@ -159,7 +159,7 @@ async function one() {
       const R = path.join(__dirname, '..'), S = { ...plan.script, handle: plan.handle || plan.script.handle }, W = plan.words || [];
       fs.writeFileSync(path.join(job, 'voice.mp3'), Buffer.from(await (await fetch(plan.voice_url)).arrayBuffer()));
       // line windows from the word list (TTS text = line texts joined by blank lines, so word order == line token order)
-      let k = 0; const segs = S.lines.map((l) => { const n = String(l.text).split(/\s+/).filter(Boolean).length; const a = W[Math.min(k, W.length - 1)], b = W[Math.min(k + n - 1, W.length - 1)]; k += n; return [+(a ? a.start : 0).toFixed(2), +(b ? b.end : 0).toFixed(2)]; });
+      let k = 0; const segs = plan.segs && plan.segs.length === S.lines.length ? plan.segs : S.lines.map((l) => { const n = String(l.text).split(/\s+/).filter(Boolean).length; const a = W[Math.min(k, W.length - 1)], b = W[Math.min(k + n - 1, W.length - 1)]; k += n; return [+(a ? a.start : 0).toFixed(2), +(b ? b.end : 0).toFixed(2)]; });
       if (!W.length) throw new Error('xr: no word timings');
       for (const [f, v] of [['script.json', S], ['segs.json', segs], ['words.json', W]]) fs.writeFileSync(path.join(job, f), JSON.stringify(v));
       const P = (f) => path.join(job, f);

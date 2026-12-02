@@ -16,7 +16,8 @@
     "typed": "kuch acha likh do",
     "reply": true,
     "answer": "🤷 Kya likhun? Thoda detail do…"
-   }
+   },
+   "hi": "[frustrated] ChatGPT से बेकार जवाब आते हैं? ग़लती प्रॉम्प्ट में है।"
   },
   {
    "t": "Yeh *3 cheezein* jodo",
@@ -29,7 +30,8 @@
     "type": "chat",
     "label": "1 · ROLE",
     "typed": "Tum ek expert teacher ho."
-   }
+   },
+   "hi": "यह तीन चीज़ें जोड़ो। एक — रोल: \"तुम एक एक्सपर्ट टीचर हो।\""
   },
   {
    "t": "Kaam aur *format*",
@@ -52,7 +54,8 @@
      "#F59E0B",
      "#16A34A"
     ]
-   }
+   },
+   "hi": "दो — काम: \"मुझे यह टॉपिक समझाओ।\" तीन — फ़ॉर्मेट: \"पाँच पॉइंट्स में, आसान हिंदी में।\""
   },
   {
    "t": "Jawab *ekdum* kaam ka",
@@ -68,7 +71,8 @@
     "value": 95,
     "unit": "% CLEAR",
     "label": "jawab ki quality"
-   }
+   },
+   "hi": "[excited] बस! रोल, काम, फ़ॉर्मेट — और जवाब एकदम काम का।"
   },
   {
    "t": "Ise *save* karo",
@@ -82,7 +86,8 @@
     "emoji": "🤖",
     "name": "studio.kiwtech.in",
     "sub": "Roz ek AI trick"
-   }
+   },
+   "hi": "इसे सेव करो, और AI की और ट्रिक्स के लिए फ़ॉलो करो।"
   }
  ],
  "handle": "studio.kiwtech.in"

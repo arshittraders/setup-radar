@@ -5,7 +5,7 @@ S = json.load(open(sys.argv[1])); OUT = sys.argv[2]; VID = sys.argv[3] if len(sy
 lines = [(f'i{k}', f"{it['city']}। {it['text']}") for k, it in enumerate(S['items'])]
 def el(txt, path):
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VID}?output_format=mp3_44100_128', method='POST',
-        data=json.dumps({'text': txt, 'model_id': 'eleven_multilingual_v2', 'voice_settings': {'stability': 0.5, 'similarity_boost': 0.85, 'style': 0.2, 'speed': 1.05}}).encode(),
+        data=json.dumps({'text': txt, 'model_id': 'eleven_multilingual_v2', 'voice_settings': {'stability': 0.45, 'similarity_boost': 0.75, 'style': 0.3, 'use_speaker_boost': True, 'speed': 1.05}}).encode(),
         headers={'xi-api-key': KEY, 'Content-Type': 'application/json'})
     open(path, 'wb').write(urllib.request.urlopen(req, timeout=120).read())
 done = False

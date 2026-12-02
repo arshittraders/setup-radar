@@ -17,7 +17,8 @@
     "pct": 100,
     "unit": "SAAL",
     "label": "1632 – 1653"
-   }
+   },
+   "hi": "[curious] ताज महल बनाने में कितना टाइम लगा? पूरे बाईस साल!"
   },
   {
    "t": "Ek *begum* ki yaad mein",
@@ -43,7 +44,8 @@
       "Taj poora hua"
      ]
     ]
-   }
+   },
+   "hi": "शाहजहाँ ने सोलह सौ बत्तीस में काम शुरू करवाया, अपनी बेगम मुमताज़ महल की याद में।"
   },
   {
    "t": "*20,000* kaarigar",
@@ -69,7 +71,8 @@
       "#F59E0B"
      ]
     ]
-   }
+   },
+   "hi": "[amazed] लगभग बीस हज़ार कारीगर लगे, और सामान ढोने के लिए एक हज़ार से ज़्यादा हाथी।"
   },
   {
    "t": "Makrana ka *sangmarmar*",
@@ -83,7 +86,8 @@
     "emoji": "🏛️",
     "head": "Makrana, Rajasthan",
     "body": "Safed sangmarmar yahin se"
-   }
+   },
+   "hi": "सफ़ेद संगमरमर राजस्थान के मकराना से आया।"
   },
   {
    "t": "Duniya ke *7 ajoobe*",
@@ -97,7 +101,8 @@
     "emoji": "🕌",
     "name": "studio.kiwtech.in",
     "sub": "Roz ek nayi kahani"
-   }
+   },
+   "hi": "[proud] आज यह दुनिया के सात अजूबों में से एक है। ऐसी ही हिस्ट्री के लिए फ़ॉलो करो।"
   }
  ],
  "handle": "studio.kiwtech.in"
