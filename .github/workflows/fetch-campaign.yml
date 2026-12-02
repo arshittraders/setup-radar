@@ -20,9 +20,9 @@ jobs:
         run: python tools/notion_text.py "${{ inputs.notion }}" "${{ inputs.tag }}-notion.txt"
       - name: Drive
         run: |
-          mkdir -p dl; i=1; for u in ${{ inputs.folders }}; do gdown --folder "$u" -O "dl/f$i" --remaining-ok || true; i=$((i+1)); done
+          mkdir -p dl; i=1; for u in ${{ inputs.folders }}; do gdown --folder "$u" -O "dl/f$i" || true; i=$((i+1)); done
           sudo apt-get install -y -qq ffmpeg >/dev/null
           find dl -type f | while read f; do echo "$f | $(du -h "$f"|cut -f1) | $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" 2>/dev/null)"; done | tee "${{ inputs.tag }}-files.txt"
-          (cd dl && zip -qr0 "../${{ inputs.tag }}-assets.zip" .); ls -la
+          (cd dl && zip -qr0 "../${{ inputs.tag }}-assets.zip" .) || true; ls -la
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release upload studio-debug ${{ inputs.tag }}-* --clobber
