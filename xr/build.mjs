@@ -43,7 +43,7 @@ const L = S.lines.map((l, i) => {
 
 // word timings: whisper onsets inside the line window mapped by position, else letter-weighted spread
 for (const l of L) {
-  const toks = l.text.split(/\s+/).filter(Boolean);
+  const toks = l.text.split(/\s+/).filter((t) => t && !/^[—–\-…]+$/.test(t));
   const keys = new Set((l.key || []).map(norm));
   const ww = W.filter((w) => w.start + LEAD >= l.s - 0.15 && w.start + LEAD < l.e + 0.1);
   const len = toks.map((t) => Math.max(2, norm(t).length)), tot = len.reduce((a, b) => a + b, 0);
