@@ -6,7 +6,7 @@ async function makeTakes(lines, voices, out, tts, log = console.log) {
   for (const who of ['G', 'B']) {
     const L = lines.filter((l) => l.who === who); if (!L.length) continue;
     const v = voices[who];
-    const text = L.map((l) => l.text.trim()).join('\n\n... ...\n\n');
+    const text = L.map((l) => l.text.replace(/\*/g, '').trim()).join('\n\n... ...\n\n');
     const style = v.style.replace('Say exactly:', `Read these ${L.length} separate lines in the same voice. After every line take a clear full one-second pause. Do not read the dots. Lines:`);
     let ok = false, err = '';
     for (let attempt = 1; attempt <= 3 && !ok; attempt++) {

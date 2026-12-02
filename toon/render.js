@@ -51,7 +51,8 @@ for (let i = 0; i < lines.length; i++) {
   const env = []; const per = Math.round(44100 / FPS);
   for (let k = 0; k * per < pcm.length; k++) { let s = 0; const e = Math.min(pcm.length, (k + 1) * per); for (let j = k * per; j < e; j++) s += pcm[j] * pcm[j]; env.push(Math.sqrt(s / Math.max(1, e - k * per)) / 32768); }
   const mx = Math.max(...env) || 1;
-  T.push({ ...l, t: +t.toFixed(3), d: +d.toFixed(3), env: env.map((x) => +Math.min(1, x / mx * 1.5).toFixed(2)) });
+  const envN = env.map((x) => +Math.min(1, x / mx * 1.5).toFixed(2));
+  T.push({ ...l, t: +t.toFixed(3), d: +d.toFixed(3), env: envN, vis: require('./visemes').track(String(l.text).replace(/\*/g, ''), envN) });
   const next = lines[i + 1];
   t += d + (MEME[l.sfx] ? MEME[l.sfx] * 0.75 : 0) + (l.laugh === 2 ? 2.2 : l.laugh ? 1.0 : 0.16) + (next && next.scene !== l.scene ? 0.35 : 0) + (next && next.laugh ? 0.45 : 0);   // comic pause before a punchline
 }
@@ -108,9 +109,9 @@ console.log('audio ok');
   let page = tpl.replace('</body>', '<script>' + KIN + '</script></body>');
   if (CAST) { page = page.replace('<script src="chars.js"></script>', `${CAST.pre ? '<script>' + CAST.pre + '</script>' : ''}<script src="${CAST.chars}"></script>`); for (const [a, b] of CAST.rep) page = page.split(a).join(b); }
   fs.writeFileSync(path.join(__dirname, '_page.html'), page);
-  const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
+  const br = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto('file://' + path.join(__dirname, '_page.html')); await pg.evaluate(() => document.fonts.ready);
-  await pg.evaluate((d) => window.setup(d), { lines: T, total: TOTAL, hook: 0.7, title: S.title, board: S.board || String(S.title || "").replace(/[^\u0900-\u097F\s!?]/g, "").trim() });
+  await pg.evaluate((d) => window.setup(d), { lines: T, total: TOTAL, hook: 0.7, cast: S.cast || 'gb', title: S.title, board: S.board || String(S.title || "").replace(/[^\u0900-\u097F\s!?]/g, "").trim() });
   const only = process.argv[4] ? process.argv[4].split(',').map(Number) : null;
   const enc = only ? null : spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', W('audio.m4a'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', W('out.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   const N = Math.round(TOTAL * FPS);

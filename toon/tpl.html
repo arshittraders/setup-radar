@@ -12,6 +12,7 @@ svg{position:absolute;left:0;top:0}
 #cap{position:absolute;left:40px;right:40px;top:1560px;text-align:center;font-weight:800;font-size:74px;line-height:1.18;color:#fff;-webkit-text-stroke:9px #1d1a24;paint-order:stroke fill;text-shadow:0 7px 0 #1d1a24}
 #cap .w{display:inline-block;margin:0 8px}
 #cap .on{color:#ffe14d}
+#cap .hl{color:#ff5d5d}
 #cap .w{padding:0 .06em;border-radius:.1em}
 #who{position:absolute;left:0;right:0;top:1470px;text-align:center}
 #who span{font-family:Bangers;font-size:58px;letter-spacing:3px;padding:4px 30px 0;border-radius:16px;border:6px solid #1d1a24;color:#1d1a24;box-shadow:6px 6px 0 #1d1a24}
@@ -62,7 +63,10 @@ window.render = (t) => { if (window.KIN) KIN.grain(t, .1);
   const speak = l && t < l.t + l.d ? l.who : null;
   const env = (x) => x.env[Math.min(x.env.length - 1, Math.floor((t - x.t) * 30))] || 0;
   const moodOf = (w) => { if (!l) return w === "G" ? "happy" : "grumpy"; return l.who === w ? l.mood : l.lmood; };
-  const blinkOf = (w) => (Math.floor(t * 10 + (w === "G" ? 0 : 5)) % 41) === 0;
+  const PRO = D.cast === "mr" || D.cast === "mb";
+  const blinkOf = (w) => { if (!PRO) return (Math.floor(t * 10 + (w === "G" ? 0 : 5)) % 41) === 0;
+    const o = w === "G" ? 0.7 : 2.1, P = 3.3, k = Math.floor((t + o) / P), ph = (t + o) - k * P, at = 0.4 + ((k * 7919 + (w === "G" ? 3 : 7)) % 13) / 13 * 2.2;
+    return (ph > at && ph < at + 0.12) || (k % 3 === 1 && ph > at + 0.24 && ph < at + 0.34); };   // irregular blinks, sometimes a double blink
   const pos = { G: 290, B: 790 };
   let html = "";
   for (const w of ["G", "B"]) {
@@ -74,13 +78,20 @@ window.render = (t) => { if (window.KIN) KIN.grain(t, .1);
       : ({ laugh: "laugh", shock: "shock", angry: "cross", grumpy: w === "B" ? "cross" : "idle", smug: w === "B" ? "cross" : "idle", confused: "idle" }[md] || "idle");
     if (D.cast === "tt" && act && scene !== "end" && pose === "talk") pose = ["talk", "point", "talk", "shrug"][li % 4];   // Tiklu Tashan: livelier hands, line by line
     if (laughNow && scene !== "end") pose = "laugh";
-    html += `<g transform="translate(${pos[w]},${1470 - hop}) scale(${sc * 1.28})">${TOON.draw(w, { m, mood: pose === "laugh" && !act ? "laugh" : md, blink: blinkOf(w), wave: scene === "end" ? 1 : 0, pose, dir, t })}</g>`;
+    let ex = {};
+    if (PRO) { const fr = act ? Math.min(l.vis.length - 1, Math.max(0, Math.floor((t - l.t) * 30))) : 0;
+      ex = { vis: act ? l.vis[fr] : null, env: act ? m : 0, listen: !!(speak && !act), look: act && l.laugh && t > l.t + l.d * 0.5 ? 0 : dir, sinceLine: l ? t - l.t : 0, react: l && !act && l.who !== w ? l.lmood : "" }; }
+    html += `<g transform="translate(${pos[w]},${1470 - hop}) scale(${sc * 1.28})">${TOON.draw(w, Object.assign({ m, mood: pose === "laugh" && !act ? "laugh" : md, blink: blinkOf(w), wave: scene === "end" ? 1 : 0, pose, dir, t }, ex))}</g>`;
   }
   $("chars").innerHTML = html;
   // camera: gentle push toward the speaker; punchline = close-up on speaker, then a reaction cut to the listener
   let z = 1, cx = 540, cy = 1000, sx = 0, sy = 0, fl = 0;
   if (speak && scene !== "end") { const k = ease((t - l.t) / 0.6); z = 1 + 0.06 * k; cx = 540 + (pos[speak] - 540) * 0.6 * k;
     if (D.cast === "tt") { const k2 = ease((t - l.t) / 0.35); z = (li % 2 ? 1.22 : 1.12) * k2 + (1 - k2) * 1.04; cx = 540 + (pos[speak] - 540) * 0.9; cy = 1000 - 120 * k2; } }   // Tiklu: close-up on every speaker, alternating framing
+  if (PRO && l && scene !== "end") { // shot list: wide for set-up lines, medium on the speaker for replies; eased from the previous shot
+      const shot = (i) => { const x = L[i]; if (!x) return [1, 540, 1000]; return i % 2 === 0 ? [1.02, 540, 1000] : [1.2, 540 + (pos[x.who] - 540) * 0.75, 930]; };
+      const A = shot(li - 1), Bq = shot(li), k3 = ease((t - l.t) / 0.45);
+      z = A[0] + (Bq[0] - A[0]) * k3; cx = A[1] + (Bq[1] - A[1]) * k3; cy = A[2] + (Bq[2] - A[2]) * k3; z += 0.015 * Math.sin(t * 0.9); }
   for (const x of L) {
     const other = x.who === "G" ? "B" : "G";
     if (x.laugh && x.scene !== "end") {
@@ -100,7 +111,7 @@ window.render = (t) => { if (window.KIN) KIN.grain(t, .1);
   const end = D.total - 1.8;
   if (l && t < Math.min(l.t + l.d + 0.35, end + 0.2)) {
     const words = l.text.split(" "), p = (t - l.t) / l.d, on = Math.min(words.length - 1, Math.floor(p * words.length));
-    const k = li + ":" + on; if ($("cap").dataset.k !== k) { $("cap").innerHTML = words.map((x, i) => `<span class="w${i === on && p < 1 ? " on" : ""}">${x}</span>`).join(" "); $("cap").dataset.k = k; }
+    const k = li + ":" + on; if ($("cap").dataset.k !== k) { $("cap").innerHTML = words.map((x, i) => `<span class="w${i === on && p < 1 ? " on" : ""}${/\*/.test(x) ? " hl" : ""}">${x.replace(/\*/g, "")}</span>`).join(" "); $("cap").dataset.k = k; }
     if (window.KIN) { const tot = words.reduce((a, w) => a + w.length + 1, 0); let acc = 0; [...$("cap").children].forEach((sp, i) => { const a = l.t + l.d * acc / tot; acc += words[i].length + 1; KIN.word(sp, t, a, l.t + l.d * acc / tot, { on: l.who === "G" ? "rgba(255,138,31,.9)" : "rgba(109,74,255,.85)" }); }); }
     $("cap").style.opacity = 1; $("cap").style.transform = window.KIN ? "" : `scale(${0.85 + 0.15 * back((t - l.t) / 0.25)})`;
     const s = $("who").firstElementChild; s.textContent = l.who === "G" ? "GOLU 😊" : "BUNTY 😒"; s.style.background = l.who === "G" ? "#ffd84a" : "#ff8a65"; $("who").style.opacity = 1;
@@ -110,7 +121,7 @@ window.render = (t) => { if (window.KIN) KIN.grain(t, .1);
   for (const x of L) {
     const k = t - (x.t + x.d * 0.8); if (k < 0 || k > 1.7) continue;
     const a = back(k / 0.3), o = k > 1.4 ? 1 - (k - 1.4) / 0.3 : 1;
-    if (x.emoji) st += `<div class="st" style="left:${x.who === "G" ? 700 : 110}px;top:300px;opacity:${o};transform:scale(${a}) rotate(${Math.sin(k * 10) * 8}deg)">${x.emoji}</div>`;
+    if (x.emoji) st += `<div class="st" style="left:${(x.who === "G") !== (D.cast === "mr" || D.cast === "mb") ? 700 : 110}px;top:300px;opacity:${o};transform:scale(${a}) rotate(${Math.sin(k * 10) * 8}deg)">${x.emoji}</div>`;
     if (x.laugh) st += `<div class="haha" style="left:${x.laugh > 1 ? 250 : 330}px;top:${1000 - k * 40}px;opacity:${o};transform:scale(${a * (x.laugh > 1 ? 1.3 : 1)}) rotate(-8deg)">HA HA HA!</div>`;
   }
   $("stk").innerHTML = st;
