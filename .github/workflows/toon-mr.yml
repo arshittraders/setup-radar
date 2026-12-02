@@ -1,0 +1,30 @@
+name: toon-mr
+on:
+  workflow_dispatch:
+    inputs:
+      script: { default: "toon/mr/script.json" }
+      tag: { default: "mr-sample" }
+permissions: { contents: write, id-token: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          npm i --no-save playwright@1.48.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+      - name: Voices
+        env: { SCRIPT: "${{ inputs.script }}" }
+        run: mkdir -p tn && cp "${{ inputs.script }}" tn/script.json && node toon/tts.js tn
+      - name: Render
+        run: node toon/render.js tn toon/fonts
+      - name: Upload
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -f tn/out.mp4 ] && cp tn/out.mp4 "${{ inputs.tag }}.mp4" && gh release upload studio-debug "${{ inputs.tag }}.mp4" --clobber
+          cd tn && zip -q ../${{ inputs.tag }}-voice.zip tn-*.mp3 && cd .. && gh release upload studio-debug ${{ inputs.tag }}-voice.zip --clobber || true

@@ -8,7 +8,7 @@ const S = JSON.parse(fs.readFileSync(fs.existsSync(path.join(dir, 'script.json')
 const dur = (f) => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();
 
 // ---------- voices: lock each character to ONE pitch (Gemini voices drift line to line) ----------
-const TARGET = { G: 250, B: 210 }, TEMPO = { G: 1.17, B: 1.13 };
+const TARGET = { G: 250, B: 210 }, TEMPO = S.cast === 'mr' ? { G: 1.06, B: 1.04 } : { G: 1.17, B: 1.13 };
 // popular meme SFX (toon/assets/sfx/<name>.mp3) — played right after the line as a reaction; seconds = how long they need
 const MEME = { huh: 0.65, faaah: 1.9, maatari: 2.6, chicken: 1.5, yay: 3.0, punch: 1.0, fart: 1.2, bighasi: 2.6 };   // bighasi = loud funny laugh, used on the final punchline (laugh 2)
 function medianF0(file) {   // autocorrelation pitch on voiced 40 ms frames
@@ -104,7 +104,7 @@ console.log('audio ok');
   const tpl = fs.readFileSync(path.join(__dirname, 'tpl.html'), 'utf8').replace(/FONTDIR/g, 'file://' + FONTS);
   const KIN = fs.readFileSync(path.join(__dirname, '..', 'motion', 'kinetic.js'), 'utf8');
   // cast: 'gb' = Golu & Bunty (default), 'tt' = Tiklu Tashan (client) — own art + labels, nothing shared on screen
-  const CAST = { tt: { chars: 'chars_tt.js', rep: [['KAL GOLU-BUNTY', 'KAL TIKLU-JUGNU'], ['GOLU vs BUNTY', 'TIKLU TASHAN'], ['"GOLU 😊"', '"TIKLU 😎"'], ['"BUNTY 😒"', '"JUGNU 🤓"']] } }[S.cast] || null;
+  const CAST = { mr: { chars: 'chars_mr.js', rep: [['KAL GOLU-BUNTY', 'KAL BHOLU-CHAMPU'], ['GOLU vs BUNTY', 'BHOLU-CHAMPU'], ['"GOLU 😊"', '"BHOLU 😄"'], ['"BUNTY 😒"', '"CHAMPU 😏"']] }, tt: { chars: 'chars_tt.js', rep: [['KAL GOLU-BUNTY', 'KAL TIKLU-JUGNU'], ['GOLU vs BUNTY', 'TIKLU TASHAN'], ['"GOLU 😊"', '"TIKLU 😎"'], ['"BUNTY 😒"', '"JUGNU 🤓"']] } }[S.cast] || null;
   let page = tpl.replace('</body>', '<script>' + KIN + '</script></body>');
   if (CAST) { page = page.replace('<script src="chars.js"></script>', `<script src="${CAST.chars}"></script>`); for (const [a, b] of CAST.rep) page = page.split(a).join(b); }
   fs.writeFileSync(path.join(__dirname, '_page.html'), page);

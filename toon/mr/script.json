@@ -1,0 +1,13 @@
+{
+ "cast": "mr",
+ "title": "डाइट वाला चंपू 😂",
+ "voices": {
+  "G": { "voice": "Fenrir", "style": "Speak in Hindi with a strong western Uttar Pradesh Meerut accent (Khadi Boli), like a simple, innocent, desi young man of 22 from a Meerut gali. Natural, funny, surprised, local village-town tone — not polished, not news-reader Hindi. Keep the same voice for every line. Say exactly:" },
+  "B": { "voice": "Orus", "style": "Speak in Hindi with a strong western Uttar Pradesh Meerut accent (Khadi Boli), like an oversmart, show-off desi young man of 24 from Meerut. Confident, smug, dragging some words the local way, comic timing with a small pause before the punchline. Not polished Hindi. Keep the same voice for every line. Say exactly:" }
+ },
+ "lines": [
+  { "id": "l1", "who": "B", "text": "भाई भोलू, मन्ने आज ते डाइट शुरू कर दी!", "scene": "tapri", "mood": "smug", "lmood": "happy", "laugh": 0, "sfx": "", "emoji": "💪" },
+  { "id": "l2", "who": "G", "text": "अच्छा? तो अब के खावेगा तू?", "scene": "tapri", "mood": "confused", "lmood": "smug", "laugh": 0, "sfx": "huh", "emoji": "" },
+  { "id": "l3", "who": "B", "text": "बस आठ परांठे... पहले दस खावे था!", "scene": "tapri", "mood": "smug", "lmood": "shock", "laugh": 2, "sfx": "rimshot", "emoji": "😂" }
+ ]
+}
