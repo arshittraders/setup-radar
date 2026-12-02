@@ -1,0 +1,15 @@
+name: fetch-many
+on:
+  workflow_dispatch:
+    inputs:
+      list: { description: "lines: name|url (newline or ; separated)", required: true }
+permissions: { contents: write }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", L: "${{ inputs.list }}" }
+        run: |
+          mkdir d && cd d
+          echo "$L" | tr ';' '\n' | while IFS='|' read -r n u; do [ -n "$n" ] && curl -sSfL -o "$n" "$u" && echo "$n ok"; done
+          gh release upload studio-debug * --clobber -R ${{ github.repository }}
