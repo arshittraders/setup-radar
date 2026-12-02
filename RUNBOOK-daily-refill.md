@@ -92,3 +92,6 @@ anything that failed. If something could not be fixed, say so plainly.
   kc3 (monitorcode), kc4 (jupitermoon), kc5 (darkpanel), kc6 (behinddoor); ban kc1 (sniperpick 21.3-53.2). Skip: jup2 kc2 (bed/clothes), kc7 (cutscene, swear + slur subtitle), kc8 (giveaway).
   2944542001 "JUPITER 2011 INCIDENT (MOVIE)" scanned 600-8600 (kreek-jmov) = ROBLOX games, not GTA 6 → unusable. 2945664633 (with wife) not scanned.
   GTA 6 pool is basically EMPTY again → next run: check kreek-vods for new GTA 6 VODs first, else tell Himanshu a new source is needed.
+- 2 Dec (Claude-2): no new GTA 6 VODs (newest: 2946582020 Roblox Mouse, 2945664633 "Jupiter Incident with my wife" = ROBLOX → scanned kreek-wife 600-6500, unusable).
+  Chat-mode rescan of DAY 2 (kreek-d2chat 2000-22000) gave chat=0 → same loudness peaks as d2a/d2b (duplicates; only new = 13456 cutscene, weak).
+  Used: fm2 kc5 (nodogs 10-46.5). Skip fm2 kc4 (speedrun: underwear NPC frames). GTA 6 KreekCraft pool EMPTY → Himanshu must give a new source / OK Dom clips.
