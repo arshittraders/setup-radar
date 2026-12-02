@@ -8,7 +8,7 @@ const S = JSON.parse(fs.readFileSync(fs.existsSync(path.join(dir, 'script.json')
 const dur = (f) => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();
 
 // ---------- voices: lock each character to ONE pitch (Gemini voices drift line to line) ----------
-const TARGET = { G: 250, B: 210 }, TEMPO = (S.cast === 'mr' || S.cast === 'mb') ? { G: 1.06, B: 1.04 } : { G: 1.17, B: 1.13 };
+const TARGET = { G: 250, B: 210 }, TEMPO = S.engine === 'el' ? { G: 1, B: 1 } : (S.cast === 'mr' || S.cast === 'mb') ? { G: 1.06, B: 1.04 } : { G: 1.17, B: 1.13 };
 // popular meme SFX (toon/assets/sfx/<name>.mp3) — played right after the line as a reaction; seconds = how long they need
 const MEME = { huh: 0.65, faaah: 1.9, maatari: 2.6, chicken: 1.5, yay: 3.0, punch: 1.0, fart: 1.2, bighasi: 2.6 };   // bighasi = loud funny laugh, used on the final punchline (laugh 2)
 function medianF0(file) {   // autocorrelation pitch on voiced 40 ms frames
@@ -33,7 +33,7 @@ const med = (w) => { const v = lines.filter((l) => l.who === w && F0[l.id]).map(
 const first = (w) => { const l = lines.find((x) => x.who === w && F0[x.id]); return l ? F0[l.id] : med(w); };
 const CM = { G: first('G'), B: first('B') };   // every line matches the character's FIRST line (the reference voice)
 for (const l of lines) {   // lock every line to the character's first-line pitch
-  const f0 = F0[l.id], p = (S.engine === 'f5' || S.cast === 'tt') ? 1 : (f0 && CM[l.who] ? Math.max(0.82, Math.min(1.22, CM[l.who] / f0)) : 1);   // tt: never re-pitch lines (it made the voice sound like a different boy each line)   // f5 clone = same voice already; never stretch it
+  const f0 = F0[l.id], p = (S.engine === 'f5' || S.engine === 'el' || S.cast === 'tt') ? 1 : (f0 && CM[l.who] ? Math.max(0.82, Math.min(1.22, CM[l.who] / f0)) : 1);   // tt: never re-pitch lines (it made the voice sound like a different boy each line)   // f5 clone = same voice already; never stretch it
   console.log('pitch', l.id, l.who, Math.round(f0), '→ x' + p.toFixed(2));
   ff(['-i', W(`c-${l.id}.wav`), '-af', `asetrate=${Math.round(44100 * p)},aresample=44100,${atempoChain(TEMPO[l.who] / p)},loudnorm=I=-15:TP=-1.5`, '-ac', '1', W(`v-${l.id}.wav`)]);
 }
@@ -107,6 +107,7 @@ console.log('audio ok');
   // cast: 'gb' = Golu & Bunty (default), 'tt' = Tiklu Tashan (client) — own art + labels, nothing shared on screen
   const CAST = { mb: { pre: 'window.MR_MAA=1;', chars: 'chars_mr.js', rep: [['KAL GOLU-BUNTY', 'KAL AMMA-CHAMPU'], ['GOLU vs BUNTY', 'AMMA vs CHAMPU'], ['"GOLU 😊"', '"AMMA 😤"'], ['"BUNTY 😒"', '"CHAMPU 😏"']] }, mr: { chars: 'chars_mr.js', rep: [['KAL GOLU-BUNTY', 'KAL BHOLU-CHAMPU'], ['GOLU vs BUNTY', 'BHOLU-CHAMPU'], ['"GOLU 😊"', '"BHOLU 😄"'], ['"BUNTY 😒"', '"CHAMPU 😏"']] }, tt: { chars: 'chars_tt.js', rep: [['KAL GOLU-BUNTY', 'KAL TIKLU-JUGNU'], ['GOLU vs BUNTY', 'TIKLU TASHAN'], ['"GOLU 😊"', '"TIKLU 😎"'], ['"BUNTY 😒"', '"JUGNU 🤓"']] } }[S.cast] || null;
   let page = tpl.replace('</body>', '<script>' + KIN + '</script></body>');
+  if (CAST && S.names) CAST.rep = CAST.rep.map(([a, b]) => a === '"GOLU 😊"' ? [a, '"' + S.names.G + '"'] : a === '"BUNTY 😒"' ? [a, '"' + S.names.B + '"'] : a === 'KAL GOLU-BUNTY' && S.names.cta ? [a, S.names.cta] : a === 'GOLU vs BUNTY' && S.names.vs ? [a, S.names.vs] : [a, b]);   // per-video character names
   if (CAST) { page = page.replace('<script src="chars.js"></script>', `${CAST.pre ? '<script>' + CAST.pre + '</script>' : ''}<script src="${CAST.chars}"></script>`); for (const [a, b] of CAST.rep) page = page.split(a).join(b); }
   fs.writeFileSync(path.join(__dirname, '_page.html'), page);
   const br = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });

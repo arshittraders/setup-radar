@@ -1,0 +1,41 @@
+{
+ "cast": "mb",
+ "title": "अम्मा vs चंपू 😂",
+ "voices": {},
+ "lines": [
+  {
+   "id": "l1",
+   "who": "G",
+   "text": "रे चंपू! दोपहर हो गई, अब लौं सो रयो है?",
+   "scene": "gaon",
+   "mood": "angry",
+   "lmood": "smug",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": "😤"
+  },
+  {
+   "id": "l2",
+   "who": "B",
+   "text": "अम्मा... *डॉक्टर* बोल्यो है, पूरी नींद लेनी चाहिए!",
+   "scene": "gaon",
+   "mood": "smug",
+   "lmood": "angry",
+   "laugh": 0,
+   "sfx": "huh",
+   "emoji": ""
+  },
+  {
+   "id": "l3",
+   "who": "G",
+   "text": "अच्छा? तो आज की *रोटी* भी... डॉक्टर से ही माँग लियो!",
+   "scene": "gaon",
+   "mood": "angry",
+   "lmood": "shock",
+   "laugh": 2,
+   "sfx": "rimshot",
+   "emoji": "😂"
+  }
+ ],
+ "engine": "el"
+}

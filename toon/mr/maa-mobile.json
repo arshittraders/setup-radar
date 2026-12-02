@@ -1,0 +1,69 @@
+{
+ "cast": "mb",
+ "title": "ऑनलाइन कमाई 😂",
+ "names": {
+  "G": "MAA 😤",
+  "B": "CHINTU 😏",
+  "cta": "KAL MAA-CHINTU",
+  "vs": "MAA vs CHINTU"
+ },
+ "voices": {},
+ "lines": [
+  {
+   "id": "l1",
+   "who": "G",
+   "text": "अरे चिंटू! दिनभर *मोबाइल* में घुसा रहता है, कुछ काम-धंधा भी कर लिया कर!",
+   "scene": "gaon",
+   "mood": "angry",
+   "lmood": "smug",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": "😤"
+  },
+  {
+   "id": "l2",
+   "who": "B",
+   "text": "माँ, मैं *ऑनलाइन* पैसे कमाने की कोशिश कर रहा हूँ!",
+   "scene": "gaon",
+   "mood": "smug",
+   "lmood": "confused",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": "😎"
+  },
+  {
+   "id": "l3",
+   "who": "G",
+   "text": "अच्छा! तो आज कितने कमाए?",
+   "scene": "gaon",
+   "mood": "confused",
+   "lmood": "smug",
+   "laugh": 0,
+   "sfx": "huh",
+   "emoji": ""
+  },
+  {
+   "id": "l4",
+   "who": "B",
+   "text": "अभी तक तो कुछ नहीं... लेकिन *500* रुपये का रिचार्ज कर चुका हूँ!",
+   "scene": "gaon",
+   "mood": "happy",
+   "lmood": "shock",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  },
+  {
+   "id": "l5",
+   "who": "G",
+   "text": "अरे करमजले! तू कमाई कर रहा है या *मोबाइल* वाले की घरवाली पाल रहा है!",
+   "scene": "gaon",
+   "mood": "angry",
+   "lmood": "shock",
+   "laugh": 2,
+   "sfx": "rimshot",
+   "emoji": "😂"
+  }
+ ],
+ "engine": "el"
+}
