@@ -16,6 +16,7 @@ jobs:
       - run: pip install -q gdown playwright && python -m playwright install --with-deps chromium >/dev/null
       - name: Notion
         if: inputs.notion != ''
+        continue-on-error: true
         run: python tools/notion_text.py "${{ inputs.notion }}" "${{ inputs.tag }}-notion.txt"
       - name: Drive
         run: |
