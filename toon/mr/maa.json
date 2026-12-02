@@ -1,0 +1,13 @@
+{
+ "cast": "mb",
+ "title": "अम्मा vs चंपू 😂",
+ "voices": {
+  "G": { "voice": "Gacrux", "style": "Speak in rustic dehati Hindi like a loud, sharp-tongued village mother (amma) of about 50 from a western UP village. Scolding, dramatic, desi gaon accent, not polished city Hindi. Keep the same voice for every line. Say exactly:" },
+  "B": { "voice": "Orus", "style": "Speak in rustic dehati Hindi like a lazy, oversmart village son of 24 from western UP, making excuses to his mother with a cheeky smug tone. Desi gaon accent, not polished Hindi. Keep the same voice for every line. Say exactly:" }
+ },
+ "lines": [
+  { "id": "l1", "who": "G", "text": "रे चंपू! सूरज सर पे आ गयो, अब लौं खाट तोड़ रयो है?", "scene": "gaon", "mood": "angry", "lmood": "smug", "laugh": 0, "sfx": "", "emoji": "😤" },
+  { "id": "l2", "who": "B", "text": "अम्मा, मैं सो ना रयो... सपने में नौकरी ढूँढ रयो हूँ!", "scene": "gaon", "mood": "smug", "lmood": "angry", "laugh": 0, "sfx": "huh", "emoji": "" },
+  { "id": "l3", "who": "G", "text": "तो रोटी भी सपने में ही खा लियो, आज चूल्हा बंद!", "scene": "gaon", "mood": "angry", "lmood": "shock", "laugh": 2, "sfx": "rimshot", "emoji": "😂" }
+ ]
+}

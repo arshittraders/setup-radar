@@ -25,10 +25,16 @@
     else if (mood === 'smug') s = `<path d="M-24,${y} Q4,${y + 10} 30,${y - 12}" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
     else if (mood === 'confused') s = `<path d="M-26,${y + 4} q13,-10 26,0 q13,10 26,-2" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
     else s = `<path d="M-30,${y - 4} Q0,${y + 22} 30,${y - 4}" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+    const ring = who === 'G' && MAA() ? `<circle cx="-30" cy="${y - 34}" r="13" fill="none" stroke="#f2c230" stroke-width="5"/>` : '';
     const tache = who === 'B' ? `<path d="M-40,${y - 30} q20,-12 40,-2 q20,-10 40,2" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>` : '';
-    return s + tache;
+    return s + tache + ring;
   }
+  const MAA = () => typeof window !== 'undefined' && window.MR_MAA;
   function hair(who, t) {
+    if (who === 'G' && MAA()) return `<path d="M-146,-30 Q-150,-150 0,-170 Q150,-150 146,-30 Q120,-110 0,-118 Q-120,-110 -146,-30Z" fill="${INK}"/><path d="M0,-170 L0,-118" stroke="#444" stroke-width="5"/>
+      <path d="M-196,40 Q-190,-200 0,-214 Q190,-200 196,40 Q186,-150 0,-168 Q-186,-150 -196,40Z" fill="#d9362b" stroke="${INK}" stroke-width="7"/>
+      <path d="M-186,10 Q-176,-170 0,-186 Q176,-170 186,10" stroke="#f2c230" stroke-width="10" fill="none"/>
+      <circle cx="0" cy="-104" r="11" fill="#d9362b"/>`;
     if (who === 'G') return `<path d="M-150,-40 Q-160,-170 -40,-182 Q60,-196 140,-120 Q160,-80 152,-36 Q120,-92 70,-100 Q40,-70 0,-104 Q-40,-72 -80,-102 Q-120,-70 -150,-40Z" fill="${INK}"/>
       <path d="M-10,-182 q20,-40 50,-34" stroke="${INK}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
     const sw = Math.sin(t * 3) * 3;
@@ -63,6 +69,14 @@
   }
   function body(who, o) {
     const c = C[who], t = o.t || 0, step = (o.pose === 'laugh') ? Math.sin(t * 22) * 8 : 0;
+    if (who === 'G' && MAA()) {
+      const sw = Math.sin(t * 2) * 4;
+      return `<ellipse cx="-34" cy="452" rx="30" ry="14" fill="${INK}"/><ellipse cx="34" cy="452" rx="30" ry="14" fill="${INK}"/>
+        <path d="M-74,0 Q0,-18 74,0 L${120 + sw},440 Q0,462 ${-120 + sw},440Z" fill="#2e9e5b" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M${-118 + sw},420 Q0,446 ${118 + sw},420" stroke="#f2c230" stroke-width="14" fill="none"/>
+        <path d="M-70,6 L70,230 L46,250 L-74,60Z" fill="#d9362b" stroke="${INK}" stroke-width="6"/><path d="M-66,22 L62,226" stroke="#f2c230" stroke-width="6"/>
+        ${arms(who, o)}`;
+    }
     const legs = limb(-34, 200, 6 + step, 250, -4, 'shoe') + limb(34, 200, -6 - step, 250, 4, 'shoe');
     const torso = who === 'G'
       ? `<path d="M-74,0 Q0,-18 74,0 L92,236 Q0,250 -92,236Z" fill="${c.shirt}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><path d="M0,-6 L0,80" stroke="${c.shirtD}" stroke-width="6"/><circle cx="0" cy="30" r="5" fill="${INK}"/><circle cx="0" cy="58" r="5" fill="${INK}"/>`
