@@ -18,6 +18,10 @@ if (process.env.MODE === 'audio') {
     mix[i] += d * f; }
   const beat = (t0, g) => { const s0 = Math.floor(t0 * SR); for (let i = 0; i < 0.18 * SR && s0 + i < n; i++) { const tt = i / SR; mix[s0 + i] += g * Math.exp(-tt * 28) * Math.sin(2 * Math.PI * (48 - tt * 60) * tt); } };
   for (let t = 2; t < D - 2; t += 1.05) { beat(t, 0.32); beat(t + 0.28, 0.2); }
+  if (S.sfx) {   // per-story sound design: [lineIdx, category, variant, gain, offsetSec]
+    lines.forEach((l, i) => SFX.place(mix, SR, Math.max(0, l.start - 0.25), 'whoosh', i, 0.16, 0.25));
+    for (const [li, cat, v, gn, off] of S.sfx) if (lines[li]) SFX.place(mix, SR, Math.max(0, lines[li].start + (off || 0)), cat, v || 0, gn || 0.3, 0);
+  } else {
   for (let t = 0.5; t < (lines[3] ? lines[3].start : D); t += 1) SFX.place(mix, SR, t, 'tick', 0, 0.08, 0);
   lines.forEach((l, i) => SFX.place(mix, SR, Math.max(0, l.start - 0.25), 'whoosh', i, 0.18, 0.25));
   if (lines[2]) [0.35, 0.6, 0.85].forEach((x, k) => SFX.place(mix, SR, lines[2].start + (lines[2].end - lines[2].start) * x, 'gong', 0, 0.22, 0));
@@ -25,6 +29,7 @@ if (process.env.MODE === 'audio') {
   if (lines[4]) SFX.place(mix, SR, lines[4].start, 'horror', 0, 0.3, 0);
   if (lines[5]) SFX.place(mix, SR, lines[5].start, 'ambience_wind', 0, 0.25, 0);
   if (lines[6]) SFX.place(mix, SR, lines[6].start + 1.5, 'thunder', 0, 0.35, 0);
+  }
   let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(mix[i])); const g = pk > 0.98 ? 0.98 / pk : 1, buf = Buffer.alloc(n * 2);
   for (let i = 0; i < n; i++) buf.writeInt16LE(Math.round(Math.max(-1, Math.min(1, mix[i] * g)) * 32767), i * 2);
   fs.writeFileSync('mix.raw', buf); cp.execSync(`ffmpeg -v error -y -f s16le -ar ${SR} -ac 1 -i mix.raw -af loudnorm=I=-14:TP=-1.5 -ar ${SR} mix.wav`); fs.unlinkSync('mix.raw');
@@ -33,7 +38,7 @@ if (process.env.MODE === 'audio') {
 (async () => {
   const { chromium } = require(process.env.PW || 'playwright');
   const srv = cp.spawn('node', [path.join(__dirname, 'serve.js')], { stdio: 'ignore' }); await new Promise((r) => setTimeout(r, 600));
-  const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const br = await chromium.launch({ ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } }); pg.on('pageerror', (e) => console.log('ERR', e.message)); pg.on('console', (m) => m.type() === 'error' && console.log('CONSOLE', m.text()));
   await pg.goto('http://localhost:8765/page.html'); await pg.evaluate((c) => window.setup(c), { lines, D, imgs: S.imgs.map((x) => '/' + x), wm: process.env.WM || '© Studio Kiwtech' }); await pg.waitForFunction('window.ready');
   const F0 = +(process.env.F0 || 0), F1 = Math.min(N, +(process.env.F1 || N)), STEP = +(process.env.STEP || 1);
