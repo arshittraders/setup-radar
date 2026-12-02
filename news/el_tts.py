@@ -10,10 +10,12 @@ def el(txt, path):
     open(path, 'wb').write(urllib.request.urlopen(req, timeout=120).read())
 done = False
 if KEY and VID:
-    try:
-        for n, txt in lines: el(txt, f'{OUT}/{n}.mp3')
-        done = True; print('voice: client clone')
-    except Exception as e: print('elevenlabs failed → free voice:', str(e)[:150])
+    import time
+    for attempt in range(4):   # client clone is required — retry before ever falling back
+        try:
+            for n, txt in lines: el(txt, f'{OUT}/{n}.mp3')
+            done = True; print('voice: client clone'); break
+        except Exception as e: print('elevenlabs try', attempt + 1, 'failed:', str(e)[:150]); time.sleep(20)
 if not done:
     import edge_tts
     async def go():
