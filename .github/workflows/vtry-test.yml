@@ -1,0 +1,23 @@
+name: vtry-test
+# Owner end-to-end test of the ₹129 voice-clone trial backend: creates a ₹1 test order with a repo audio file (no payment).
+on:
+  workflow_dispatch:
+    inputs:
+      audio: { default: "xr/test/rec.mp3" }
+      niche: { default: "5" }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "xr/test" }
+      - run: |
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          b = base64.b64encode(open(os.environ.get('A', '${{ inputs.audio }}'), 'rb').read()).decode()
+          body = json.dumps({"action": "order", "niche": int("${{ inputs.niche }}"), "name": "Test Owner", "phone": "9811506015", "consent": True, "mime": "audio/mpeg", "audio_b64": b, "test": True}).encode()
+          r = urllib.request.Request("https://ceoehwleopykotddcxxk.supabase.co/functions/v1/vtry", data=body, headers={"Content-Type": "application/json"})
+          try: print(urllib.request.urlopen(r, timeout=60).read().decode()[:300])
+          except Exception as e: print("ERR", e, getattr(e, 'read', lambda: b'')().decode()[:300])
+          PY
