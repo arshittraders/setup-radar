@@ -1,0 +1,160 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Devanagari:wght@700;800;900&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+// Ram Setu — code-made low-poly 3D (three.js). Everything is a pure function of time t → deterministic frames.
+// window.setup(cfg) then window.frame(t) → jpeg dataURL (3D + 2D overlay: day counter, caption, watermark).
+import * as THREE from 'three';
+const W = 1080, H = 1920;
+const OUT = document.getElementById('out'), O = OUT.getContext('2d');
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setSize(W, H); R.setPixelRatio(1); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(48, W / H, 0.5, 3000);
+const FOG = new THREE.Color('#f4b98f'); scene.fog = new THREE.Fog(FOG, 120, 900);
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = (k) => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const L = 320;                     // shore (z=0) → Lanka (z=-L)
+// sky dome: warm gradient
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: {}, vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: 'varying vec3 p; void main(){ float h = clamp(p.y*1.6+0.08,0.,1.); vec3 lo = vec3(1.0,0.76,0.58), mid = vec3(0.98,0.62,0.62), hi = vec3(0.55,0.47,0.78); vec3 c = mix(lo, mid, smoothstep(0.,0.35,h)); c = mix(c, hi, smoothstep(0.35,1.,h)); gl_FragColor = vec4(c,1.); }' })));
+// lights
+const sun = new THREE.DirectionalLight('#ffd7b0', 2.4); sun.position.set(-120, 140, -200); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 600 }); scene.add(sun, sun.target);
+scene.add(new THREE.HemisphereLight('#ffe3d0', '#3aa7a0', 1.1));
+// ocean (vertex waves in JS)
+const og = new THREE.PlaneGeometry(1600, 1600, 140, 140); og.rotateX(-Math.PI / 2);
+const ocean = new THREE.Mesh(og, new THREE.MeshPhongMaterial({ color: '#27b3ad', shininess: 90, specular: '#ffe0c0', flatShading: true })); ocean.position.z = -200; ocean.receiveShadow = true; scene.add(ocean);
+const OP = og.attributes.position, OX = Float32Array.from({ length: OP.count }, (_, i) => OP.getX(i)), OZ = Float32Array.from({ length: OP.count }, (_, i) => OP.getZ(i));
+// shore sand
+const sand = new THREE.Mesh(new THREE.CircleGeometry(62, 40), new THREE.MeshLambertMaterial({ color: '#f2c48d' })); sand.rotation.x = -Math.PI / 2; sand.position.set(0, 0.35, 64); sand.receiveShadow = true; scene.add(sand);
+// Lanka island + burning peaks
+const lanka = new THREE.Group(); lanka.position.set(0, 0, -L - 30); scene.add(lanka);
+const isl = new THREE.Mesh(new THREE.CylinderGeometry(60, 75, 6, 18), new THREE.MeshLambertMaterial({ color: '#e0b07a', flatShading: true })); isl.position.y = 1; lanka.add(isl);
+const fires = [];
+[[0, 0, 38, 70], [-26, 8, 24, 46], [24, 4, 22, 40]].forEach(([x, z, r, h]) => {
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), new THREE.MeshLambertMaterial({ color: '#5b6b3a', flatShading: true })); m.position.set(x, h / 2 + 3, z); lanka.add(m);
+  const f = new THREE.Mesh(new THREE.ConeGeometry(r * 0.32, h * 0.45, 6), new THREE.MeshBasicMaterial({ color: '#ff8a1e', fog: false })); f.position.set(x, h + 3 + h * 0.18, z); lanka.add(f); fires.push(f); });
+const glow = new THREE.PointLight('#ff7a1a', 4000, 300, 1.6); glow.position.set(0, 90, 0); lanka.add(glow);
+// palms on shore
+function palm(x, z, s) { const g = new THREE.Group(); const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.35 * s, 0.5 * s, 9 * s, 6), new THREE.MeshLambertMaterial({ color: '#8a5a33', flatShading: true })); tr.position.y = 4.5 * s; tr.rotation.z = 0.15; g.add(tr);
+  for (let k = 0; k < 6; k++) { const lf = new THREE.Mesh(new THREE.ConeGeometry(1.2 * s, 6 * s, 4), new THREE.MeshLambertMaterial({ color: '#3f9a4a', flatShading: true })); lf.position.set(0.7 * s, 9 * s, 0); lf.rotation.set(0, (k / 6) * Math.PI * 2, 1.9); const p = new THREE.Group(); p.add(lf); p.rotation.y = (k / 6) * Math.PI * 2; p.position.y = 0; g.add(p); }
+  g.position.set(x, 0, z); g.traverse((o) => { o.castShadow = true; }); scene.add(g); }
+palm(-22, 40, 1.2); palm(26, 36, 1); palm(-34, 58, 1.3); palm(36, 56, 1.1);
+// bridge: 100 segments × 3 stones
+const STM = [new THREE.MeshLambertMaterial({ color: '#a8988a', flatShading: true }), new THREE.MeshLambertMaterial({ color: '#8f8173', flatShading: true }), new THREE.MeshLambertMaterial({ color: '#b9a998', flatShading: true })];
+const stones = [];
+for (let s = 0; s < 100; s++) for (let k = 0; k < 3; k++) {
+  const g = new THREE.DodecahedronGeometry(1, 0); g.scale(2.3 + rnd() * 0.5, 0.9 + rnd() * 0.3, 1.6 + rnd() * 0.3);
+  const m = new THREE.Mesh(g, STM[Math.floor(rnd() * 3)]); m.castShadow = m.receiveShadow = true;
+  m.userData = { s, x: (k - 1) * 4.4 + (rnd() - 0.5) * 0.6, z: -s * (L / 100) - 2 - (rnd() - 0.5) * 0.6, ry: (rnd() - 0.5) * 0.4, d: rnd() * 0.25 };
+  m.visible = false; scene.add(m); stones.push(m); }
+// splash rings
+const splashes = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.4, 24), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; scene.add(m); return m; });
+// "राम" floating stone
+function ramTex() { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#b9a998'; x.fillRect(0, 0, 256, 256);
+  x.fillStyle = '#d2481f'; x.font = '900 120px "Noto Sans Devanagari"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('राम', 128, 140); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.center.set(0.5, 0.5); t.rotation = Math.PI; return t; }
+let ram;
+// vanar (stylised stick monkey, original design)
+const FUR = new THREE.MeshLambertMaterial({ color: '#e8822e' }), FACE = new THREE.MeshLambertMaterial({ color: '#f6c08a' }), BAND = new THREE.MeshLambertMaterial({ color: '#d7263d' }), BLK = new THREE.MeshBasicMaterial({ color: '#1b1b1b' });
+function vanar(sc = 1) {
+  const g = new THREE.Group(), add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+  add(new THREE.CapsuleGeometry(0.55, 1.1, 4, 10), FUR, 0, 2.35, 0);
+  const head = new THREE.Group(); head.position.set(0, 3.75, 0); g.add(head);
+  const hm = new THREE.Mesh(new THREE.SphereGeometry(0.72, 16, 12), FUR); hm.castShadow = true; head.add(hm);
+  const fc = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), FACE); fc.position.set(0, -0.06, 0.42); fc.scale.set(1.15, 1, 0.7); head.add(fc);
+  [-0.17, 0.17].forEach((x) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), BLK); e.position.set(x, 0.08, 0.76); head.add(e); });
+  const bd = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.08, 6, 20), BAND); bd.rotation.x = Math.PI / 2; bd.position.y = 0.3; head.add(bd);
+  const limb = (x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), FUR); m.position.y = -0.7; m.castShadow = true; p.add(m); g.add(p); return p; };
+  const aL = limb(-0.62, 2.9), aR = limb(0.62, 2.9), lL = limb(-0.26, 1.5), lR = limb(0.26, 1.5);
+  const tail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 1.7, -0.4), new THREE.Vector3(0, 1.4, -1.3), new THREE.Vector3(0, 2.4, -1.9), new THREE.Vector3(0, 3.1, -1.6)]), 12, 0.09, 6), FUR); g.add(tail);
+  const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75, 0), STM[0]); rock.position.y = 4.9; rock.castShadow = true; g.add(rock);
+  g.scale.setScalar(sc); g.userData = { aL, aR, lL, lR, rock, head }; scene.add(g); return g; }
+const crew = Array.from({ length: 36 }, () => vanar(1));
+const nal = vanar(1.25), neel = vanar(1.25);
+
+let C = null, FONT_OK = false;
+window.setup = async (cfg) => { C = cfg; try { await document.fonts.load('900 120px "Noto Sans Devanagari"'); await document.fonts.load('80px Anton'); FONT_OK = true; } catch (_) {}
+  ram = new THREE.Mesh(new THREE.BoxGeometry(5, 1.6, 3.2), [STM[2], STM[2], new THREE.MeshLambertMaterial({ map: ramTex() }), STM[2], STM[2], STM[2]]); ram.castShadow = true; scene.add(ram);
+  window.ready = true; };
+
+// progress (0..1) of the bridge at time t, plus day number, from the line timeline
+function prog(t) {
+  const ln = C.lines, at = (i) => ln[i] ? ln[i].start : 1e9, en = (i) => ln[i] ? ln[i].end : 1e9;
+  const K = [[at(2), 0, 1], [en(2), 0.14, 1], [at(3), 0.14, 2], [lerp(at(3), en(3), 0.33), 0.34, 2], [lerp(at(3), en(3), 0.36), 0.34, 3], [lerp(at(3), en(3), 0.66), 0.55, 3], [lerp(at(3), en(3), 0.69), 0.55, 4], [en(3), 0.77, 4], [at(4), 0.77, 5], [en(4), 1, 5]];
+  if (t < K[0][0]) return { p: 0, day: 0 };
+  for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i]; const k = (t - a[0]) / Math.max(0.01, b[0] - a[0]); return { p: lerp(a[1], b[1], ease(clamp(k))), day: b[2] }; }
+  return { p: 1, day: 5 };
+}
+function lineAt(t) { const ln = C.lines; let i = 0; for (let k = 0; k < ln.length; k++) if (t >= ln[k].start - 0.15) i = k; return i; }
+
+// camera shots per line: [pos fn, look fn]
+function camFor(i, k, t, front) {
+  const sh = [
+    () => [[lerp(18, 6, k), lerp(26, 16, k), lerp(70, 52, k)], [0, 10, -L]],                                  // wide to Lanka
+    () => [[lerp(-7, -4, k), lerp(6, 4.5, k), lerp(-15, -12, k)], [0, 2, 3]],                                 // from the water: Nal–Neel + floating stone
+    () => [[8, 9, -front + 26 - k * 4], [0, 1, -front - 10]],                                                    // over-shoulder at the build front
+    () => [[lerp(-30, 30, k), 34, -front + 50], [0, 0, -front - 20]],                                            // aerial tracking
+    () => [[lerp(40, 22, k), lerp(40, 90, k), lerp(40, -60, k)], [0, 0, -L * 0.6]],                              // crane up: full bridge
+    () => [[lerp(12, 5, k), lerp(13, 10, k), -L + lerp(62, 52, k)], [0, 5, -L + 10]],                              // cheering crowd, Lanka behind
+  ];
+  return (sh[i] || sh[0])();
+}
+
+window.frame = (t) => {
+  const i = lineAt(t), ln = C.lines[i], k = clamp((t - ln.start) / Math.max(0.5, (C.lines[i + 1] ? C.lines[i + 1].start : C.D) - ln.start));
+  const { p, day } = prog(t), shown = Math.floor(p * 100 + 1e-6), front = Math.max(2, p * L);
+  // ocean waves
+  for (let v = 0; v < OP.count; v++) { const x = OX[v], z = OZ[v]; OP.setY(v, Math.sin(x * 0.045 + t * 1.3) * 0.55 + Math.cos(z * 0.05 + t * 1.1) * 0.5 + Math.sin((x + z) * 0.11 + t * 2.1) * 0.18); }
+  OP.needsUpdate = true; og.computeVertexNormals();
+  // stones: segment s appears when progress passes it; drops in with a splash
+  let sp = 0;
+  stones.forEach((m) => { const u = m.userData; const appearT = u.s / 100; const vis = u.s < shown || (i >= 5);
+    m.visible = vis; if (!vis) return; const age = (p - appearT) * 100 * 0.35 + (i >= 5 ? 5 : 0); const drop = clamp(age / 0.6 - u.d);
+    m.position.set(u.x, lerp(9, 0.5, ease(drop)), u.z); m.rotation.set(0.1, u.ry, 0.05);
+    if (drop > 0.6 && drop < 1 && sp < splashes.length && u.s >= shown - 2) { const r = splashes[sp++]; r.position.set(u.x, 0.7, u.z); r.scale.setScalar(1 + (drop - 0.6) * 6); r.material.opacity = (1 - drop) * 2; } });
+  for (let s = sp; s < splashes.length; s++) splashes[s].material.opacity = 0;
+  // fire flicker
+  fires.forEach((f, n) => { f.scale.set(1 + Math.sin(t * 9 + n) * 0.12, 1 + Math.sin(t * 7.3 + n * 2) * 0.2, 1); }); glow.intensity = 3500 + Math.sin(t * 6) * 700;
+  // Nal & Neel at the water edge with the floating राम stone (line 1)
+  const nn = i <= 1;
+  nal.visible = neel.visible = nn; nal.position.set(-3.2, 0.4, 5); neel.position.set(3.2, 0.4, 5); nal.rotation.y = Math.PI - 0.5; neel.rotation.y = Math.PI + 0.5;
+  [nal, neel].forEach((v, n) => { const u = v.userData; u.rock.visible = false; u.aR.rotation.x = -1.2 + Math.sin(t * 3 + n) * 0.3; u.aL.rotation.x = -0.2; u.lL.rotation.x = u.lR.rotation.x = 0; u.head.rotation.x = 0.15; });
+  ram.visible = i >= 1 && i <= 2; const rk = clamp((t - C.lines[1].start - 0.8) / 2.2);
+  ram.position.set(0, lerp(3.4, 0.9, ease(rk)) + Math.sin(t * 2.2) * 0.18, lerp(5, -3, ease(rk))); ram.rotation.set(Math.sin(t * 1.7) * 0.06, 0.15, Math.sin(t * 1.3) * 0.05);
+  // crew: a line of carriers walking from shore to the build front; cheering at the end
+  crew.forEach((v, n) => { const u = v.userData;
+    if (i >= 5) { const row = Math.floor(n / 6), col = n % 6; v.position.set((col - 2.5) * 2.6, 0.9 + Math.abs(Math.sin(t * 6 + n)) * 0.9, -L + 18 + row * 3); v.rotation.y = Math.sin(n) * 0.3;
+      u.aL.rotation.set(0, 0, 2.6); u.aR.rotation.set(0, 0, -2.6); u.lL.rotation.x = u.lR.rotation.x = 0; u.rock.visible = false; return; }
+    if (i <= 1) { const a = n * 0.7; v.position.set(Math.cos(a) * (12 + (n % 5) * 4), 0.4, 26 + Math.sin(a) * 9 + (n % 3) * 4); v.rotation.y = Math.PI + Math.sin(n) * 0.6;
+      u.aL.rotation.set(-0.3, 0, 0.2); u.aR.rotation.set(-0.3, 0, -0.2); u.rock.visible = n % 3 === 0; u.lL.rotation.x = u.lR.rotation.x = 0; v.position.y = 0.4 + Math.abs(Math.sin(t * 4 + n)) * 0.25; return; }
+    const lane = n % 2 ? -1.6 : 1.6, f = ((t * 0.09 + n / crew.length) % 1), z = 6 - f * (front + 6);
+    v.position.set(lane + Math.sin(n) * 0.4, (z < -2 ? 1.25 : 0.4) + Math.abs(Math.sin(t * 8 + n)) * 0.12, z); v.rotation.y = Math.PI;
+    const w = Math.sin(t * 8 + n); u.lL.rotation.x = w * 0.6; u.lR.rotation.x = -w * 0.6; u.aL.rotation.set(-2.9, 0, 0.3); u.aR.rotation.set(-2.9, 0, -0.3); u.rock.visible = true; });
+  // camera
+  const [cp, cl] = camFor(i, ease(k), t, front); cam.position.set(...cp); cam.lookAt(...cl); cam.position.y += Math.sin(t * 0.9) * 0.15;
+  sun.target.position.set(0, 0, -front); sun.position.set(-120, 140, -front - 200);
+  R.render(scene, cam);
+  // ---- 2D overlay
+  O.drawImage(R.domElement, 0, 0, W, H);
+  const vg = O.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(40,10,0,0.35)'); O.fillStyle = vg; O.fillRect(0, 0, W, H);
+  const txt = (s, x, y, size, fill, stroke = '#2a1200', font = 'Anton') => { O.font = `${size}px ${font}`; O.textAlign = 'center'; O.lineJoin = 'round'; O.lineWidth = size * 0.16; O.strokeStyle = stroke; O.strokeText(s, x, y); O.fillStyle = fill; O.fillText(s, x, y); };
+  if (day > 0 && i >= 2 && i <= 4) {
+    const pop = 1 + Math.max(0, 0.25 - (t % 1000) * 0) ; txt('DIN ' + day, W / 2, 250, 150, '#FFD84D');
+    O.fillStyle = 'rgba(30,20,40,0.55)'; O.beginPath(); O.roundRect(190, 300, 700, 46, 23); O.fill();
+    const gr = O.createLinearGradient(190, 0, 890, 0); gr.addColorStop(0, '#FF9F1C'); gr.addColorStop(1, '#FFD84D'); O.fillStyle = gr; O.beginPath(); O.roundRect(196, 306, Math.max(30, 688 * p), 34, 17); O.fill();
+    txt(Math.round(p * 100) + ' / 100 YOJAN', W / 2, 410, 60, '#ffffff');
+  }
+  if (i === 0) txt('100 YOJAN', W / 2, 300, 130, '#FFD84D');
+  if (i >= 5) { txt('RAM SETU', W / 2, 270, 170, '#FFD84D'); txt('5 DIN · 100 YOJAN', W / 2, 380, 70, '#ffffff'); }
+  // caption (Hindi line), bottom
+  if (ln.cap) { O.font = '800 62px "Noto Sans Devanagari"'; const words = ln.cap.split(' '); const lines = []; let cur = '';
+    words.forEach((w) => { const tr = cur ? cur + ' ' + w : w; if (O.measureText(tr).width > 900) { lines.push(cur); cur = w; } else cur = tr; }); if (cur) lines.push(cur);
+    lines.forEach((s, n) => { O.textAlign = 'center'; O.lineWidth = 12; O.strokeStyle = 'rgba(30,10,0,0.9)'; O.strokeText(s, W / 2, 1560 + n * 86); O.fillStyle = '#fff'; O.fillText(s, W / 2, 1560 + n * 86); }); }
+  O.font = '700 30px sans-serif'; O.textAlign = 'right'; O.fillStyle = 'rgba(255,255,255,0.7)'; O.fillText(C.wm || '© Studio Kiwtech', W - 40, H - 60);
+  return OUT.toDataURL('image/jpeg', 0.9);
+};
+</script></body></html>
