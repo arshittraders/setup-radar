@@ -94,7 +94,7 @@ function widget(id, l, dur, start) {
   const box = (top, h, extra = '') => `#${id} .wd{position:absolute;left:110px;right:110px;top:${top}px;height:${h}px;${CARD};${extra}}`;
   if (T === 'counter') {
     css = box(560, 560, 'display:flex;flex-direction:column;align-items:center;justify-content:center') + `
-      #${id} .cn{font:900 230px/1 Montserrat;color:${P.acc};letter-spacing:-.03em}
+      #${id} .cn{white-space:nowrap;font:900 ${Math.min(220, Math.floor(1350 / (String(w.prefix || '').length + String(w.suffix || '').length + String(Math.round(w.to)).length * 1.0 + (w.dec ? 2 : 0) + (w.to >= 1000 ? 1 : 0))))}px/1 Montserrat;color:${P.acc};letter-spacing:-.03em}
       #${id} .cl{font:700 46px Montserrat;color:#4B4566;margin-top:18px}
       #${id} .cs{margin-top:26px;padding:12px 28px;border-radius:40px;background:${P.soft};font:800 34px 'JetBrains Mono',monospace;color:${P.acc}}`;
     html = `<div class="wd" id="${id}-wd"><div class="cn"><span>${esc(w.prefix || '')}</span><span id="${id}-n">${w.from ?? 0}</span><span>${esc(w.suffix || '')}</span></div><div class="cl">${esc(w.label || '')}</div>${w.sub ? `<div class="cs" id="${id}-cs">${esc(w.sub)}</div>` : ''}</div>`;
@@ -103,12 +103,12 @@ function widget(id, l, dur, start) {
       ${w.sub ? pop(`#${id}-cs`, r2(t0 + 1.2)) : ''}`;
     SFX.push({ t: start + t0, cat: 'whoosh', g: 0.2 });
   } else if (T === 'compare') {
-    css = `#${id} .cp{position:absolute;top:560px;width:400px;height:540px;${CARD};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+    css = `#${id} .cp{position:absolute;top:560px;width:420px;height:540px;${CARD};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
       #${id} .cp .h{font:800 34px 'JetBrains Mono',monospace;letter-spacing:.08em;padding:8px 22px;border-radius:30px}
-      #${id} .cp .v{font:900 130px/1 Montserrat}
+      #${id} .cp .v{font:900 120px/1 Montserrat;white-space:nowrap}
       #${id} .cp .s{font:700 34px Montserrat;color:#4B4566;text-align:center;padding:0 24px}
-      #${id} .vs{position:absolute;top:780px;left:490px;width:100px;height:100px;border-radius:50%;background:#16122B;color:#fff;font:900 40px Montserrat;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}`;
-    const side = (s, k) => `<div class="cp" id="${id}-c${k}" style="left:${k ? 580 : 100}px"><div class="h" style="background:${s.bg || (k ? '#FFE4E4' : '#DDF7E8')};color:${s.fg || (k ? '#D62F2F' : '#0B8A55')}">${esc(s.label)}</div><div class="v" style="color:${s.fg || (k ? '#D62F2F' : '#0B8A55')}">${esc(s.value)}</div><div class="s">${esc(s.sub || '')}</div></div>`;
+      #${id} .vs{position:absolute;top:780px;left:490px;z-index:2;width:100px;height:100px;border-radius:50%;background:#16122B;color:#fff;font:900 40px Montserrat;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}`;
+    const side = (s, k) => `<div class="cp" id="${id}-c${k}" style="left:${k ? 570 : 90}px"><div class="h" style="background:${s.bg || (k ? '#FFE4E4' : '#DDF7E8')};color:${s.fg || (k ? '#D62F2F' : '#0B8A55')}">${esc(s.label)}</div><div class="v" style="font-size:${Math.min(120, Math.floor(600 / Math.max(1, String(s.value).length)))}px;color:${s.fg || (k ? '#D62F2F' : '#0B8A55')}">${esc(s.value)}</div><div class="s">${esc(s.sub || '')}</div></div>`;
     html = side(w.a, 0) + side(w.b, 1) + `<div class="vs" id="${id}-vs">VS</div>`;
     const t = spread(2);
     js = pop(`#${id}-c0`, t[0], '{x:-120,opacity:0,scale:.8}') + pop(`#${id}-vs`, r2((t[0] + t[1]) / 2), '{scale:0,opacity:0}') + pop(`#${id}-c1`, t[1], '{x:120,opacity:0,scale:.8}') +
@@ -183,7 +183,7 @@ function widget(id, l, dur, start) {
       #${id} .br .tr{flex:1;height:58px;border-radius:16px;background:#F1EEF9;overflow:hidden}
       #${id} .br .fl{height:100%;border-radius:16px;transform-origin:left;transform:scaleX(0)}
       #${id} .br .vl{width:170px;text-align:right;font:900 40px Montserrat}`;
-    html = `<div class="wd" id="${id}-wd"><div class="hd">${esc(w.head || '')}</div>${w.items.map((x, k) => `<div class="br"><div class="lb">${esc(x[0])}</div><div class="tr"><div class="fl" id="${id}-f${k}" style="width:${r2((x[1] / mx) * 100)}%;background:${x[3] || P.acc}"></div></div><div class="vl" id="${id}-v${k}">${esc(x[2] ?? x[1])}</div></div>`).join('')}</div>`;
+    html = `<div class="wd" id="${id}-wd"><div class="hd">${esc(w.head || '')}</div>${w.items.map((x, k) => `<div class="br"><div class="lb">${esc(x[0])}</div><div class="tr"><div class="fl" id="${id}-f${k}" style="width:${Math.max(6, r2((x[1] / mx) * 100))}%;background:${x[3] || P.acc}"></div></div><div class="vl" id="${id}-v${k}">${esc(x[2] ?? x[1])}</div></div>`).join('')}</div>`;
     const t = spread(n);
     js = w.items.map((_, k) => `tl.to('#${id}-f${k}',{scaleX:1,duration:.55,ease:'power3.out'},${t[k]});` + pop(`#${id}-v${k}`, r2(t[k] + 0.3), '{opacity:0,scale:.5}')).join('\n      ');
     t.forEach((x) => SFX.push({ t: start + x, cat: 'whoosh', g: 0.18 }));
@@ -278,15 +278,16 @@ L.forEach((l, i) => {
     #${id} .mt{display:flex;align-items:center;gap:14px;padding:12px 20px;border-radius:40px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);font:800 24px 'JetBrains Mono',monospace;color:#16122B}
     #${id} .mt .tr{width:110px;height:12px;border-radius:6px;background:#ECE8F6;overflow:hidden}
     #${id} .mt .fl{height:100%;width:100%;background:linear-gradient(90deg,${P.acc},#22C55E);transform-origin:left}
-    #${id} .tt{position:absolute;left:70px;right:70px;top:230px;text-align:center;font:900 ${l.t && l.t.length > 26 ? 70 : 82}px/1.08 Montserrat;color:${tc};letter-spacing:-.01em}
+    #${id} .hdx{position:absolute;left:60px;right:60px;top:200px;display:flex;flex-direction:column;align-items:center;gap:18px}
+    #${id} .tt{text-align:center;font:900 ${(l.t || '').replace(/\*/g, '').length > 22 ? 68 : 80}px/1.08 Montserrat;color:${tc};letter-spacing:-.01em}
     #${id} .tt em{font:italic 600 1.08em 'Playfair Display',serif;color:${em};letter-spacing:0}
-    #${id} .ch{position:absolute;top:${l.t && l.t.length > 26 ? 420 : 340}px;width:100%;text-align:center}
+    #${id} .ch{text-align:center}
     #${id} .ch span{display:inline-block;padding:10px 24px;border-radius:12px;background:${dark ? '#fff' : '#16122B'};color:${dark ? '#16122B' : '#fff'};font:800 26px 'JetBrains Mono',monospace;letter-spacing:.1em}
     #${id} .wm{position:absolute;right:60px;top:1800px;font:700 26px Montserrat;color:${dark ? 'rgba(255,255,255,.55)' : 'rgba(22,18,43,.45)'}}
     ${wd.css}`;
   const html = `${bgHTML(id, l.th)}<div id="${id}-root" style="position:absolute;inset:0">
     <div class="top"><div class="hn"><i></i>${esc(HANDLE.toUpperCase())}</div><div class="mt">${esc(METER)} <div class="tr"><div class="fl" id="${id}-mf"></div></div> <span id="${id}-mv">${m0}</span>%</div></div>
-    <div class="tt" id="${id}-tt">${ttl(l.t || '')}</div>${l.chip ? `<div class="ch" id="${id}-ch"><span>${esc(l.chip)}</span></div>` : ''}
+    <div class="hdx"><div class="tt" id="${id}-tt">${ttl(l.t || '')}</div>${l.chip ? `<div class="ch" id="${id}-ch"><span>${esc(l.chip)}</span></div>` : ''}</div>
     ${wd.html}
     <div class="wm">${esc(WM)}</div></div>`;
   const js = `${bgJS(id, l.th, dur)}
