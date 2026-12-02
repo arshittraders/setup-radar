@@ -115,7 +115,7 @@ async function one() {
   try {
     fs.mkdirSync(path.join(job, 'img'), { recursive: true }); fs.mkdirSync(path.join(job, 'panels'), { recursive: true });
     let plan;
-    if (J.kind === 'sim' || J.kind === 'horror') { plan = J.plan || {}; if (J.kind === 'horror' && !(plan.lines || []).length) throw new Error('horror script missing'); } else if (J.kind === 'toon') { plan = J.plan; if (!plan || !(plan.lines || []).length) throw new Error('toon script missing'); } else if (J.kind === 'ai') { if (!c.series) throw new Error('series missing'); plan = await aiPart(J, CH, c.series); } else {
+    if (J.kind === 'sim' || J.kind === 'horror' || J.kind === 'xr') { plan = J.plan || {}; if (J.kind === 'xr' && !(plan.script && plan.voice_url)) throw new Error('xr: script/voice missing'); if (J.kind === 'horror' && !(plan.lines || []).length) throw new Error('horror script missing'); } else if (J.kind === 'toon') { plan = J.plan; if (!plan || !(plan.lines || []).length) throw new Error('toon script missing'); } else if (J.kind === 'ai') { if (!c.series) throw new Error('series missing'); plan = await aiPart(J, CH, c.series); } else {
     // 1) storyboard -> panels
     const b = await fetch(c.board_url); if (!b.ok) throw new Error('board download ' + b.status);
     fs.writeFileSync(path.join(job, 'board.png'), Buffer.from(await b.arrayBuffer()));
@@ -155,6 +155,21 @@ async function one() {
         sh('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String((/rate=(\d+)/.exec(j.mime || '') || [0, 24000])[1]), '-ac', '1', '-i', path.join(job, `a${i}.pcm`), path.join(job, `a${i}.wav`)]); }
       fs.writeFileSync(path.join(job, 'story.json'), JSON.stringify(plan));
       sh('node', [path.join(__dirname, '..', 'horror2', 'render.js'), job]);
+    } else if (J.kind === 'xr') {   // Explainer Reel (xr/build.mjs, HyperFrames): given voice mp3 + exact word timings (ElevenLabs alignment)
+      const R = path.join(__dirname, '..'), S = { ...plan.script, handle: plan.handle || plan.script.handle }, W = plan.words || [];
+      fs.writeFileSync(path.join(job, 'voice.mp3'), Buffer.from(await (await fetch(plan.voice_url)).arrayBuffer()));
+      // line windows from the word list (TTS text = line texts joined by blank lines, so word order == line token order)
+      let k = 0; const segs = S.lines.map((l) => { const n = String(l.text).split(/\s+/).filter(Boolean).length; const a = W[Math.min(k, W.length - 1)], b = W[Math.min(k + n - 1, W.length - 1)]; k += n; return [+(a ? a.start : 0).toFixed(2), +(b ? b.end : 0).toFixed(2)]; });
+      if (!W.length) throw new Error('xr: no word timings');
+      for (const [f, v] of [['script.json', S], ['segs.json', segs], ['words.json', W]]) fs.writeFileSync(path.join(job, f), JSON.stringify(v));
+      const P = (f) => path.join(job, f);
+      sh('python3', [path.join(R, 'graphic', 'mix.py'), P('voice.mp3'), P('sfx.json'), P('mix.wav'), P('amp.json')]);
+      sh('node', [path.join(R, 'xr', 'build.mjs'), P('script.json'), P('segs.json'), P('words.json'), P('amp.json'), P('proj'), String(plan.seed || 7)]);
+      fs.copyFileSync(P('proj/sfx.json'), P('sfx.json'));
+      sh('python3', [path.join(R, 'graphic', 'mix.py'), P('voice.mp3'), P('sfx.json'), P('mix.wav'), P('amp.json')]);
+      fs.mkdirSync(P('proj/assets'), { recursive: true }); fs.copyFileSync(P('mix.wav'), P('proj/assets/mix.wav'));
+      execFileSync('npx', ['-y', 'hyperframes@latest', 'render', '--quality', 'delivery', '-o', P('out.mp4')], { cwd: P('proj'), stdio: ['ignore', 'inherit', 'inherit'], timeout: 30 * 60e3, env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: '1', DO_NOT_TRACK: '1', HYPERFRAMES_NO_UPDATE_CHECK: '1' } });
+      sh('ffmpeg', ['-y', '-v', 'error', '-ss', '7.5', '-i', P('out.mp4'), '-frames:v', '1', '-q:v', '3', P('thumb.jpg')]);
     } else if (J.kind === 'toon') await toonRender(J, plan); else {
     // 4) voices — young female characters use the fixed free Indic voice (IndicF5), rest OpenAI
     const vOf = g => plan.voices[g.who] || plan.voices.N;
