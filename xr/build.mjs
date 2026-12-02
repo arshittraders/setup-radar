@@ -108,7 +108,7 @@ function widget(id, l, dur, start) {
       #${id} .cp .v{font:900 120px/1 Montserrat;white-space:nowrap}
       #${id} .cp .s{font:700 34px Montserrat;color:#4B4566;text-align:center;padding:0 24px}
       #${id} .vs{position:absolute;top:780px;left:490px;z-index:2;width:100px;height:100px;border-radius:50%;background:#16122B;color:#fff;font:900 40px Montserrat;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}`;
-    const side = (s, k) => `<div class="cp" id="${id}-c${k}" style="left:${k ? 570 : 90}px"><div class="h" style="background:${s.bg || (k ? '#FFE4E4' : '#DDF7E8')};color:${s.fg || (k ? '#D62F2F' : '#0B8A55')}">${esc(s.label)}</div><div class="v" style="font-size:${Math.min(120, Math.floor(600 / Math.max(1, String(s.value).length)))}px;color:${s.fg || (k ? '#D62F2F' : '#0B8A55')}">${esc(s.value)}</div><div class="s">${esc(s.sub || '')}</div></div>`;
+    const side = (s, k) => `<div class="cp" id="${id}-c${k}" style="left:${k ? 570 : 90}px"><div class="h" style="background:${s.bg || (k ? '#FFE4E4' : '#DDF7E8')};color:${s.fg || (k ? '#D62F2F' : '#0B8A55')}">${esc(s.label)}</div><div class="v" style="font-size:${Math.min(110, Math.floor(470 / Math.max(1, String(s.value).length)))}px;color:${s.fg || (k ? '#D62F2F' : '#0B8A55')}">${esc(s.value)}</div><div class="s">${esc(s.sub || '')}</div></div>`;
     html = side(w.a, 0) + side(w.b, 1) + `<div class="vs" id="${id}-vs">VS</div>`;
     const t = spread(2);
     js = pop(`#${id}-c0`, t[0], '{x:-120,opacity:0,scale:.8}') + pop(`#${id}-vs`, r2((t[0] + t[1]) / 2), '{scale:0,opacity:0}') + pop(`#${id}-c1`, t[1], '{x:120,opacity:0,scale:.8}') +
