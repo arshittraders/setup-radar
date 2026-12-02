@@ -1,0 +1,106 @@
+{
+ "title": "1% Rule",
+ "niche": "Motivation",
+ "meter": "FOCUS",
+ "palette": 0,
+ "lines": [
+  {
+   "t": "Roz sirf *1%* behtar bano",
+   "chip": "THE 1% RULE",
+   "text": "Roz sirf 1% behtar bano… aur dekho kya hota hai.",
+   "key": [
+    "1%"
+   ],
+   "w": {
+    "type": "fact",
+    "emoji": "📈",
+    "head": "Sirf 1% roz",
+    "body": "Chhota kadam, bada result"
+   }
+  },
+  {
+   "t": "1.01 ki power *365*",
+   "chip": "+1% ROZ",
+   "text": "1.01 ko 365 baar guna karo — jawab aata hai 37! Matlab ek saal mein tum 37 guna aage.",
+   "key": [
+    "37!",
+    "37"
+   ],
+   "w": {
+    "type": "counter",
+    "from": 1,
+    "to": 37.8,
+    "dec": 1,
+    "suffix": "x",
+    "label": "1 saal baad",
+    "sub": "1.01 ^ 365"
+   }
+  },
+  {
+   "t": "Aur roz *1%* peeche?",
+   "chip": "-1% ROZ",
+   "text": "Aur agar roz 1% peeche gaye? 0.99 ki power 365 — sirf 0.03. Lagbhag zero.",
+   "key": [
+    "0.03.",
+    "zero."
+   ],
+   "w": {
+    "type": "compare",
+    "a": {
+     "label": "+1% ROZ",
+     "value": "37.8",
+     "sub": "1 saal baad"
+    },
+    "b": {
+     "label": "-1% ROZ",
+     "value": "0.03",
+     "sub": "lagbhag zero"
+    }
+   }
+  },
+  {
+   "t": "Farak sirf *1%* ka",
+   "text": "Farak sirf 1% ka hai… par ek saal mein zameen-aasmaan ka.",
+   "key": [
+    "zameen-aasmaan"
+   ],
+   "w": {
+    "type": "bars",
+    "head": "1 saal ka result",
+    "items": [
+     [
+      "Roz +1%",
+      37.8,
+      "37.8x",
+      "#16A34A"
+     ],
+     [
+      "Roz 0%",
+      3,
+      "1x",
+      "#9CA3AF"
+     ],
+     [
+      "Roz -1%",
+      0.8,
+      "0.03x",
+      "#E11D48"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Aaj ek *chhota* kadam",
+   "text": "Toh aaj sirf ek chhota kadam uthao. Kal phir. Follow karo, roz ek naya 1%.",
+   "key": [
+    "Follow"
+   ],
+   "w": {
+    "type": "end",
+    "emoji": "🚀",
+    "name": "@kiwtech.studio",
+    "sub": "Roz ek naya 1%"
+   }
+  }
+ ]
+}

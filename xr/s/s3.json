@@ -1,0 +1,103 @@
+{
+ "title": "Taj Mahal",
+ "niche": "History",
+ "meter": "HISTORY",
+ "palette": 1,
+ "lines": [
+  {
+   "t": "Taj Mahal mein *kitna* time?",
+   "chip": "HISTORY",
+   "text": "Taj Mahal banane mein kitna time laga? Pure 22 saal!",
+   "key": [
+    "22"
+   ],
+   "w": {
+    "type": "ring",
+    "value": 22,
+    "pct": 100,
+    "unit": "SAAL",
+    "label": "1632 – 1653"
+   }
+  },
+  {
+   "t": "Ek *begum* ki yaad mein",
+   "chip": "1632",
+   "text": "Shah Jahan ne 1632 mein kaam shuru karwaya, apni begum Mumtaz Mahal ki yaad mein.",
+   "key": [
+    "1632",
+    "Mumtaz"
+   ],
+   "w": {
+    "type": "timeline",
+    "items": [
+     [
+      "1631",
+      "Mumtaz Mahal ka nidhan"
+     ],
+     [
+      "1632",
+      "Kaam shuru"
+     ],
+     [
+      "1653",
+      "Taj poora hua"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "*20,000* kaarigar",
+   "chip": "TEAM",
+   "text": "Lagbhag 20,000 kaarigar lage, aur saamaan dhone ke liye 1,000 se zyada haathi.",
+   "key": [
+    "20,000",
+    "1,000"
+   ],
+   "w": {
+    "type": "bars",
+    "head": "Kaun-kaun laga",
+    "items": [
+     [
+      "Kaarigar",
+      20000,
+      "20,000"
+     ],
+     [
+      "Haathi",
+      1000,
+      "1,000+",
+      "#F59E0B"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Makrana ka *sangmarmar*",
+   "chip": "RAJASTHAN",
+   "text": "Safed sangmarmar Rajasthan ke Makrana se aaya.",
+   "key": [
+    "Makrana"
+   ],
+   "w": {
+    "type": "fact",
+    "emoji": "🏛️",
+    "head": "Makrana, Rajasthan",
+    "body": "Safed sangmarmar yahin se"
+   }
+  },
+  {
+   "t": "Duniya ke *7 ajoobe*",
+   "text": "Aaj yeh duniya ke 7 ajoobon mein se ek hai. Aisi hi history ke liye follow karo.",
+   "key": [
+    "7",
+    "follow"
+   ],
+   "w": {
+    "type": "end",
+    "emoji": "🕌",
+    "name": "@kiwtech.studio",
+    "sub": "Roz ek nayi kahani"
+   }
+  }
+ ]
+}

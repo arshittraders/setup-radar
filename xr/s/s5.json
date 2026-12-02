@@ -1,0 +1,88 @@
+{
+ "title": "ChatGPT formula",
+ "niche": "AI Tips",
+ "meter": "CLARITY",
+ "palette": 0,
+ "lines": [
+  {
+   "t": "ChatGPT se *bekaar* jawab?",
+   "chip": "AI TIP",
+   "text": "ChatGPT se bekaar jawab aate hain? Galti prompt mein hai.",
+   "key": [
+    "prompt"
+   ],
+   "w": {
+    "type": "chat",
+    "typed": "kuch acha likh do",
+    "reply": true,
+    "answer": "🤷 Kya likhun? Thoda detail do…"
+   }
+  },
+  {
+   "t": "Yeh *3 cheezein* jodo",
+   "chip": "STEP 01 / 03",
+   "text": "Yeh 3 cheezein jodo. Ek — role: \"Tum ek expert teacher ho.\"",
+   "key": [
+    "role:"
+   ],
+   "w": {
+    "type": "chat",
+    "label": "1 · ROLE",
+    "typed": "Tum ek expert teacher ho."
+   }
+  },
+  {
+   "t": "Kaam aur *format*",
+   "chip": "STEP 02 · 03",
+   "text": "Do — kaam: \"Mujhe yeh topic samjhao.\" Teen — format: \"5 points mein, aasaan Hindi mein.\"",
+   "key": [
+    "kaam:",
+    "format:"
+   ],
+   "w": {
+    "type": "check",
+    "head": "Perfect prompt",
+    "items": [
+     "Role: expert teacher",
+     "Kaam: topic samjhao",
+     "Format: 5 points, Hindi"
+    ],
+    "colors": [
+     "#6D4AFF",
+     "#F59E0B",
+     "#16A34A"
+    ]
+   }
+  },
+  {
+   "t": "Jawab *ekdum* kaam ka",
+   "chip": "RESULT",
+   "text": "Bas! Role, kaam, format — aur jawab ekdum kaam ka.",
+   "key": [
+    "Role,",
+    "kaam,",
+    "format"
+   ],
+   "w": {
+    "type": "ring",
+    "value": 95,
+    "unit": "% CLEAR",
+    "label": "jawab ki quality"
+   }
+  },
+  {
+   "t": "Ise *save* karo",
+   "text": "Ise save karo, aur AI ki aur tricks ke liye follow karo.",
+   "key": [
+    "save",
+    "follow"
+   ],
+   "w": {
+    "type": "end",
+    "emoji": "🤖",
+    "name": "@kiwtech.studio",
+    "sub": "Roz ek AI trick"
+   }
+  }
+ ]
+}

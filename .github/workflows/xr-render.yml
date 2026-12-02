@@ -1,0 +1,68 @@
+name: xr-render
+# Explainer Reels (Kiwtech Studio): one long voice mp3 with several scripts → cut by `cuts` → one reel per script
+# (xr/build.mjs, HyperFrames) → release studio-debug/<tag>-<k>.mp4 (+ .jpg poster). Words: studio-debug/<voice>.words.json if present.
+on:
+  workflow_dispatch:
+    inputs:
+      voice: { default: "xr/explainer8.mp3", description: "repo path of the voice mp3" }
+      cuts: { required: true, description: "start-end per script in seconds, e.g. 0-29.5,29.9-58" }
+      scripts: { default: "1,2,3,4,5,6,7,8", description: "which xr/s/s<k>.json, same order as cuts" }
+      tag: { default: "xr" }
+      quality: { default: "delivery" }
+permissions: { contents: write }
+env: { HYPERFRAMES_NO_TELEMETRY: "1", DO_NOT_TRACK: "1", HYPERFRAMES_NO_UPDATE_CHECK: "1" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.m.outputs.m }}" }
+    steps:
+      - id: m
+        env: { C: "${{ inputs.cuts }}", K: "${{ inputs.scripts }}" }
+        run: python3 -c "import os,json;c=os.environ['C'].split(',');k=os.environ['K'].split(',');print('m='+json.dumps([{'k':k[i].strip(),'c':c[i].strip()} for i in range(min(len(c),len(k)))]))" >> $GITHUB_OUTPUT
+  r:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        x: ${{ fromJSON(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "xr\nkanjoos/segs.py\ngraphic/mix.py\nsfx" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          pip install -q numpy
+      - name: Cut voice + words + segs
+        env: { GH_TOKEN: "${{ github.token }}", V: "${{ inputs.voice }}", C: "${{ matrix.x.c }}", K: "${{ matrix.x.k }}" }
+        run: |
+          mkdir -p w && cd w
+          A=${C%-*}; B=${C#*-}
+          ffmpeg -v error -y -ss $A -to $B -i "../$V" -c:a libmp3lame -q:a 2 voice.mp3
+          gh release download studio-debug -p "$(basename $V).words.json" -O all.words.json || echo "[]" > all.words.json
+          python3 -c "import json;w=json.load(open('all.words.json'));a,b=$A,$B;json.dump([{'start':round(x['s']-a,3),'end':round(x['e']-a,3),'word':x['w']} for x in w if a-0.05<=x['s']<b],open('words.json','w'),ensure_ascii=False)"
+          python3 -c "import json;d=json.load(open('../xr/s/s$K.json'));json.dump(d['lines'],open('lines.json','w'),ensure_ascii=False)"
+          N=$(python3 -c "import json;print(len(json.load(open('lines.json'))))")
+          python3 ../kanjoos/segs.py voice.mp3 $N lines.json
+      - name: Build + mix
+        env: { K: "${{ matrix.x.k }}" }
+        run: |
+          cd w && rm -f sfx.json
+          python3 ../graphic/mix.py voice.mp3 sfx.json mix.wav amp.json
+          node ../xr/build.mjs ../xr/s/s$K.json segs.json words.json amp.json proj $K
+          cp proj/sfx.json sfx.json && python3 ../graphic/mix.py voice.mp3 sfx.json mix.wav amp.json
+          mkdir -p proj/assets && cp mix.wav proj/assets/mix.wav
+      - name: Render
+        env: { K: "${{ matrix.x.k }}", T: "${{ inputs.tag }}" }
+        run: |
+          cd w/proj && npx -y hyperframes@latest render --quality ${{ inputs.quality }} -o ../out.mp4 2>&1 | tail -8
+          cd .. && ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 out.mp4
+          cp out.mp4 "../$T-$K.mp4" && ffmpeg -v error -y -ss 4 -i out.mp4 -frames:v 1 -vf scale=540:-2 -q:v 3 "../$T-$K.jpg"
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out.mp4)
+          ffmpeg -v error -y -i out.mp4 -vf "fps=10/$D,scale=216:-2,tile=10x1" -frames:v 1 -q:v 5 "../$T-$K-sheet.jpg"
+      - name: Upload
+        env: { GH_TOKEN: "${{ github.token }}", K: "${{ matrix.x.k }}", T: "${{ inputs.tag }}" }
+        run: gh release upload studio-debug "$T-$K.mp4" "$T-$K.jpg" "$T-$K-sheet.jpg" --clobber

@@ -1,0 +1,89 @@
+{
+ "title": "Suraj 8 minute",
+ "niche": "Space",
+ "meter": "SPACE",
+ "palette": 3,
+ "lines": [
+  {
+   "t": "Yeh suraj *8 minute* purana",
+   "chip": "SPACE FACT",
+   "text": "Jo suraj abhi dekh rahe ho… woh asal mein 8 minute purana hai!",
+   "key": [
+    "8"
+   ],
+   "w": {
+    "type": "fact",
+    "emoji": "☀️",
+    "head": "8 minute purana!",
+    "stamp": "REAL"
+   }
+  },
+  {
+   "t": "Roshni ka *safar*",
+   "chip": "15 CRORE KM",
+   "text": "Suraj ki roshni ko dharti tak aane mein lagbhag 8 minute 20 second lagte hain.",
+   "key": [
+    "8",
+    "20"
+   ],
+   "w": {
+    "type": "counter",
+    "from": 0,
+    "to": 500,
+    "suffix": " sec",
+    "label": "= 8 min 20 sec",
+    "sub": "SURAJ ➜ DHARTI"
+   }
+  },
+  {
+   "t": "Suraj *gayab* ho jaaye?",
+   "chip": "SOCHO",
+   "text": "Matlab agar suraj abhi gayab ho jaaye, toh humein 8 minute tak pata hi nahi chalega.",
+   "key": [
+    "gayab",
+    "8"
+   ],
+   "w": {
+    "type": "timeline",
+    "items": [
+     [
+      "0:00",
+      "Suraj gayab"
+     ],
+     [
+      "8:20",
+      "Humein pata chala"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Space mein *awaaz* nahi",
+   "chip": "BONUS",
+   "text": "Aur ek baat — space mein koi awaaz nahi hoti, kyunki wahan hawa hi nahi hai.",
+   "key": [
+    "awaaz",
+    "hawa"
+   ],
+   "w": {
+    "type": "fact",
+    "emoji": "🔇",
+    "head": "0 awaaz",
+    "body": "Hawa nahi, toh awaaz nahi"
+   }
+  },
+  {
+   "t": "Space ke *facts*",
+   "text": "Space ke aise facts ke liye follow karo.",
+   "key": [
+    "follow"
+   ],
+   "w": {
+    "type": "end",
+    "emoji": "🪐",
+    "name": "@kiwtech.studio",
+    "sub": "Roz ek space fact"
+   }
+  }
+ ]
+}

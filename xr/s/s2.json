@@ -1,0 +1,102 @@
+{
+ "title": "3 Rochak Baatein",
+ "niche": "Facts",
+ "meter": "WOW",
+ "palette": 2,
+ "lines": [
+  {
+   "t": "3 baatein jo *nahi* pata",
+   "chip": "DID YOU KNOW?",
+   "text": "3 baatein jo shayad aapko nahi pata.",
+   "key": [
+    "3"
+   ],
+   "w": {
+    "type": "cards",
+    "items": [
+     [
+      "🍯",
+      "Shahad"
+     ],
+     [
+      "🐙",
+      "Octopus"
+     ],
+     [
+      "🗼",
+      "Eiffel Tower"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Shahad *kabhi* kharab nahi",
+   "chip": "FACT 01",
+   "text": "Ek — shahad kabhi kharab nahi hota. Egypt ke purane maqbaron mein hazaaron saal purana shahad mila hai!",
+   "key": [
+    "shahad",
+    "hazaaron"
+   ],
+   "w": {
+    "type": "fact",
+    "emoji": "🍯",
+    "head": "3000+ saal purana",
+    "body": "Egypt ke maqbaron mein mila",
+    "stamp": "STILL OK!"
+   }
+  },
+  {
+   "t": "Octopus ke *3 dil*",
+   "chip": "FACT 02",
+   "text": "Do — octopus ke ek nahi, teen dil hote hain.",
+   "key": [
+    "teen"
+   ],
+   "w": {
+    "type": "counter",
+    "from": 0,
+    "to": 3,
+    "label": "dil ❤️ ek octopus mein",
+    "sub": "OCTOPUS"
+   }
+  },
+  {
+   "t": "Eiffel Tower *lamba* ho jaata hai",
+   "chip": "FACT 03",
+   "text": "Teen — garmi mein Eiffel Tower lagbhag 15 centimeter lamba ho jaata hai, kyunki loha garam hokar failta hai.",
+   "key": [
+    "15",
+    "failta"
+   ],
+   "w": {
+    "type": "compare",
+    "a": {
+     "label": "SARDI",
+     "value": "330m",
+     "sub": "normal",
+     "bg": "#E0ECFF",
+     "fg": "#1F5FD6"
+    },
+    "b": {
+     "label": "GARMI",
+     "value": "+15cm",
+     "sub": "loha failta hai"
+    }
+   }
+  },
+  {
+   "t": "Kaunsi baat ne *chaunkaya?*",
+   "text": "Kaunsi baat ne chaunkaya? Comment karo, aur follow karo aise hi facts ke liye.",
+   "key": [
+    "Comment",
+    "follow"
+   ],
+   "w": {
+    "type": "end",
+    "emoji": "🤯",
+    "name": "@kiwtech.studio",
+    "sub": "Roz naye facts"
+   }
+  }
+ ]
+}

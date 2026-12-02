@@ -1,0 +1,90 @@
+{
+ "title": "Zeigarnik effect",
+ "niche": "Psychology",
+ "meter": "FOCUS",
+ "palette": 4,
+ "lines": [
+  {
+   "t": "Adhoora kaam *yaad* kyun?",
+   "chip": "PSYCHOLOGY",
+   "text": "Adhoora kaam dimaag se jaata kyun nahi?",
+   "key": [
+    "Adhoora"
+   ],
+   "w": {
+    "type": "fact",
+    "emoji": "🧠",
+    "head": "Dimaag ka raaz",
+    "stamp": "WHY?"
+   }
+  },
+  {
+   "t": "*Zeigarnik* effect",
+   "chip": "NAAM YAAD RAKHO",
+   "text": "Ise kehte hain Zeigarnik effect.",
+   "key": [
+    "Zeigarnik"
+   ],
+   "w": {
+    "type": "fact",
+    "emoji": "🔁",
+    "head": "Zeigarnik Effect",
+    "body": "Adhoora kaam = baar-baar yaad"
+   }
+  },
+  {
+   "t": "Poora vs *adhoora*",
+   "text": "Hamara dimaag poore hue kaam bhool jaata hai, par adhoore kaam baar-baar yaad dilata hai.",
+   "key": [
+    "bhool",
+    "baar-baar"
+   ],
+   "w": {
+    "type": "compare",
+    "a": {
+     "label": "POORA ✓",
+     "value": "Bhool",
+     "sub": "dimaag chhod deta hai",
+     "bg": "#E8E6F0",
+     "fg": "#6B6585"
+    },
+    "b": {
+     "label": "ADHOORA",
+     "value": "Yaad!",
+     "sub": "baar-baar"
+    }
+   }
+  },
+  {
+   "t": "Bas *2 minute*",
+   "chip": "TRICK",
+   "text": "Isko apne fayde ke liye use karo — kaam ko bas 2 minute ke liye shuru kar do. Ek baar shuru hua, toh dimaag khud tumhe use poora karne ko kahega.",
+   "key": [
+    "2",
+    "shuru"
+   ],
+   "w": {
+    "type": "check",
+    "head": "2-minute trick",
+    "items": [
+     "Sirf 2 min shuru karo",
+     "Dimaag yaad dilayega",
+     "Kaam poora ✓"
+    ]
+   }
+  },
+  {
+   "t": "Dimaag ke *raaz*",
+   "text": "Follow karo, dimaag ke aise hi raaz ke liye.",
+   "key": [
+    "Follow"
+   ],
+   "w": {
+    "type": "end",
+    "emoji": "🧠",
+    "name": "@kiwtech.studio",
+    "sub": "Dimaag ke raaz"
+   }
+  }
+ ]
+}

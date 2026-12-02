@@ -1,0 +1,109 @@
+{
+ "title": "Amul ki kahani",
+ "niche": "Business",
+ "meter": "GROWTH",
+ "palette": 2,
+ "lines": [
+  {
+   "t": "Ek gaon ne *desh* ko",
+   "chip": "BUSINESS STORY",
+   "text": "Ek chhote se gaon ne poore desh ko doodh pilaya.",
+   "key": [
+    "doodh"
+   ],
+   "w": {
+    "type": "fact",
+    "emoji": "🥛",
+    "head": "Ek chhota gaon",
+    "body": "aur poora desh"
+   }
+  },
+  {
+   "t": "*1946*, Anand",
+   "chip": "GUJARAT",
+   "text": "1946 mein Gujarat ke Anand mein kisaanon ne milkar ek cooperative banaya — wahi aage chalkar Amul bana.",
+   "key": [
+    "1946",
+    "Amul"
+   ],
+   "w": {
+    "type": "timeline",
+    "items": [
+     [
+      "1946",
+      "Anand mein cooperative"
+     ],
+     [
+      "Aage",
+      "Naam bana: Amul"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Operation *Flood*",
+   "chip": "DR. KURIEN",
+   "text": "Dr. Verghese Kurien ne Operation Flood chalaya, aur Bharat duniya ka sabse bada doodh utpaadak desh ban gaya.",
+   "key": [
+    "Flood",
+    "sabse"
+   ],
+   "w": {
+    "type": "bars",
+    "head": "Doodh utpaadan",
+    "items": [
+     [
+      "Bharat",
+      100,
+      "#1 🏆",
+      "#16A34A"
+     ],
+     [
+      "Baaki desh",
+      55,
+      "",
+      "#C4BEDB"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "*Saath* milkar bado",
+   "chip": "SEEKH",
+   "text": "Seekh? Akele nahi, saath milkar bado.",
+   "key": [
+    "saath"
+   ],
+   "w": {
+    "type": "cards",
+    "items": [
+     [
+      "🧑‍🌾",
+      "Kisaan"
+     ],
+     [
+      "🤝",
+      "Saath"
+     ],
+     [
+      "🚀",
+      "Growth"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Aur *stories*",
+   "text": "Aisi hi business stories ke liye follow karo.",
+   "key": [
+    "follow"
+   ],
+   "w": {
+    "type": "end",
+    "emoji": "📈",
+    "name": "@kiwtech.studio",
+    "sub": "Roz ek business story"
+   }
+  }
+ ]
+}

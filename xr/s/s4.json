@@ -1,0 +1,120 @@
+{
+ "title": "50-30-20 Rule",
+ "niche": "Money",
+ "meter": "SAVINGS",
+ "palette": 1,
+ "lines": [
+  {
+   "t": "Salary *khatam* ho jaati hai?",
+   "chip": "MONEY RULE",
+   "text": "Salary aate hi khatam ho jaati hai? Yeh rule try karo — 50, 30, 20.",
+   "key": [
+    "50,",
+    "30,",
+    "20."
+   ],
+   "w": {
+    "type": "cards",
+    "items": [
+     [
+      "🏠",
+      "50%",
+      "ZAROORI"
+     ],
+     [
+      "🎉",
+      "30%",
+      "SHAUK"
+     ],
+     [
+      "💰",
+      "20%",
+      "BACHAT"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Salary *₹30,000*",
+   "chip": "EXAMPLE",
+   "text": "Maan lo salary hai 30,000.",
+   "key": [
+    "30,000."
+   ],
+   "w": {
+    "type": "counter",
+    "from": 0,
+    "to": 30000,
+    "prefix": "₹",
+    "label": "monthly salary"
+   }
+  },
+  {
+   "t": "Paise ka *batwara*",
+   "chip": "50 · 30 · 20",
+   "text": "50% yaani 15,000 — zaroori kharche: kiraya, khaana, bill. 30% yaani 9,000 — apne shauk. Aur 20% yaani 6,000 — seedha bachat.",
+   "key": [
+    "15,000",
+    "9,000",
+    "6,000"
+   ],
+   "w": {
+    "type": "donut",
+    "center": "₹30,000",
+    "centerSub": "SALARY",
+    "parts": [
+     [
+      "Zaroori",
+      50,
+      "#6D4AFF",
+      "₹15,000"
+     ],
+     [
+      "Shauk",
+      30,
+      "#F59E0B",
+      "₹9,000"
+     ],
+     [
+      "Bachat",
+      20,
+      "#16A34A",
+      "₹6,000"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "*Pehle* bachat",
+   "chip": "STEP 01",
+   "text": "Salary aate hi pehle 6,000 alag karo, baad mein kharch.",
+   "key": [
+    "pehle",
+    "6,000"
+   ],
+   "w": {
+    "type": "check",
+    "head": "Salary day",
+    "items": [
+     "₹6,000 bachat mein",
+     "Phir bill + kiraya",
+     "Phir shauk"
+    ]
+   }
+  },
+  {
+   "t": "Ise *save* karo",
+   "text": "Save karo yeh video, aur follow karo paison ki aisi tips ke liye.",
+   "key": [
+    "Save",
+    "follow"
+   ],
+   "w": {
+    "type": "end",
+    "emoji": "💰",
+    "name": "@kiwtech.studio",
+    "sub": "Paison ki smart tips"
+   }
+  }
+ ]
+}
