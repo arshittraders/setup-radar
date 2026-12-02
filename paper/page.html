@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700&family=Tiro+Devanagari+Hindi&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Paper cut-out horror reel: scene images (AI art, paper style) + slow camera, lantern flicker, dust, torn-paper frame, paper caption strip.
+// window.setup(cfg{lines:[{img,cap,start,end,fx}],D}) → window.frame(t) → jpeg dataURL. Deterministic in t.
+const W = 1080, H = 1920, c = document.getElementById('c'), X = c.getContext('2d');
+let C, IMGS = [], frameMask, paperTex;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = (k) => k * k * (3 - 2 * k);
+function rng(s) { return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
+function torn(ctx, x0, y0, x1, y1, amp, seed) {   // jagged rectangle path
+  const r = rng(seed), pts = []; const step = 22;
+  for (let x = x0; x <= x1; x += step) pts.push([x, y0 + (r() - 0.5) * amp]);
+  for (let y = y0; y <= y1; y += step) pts.push([x1 + (r() - 0.5) * amp, y]);
+  for (let x = x1; x >= x0; x -= step) pts.push([x, y1 + (r() - 0.5) * amp]);
+  for (let y = y1; y >= y0; y -= step) pts.push([x0 + (r() - 0.5) * amp, y]);
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); }
+function makePaper(w, h, base, seed) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, w, h);
+  const r = rng(seed); for (let i = 0; i < w * h / 60; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,0,0'},${r() * 0.05})`; g.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 3); }
+  for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(80,50,20,${r() * 0.06})`; g.beginPath(); g.moveTo(r() * w, r() * h); g.lineTo(r() * w, r() * h); g.stroke(); } return cv; }
+window.setup = async (cfg) => {
+  C = cfg; try { await document.fonts.load('700 52px "Noto Sans Devanagari"'); await document.fonts.load('48px "Tiro Devanagari Hindi"'); } catch (_) {}
+  IMGS = await Promise.all(cfg.imgs.map((u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; })));
+  // dark torn frame around the picture (like a cut-out window)
+  frameMask = document.createElement('canvas'); frameMask.width = W; frameMask.height = H; const g = frameMask.getContext('2d');
+  g.drawImage(makePaper(W, H, '#17110c', 3), 0, 0); g.globalCompositeOperation = 'destination-out'; torn(g, 54, 250, W - 54, H - 210, 34, 11); g.fill();
+  g.globalCompositeOperation = 'source-over'; g.lineWidth = 6; g.strokeStyle = 'rgba(230,205,160,0.35)'; torn(g, 54, 250, W - 54, H - 210, 34, 11); g.stroke();
+  paperTex = makePaper(980, 220, '#e9dcc0', 5); window.ready = true; };
+function sceneAt(t) { let i = 0; C.lines.forEach((l, k) => { if (t >= l.start - 0.25) i = k; }); return i; }
+window.frame = (t) => {
+  const i = sceneAt(t), L = C.lines[i], nx = C.lines[i + 1], s0 = i ? L.start - 0.25 : 0, s1 = nx ? nx.start - 0.25 : C.D, k = clamp((t - s0) / (s1 - s0));
+  X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
+  const im = IMGS[L.img];
+  if (im) { // slow camera: alternate push-in / pull-out / pan
+    const mode = L.fx === 'shock' ? 3 : i % 3, z = mode === 0 ? 1.06 + 0.12 * ease(k) : mode === 1 ? 1.2 - 0.12 * ease(k) : mode === 3 ? 1.1 + 0.35 * ease(clamp(k * 1.6)) : 1.14;
+    const px = mode === 2 ? (ease(k) - 0.5) * 70 : 0, py = mode === 3 ? 260 * ease(clamp(k * 1.6)) : mode === 2 ? 0 : (0.5 - ease(k)) * 30;
+    let sx = 0, sy = 0; if (L.fx === 'shock' && k > 0.08) { const a = Math.max(0, 1 - (k - 0.08) * 3) * 14; sx = Math.sin(t * 90) * a; sy = Math.cos(t * 77) * a; }
+    const sc = Math.max(W / im.width, H / im.height) * z, dw = im.width * sc, dh = im.height * sc;
+    X.drawImage(im, (W - dw) / 2 + px + sx, (H - dh) / 2 + py + sy, dw, dh); }
+  // lantern flicker + darkness
+  const fl = 0.86 + 0.08 * Math.sin(t * 13.1) + 0.05 * Math.sin(t * 29.7 + 1) + 0.03 * Math.sin(t * 51.3);
+  X.fillStyle = `rgba(10,5,0,${clamp(1 - fl + 0.08)})`; X.fillRect(0, 0, W, H);
+  const vg = X.createRadialGradient(W / 2, H * 0.55, H * 0.18, W / 2, H * 0.55, H * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.75)'); X.fillStyle = vg; X.fillRect(0, 0, W, H);
+  if (L.fx === 'shock' && k < 0.12) { X.fillStyle = `rgba(160,0,0,${0.35 * (1 - k / 0.12)})`; X.fillRect(0, 0, W, H); }
+  if (L.fx === 'cold') { X.fillStyle = 'rgba(40,80,140,0.18)'; X.fillRect(0, 0, W, H); }
+  // dust motes
+  const r = rng(99); for (let n = 0; n < 70; n++) { const bx = r() * W, by = r() * H, sp = 8 + r() * 18, x = (bx + Math.sin(t * 0.4 + n) * 30) % W, y = (by - t * sp + H * 10) % H, a = 0.15 + 0.35 * Math.abs(Math.sin(t * 0.8 + n));
+    X.fillStyle = `rgba(255,220,170,${a})`; X.beginPath(); X.arc(x, y, 1.2 + r() * 2.2, 0, 7); X.fill(); }
+  // film grain
+  const gr = rng(Math.floor(t * 30) + 7); for (let n = 0; n < 900; n++) { X.fillStyle = `rgba(255,255,255,${gr() * 0.05})`; X.fillRect(gr() * W, gr() * H, 2, 2); }
+  // scene change: quick dip to black
+  const edge = Math.min(t - s0, s1 - t); if (i && edge < 0.22) { X.fillStyle = `rgba(0,0,0,${1 - edge / 0.22})`; X.fillRect(0, 0, W, H); }
+  X.drawImage(frameMask, 0, 0);
+  // paper caption strip on top
+  if (L.cap) { X.save(); X.translate(W / 2, 140); X.rotate(Math.sin(i * 1.7) * 0.015);
+    X.font = '700 46px "Noto Sans Devanagari"'; const words = L.cap.split(' '), lines = []; let cur = '';
+    words.forEach((w) => { const tr = cur ? cur + ' ' + w : w; if (X.measureText(tr).width > 820) { lines.push(cur); cur = w; } else cur = tr; }); if (cur) lines.push(cur);
+    const h = 40 + lines.length * 62; X.save(); torn(X, -470, -h / 2, 470, h / 2, 10, 20 + i); X.clip(); X.drawImage(paperTex, -490, -h / 2 - 10); X.restore();
+    X.shadowColor = 'rgba(0,0,0,0.5)'; X.shadowBlur = 0; X.fillStyle = '#2b1d10'; X.textAlign = 'center'; X.textBaseline = 'middle';
+    lines.forEach((s, n) => X.fillText(s, 0, -h / 2 + 50 + n * 62)); X.restore(); }
+  X.font = '600 28px sans-serif'; X.textAlign = 'right'; X.fillStyle = 'rgba(230,205,160,0.6)'; X.fillText(C.wm || '© Studio Kiwtech', W - 70, H - 150);
+  return c.toDataURL('image/jpeg', 0.9);
+};
+</script></body></html>
