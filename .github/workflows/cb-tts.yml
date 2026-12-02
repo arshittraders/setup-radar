@@ -1,0 +1,37 @@
+name: cb-tts
+# Free voice-clone TTS (Chatterbox Multilingual, MIT). Reference voice = private Locker file (via worker OIDC, never published).
+# Output: release studio-debug/<tag>.mp3 + <tag>-segs.json
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: "Locker file name contains (owner's own voice recording)", required: true }
+      ref_release: { description: "OR studio-debug asset name (public test voice)", default: "" }
+      lines: { description: "repo path of lines json (array of Hindi lines)", default: "setu/lines-hi.json" }
+      tag: { default: "cb-voice" }
+permissions: { contents: write, id-token: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "cbtts\nsetu" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null) &
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts; wait
+      - name: Reference voice
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ -n "${{ inputs.ref_release }}" ]; then gh release download studio-debug -p "${{ inputs.ref_release }}" -O ref.in; else
+          T=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=studio-worker" | jq -r .value)
+          R=$(curl -sS -X POST https://ceoehwleopykotddcxxk.supabase.co/functions/v1/studio -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d '{"action":"w_asset","pats":["${{ inputs.ref }}"]}')
+          curl -sSfL -o ref.in "$(echo "$R" | jq -r '.urls["${{ inputs.ref }}"]')"; fi
+          ffmpeg -v error -y -i ref.in -ac 1 -ar 24000 -af "silenceremove=start_periods=1:start_threshold=-40dB,afftdn" -t 14 ref.wav && ffprobe -v error -show_entries format=duration -of csv=p=0 ref.wav
+      - name: Generate
+        run: python3 cbtts/gen.py ref.wav "${{ inputs.lines }}" "${{ inputs.tag }}.mp3" "${{ inputs.tag }}-segs.json"
+      - name: Upload
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: rm -f ref.in ref.wav cb.wav && gh release upload studio-debug "${{ inputs.tag }}.mp3" "${{ inputs.tag }}-segs.json" --clobber
