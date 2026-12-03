@@ -2,6 +2,7 @@
 python3 news/render2.py script.json STORY_VOICE_DIR FIXED_VOICE_DIR IMG_DIR OUT.mp4 LOGO.png "REGION LINE"
 STORY_VOICE_DIR: i0.mp3.. ; FIXED_VOICE_DIR: intro/outro/bathinda/punjab/next/bye.mp3 ; IMG_DIR: i0.png.. (optional, gradient if missing)"""
 import sys, os, json, math, subprocess, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import scenes as SC
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 S = json.load(open(sys.argv[1])); SV, FV, ID, OUT, LOGO = sys.argv[2:7]; REGION = sys.argv[7] if len(sys.argv) > 7 else ''
 HERE = os.path.dirname(os.path.abspath(__file__)); W, H, FPS, SR = 1080, 1920, 30, 44100
@@ -40,6 +41,18 @@ def grad_img(k):
     return im
 NO_IMG = os.environ.get('NO_IMG') == '1' or not IMG
 BASE = {}
+SCN = {k: SC.detect(it) for k, it in enumerate(items)}
+WORDS = {}
+for sgm in segs:
+    if sgm['kind'] != 'story' or not sgm['aud']: continue
+    t0, a = sgm['aud'][-1]; dur = len(a) / SR; ws = sgm['it']['text'].split(); tot = sum(len(w) + 2 for w in ws) or 1; acc = 0; tl = []
+    for w in ws: tl.append((w, t0 + dur * acc / tot)); acc += len(w) + 2
+    pops, used = [], set()
+    for w, tw0 in tl:
+        kd = SC.pop_for(w)
+        if kd and kd not in used: pops.append((kd, tw0)); used.add(kd)
+    WORDS[sgm['k']] = {'tl': tl, 'pops': pops}
+print('scenes', SCN)
 def motion_bg(k, it, p, t):
     """Motion-graphics news background (no photo): category-colour gradient, sliding light stripes,
     pulsing radar rings, drifting dots and a big faded category word that glides across."""
@@ -51,6 +64,13 @@ def motion_bg(k, it, p, t):
     im = BASE[k].copy(); ov = Image.new('RGBA', (W, 1250), (0, 0, 0, 0)); o = ImageDraw.Draw(ov)
     off = (t * 120) % 240                                   # diagonal light stripes
     for x in range(-1400, W + 240, 240): o.polygon([(x + off, 0), (x + off + 90, 0), (x + off - 1160, 1250), (x + off - 1250, 1250)], fill=(255, 255, 255, 14))
+    kind = SCN.get(k, 'none')
+    if kind != 'none':
+        lay = Image.new('RGBA', (W, 1250), (0, 0, 0, 0)); SC.scene(ImageDraw.Draw(lay), kind, t, p, k + 1); ov.paste(lay, (0, -150), lay)   # lift so the headline box never hides the scene
+        for kw, tw0 in WORDS.get(k, {}).get('pops', []):          # keyword pops: icon bounces in when the word is spoken
+            q = t - tw0
+            if 0 <= q < 1.6: sc = back(q / 0.35) * (1 - max(0, q - 1.3) / 0.3); SC.icon(o, kw, W - 190, 300, max(0.01, 0.9 * sc), t)
+        im.paste(ov, (0, 0), ov); return im
     cx, cy = (W * (0.72 if k % 2 else 0.28)), 560          # radar pulse rings
     for r0 in range(3):
         r = ((t * 260 + r0 * 230) % 700); a = int(90 * (1 - r / 700))
@@ -97,10 +117,21 @@ for fi in range(N):
         bh = 40 + 84 * len(hl); d.rounded_rectangle([40, hy - bh, W - 40, hy], radius=28, fill=(255, 255, 255)); d.rectangle([40, hy - bh, 58, hy], fill=RED)
         for i, ln in enumerate(hl): d.text((85, hy - bh + 18 + i * 84), ln, font=fh, fill=NAVY)
         # spoken text appears in 2 halves (subtitle feel)
-        fs = F(44, False); words = it['text'].split(); half = max(1, len(words) // 2); part = words[:half] if p < L * 0.5 else words[half:]
-        if p > 0.5:
-            yy = 1465
-            for ln in wrap(d, ' '.join(part), F(50, False), 980)[:3]: lw = d.textlength(ln, font=F(50, False)); d.text(((W - lw) / 2, yy), ln, font=F(50, False), fill=(255, 255, 255)); yy += 70
+        tl = WORDS.get(k, {}).get('tl') or [(w, sg['t0']) for w in it['text'].split()]
+        cur = max([i for i, (w, tw0) in enumerate(tl) if tw0 <= t] or [0]); ch0 = (cur // 6) * 6; chunk = tl[ch0:ch0 + 6]   # 6-word chunks, spoken word highlighted
+        fsb = F(54); lines, ln, lw0 = [], [], 0
+        for i, (w, _) in enumerate(chunk):
+            ww = d.textlength(w + ' ', font=fsb)
+            if lw0 + ww > 980 and ln: lines.append(ln); ln, lw0 = [], 0
+            ln.append((ch0 + i, w)); lw0 += ww
+        if ln: lines.append(ln)
+        yy = 1468
+        for ln in lines[:2]:
+            tw_ = sum(d.textlength(w + ' ', font=fsb) for _, w in ln); xx = (W - tw_) / 2
+            for gi, w in ln:
+                kw = SC.pop_for(w); col = GOLD if gi == cur else ((255, 120, 120) if kw else (255, 255, 255))
+                d.text((xx, yy), w, font=fsb, fill=col); xx += d.textlength(w + ' ', font=fsb)
+            yy += 78
         d.text((W - 140, 1370), f"{k + 1}/{len(items)}", font=F(40), fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
         if p < 0.18: ov = Image.new('RGB', (W, H), (255, 255, 255)); im = Image.blend(im, ov, 1 - p / 0.18); d = ImageDraw.Draw(im)   # flash transition
     else:
