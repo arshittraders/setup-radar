@@ -1,44 +1,76 @@
-name: Local News Daily (Hindi bulletin, free voice)
-# Sample: workflow_dispatch with sample=1 → video to release studio-debug (news-sample-<run>.mp4).
-# Daily (later): claim Studio job of kind "news" → same pipeline → hand to Studio (posts at 08:00 IST).
+name: News Daily (Agam News, public-repo copy — reliable schedules; EL via Studio w_el)
+# Claims the Studio job of kind "news" (booked by studio.ts newsAuto) → Google News RSS → Gemini script (w_news) →
+# one illustration per story (w_img) → client clone voice (ELEVENLABS_API_KEY) + fixed lines → render2 → hand to Studio.
+# Code lives in the public repo arshittraders/setup-radar (news/). sample=1 → no Studio job, video to release tmp-media.
 on:
+  schedule:
+    # GitHub sometimes drops scheduled runs around 00:00-01:00 UTC → several slots; claim() makes extra runs no-ops
+    - cron: '17 0 * * *'    # 05:47 IST
+    - cron: '41 0 * * *'    # 06:11 IST
+    - cron: '7 1 * * *'     # 06:37 IST
+    - cron: '33 1 * * *'    # 07:03 IST
+    - cron: '52 1 * * *'    # 07:22 IST
   workflow_dispatch:
     inputs:
-      towns: { description: 'comma separated', required: false, default: 'Bathinda,Mansa,Sangrur,Barnala,Ludhiana,Patiala,Ambala,Maur Mandi,Rampura Phul,Rama Mandi' }
-      region: { required: false, default: 'बठिंडा • मानसा • संगरूर • बरनाला • लुधियाना • पटियाला • अंबाला • मौड़ मंडी • रामपुरा • रामा मंडी' }
-      brand: { required: false, default: 'MALWA NEWS 24' }
-      sample: { required: false, default: '1' }
+      sample: { required: false, default: '' }
 permissions: { contents: write, id-token: write }
+concurrency: { group: news-daily, cancel-in-progress: false }
 jobs:
   news:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { path: sr }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
+      - name: Claim job
+        id: c
+        env: { KIND: news }
+        run: |
+          mkdir -p w/v w/img out
+          if [ -n "${{ inputs.sample }}" ]; then
+            echo '{"id":"","plan":{"n":5,"date_hi":"","towns":"Bathinda,Rampura Phul,Maur Mandi,Rama Mandi,Goniana,Talwandi Sabo,Bhucho Mandi,Punjab","region":"बठिंडा • रामपुरा • मौड़ • रामा मंडी • पंजाब","voice_id":"y3Sdenq4vy5sBxqkzTVG"}}' > w/job.json
+          else
+            node sr/long/studio_io.js claim > w/c.json || echo '{"job":null}' > w/c.json
+            jq -e '.job.id' w/c.json >/dev/null || { echo "no news job"; echo "go=0" >> $GITHUB_OUTPUT; exit 0; }
+            jq '.job' w/c.json > w/job.json
+          fi
+          echo "go=1" >> $GITHUB_OUTPUT; jq -c '{id, plan: (.plan | {n, date_hi, towns, voice_id})}' w/job.json
       - name: Build bulletin
-        env: { GH_TOKEN: '${{ github.token }}' }
+        if: steps.c.outputs.go == '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 >/dev/null; pip install -q numpy pillow edge-tts
-          mkdir -p work/v out
-          python3 news/fetch.py "${{ inputs.towns }}" work/items.json
+          P() { jq -r ".plan.$1 // empty" w/job.json; }
+          TOWNS="$(P towns)"; case "$TOWNS" in *Punjab*) ;; *) TOWNS="$TOWNS,Punjab";; esac
+          python3 sr/news/fetch.py "$TOWNS" w/items.json
+          python3 sr/news/pick.py w/items.json "$TOWNS" "$(P n)" w/req.json
+          node sr/news/call.js w_news w/req.json > w/resp.json
           python3 - <<'PY'
-          import json; it = json.load(open('work/items.json')); towns = [t.strip() for t in "${{ inputs.towns }}".split(',')]
-          HI = {'bathinda': 'बठिंडा', 'mansa': 'मानसा', 'sangrur': 'संगरूर', 'barnala': 'बरनाला', 'ludhiana': 'लुधियाना', 'patiala': 'पटियाला', 'ambala': 'अंबाला', 'maur': 'मौड़', 'rampura': 'रामपुरा', 'rama': 'रामा'}
-          ok = lambda tw, x: any(k in (x['title'] + ' ' + x['snippet']).lower() for k in (tw.split()[0].lower(), HI.get(tw.split()[0].lower(), '###')))
-          pick = []
-          for i, tw in enumerate(towns): pick += [x for x in it if x['city'] == tw and ok(tw, x)][: 8 if i == 0 else 4]
-          json.dump({'items': pick[:40], 'region': "${{ inputs.towns }}", 'n': 5}, open('work/req.json', 'w'), ensure_ascii=False); print(len(pick), 'picked')
+          import json; s = json.load(open('w/resp.json'))['script']; j = json.load(open('w/job.json'))
+          if j['plan'].get('date_hi'): s['date_hi'] = j['plan']['date_hi']
+          s['items'] = s['items'][: int(j['plan'].get('n') or 5)]
+          import re; seen = set()
+          for it in s['items']:   # town name only the first time it comes up — no "बठिंडा में... बठिंडा में..."
+              c = (it.get('city') or '').strip()
+              if c and c in seen: it['text'] = re.sub(r'^\s*' + re.escape(c) + r'\s*(के\s+\S+\s+में|ज़िले\s+में|शहर\s+में|में|के|की|का|से)?\s*[,:।-]?\s*', '', it['text']).strip() or it['text']
+              seen.add(c)
+          json.dump(s, open('w/script.json', 'w'), ensure_ascii=False, indent=1)
+          for k, it in enumerate(s['items']): json.dump({'prompt': it.get('img') or ('2D Indian editorial illustration, Punjab town, ' + it['headline']), 'aspect': '9:16'}, open(f'w/img{k}.json', 'w'))
+          print(len(s['items']), 'stories:', [i['headline'] for i in s['items']])
           PY
-          node news/call.js w_news work/req.json > work/resp.json
-          python3 -c "import json; s=json.load(open('work/resp.json'))['script']; json.dump(s, open('work/script.json','w'), ensure_ascii=False, indent=1); print(len(s['items']), 'stories')"
-          python3 news/tts.py work/script.json work/v
-          python3 news/render.py work/script.json work/v out/out.mp4 "${{ inputs.brand }}" "${{ inputs.region }}"
-          ffmpeg -v error -y -ss 1.2 -i out/out.mp4 -frames:v 1 out/thumb.jpg
-      - name: Sample → release studio-debug
-        if: inputs.sample == '1'
+          # photos off (Himanshu, 3 Dec): motion-graphics background instead — set plan.images=true to bring them back
+          if [ "$(P images)" = "true" ]; then for f in w/img*.json; do k=$(basename $f .json | tr -dc 0-9); U=$(node sr/news/call.js w_img $f | jq -r '.url // empty') || true; [ -n "$U" ] && curl -sL "$U" -o w/img/i$k.png; done; fi; ls -la w/img
+          VID="$(P voice_id)"; python3 sr/news/el_tts.py w/script.json w/v "${VID:-y3Sdenq4vy5sBxqkzTVG}"   # Agam News clone is the default — never the free voice unless ElevenLabs is down
+          NO_IMG=$([ "$(P images)" = "true" ] && echo 0 || echo 1) python3 sr/news/render2.py w/script.json w/v sr/news/voice/agam w/img out/out.mp4 sr/news/brand/agam/logo-wide.png "$(P region)"
+          ffmpeg -v error -y -ss 4 -i out/out.mp4 -frames:v 1 out/thumb.jpg; : > out/chapters.txt
+      - name: Sample → release tmp-media
+        if: steps.c.outputs.go == '1' && inputs.sample != ''
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          cp out/out.mp4 news-sample-${{ github.run_id }}.mp4; cp work/script.json news-sample-${{ github.run_id }}.json
-          gh release upload studio-debug news-sample-${{ github.run_id }}.* --clobber
+        run: cp out/out.mp4 news-sample.mp4 && gh release upload studio-debug news-sample.mp4 --clobber -R ${{ github.repository }}
+      - name: Hand to Studio
+        if: steps.c.outputs.go == '1' && inputs.sample == ''
+        run: node sr/long/studio_io.js done "$(jq -r .id w/job.json)" out
+      - name: Fail job
+        if: failure() && inputs.sample == ''
+        run: '[ -f w/job.json ] && node sr/long/studio_io.js fail "$(jq -r .id w/job.json)" "news build failed (run ${{ github.run_id }})" || true'
