@@ -21,6 +21,6 @@ for v in set(l['voice'] for l in L):
     idx = [i for i, l in enumerate(L) if l['voice'] == v and P[i]]
     if len(idx) < 2: continue
     med = float(np.median([P[i] for i in idx]))
-    bad += [i for i in idx if abs(P[i] - med) / med > (0.70 if L[i].get('emo') in ('shout', 'laugh', 'cry', 'scared', 'excited') else 0.45)]
+    bad += [i for i in idx if abs(P[i] - med) / med > (9 if L[i].get('emo') == 'whisper' else 1.0 if L[i].get('emo') in ('shout', 'laugh', 'cry', 'scared', 'excited', 'shock') else 0.45)]
 print('pitch', [round(p) if p else None for p in P], file=sys.stderr)
 print(','.join(str(i) for i in sorted(set(bad))))
