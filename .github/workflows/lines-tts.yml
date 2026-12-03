@@ -1,0 +1,19 @@
+name: lines-tts
+on:
+  workflow_dispatch:
+    inputs:
+      lines: { default: "cbtts/maa-chintu.json" }
+      tag: { default: "lines" }
+permissions: { contents: write, id-token: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: cbtts }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip >/dev/null
+      - run: node cbtts/lines_tts.js "${{ inputs.lines }}" out
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: cd out && zip -q ../${{ inputs.tag }}.zip *.mp3 && cd .. && gh release upload studio-debug ${{ inputs.tag }}.zip --clobber -R ${{ github.repository }}

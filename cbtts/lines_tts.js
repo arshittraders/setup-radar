@@ -1,0 +1,27 @@
+// Character dialogue, free: each line {text, voice (Gemini voice), emo, who} → tn-l<N>.mp3 (Gemini TTS via Studio w_tts, OIDC).
+// usage: node cbtts/lines_tts.js lines.json outdir
+const fs = require('fs'), { execFileSync } = require('child_process');
+const [LJ, OUT] = process.argv.slice(2), L = JSON.parse(fs.readFileSync(LJ, 'utf8'));
+const FN = 'https://ceoehwleopykotddcxxk.supabase.co/functions/v1/studio';
+const EMO = {
+  laugh: 'genuinely laughing — giggles breaking into the words, laughing out loud at the end', giggle: 'with a soft amused giggle',
+  whisper: 'whispering softly and secretively', excited: 'very excited and energetic', sad: 'sad, slow, close to tears', cry: 'crying, voice breaking',
+  angry: 'angry and sharp, scolding loudly', shout: 'shouting loudly', scared: 'scared and trembling', shock: 'shocked, gasping first',
+  sarcastic: 'sarcastic, mocking', calm: 'calm and warm', proud: 'proud and show-off, smug', sheepish: 'sheepish and embarrassed, nervous little laugh',
+  suspicious: 'suspicious, slowly, narrowing eyes', tired: 'tired and lazy, yawning', sigh: 'starting with a long sigh, fed up',
+};
+const tok = async () => (await (await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=studio-worker', { headers: { Authorization: 'bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } })).json()).value;
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  for (let i = 0; i < L.length; i++) {
+    const l = L[i], who = l.who_desc || 'an Indian character';
+    const style = `You are ${who}. Speak natural, colloquial Hindi (Indian accent, not news-reader Hindi), ${EMO[l.emo] || 'natural and expressive'}. Act it like a cartoon voice actor. Say exactly:`;
+    for (let a = 1; a <= 6; a++) {
+      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await tok() }, body: JSON.stringify({ action: 'w_tts', text: l.text, voice: l.voice, style }) });
+      const j = await r.json().catch(() => ({}));
+      if (j.pcm) { fs.writeFileSync('t.pcm', Buffer.from(j.pcm, 'base64')); const rate = (/rate=(\d+)/.exec(j.mime || '') || [0, 24000])[1];
+        execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String(rate), '-ac', '1', '-i', 't.pcm', '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16', '-b:a', '160k', `${OUT}/tn-l${i + 1}.mp3`]); console.log(i, l.voice, l.emo, 'ok'); break; }
+      console.log(i, 'retry', JSON.stringify(j).slice(0, 100)); await new Promise((s) => setTimeout(s, 10000 * a));
+    }
+  }
+})().catch((e) => { console.error(e); process.exit(1); });
