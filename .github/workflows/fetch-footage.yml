@@ -1,0 +1,32 @@
+name: fetch-footage
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "zip/folder download url (dl=1)", required: true }
+      tag: { description: "asset name prefix", required: true }
+permissions: { contents: write }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", U: "${{ inputs.url }}", T: "${{ inputs.tag }}" }
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg unzip >/dev/null
+          pip -q install faster-whisper
+          mkdir raw out && curl -sSfL -o raw/f.zip "$U" && cd raw && (unzip -q f.zip || true) && rm -f f.zip && cd ..
+          i=0; : > out/$T-list.txt
+          find raw -type f \( -iname '*.mp4' -o -iname '*.mov' -o -iname '*.m4v' -o -iname '*.mkv' \) | sort | while read -r f; do
+            i=$((i+1)); n=$(printf '%s-%02d' "$T" $i)
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); r=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$f")
+            echo "$n|$(basename "$f")|$d|$r|$(du -h "$f"|cut -f1)" >> out/$T-list.txt
+            ffmpeg -v error -y -i "$f" -vf "scale='if(gt(iw,ih),1280,-2)':'if(gt(iw,ih),-2,1280)'" -c:v libx264 -preset veryfast -crf 24 -c:a aac -b:a 128k -movflags +faststart "out/$n.mp4"
+            python3 - "$f" "out/$n.txt" <<'PY'
+          import sys
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small", compute_type="int8")
+          segs, _ = m.transcribe(sys.argv[1], language="en", vad_filter=True)
+          open(sys.argv[2], "w").write("\n".join(f"{s.start:.1f}-{s.end:.1f} {s.text.strip()}" for s in segs))
+          PY
+          done
+          cat out/$T-list.txt
+          gh release upload studio-debug out/* --clobber -R ${{ github.repository }}
