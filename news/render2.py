@@ -38,6 +38,31 @@ def grad_img(k):
     im = Image.new('RGB', (1180, 1250), NAVY); d = ImageDraw.Draw(im); c = TAGC[k % len(TAGC)]
     for i in range(1250): d.line([(0, i), (1180, i)], fill=tuple(int(NAVY[j] + (c[j] - NAVY[j]) * i / 1250) for j in range(3)))
     return im
+NO_IMG = os.environ.get('NO_IMG') == '1' or not IMG
+BASE = {}
+def motion_bg(k, it, p, t):
+    """Motion-graphics news background (no photo): category-colour gradient, sliding light stripes,
+    pulsing radar rings, drifting dots and a big faded category word that glides across."""
+    c = TAGC[k % len(TAGC)]
+    if k not in BASE:
+        b = Image.new('RGB', (W, 1250), NAVY); bd = ImageDraw.Draw(b)
+        for i in range(1250): f = (i / 1250) ** 1.3; bd.line([(0, i), (W, i)], fill=tuple(int(c[j] * (1 - f) * 0.85 + NAVY[j] * (0.15 + f * 0.85)) for j in range(3)))
+        BASE[k] = b
+    im = BASE[k].copy(); ov = Image.new('RGBA', (W, 1250), (0, 0, 0, 0)); o = ImageDraw.Draw(ov)
+    off = (t * 120) % 240                                   # diagonal light stripes
+    for x in range(-1400, W + 240, 240): o.polygon([(x + off, 0), (x + off + 90, 0), (x + off - 1160, 1250), (x + off - 1250, 1250)], fill=(255, 255, 255, 14))
+    cx, cy = (W * (0.72 if k % 2 else 0.28)), 560          # radar pulse rings
+    for r0 in range(3):
+        r = ((t * 260 + r0 * 230) % 700); a = int(90 * (1 - r / 700))
+        o.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 255, 255, a), width=6)
+    o.ellipse([cx - 18, cy - 18, cx + 18, cy + 18], fill=(255, 255, 255, 200))
+    for i in range(36):                                     # drifting dots
+        x = (i * 137 + t * (20 + i % 5 * 9)) % W; y = (i * 263 + t * 15 * (1 + i % 3)) % 1250
+        o.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(255, 255, 255, 60 + (i % 4) * 25))
+    for y in range(0, 1250, 80): o.line([(0, y), (W, y)], fill=(255, 255, 255, 10))   # grid
+    tg = it.get('tag') or it.get('city', ''); fz = F(260); tw = o.textlength(tg, font=fz)
+    o.text((W - (tw + W) * min(1, p / 8) + W * 0.1, 640), tg, font=fz, fill=(255, 255, 255, 26))   # big faded category word
+    im.paste(ov, (0, 0), ov); return im
 def wrap(d, txt, f, maxw):
     out, ln = [], ''
     for w in txt.split():
@@ -51,10 +76,13 @@ for fi in range(N):
     t = fi / FPS; im = BG.copy(); d = ImageDraw.Draw(im)
     sg = [s for s in segs if s['t0'] <= t < s['t1']]; sg = sg[0] if sg else segs[-1]; p = t - sg['t0']; L = sg['t1'] - sg['t0']
     if sg['kind'] == 'story':
-        k = sg['k']; it = sg['it']; src = IMG.get(k) or grad_img(k)
-        z = 1.0 + 0.10 * p / max(1, L); dx = (k % 2 * 2 - 1) * 40 * p / max(1, L)   # Ken Burns
-        cw, ch_ = int(W / z), int(1250 / z); x0 = int((src.width - cw) / 2 + dx); y0 = int((src.height - ch_) / 2)
-        pic = src.crop((max(0, x0), max(0, y0), max(0, x0) + cw, max(0, y0) + ch_)).resize((W, 1250))
+        k = sg['k']; it = sg['it']
+        if NO_IMG: pic = motion_bg(k, it, p, t)
+        else:
+            src = IMG.get(k) or grad_img(k)
+            z = 1.0 + 0.10 * p / max(1, L); dx = (k % 2 * 2 - 1) * 40 * p / max(1, L)   # Ken Burns
+            cw, ch_ = int(W / z), int(1250 / z); x0 = int((src.width - cw) / 2 + dx); y0 = int((src.height - ch_) / 2)
+            pic = src.crop((max(0, x0), max(0, y0), max(0, x0) + cw, max(0, y0) + ch_)).resize((W, 1250))
         im.paste(pic, (0, 180)); ImageDraw.Draw(im).rectangle([0, 1430, W, 1700], fill=NAVY)
         sh = Image.new('RGBA', (W, 520), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
         for i in range(520): sd.line([(0, i), (W, i)], fill=(5, 10, 30, int(235 * (i / 520) ** 1.4)))
