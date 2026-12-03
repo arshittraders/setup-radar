@@ -3,7 +3,7 @@
 const fs = require('fs'), { execFileSync } = require('child_process');
 const [LJ, OUT] = process.argv.slice(2), L = JSON.parse(fs.readFileSync(LJ, 'utf8'));
 const FN = 'https://ceoehwleopykotddcxxk.supabase.co/functions/v1/studio';
-const EMO = {
+const EMO = {   // 15 core: laugh whisper excited sad cry angry shout scared shock sarcastic calm proud sheepish suspicious tired (+ giggle, sigh)
   laugh: 'genuinely laughing — giggles breaking into the words, laughing out loud at the end', giggle: 'with a soft amused giggle',
   whisper: 'whispering softly and secretively', excited: 'very excited and energetic', sad: 'sad, slow, close to tears', cry: 'crying, voice breaking',
   angry: 'angry and sharp, scolding loudly', shout: 'shouting loudly', scared: 'scared and trembling', shock: 'shocked, gasping first',
@@ -13,7 +13,9 @@ const EMO = {
 const tok = async () => (await (await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=studio-worker', { headers: { Authorization: 'bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } })).json()).value;
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+  const ONLY = (process.env.ONLY || '').split(',').filter(Boolean).map(Number);   // regenerate just these lines (voice check)
   for (let i = 0; i < L.length; i++) {
+    if (ONLY.length && !ONLY.includes(i)) continue;
     const l = L[i], who = l.who_desc || 'an Indian character';
     const style = `You are ${who}. Speak natural, colloquial Hindi (Indian accent, not news-reader Hindi), ${EMO[l.emo] || 'natural and expressive'}. Act it like a cartoon voice actor. Say exactly:`;
     for (let a = 1; a <= 6; a++) {

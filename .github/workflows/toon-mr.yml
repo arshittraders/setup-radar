@@ -16,10 +16,16 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
-          npm i --no-save playwright@1.48.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          npm i --no-save playwright@1.48.2 >/dev/null; pip install -q numpy && npx playwright install --with-deps chromium >/dev/null
       - name: Voices
         env: { SCRIPT: "${{ inputs.script }}" }
-        run: mkdir -p tn && cp "${{ inputs.script }}" tn/script.json && node toon/tts.js tn
+        run: |
+          mkdir -p tn && cp "${{ inputs.script }}" tn/script.json
+          if jq -e '.free' tn/script.json >/dev/null; then   # free character voices with emotions + voice-consistency guard
+            python3 cbtts/from_toon.py tn/script.json tn/lines.json && node cbtts/lines_tts.js tn/lines.json tn
+            for round in 1 2 3; do BAD=$(python3 cbtts/voicecheck.py tn/lines.json tn); [ -z "$BAD" ] && break; echo "regen $BAD"; ONLY=$BAD node cbtts/lines_tts.js tn/lines.json tn; done
+            jq '.engine="el"' tn/script.json > tn/s2 && mv tn/s2 tn/script.json
+          else node toon/tts.js tn; fi
       - name: Render
         run: node toon/render.js tn toon/fonts
       - name: Upload
