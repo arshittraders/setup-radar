@@ -1,0 +1,12 @@
+name: del-asset
+on:
+  workflow_dispatch:
+    inputs:
+      names: { description: "space-separated asset names in studio-debug", required: true }
+permissions: { contents: write }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: for n in ${{ inputs.names }}; do gh release delete-asset studio-debug "$n" -y -R ${{ github.repository }} || true; done
