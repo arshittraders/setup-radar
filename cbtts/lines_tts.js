@@ -17,7 +17,7 @@ const tok = async () => (await (await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST
   for (let i = 0; i < L.length; i++) {
     if (ONLY.length && !ONLY.includes(i)) continue;
     const l = L[i], who = l.who_desc || 'an Indian character';
-    const style = `You are ${who}. Speak natural, colloquial Hindi (Indian accent, not news-reader Hindi), ${EMO[l.emo] || 'natural and expressive'}. Act it like a cartoon voice actor. Say exactly:`;
+    const style = l.style || `You are ${who}. Speak natural, colloquial Hindi (Indian accent, not news-reader Hindi), ${EMO[l.emo] || 'natural and expressive'}. Act it like a cartoon voice actor. Say exactly:`;
     for (let a = 1; a <= 6; a++) {
       const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await tok() }, body: JSON.stringify({ action: 'w_tts', text: l.text, voice: l.voice, style }) });
       const j = await r.json().catch(() => ({}));
