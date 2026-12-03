@@ -1,0 +1,92 @@
+[
+ {
+  "who_desc": "a young Indian man, expressive cartoon voice",
+  "voice": "Puck",
+  "emo": "laugh",
+  "text": "हा हा हा! अरे यार, तूने तो कमाल कर दिया!"
+ },
+ {
+  "who_desc": "a young Indian woman, expressive",
+  "voice": "Kore",
+  "emo": "whisper",
+  "text": "सुनो... ये बात किसी को बताना मत।"
+ },
+ {
+  "who_desc": "a young Indian man, expressive cartoon voice",
+  "voice": "Puck",
+  "emo": "excited",
+  "text": "वाह! हमारा चैनल आज वायरल हो गया!"
+ },
+ {
+  "who_desc": "a young Indian woman, expressive",
+  "voice": "Kore",
+  "emo": "sad",
+  "text": "आज पूरा दिन अकेले बीता... किसी ने याद भी नहीं किया।"
+ },
+ {
+  "who_desc": "a dramatic Indian mother of 50",
+  "voice": "Gacrux",
+  "emo": "cry",
+  "text": "मेरा बेटा... मेरा बेटा घर नहीं आया!"
+ },
+ {
+  "who_desc": "a dramatic Indian mother of 50",
+  "voice": "Gacrux",
+  "emo": "angry",
+  "text": "कितनी बार कहा है, मोबाइल रख दे!"
+ },
+ {
+  "who_desc": "a young Indian man, expressive cartoon voice",
+  "voice": "Puck",
+  "emo": "shout",
+  "text": "अरे भाई! रुक जा! बस छूट जाएगी!"
+ },
+ {
+  "who_desc": "a young Indian woman, expressive",
+  "voice": "Kore",
+  "emo": "scared",
+  "text": "वो आवाज़... फिर से आई... कोई है वहाँ?"
+ },
+ {
+  "who_desc": "a young Indian man, expressive cartoon voice",
+  "voice": "Puck",
+  "emo": "shock",
+  "text": "क्या?! पूरे पाँच लाख?!"
+ },
+ {
+  "who_desc": "a young Indian woman, expressive",
+  "voice": "Kore",
+  "emo": "sarcastic",
+  "text": "हाँ हाँ, तुम तो बहुत समझदार हो ना!"
+ },
+ {
+  "who_desc": "a dramatic Indian mother of 50",
+  "voice": "Gacrux",
+  "emo": "calm",
+  "text": "घबरा मत बेटा, सब ठीक हो जाएगा।"
+ },
+ {
+  "who_desc": "a young Indian man, expressive cartoon voice",
+  "voice": "Puck",
+  "emo": "proud",
+  "text": "देखा? मैंने कहा था ना, मैं टॉप करूँगा!"
+ },
+ {
+  "who_desc": "a young Indian man, expressive cartoon voice",
+  "voice": "Puck",
+  "emo": "sheepish",
+  "text": "वो... माँ... दूध मैंने ही गिराया था।"
+ },
+ {
+  "who_desc": "a dramatic Indian mother of 50",
+  "voice": "Gacrux",
+  "emo": "suspicious",
+  "text": "अच्छा? तो रात को दो बजे किससे बात हो रही थी?"
+ },
+ {
+  "who_desc": "a young Indian woman, expressive",
+  "voice": "Kore",
+  "emo": "tired",
+  "text": "बस... अब और नहीं चला जाता... नींद आ रही है।"
+ }
+]
