@@ -1,0 +1,7 @@
+[
+ {"who_desc": "Tiklu, a show-off 16 year old Indian boy, flexing his tiny muscles and bragging loudly, very dramatic and cocky", "voice": "Puck", "emo": "proud", "text": "दादी, देखो! छह महीने का जिम… ये रहे मेरे डोले!"},
+ {"who_desc": "Dadi, a feisty 75 year old Indian grandmother with a croaky, shaky old-lady voice, totally unimpressed, dry and sarcastic", "voice": "Gacrux", "emo": "sarcastic", "text": "अच्छा? तो ज़रा ये सिलेंडर छत पर पहुँचा दे।"},
+ {"who_desc": "Tiklu, a 16 year old Indian boy straining with all his strength to lift something very heavy, grunting, voice squeaking and cracking, comic", "voice": "Puck", "emo": "strain", "style": "You are Tiklu, a skinny 16 year old Indian boy straining to lift a very heavy gas cylinder. Speak natural colloquial Hindi with comic grunts, your voice squeaks and cracks with effort, gasping between words like a cartoon. Say exactly:", "text": "बस… दादी… एक सेकंड… ये सिलेंडर है… या हाथी?"},
+ {"who_desc": "Dadi, a feisty 75 year old Indian grandmother with a croaky old-lady voice, casually lifting a cylinder with one hand, scolding and mocking", "voice": "Gacrux", "emo": "sarcastic", "text": "हट! और जिम की फ़ीस मेरी पेंशन से जाती है ना?"},
+ {"who_desc": "Tiklu, a 16 year old Indian boy, embarrassed and defeated, whispering to the audience with a sheepish laugh", "voice": "Puck", "emo": "sheepish", "text": "भाई… असली जिम तो दादी है!"}
+]
