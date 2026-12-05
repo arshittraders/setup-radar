@@ -45,15 +45,23 @@ async function call(body, tries = 3) {
 
   if (fixedOutro) S.outroSay = fixedOutro;
   const V = { voice: process.env.VOICE || undefined, style: process.env.STYLE || undefined };
-  for (let i = 0; i < S.scenes.length; i++) {
-    const j = await call({ action: 'tts', text: S.scenes[i].say, ...V });
-    fs.writeFileSync(path.join(out, `a${i}.mp3`), Buffer.from(j.mp3, 'base64'));
+  const CLONE = process.env.CLONE_REF && fs.existsSync(process.env.CLONE_REF);
+  const lines = S.scenes.map((x) => x.say).concat(S.outroSay), dsts = S.scenes.map((_, i) => path.join(out, `a${i}.mp3`)).concat(path.join(out, 'outro.mp3'));
+  let pairs = [];
+  if (CLONE) {   // 5 Dec (owner: "emotions nahi, fake lagti hai") → emotional Gemini source + Chatterbox VC into his voice, 1.12x
+    const GV = process.env.GM_VOICE || 'Charon';
+    const STY = 'You are an energetic, confident Indian trading mentor talking to your followers in a YouTube Short. Speak natural Hinglish exactly as written, fast-paced and lively, with real emotion — excitement on the key point, a serious warning tone when talking about risk or losses, a friendly smile in the outro. Like a real person talking, not a news reader, not robotic. Say exactly:';
+    fs.writeFileSync(path.join(out, 'lines.json'), JSON.stringify(lines));
+    try { execFileSync('node', [path.join(__dirname, '..', 'cbtts', 'gm_src.js'), path.join(out, 'lines.json'), GV, STY], { stdio: 'inherit', cwd: out }); } catch (e) { console.error('gemini src failed', e.message); }
+    pairs = lines.map((_, i) => [path.join(out, 'src', `${GV}-${i}.wav`), dsts[i]]).filter(([a]) => fs.existsSync(a));
   }
-  fs.writeFileSync(path.join(out, 'outro.mp3'), Buffer.from((await call({ action: 'tts', text: S.outroSay, ...V })).mp3, 'base64'));
-  if (process.env.CLONE_REF && fs.existsSync(process.env.CLONE_REF)) {   // owner's free clone voice (5 Dec): Chatterbox VC over every line
-    const files = S.scenes.map((_, i) => path.join(out, `a${i}.mp3`)).concat(path.join(out, 'outro.mp3'));
-    execFileSync('python3', [path.join(__dirname, 'vc_files.py'), process.env.CLONE_REF, ...files], { stdio: 'inherit' });
+  for (let i = 0; i < lines.length; i++) {   // fallback / default voice for any line without an emotional source
+    if (pairs.some(([, d]) => d === dsts[i])) continue;
+    const j = await call({ action: 'tts', text: lines[i], ...V });
+    fs.writeFileSync(dsts[i], Buffer.from(j.mp3, 'base64'));
+    if (CLONE) { fs.renameSync(dsts[i], dsts[i] + '.src.mp3'); pairs.push([dsts[i] + '.src.mp3', dsts[i]]); }
   }
+  if (CLONE && pairs.length) execFileSync('python3', [path.join(__dirname, 'vc_files.py'), process.env.CLONE_REF, process.env.VC_TEMPO || '1.12', ...pairs.map((p) => p.join(':'))], { stdio: 'inherit' });
   fs.writeFileSync(path.join(out, 'script.json'), JSON.stringify(S, null, 1));
   if (sources) fs.writeFileSync(path.join(out, 'sources.json'), JSON.stringify(sources, null, 1));
   const cf = path.join(out, 'cost-align.txt'); try { fs.unlinkSync(cf); } catch (_) { }
