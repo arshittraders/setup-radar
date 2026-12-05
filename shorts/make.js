@@ -10,6 +10,9 @@ fs.mkdirSync(out, { recursive: true });
 let COST = { usd: 0, steps: {} };
 async function call(body, tries = 3) {
   for (let i = 1; ; i++) {
+    if (process.env.ACTIONS_ID_TOKEN_REQUEST_URL) try {   // fresh OIDC every call (long clone runs outlive the first token)
+      const t = await (await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=setup-radar-shorts', { headers: { Authorization: 'bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } })).json(); if (t.value) process.env.OIDC = t.value;
+    } catch (_) { }
     const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.OIDC }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({ ok: false, error: 'bad json ' + r.status }));
     if (j.cost && j.cost.usd) { COST.usd += j.cost.usd; COST.steps[body.action] = (COST.steps[body.action] || 0) + j.cost.usd; }
@@ -48,7 +51,7 @@ async function call(body, tries = 3) {
   const CLONE = process.env.CLONE_REF && fs.existsSync(process.env.CLONE_REF);
   const lines = S.scenes.map((x) => x.say).concat(S.outroSay), dsts = S.scenes.map((_, i) => path.join(out, `a${i}.mp3`)).concat(path.join(out, 'outro.mp3'));
   let pairs = [];
-  if (CLONE) {   // 5 Dec (owner: "emotions nahi, fake lagti hai") → emotional Gemini source + Chatterbox VC into his voice, 1.12x
+  if (CLONE && process.env.GM_SRC === '1') {   // 5 Dec (owner: "emotions nahi, fake lagti hai") → emotional Gemini source + Chatterbox VC into his voice, 1.12x
     const GV = process.env.GM_VOICE || 'Charon';
     const STY = 'You are an energetic, confident Indian trading mentor talking to your followers in a YouTube Short. Speak natural Hinglish exactly as written, fast-paced and lively, with real emotion — excitement on the key point, a serious warning tone when talking about risk or losses, a friendly smile in the outro. Like a real person talking, not a news reader, not robotic. Say exactly:';
     fs.writeFileSync(path.join(out, 'lines.json'), JSON.stringify(lines));
@@ -57,7 +60,7 @@ async function call(body, tries = 3) {
   }
   for (let i = 0; i < lines.length; i++) {   // fallback / default voice for any line without an emotional source
     if (pairs.some(([, d]) => d === dsts[i])) continue;
-    const j = await call({ action: 'tts', text: lines[i], ...V });
+    const j = await call({ action: 'tts', text: lines[i], ...V, ...(CLONE && !process.env.STYLE ? { style: 'mentor' } : {}) });
     fs.writeFileSync(dsts[i], Buffer.from(j.mp3, 'base64'));
     if (CLONE) { fs.renameSync(dsts[i], dsts[i] + '.src.mp3'); pairs.push([dsts[i] + '.src.mp3', dsts[i]]); }
   }
