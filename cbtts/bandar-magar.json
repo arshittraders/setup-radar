@@ -1,0 +1,7 @@
+[
+ {"who_desc": "a sly, smooth-talking old crocodile with a deep gravelly voice, sweet and friendly on the surface", "voice": "Algenib", "emo": "sweet", "text": "बंदर भाई, आओ मेरी पीठ पर बैठो… नदी पार घुमा दूँ!"},
+ {"who_desc": "a cheeky, excited young monkey", "voice": "Puck", "emo": "excited", "text": "वाह! मज़ा आ गया!"},
+ {"who_desc": "a sly old crocodile with a deep gravelly voice, revealing his evil plan with a wicked laugh", "voice": "Algenib", "emo": "evil", "text": "हे हे… मेरी पत्नी को तुम्हारा दिल खाना है!"},
+ {"who_desc": "a clever young monkey, first shocked, then pretending to be worried", "voice": "Puck", "emo": "clever", "text": "अरे! दिल तो मैं पेड़ पर ही भूल आया… जल्दी वापस चलो!"},
+ {"who_desc": "a cheeky young monkey laughing from the top of a tree, teasing", "voice": "Puck", "emo": "laughing", "text": "बुद्धू! दिल कोई पेड़ पर रखता है क्या?"}
+]
