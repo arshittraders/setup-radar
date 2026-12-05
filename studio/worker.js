@@ -222,11 +222,30 @@ async function one() {
   }
   return true;
 }
+// Agam News watchdog (5 Dec): GitHub schedules of news-daily.yml fire hours late / not at all → this always-on worker
+// dispatches it between 06:00 and 09:30 IST if no news-daily run exists yet today (claim() makes extra runs no-ops).
+let newsChk = 0;
+async function newsKick() {
+  const tk = process.env.GH_TOKEN, repo = process.env.GITHUB_REPOSITORY; if (!tk || !repo) return;
+  if (Date.now() - newsChk < 10 * 60e3) return; newsChk = Date.now();
+  const ist = new Date(Date.now() + 5.5 * 3600e3), m = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  if (m < 360 || m > 570) return;
+  const H = { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' };
+  try {
+    const day = new Date(Date.now() + 5.5 * 3600e3); day.setUTCHours(0, 0, 0, 0); const since = new Date(day.getTime() - 5.5 * 3600e3 + 15 * 60e3).toISOString();
+    const r = await (await fetch(`https://api.github.com/repos/${repo}/actions/workflows/news-daily.yml/runs?per_page=10&created=%3E${since}`, { headers: H })).json();
+    const ok = (r.workflow_runs || []).some((x) => x.status !== 'completed' || x.conclusion === 'success');
+    if (ok) return;
+    const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/news-daily.yml/dispatches`, { method: 'POST', headers: H, body: JSON.stringify({ ref: 'main' }) });
+    console.log('news-daily kicked', d.status);
+  } catch (e) { console.error('newsKick', e); }
+}
 (async () => {
   // stay on duty (GitHub cron is slow): pick up new jobs within ~1 min for up to STAY minutes
   const t0 = Date.now(), STAY = Number(process.env.STAY_MIN || 0) * 60e3; let n = 0;
   for (;;) {
     if (await one()) { n++; continue; }
+    await newsKick();
     if (Date.now() - t0 > STAY) break;
     await new Promise(r => setTimeout(r, 60e3));
   }

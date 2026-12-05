@@ -44,6 +44,7 @@ jobs:
           $HOME/vf/bin/pip install -q "torch==2.7.1" "torchaudio==2.7.1" --index-url https://download.pytorch.org/whl/cpu
           $HOME/vf/bin/python -c "import f5_tts, transformers; print('f5 ok')" && echo "F5_PY=$HOME/vf/bin/python" >> $GITHUB_ENV
       - name: Render (stays on duty ~5h, picks new jobs within a minute)
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           export STAY_MIN=${{ inputs.stay || '300' }}
           export OIDC_S=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=studio-worker" | jq -r .value)
