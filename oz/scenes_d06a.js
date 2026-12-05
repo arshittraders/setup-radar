@@ -1,0 +1,24 @@
+const LADY={skin:'#d6a07a',hair:'long',hc:'#2a1610',shirt:'#5a7ac8',pants:'#2e3a5a',bindi:1};
+const MAA={skin:'#c8906a',hair:'long',hc:'#6a6058',shirt:'#c0504a',saree:'#e0a040',pants:'#c0504a',bindi:1};
+function office(t,dark=0){bg(dark?'#2a3050':'#fff3e0',dark?'#4a4a6a':'#f6dcb8');x.fillStyle=dark?'#3a4060':'#ead2ae';x.fillRect(0,1450,W,470);
+ x.fillStyle=dark?'#1a2040':'#bfe0f8';x.fillRect(640,580,340,420);x.strokeStyle='#8a6a4a';x.lineWidth=12;x.strokeRect(640,580,340,420);x.beginPath();x.moveTo(810,580);x.lineTo(810,1000);x.stroke();if(dark){x.fillStyle='#f0e8c0';x.beginPath();x.arc(900,670,30,0,7);x.fill()}
+ x.fillStyle='#8a5a34';x.fillRect(120,1180,840,34);x.fillRect(170,1214,26,300);x.fillRect(880,1214,26,300)}
+function laptop(cx,by,t,a=1){x.fillStyle='#3a3a44';x.beginPath();x.moveTo(cx-170,by);x.lineTo(cx+170,by);x.lineTo(cx+190,by+14);x.lineTo(cx-190,by+14);x.fill();x.fillStyle='#2a2a34';x.fillRect(cx-150,by-210,300,205);const g=x.createLinearGradient(0,by-200,0,by);g.addColorStop(0,'#8ac8f0');g.addColorStop(1,'#4a8ad0');x.fillStyle=g;x.fillRect(cx-138,by-198,276,182);x.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<6;k++)x.fillRect(cx-120,by-180+k*26,(120+((k*57+(t*40|0))%120)),10)}
+function clock(cx,cy,r,t,sp){x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.strokeStyle='#5a4a3a';x.lineWidth=8;x.stroke();x.lineCap='round';x.lineWidth=8;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(t*sp-1.57)*r*.75,cy+Math.sin(t*sp-1.57)*r*.75);x.stroke();x.lineWidth=10;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(t*sp/12-1.57)*r*.5,cy+Math.sin(t*sp/12-1.57)*r*.5);x.stroke()}
+function chair(cx,by){x.fillStyle='#4a4a5a';x.fillRect(cx-90,by-170,180,26);x.fillRect(cx+60,by-420,30,270);x.fillRect(cx-10,by-150,20,130);x.fillRect(cx-80,by-24,160,18)}
+function phone(cx,cy,t,ring){x.save();x.translate(cx,cy);x.rotate(ring?Math.sin(t*40)*.08:0);x.fillStyle='#2a2a34';x.beginPath();x.roundRect(-40,-70,80,140,14);x.fill();x.fillStyle='#7ad0a0';x.fillRect(-32,-58,64,112);x.restore()}
+function bowl(cx,cy,t){x.fillStyle='#b8782e';x.beginPath();x.ellipse(cx,cy,90,30,0,0,Math.PI);x.fill();x.fillStyle='#e8b040';x.beginPath();x.ellipse(cx,cy,90,22,0,0,7);x.fill();for(let k=0;k<3;k++){x.strokeStyle=`rgba(255,255,255,${.4+.2*Math.sin(t*3+k)})`;x.lineWidth=5;x.beginPath();const sx=cx-40+k*40;x.moveTo(sx,cy-30);x.bezierCurveTo(sx-20,cy-80,sx+20,cy-110,sx,cy-160-10*Math.sin(t*2+k));x.stroke()}}
+const SC=[
+ (u,d,t)=>{const p=eo(pr(u,0,d));office(t);x.save();x.translate(540,960);x.scale(1+.08*p,1+.08*p);x.translate(-540,-960);clock(200,700,90,t,14);chair(330,1500);person(420,1480,1.25,LADY,{sit:1,armL:-1.2,armLb:-.4,armR:-1.0,armRb:-.5,lean:.12,head:.2+.05*Math.sin(t*2),smile:-1,t});laptop(760,1180,t);pulse(470,1070,t,pr(u,1.5,.5),55);pulse(380,1100,t+.3,pr(u,2.2,.5),45);x.restore();
+  T('दिन भर लैपटॉप 💻',540,330,92,'#1d5a2e',pr(u,.2,.4));T('गर्दन और कंधे… जकड़े',540,450,70,'#b5341a',pr(u,1.6,.4))},
+ (u,d,t)=>{office(t,1);const ring=u<1.4;person(400,1560,1.35,LADY,{armR:-2.9,armRb:-.2,armL:.2,head:-.08,smile:u>d*.55?.6:-1,t});phone(500,1010,t,ring);if(ring)T('📞',620,940,80,'#fff',1,1);
+  bubble('बेटा, ठीक है ना? 🤍',600,700,58,pr(u,.6,.4),1);bubble('हाँ माँ, सब ठीक है 🙂',480,860,56,pr(u,d*.55,.4),-1,'#fff3c8','#7a3a10');T('माँ का फ़ोन… 📱',540,330,92,'#fff3c8',pr(u,.2,.4),1)},
+ (u,d,t)=>{bg('#f8e0b8','#e8b880');glow(540,900,700,'255,230,170',.6);const s=1.25;person(540,1560,s,LADY,{sit:1,armL:.3,armR:-.3,head:.05,smile:.8,t});person(700,1500,1.3,MAA,{armL:1.3+.08*Math.sin(t*4),armLb:0,armR:1.1+.08*Math.sin(t*4+1),armRb:.1,head:-.15,smile:.9,t});bowl(270,1600,t);
+  x.fillStyle='rgba(120,70,20,.12)';x.fillRect(0,0,W,H);T('माँ की वो मालिश 🤲',540,330,92,'#7a3a10',pr(u,.2,.4));T('गुनगुना तेल • हल्के हाथ',540,450,68,'#1d5a2e',pr(u,1.4,.4))},
+ (u,d,t)=>{bg('#fffaf0','#f6e2bc');rays(540,1000,t,'255,210,120',.12);glow(540,1000,560,'255,220,150',.7);card('flexi',540,1020,420,pr(u,.2,.6));
+  T('ऑर्थोज़िंग फ्लेक्सी-रब',540,330,90,'#1d5a2e',pr(u,.3,.4));pill('आयुर्वेदिक मसाज ऑयल 🌿',540,1580,58,'#1d5a2e','#fff',pr(u,1.2,.4))},
+ (u,d,t)=>{bg('#eef8ea','#d4ecc8');for(let k=0;k<10;k++)leaf(100+k*100,1700+20*Math.sin(t+k),1.1,k*.6+t*.2,k%2?'#5aa84a':'#3e8a34');person(540,1600,1.4,LADY,{armR:-2.7,armRb:-1.4,armL:.2,head:.12,smile:.7,t});soothe(590,1200,t,pr(u,.4,.4));card('flexi',880,700,190,pr(u,.6,.4),.08);
+  T('हल्के हाथों से मालिश',540,330,84,'#1d5a2e',pr(u,.2,.4));T('आराम के एहसास में सहायक',540,450,64,'#2e7a3e',pr(u,1.4,.4))},
+ (u,d,t)=>{bg('#fff6e0','#ffd9a0');glow(540,1500,700,'255,190,90',.5);rays(540,1500,t,'255,200,110',.08);person(310,1700,1.15,LADY,{armL:2.8,armLb:.3,armR:-2.8,armRb:-.3,head:0,smile:1,t});card('flexi',760,1330,240,pr(u,.3,.4),-.05);logo(540,620,150,pr(u,.2,.5));
+  T('जोड़ों में भरे ज़िंग!',540,330,96,'#c8701a',pr(u,.8,.4));pill('🔔 Follow करें',540,880,60,'#1d5a2e','#fff',pr(u,1.6,.4))}
+];
