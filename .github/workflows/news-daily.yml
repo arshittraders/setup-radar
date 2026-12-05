@@ -13,6 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       sample: { required: false, default: '' }
+      free: { required: false, default: '' }   # '1' = free Gemini voice (story + fixed lines) instead of the ElevenLabs clone
 permissions: { contents: write, id-token: write }
 concurrency: { group: news-daily, cancel-in-progress: false }
 jobs:
@@ -61,8 +62,10 @@ jobs:
           PY
           # photos off (Himanshu, 3 Dec): motion-graphics background instead — set plan.images=true to bring them back
           if [ "$(P images)" = "true" ]; then for f in w/img*.json; do k=$(basename $f .json | tr -dc 0-9); U=$(node sr/news/call.js w_img $f | jq -r '.url // empty') || true; [ -n "$U" ] && curl -sL "$U" -o w/img/i$k.png; done; fi; ls -la w/img
-          VID="$(P voice_id)"; python3 sr/news/el_tts.py w/script.json w/v "${VID:-y3Sdenq4vy5sBxqkzTVG}"   # Agam News clone is the default — never the free voice unless ElevenLabs is down
-          NO_IMG=$([ "$(P images)" = "true" ] && echo 0 || echo 1) python3 sr/news/render2.py w/script.json w/v sr/news/voice/agam w/img out/out.mp4 sr/news/brand/agam/logo-wide.png "$(P region)"
+          FV=sr/news/voice/agam
+          if [ "${{ inputs.free }}" = "1" ] || [ "$(P free_voice)" = "true" ]; then python3 sr/news/gm_tts.py w/script.json w/v w/fv "$(P gm_voice)"; FV=w/fv
+          else VID="$(P voice_id)"; python3 sr/news/el_tts.py w/script.json w/v "${VID:-y3Sdenq4vy5sBxqkzTVG}"; fi   # default = client clone; free = Gemini (input free=1 or plan.free_voice=true)
+          NO_IMG=$([ "$(P images)" = "true" ] && echo 0 || echo 1) python3 sr/news/render2.py w/script.json w/v $FV w/img out/out.mp4 sr/news/brand/agam/logo-wide.png "$(P region)"
           ffmpeg -v error -y -ss 4 -i out/out.mp4 -frames:v 1 out/thumb.jpg; : > out/chapters.txt
       - name: Sample → release tmp-media
         if: steps.c.outputs.go == '1' && inputs.sample != ''
