@@ -5,6 +5,7 @@ on:
       kind: { description: 'lesson | candle | news | setup', required: true, default: 'lesson' }
       day: { description: 'day 1-90 (blank = auto)', required: false, default: '' }
       voice: { description: 'blank = default (onyx); set only for test variants', required: false, default: '' }
+      clone: { description: "'0' = old default voice; otherwise Himanshu's free clone voice", required: false, default: '1' }
       style: { description: 'bass | warm', required: false, default: 'bass' }
   schedule:
     - cron: '17 20 * * *'   # lesson -> 1:47 IST (posts 13:00) — night run, GitHub cron is often hours late in the morning
@@ -26,9 +27,11 @@ env:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Pick kind and day
@@ -56,6 +59,15 @@ jobs:
           mkdir -p used && gh release download shorts -p 'setup-*.json' -D used 2>/dev/null || true
           rm -f "used/$TAG.json"   # re-making the same day: don't count its own setup
           echo "USED_SETUPS=$(cat used/setup-*[0-9].json 2>/dev/null | jq -r '.setup_id // empty' | grep -v "^$" | tr '\n' ',')" >> $GITHUB_ENV
+      - name: Owner clone voice (free — Chatterbox VC, ref from Locker)
+        if: github.event.inputs.clone != '0'
+        run: |
+          (pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts) >/dev/null 2>&1 || { echo "chatterbox install failed — default voice"; exit 0; }
+          T=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=studio-worker" | jq -r .value)
+          R=$(curl -sS -X POST https://ceoehwleopykotddcxxk.supabase.co/functions/v1/studio -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d '{"action":"w_asset","pats":["himanshu-voice"]}')
+          curl -sSfL -o ref.in "$(echo "$R" | jq -r '.urls["himanshu-voice"]')" || { echo "ref missing — default voice"; exit 0; }
+          ffmpeg -v error -y -i ref.in -ac 1 -ar 24000 -af "silenceremove=start_periods=1:start_threshold=-40dB,afftdn" -t 20 ref.wav && rm -f ref.in
+          echo "CLONE_REF=$PWD/ref.wav" >> $GITHUB_ENV
       - name: Build short
         run: |
           export OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=setup-radar-shorts" | jq -r .value)

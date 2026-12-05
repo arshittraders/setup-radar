@@ -50,6 +50,10 @@ async function call(body, tries = 3) {
     fs.writeFileSync(path.join(out, `a${i}.mp3`), Buffer.from(j.mp3, 'base64'));
   }
   fs.writeFileSync(path.join(out, 'outro.mp3'), Buffer.from((await call({ action: 'tts', text: S.outroSay, ...V })).mp3, 'base64'));
+  if (process.env.CLONE_REF && fs.existsSync(process.env.CLONE_REF)) {   // owner's free clone voice (5 Dec): Chatterbox VC over every line
+    const files = S.scenes.map((_, i) => path.join(out, `a${i}.mp3`)).concat(path.join(out, 'outro.mp3'));
+    execFileSync('python3', [path.join(__dirname, 'vc_files.py'), process.env.CLONE_REF, ...files], { stdio: 'inherit' });
+  }
   fs.writeFileSync(path.join(out, 'script.json'), JSON.stringify(S, null, 1));
   if (sources) fs.writeFileSync(path.join(out, 'sources.json'), JSON.stringify(sources, null, 1));
   const cf = path.join(out, 'cost-align.txt'); try { fs.unlinkSync(cf); } catch (_) { }
