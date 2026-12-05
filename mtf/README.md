@@ -1,0 +1,3 @@
+# mtf/ — films made with the make-the-film skill (.claude/skills/make-the-film)
+- bandar-magar/: Panchatantra monkey & crocodile, 20 s 720x1280, numpy+PIL renderer (draw.py), timeline+sound (render.py).
+  Voice: cbtts/bandar-magar.json → lines-tts.yml (tag bm-lines) → unzip tn-l*.mp3 into bandar-magar/vo/. Run: python3 render.py out.mp4
