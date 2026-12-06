@@ -1,7 +1,7 @@
 """Krishna Bhakti Reels: python3 kb/build.py N  → kb/out/kbN.mp4  (voice lines kb/assets/kN_*.mp3, images kb/assets/kN?.png)"""
 import sys, os, json, subprocess, numpy as np, wave
-N = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__)); A = D + '/assets'; O = D + '/out'; os.makedirs(O, exist_ok=True)
-REQ = json.load(open(D + '/req.json')); TXT = {l['id']: l['text'] for l in REQ['lines']}
+N = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__)); O = D + '/out'; os.makedirs(O, exist_ok=True)
+REQ = json.load(open(D + ('/req2.json' if int(N) >= 4 else '/req.json'))); A = D + ('/assets2' if int(N) >= 4 else '/assets'); TXT = {l['id']: l['text'] for l in REQ['lines']}
 SR = 44100
 def dec(p, tempo=1.0, cut=None):
     raw = subprocess.run(['ffmpeg', '-v', 'error'] + (['-t', str(cut)] if cut else []) + ['-i', p, '-af', f'atempo={tempo}', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
@@ -11,7 +11,7 @@ def dec(p, tempo=1.0, cut=None):
     keep = np.ones(len(e), bool); run = 0
     for i, on in enumerate(e):
         run = 0 if on else run + 1
-        if run > 21: keep[i] = False
+        if run > (16 if int(N) >= 4 else 21): keep[i] = False
     a = np.concatenate([a[i * blk:(i + 1) * blk] for i in range(len(e)) if keep[i]])
     nz = np.where(np.abs(a) > 0.01)[0]   # trim silence at both ends
     return a[max(0, nz[0] - 800): nz[-1] + 2000] if len(nz) else a
@@ -27,6 +27,15 @@ CFG = {
  '3': dict(style='radhe', seed=37, music=(164.8, 'durga', 9), chip='',
            kinds={'k3_0': 'title', 'k3_6': 'cta'}, title={'k3_0': ('राधे राधे', 'सुप्रभात')}, gap={'k3_0': 0.9, 'k3_5': 0.9},
            imgs=[('k3a', 'k3_0', 'k3_1', (1.0, 1.12, -0.3, 0, 0.3, 0)), ('k3b', 'k3_2', 'k3_4', (1.12, 1.0, 0, 0.2, 0, -0.2)), ('k3c', 'k3_5', 'k3_6', (1.0, 1.1, 0, -0.2, 0, 0.2))]),
+ '4': dict(style='shiva', seed=41, tempo=1.19, music=(138.6, 'durga', 14), chip='शिव भक्त कण्णप्पा', cta1='हर हर महादेव 🙏', cta2='आपने ये कथा पहले सुनी थी?<br>कमेंट करें · सब्सक्राइब करें',
+           kinds={'k4_0': 'hook', 'k4_8': 'cta'}, title={}, gap={'k4_0': 0.8, 'k4_7': 0.9},
+           imgs=[('k4a', 'k4_0', 'k4_2', (1.0, 1.12, 0, 0, 0, -0.3)), ('k4b', 'k4_3', 'k4_3', (1.12, 1.0, 0, 0.2, 0, -0.1)), ('k4c', 'k4_4', 'k4_6', (1.0, 1.12, 0, 0, 0.2, 0.2)), ('k4d', 'k4_7', 'k4_8', (1.12, 1.0, 0, -0.2, 0, 0.1))]),
+ '5': dict(style='ganesh', seed=53, tempo=1.08, music=(155.6, 'bhupali', 21), chip='गणेश जी और कुबेर का भोज', cta1='गणपति बप्पा मोरया 🙏', cta2='कमेंट में लिखें · ऐसी ही कथाओं के लिए<br>सब्सक्राइब करें',
+           kinds={'k5_0': 'hook', 'k5_7': 'cta'}, title={}, gap={'k5_0': 0.8, 'k5_6': 0.9},
+           imgs=[('k5a', 'k5_0', 'k5_2', (1.0, 1.12, 0, 0, 0.2, -0.2)), ('k5b', 'k5_3', 'k5_4', (1.12, 1.0, 0, 0.3, 0, -0.2)), ('k5c', 'k5_5', 'k5_7', (1.0, 1.12, 0, -0.2, 0, 0.2))]),
+ '6': dict(style='hanuman', seed=67, tempo=1.05, music=(146.8, 'yaman', 33), chip='हनुमान जी की रामायण', cta1='जय श्री राम 🙏', cta2='कमेंट में लिखें · ऐसी ही कथाओं के लिए<br>सब्सक्राइब करें',
+           kinds={'k6_0': 'hook', 'k6_7': 'cta'}, title={}, gap={'k6_0': 0.8, 'k6_6': 0.9},
+           imgs=[('k6a', 'k6_0', 'k6_1', (1.0, 1.12, 0, 0.2, 0, -0.2)), ('k6b', 'k6_2', 'k6_3', (1.12, 1.0, 0, 0, 0, 0.2)), ('k6c', 'k6_4', 'k6_4', (1.0, 1.15, 0, 0, 0, -0.3)), ('k6d', 'k6_5', 'k6_7', (1.12, 1.0, 0, 0.2, 0, -0.1))]),
 }[N]
 ids = sorted([k for k in TXT if k.startswith(f'k{N}_')], key=lambda k: int(k.split('_')[1]))
 t = 1.2; segs = []; clips = []
@@ -34,8 +43,8 @@ for k in ids:
     a = dec(f'{A}/{k}.mp3', CFG.get('tempo', 1.0), CFG.get('cut', {}).get(k)); d = len(a) / SR; clips.append((t, a))
     kind = CFG['kinds'].get(k, 'line'); s = dict(id=k, t0=round(t, 3), t1=round(t + d, 3), text=CFG.get('txt', {}).get(k, TXT[k]).replace('—', '–'), kind=kind)
     if kind == 'title': s['big'], s['small'] = CFG['title'][k]
-    segs.append(s); t += d + CFG['gap'].get(k, 0.5)
-dur = round(segs[-1]['t1'] + 2.6, 2)
+    segs.append(s); t += d + CFG['gap'].get(k, 0.4 if int(N) >= 4 else 0.5)
+dur = round(segs[-1]['t1'] + (2.2 if int(N) >= 4 else 2.6), 2)
 for i, s in enumerate(segs):   # when each text leaves the screen
     nxt = segs[i + 1]['t0'] if i + 1 < len(segs) else dur + 5
     s['hold'] = round(max(s['t1'], nxt - 0.75), 3)
@@ -46,9 +55,9 @@ for s in segs:
 im = []
 by = {s['id']: s for s in segs}
 for src, a, b, kb in CFG['imgs']:
-    im.append(dict(src=f'assets/{src}.png', t0=by[a]['t0'] - (1.2 if a.endswith('_0') else 0.35), t1=by[b]['t1'] + 0.6, kb=dict(zip(['s0', 's1', 'x0', 'y0', 'x1', 'y1'], kb))))
+    im.append(dict(src=f"{'assets2' if int(N) >= 4 else 'assets'}/{src}.png", t0=by[a]['t0'] - (1.2 if a.endswith('_0') else 0.35), t1=by[b]['t1'] + 0.6, kb=dict(zip(['s0', 's1', 'x0', 'y0', 'x1', 'y1'], kb))))
 im[0]['t0'] = 0; im[-1]['t1'] = dur
-TL = dict(style=CFG['style'], seed=CFG['seed'], chip=CFG['chip'], dur=dur, segs=segs, imgs=im)
+TL = dict(style=CFG['style'], seed=CFG['seed'], chip=CFG['chip'], cta1=CFG.get('cta1'), cta2=CFG.get('cta2'), dur=dur, segs=segs, imgs=im)
 json.dump(TL, open(f'{O}/tl{N}.json', 'w'), ensure_ascii=False, indent=1)
 # ---- audio: voice + own music, ducked under the voice
 n = int((dur + 0.2) * SR); v = np.zeros(n, np.float32); act = np.zeros(n, np.float32)

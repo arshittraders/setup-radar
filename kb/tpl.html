@@ -23,6 +23,9 @@ const TL = window.TL; const S = TL.style; const W = 1080, H = 1920;
 const P = { // palette per reel
   gita:   { glow:'255,190,90', ray:'255,214,140', part:'255,205,120', card:'rgba(40,18,4,.62)', cardB:'rgba(255,200,110,.55)', txt:'#fff4de', acc:'#ffcf6e', chipBg:'rgba(60,25,5,.65)' },
   sudama: { glow:'120,220,210', ray:'255,226,160', part:'255,232,170', card:'rgba(4,38,44,.66)', cardB:'rgba(120,230,220,.5)', txt:'#f3fffd', acc:'#ffd77a', chipBg:'rgba(3,45,52,.7)' },
+  shiva:  { glow:'140,220,255', ray:'200,240,255', part:'190,255,200', card:'rgba(6,30,28,.66)', cardB:'rgba(150,230,210,.5)', txt:'#f2fffb', acc:'#ffd98a', chipBg:'rgba(5,35,32,.72)' },
+  ganesh: { glow:'255,180,80', ray:'255,220,150', part:'255,200,120', card:'rgba(48,10,52,.62)', cardB:'rgba(255,190,110,.55)', txt:'#fff6ea', acc:'#ffc95c', chipBg:'rgba(60,12,62,.7)' },
+  hanuman:{ glow:'255,150,60', ray:'255,210,150', part:'255,190,110', card:'rgba(50,20,6,.62)', cardB:'rgba(255,160,80,.55)', txt:'#fff5ea', acc:'#ffb347', chipBg:'rgba(70,25,5,.7)' },
   radhe:  { glow:'255,170,200', ray:'255,225,235', part:'255,236,200', card:'rgba(70,20,50,.5)', cardB:'rgba(255,190,220,.6)', txt:'#fff8fb', acc:'#ffd98a', chipBg:'rgba(80,20,55,.6)' },
 }[S];
 const cv = document.getElementById('c'), g = cv.getContext('2d'), Lay = document.getElementById('L');
@@ -81,7 +84,7 @@ function petal(t) {   // falling lotus/marigold petals (sudama)
   for (const p of petals) {
     const y = (p.y + t * p.sp) % (H + 100) - 50, x = p.x + Math.sin(t * 0.8 + p.ph) * 60;
     g.save(); g.translate(x, y); g.rotate(p.rot + t * 0.7); g.globalAlpha = 0.75;
-    const gr = g.createLinearGradient(0, -p.s, 0, p.s); gr.addColorStop(0, '#ffd1dc'); gr.addColorStop(1, '#f07aa0');
+    const gr = g.createLinearGradient(0, -p.s, 0, p.s); if (S === 'ganesh') { gr.addColorStop(0, '#ffd36b'); gr.addColorStop(1, '#ff8a1e'); } else { gr.addColorStop(0, '#ffd1dc'); gr.addColorStop(1, '#f07aa0'); }
     g.fillStyle = gr; g.beginPath(); g.moveTo(0, -p.s); g.quadraticCurveTo(p.s * 0.8, 0, 0, p.s); g.quadraticCurveTo(-p.s * 0.8, 0, 0, -p.s); g.fill(); g.restore();
   }
 }
@@ -125,7 +128,8 @@ function render(t) {
   grade(); rays(t);
   const shl = TL.segs.filter(s => s.kind === 'shloka');
   if (S === 'gita' && shl.length) { const a = ease((t - shl[0].t0 + 0.5) / 1.2) * (1 - ease((t - shl[shl.length - 1].t1 - 0.6) / 1.0)); mandala(t, 540, 880, 420, a * 0.55); }
-  if (S === 'sudama') petal(t);
+  if (S === 'sudama' || S === 'ganesh') petal(t);
+  if (S === 'hanuman') mandala(t, 540, 760, 460, 0.18);
   if (S === 'radhe') { feather(t, 930, 230, 0.75, 0.5); feather(t, 150, 260, 0.6, -0.45); diyas(t, 1); }
   particles(t);
   const fade = 1 - ease((t - TL.dur + 0.9) / 0.9); if (fade < 1) { g.fillStyle = `rgba(0,0,0,${1 - fade})`; g.fillRect(0, 0, W, H); }
@@ -139,12 +143,14 @@ function render(t) {
       h += `<div class="center card" style="top:${S === 'radhe' ? 620 : 680}px;opacity:${a};transform:scale(${0.94 + 0.06 * a});background:${P.card};border:2px solid ${P.cardB}">` +
         (S === 'radhe' ? `<div style="font:150px Yatra;color:${P.acc};text-shadow:0 0 40px rgba(${P.glow},.9),0 4px 18px #0009">${s.big}</div><div style="font:600 64px NSerif;color:${P.txt};margin-top:10px;text-shadow:0 3px 14px #000c">${s.small}</div>`
         : `<div style="font:600 84px NSerif;color:${P.acc};text-shadow:0 0 30px rgba(${P.glow},.8),0 4px 16px #000c;line-height:1.35">${s.big}</div><div style="font:500 58px NSerif;color:${P.txt};margin-top:18px;text-shadow:0 3px 14px #000c">${s.small}</div>`) + `</div>`;
+    } else if (s.kind === 'hook') {
+      h += `<div class="center card" style="top:${s.top || 700}px;opacity:${a};transform:scale(${0.95 + 0.05 * a});background:${P.card};border:2px solid ${P.cardB};font:600 66px/1.5 NSerif;color:${P.acc};text-shadow:0 0 24px rgba(${P.glow},.6),0 3px 12px #000c">${words(s, t)}</div>`;
     } else if (s.kind === 'shloka') {
       h += `<div class="center card" style="top:${s.top}px;opacity:${a};background:${P.card};border:2px solid ${P.cardB};font:70px/1.5 Tiro;color:${P.acc};text-shadow:0 0 26px rgba(${P.glow},.75),0 4px 14px #000d">${words(s, t)}</div>`;
     } else if (s.kind === 'cta') {
       const b = ease((t - s.t0 - 0.4) / 0.6);
-      h += `<div class="center card" style="top:820px;opacity:${a};background:${P.card};border:2px solid ${P.cardB};padding-bottom:50px"><div style="font:600 88px NSerif;color:${P.acc};text-shadow:0 0 34px rgba(${P.glow},.9),0 4px 16px #000c">जय श्री कृष्ण 🙏</div>` +
-        `<div style="font:500 52px/1.5 NSerif;color:${P.txt};margin:30px 40px 0;text-shadow:0 3px 14px #000d">ऐसे ही भक्ति वीडियो के लिए<br>सब्सक्राइब करें</div>` +
+      h += `<div class="center card" style="top:820px;opacity:${a};background:${P.card};border:2px solid ${P.cardB};padding-bottom:50px"><div style="font:600 88px NSerif;color:${P.acc};text-shadow:0 0 34px rgba(${P.glow},.9),0 4px 16px #000c">${TL.cta1 || 'जय श्री कृष्ण 🙏'}</div>` +
+        `<div style="font:500 52px/1.5 NSerif;color:${P.txt};margin:30px 40px 0;text-shadow:0 3px 14px #000d">${TL.cta2 || 'ऐसे ही भक्ति वीडियो के लिए<br>सब्सक्राइब करें'}</div>` +
         `<div style="display:inline-block;margin-top:44px;padding:20px 56px;border-radius:60px;background:#e8262b;color:#fff;font:600 50px Baloo;box-shadow:0 8px 30px #0008;transform:scale(${0.85 + 0.15 * b});opacity:${b}">🔔 SUBSCRIBE</div></div>`;
     } else {
       h += `<div class="cap" style="top:${s.top || 1180}px;opacity:${a};background:${P.card};border:2px solid ${P.cardB};box-shadow:0 10px 40px #0007;font:600 ${s.fs || 58}px/1.5 NSerif;color:${P.txt}">${words(s, t)}</div>`;
