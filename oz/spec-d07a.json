@@ -1,0 +1,35 @@
+{
+ "voice_dir": "/tmp/oz/vf",
+ "prefix": "d07a_l",
+ "mood": "emo",
+ "lift_line": 3,
+ "scenes": [
+  {
+   "type": "home",
+   "line": 0
+  },
+  {
+   "type": "stairs",
+   "line": 1
+  },
+  {
+   "type": "sad",
+   "line": 2
+  },
+  {
+   "type": "doctor",
+   "line": 3
+  },
+  {
+   "type": "prods2",
+   "line": 4
+  },
+  {
+   "type": "park",
+   "line": 5
+  }
+ ],
+ "gap": 0.35,
+ "tail": 2.3,
+ "voice": "edge-tts fallback (Gemini 402): trimmed + atempo 1.17"
+}
