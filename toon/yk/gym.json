@@ -1,0 +1,20 @@
+{
+ "cast": "yk",
+ "clean": true,
+ "title": "हवाबाज़ दोस्त का जिम 💪",
+ "names": { "G": "SONU 🙂", "B": "LALLAN 😎", "cta": "TAG KARO APNE HAWABAAZ DOST KO", "vs": "YAARI KE KAAND" },
+ "tempo": 1.1,
+ "free": {
+  "G": { "voice": "Puck", "who": "Sonu, a simple, honest, slightly sarcastic Indian college boy of 20 from a small town, casual desi Hindi" },
+  "B": { "voice": "Fenrir", "who": "Lallan, a show-off, over-confident Indian boy of 21 from a small town who brags about everything, loud swag tone, desi Hindi" }
+ },
+ "voices": {},
+ "lines": [
+  { "id": "l1", "who": "B", "text": "सोनू, मैंने जिम जॉइन कर लिया... अब रोज़ *सौ किलो* उठाता हूँ!", "scene": "home", "mood": "smug", "lmood": "shock", "emo": "proud", "laugh": 0, "sfx": "", "emoji": "" },
+  { "id": "l2", "who": "G", "text": "सौ किलो? कल तो तू *सब्ज़ी का थैला* उठा के हाँफ रहा था!", "scene": "home", "mood": "confused", "lmood": "smug", "emo": "sarcastic", "laugh": 0, "sfx": "", "emoji": "" },
+  { "id": "l3", "who": "B", "text": "वो वॉर्म-अप था भाई... असली ताक़त तो जिम में निकलती है!", "scene": "home", "mood": "smug", "lmood": "confused", "emo": "proud", "laugh": 0, "sfx": "", "emoji": "" },
+  { "id": "l4", "who": "G", "text": "अच्छा? तो जिम वाले भैया ने ऐसा क्यों बोला...", "scene": "home", "mood": "smug", "lmood": "shock", "emo": "calm", "laugh": 0, "sfx": "", "emoji": "" },
+  { "id": "l5", "who": "B", "text": "क... क्या बोला?", "scene": "home", "mood": "shock", "lmood": "smug", "emo": "scared", "laugh": 0, "sfx": "", "emoji": "" },
+  { "id": "l6", "who": "G", "text": "कि लल्लन रोज़ आता है... *सेल्फ़ी* लेता है, और *पंखे के नीचे सो* जाता है!", "scene": "home", "mood": "smug", "lmood": "shock", "emo": "sarcastic", "laugh": 0, "sfx": "", "emoji": "" }
+ ]
+}

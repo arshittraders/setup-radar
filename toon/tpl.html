@@ -126,7 +126,7 @@ window.render = (t) => { if (window.KIN) KIN.grain(t, .1);
   }
   $("stk").innerHTML = st;
   const es = (L.find((x) => x.scene === "end") || { t: end }).t;   // end card from the first outro line till the last frame
-  const ok = t - es; $("cta").style.opacity = ok > 0 ? 1 : 0;
+  const ok = D.clean ? -1 : t - es; $("cta").style.opacity = ok > 0 ? 1 : 0;   // clean: no end card
   $("cta").style.transform = `scale(${ok > 0 ? back(ok / 0.4) * (1 + 0.04 * Math.sin(t * 7)) : 0})`;
   [...$("cta").children].forEach((c, i) => { const k = back((ok - i * 0.25) / 0.35); c.style.transform = `scale(${Math.max(0, k)}) rotate(${(i % 2 ? 3 : -3) + Math.sin(t * 5 + i) * 2}deg)`; });
 };
