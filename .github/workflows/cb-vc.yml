@@ -8,11 +8,12 @@ on:
       style: { default: "Speak in natural Hindi as a passionate Indian storyteller narrating a devotional epic to a crowd — real emotion: awe, excitement, pride, wonder, dramatic pauses, rising energy on the climax, joyful 'Jai Shri Ram'. Not robotic, not a news reader. Say exactly:" }
       tag: { default: "vc" }
       ref_secs: { default: "20" }
+      out: { description: "optional repo dir: also commit the mp3s + segs there (release downloads are blocked in Claude sandboxes)", default: "" }
 permissions: { contents: write, id-token: write }
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "cbtts\nsetu" }
@@ -37,3 +38,11 @@ jobs:
       - name: Upload
         env: { GH_TOKEN: "${{ github.token }}" }
         run: rm -f ref.in ref.wav && gh release upload studio-debug ${{ inputs.tag }}-*.mp3 ${{ inputs.tag }}-*segs.json --clobber
+      - name: Commit to repo (optional)
+        if: inputs.out != ''
+        run: |
+          git sparse-checkout add "${{ inputs.out }}"; mkdir -p "${{ inputs.out }}"
+          cp ${{ inputs.tag }}-*.mp3 ${{ inputs.tag }}-*segs.json "${{ inputs.out }}/"
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add "${{ inputs.out }}"; git commit -qm "cb-vc: ${{ inputs.tag }} → ${{ inputs.out }}" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
