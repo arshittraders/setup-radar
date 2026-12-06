@@ -1,0 +1,171 @@
+{
+ "voice_id": "Be3X8pg7kLN4vyyMC3QN",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "style": 0.25,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "out": "kb/assets2",
+ "lines": [
+  {
+   "id": "k4_0",
+   "text": "क्या भगवान को… अपनी आँखें भी अर्पित की जा सकती हैं? सुनिए, एक शिकारी की अनोखी भक्ति।"
+  },
+  {
+   "id": "k4_1",
+   "text": "दक्षिण भारत के कालहस्ती के जंगल में, तिण्णन नाम का एक भोला शिकारी रहता था।"
+  },
+  {
+   "id": "k4_2",
+   "text": "एक दिन उसे पहाड़ी पर एक शिवलिंग मिला… और उसका मन वहीं बस गया।"
+  },
+  {
+   "id": "k4_3",
+   "text": "उसे पूजा-विधि नहीं आती थी। वह मुँह में नदी का जल भरकर लाता, बालों में फूल सजाकर लाता, और जो भोजन खुद खाता, वही प्रेम से भोग लगाता।"
+  },
+  {
+   "id": "k4_4",
+   "text": "एक दिन महादेव ने परीक्षा ली। शिवलिंग की एक आँख से रक्त बहने लगा।"
+  },
+  {
+   "id": "k4_5",
+   "text": "तिण्णन ने बिना सोचे, तीर से अपनी आँख निकालकर वहाँ लगा दी… और रक्त रुक गया!"
+  },
+  {
+   "id": "k4_6",
+   "text": "फिर दूसरी आँख से रक्त बहा। उसने पहचान के लिए अपना पैर शिवलिंग पर रखा, और दूसरी आँख भी देने लगा…"
+  },
+  {
+   "id": "k4_7",
+   "text": "तभी स्वयं शिव प्रकट हुए, और उसका हाथ थाम लिया — रुको, कण्णप्पा! उसकी आँखें लौट आईं, और वह अमर हो गया — भक्त कण्णप्पा के नाम से।"
+  },
+  {
+   "id": "k4_8",
+   "text": "आपने ये कथा पहले सुनी थी? कमेंट में लिखिए — हर हर महादेव। और ऐसी ही कथाओं के लिए, सब्सक्राइब करें।"
+  },
+  {
+   "id": "k5_0",
+   "text": "धन के देवता कुबेर का पूरा खज़ाना भी… एक छोटे से बालक का पेट नहीं भर पाया! कैसे?"
+  },
+  {
+   "id": "k5_1",
+   "text": "कुबेर को अपनी अपार संपत्ति पर बड़ा गर्व था। उन्होंने भगवान शिव को भव्य भोज पर बुलाया, ताकि सब उनका वैभव देखें।"
+  },
+  {
+   "id": "k5_2",
+   "text": "महादेव मुस्कुराए और बोले — मैं नहीं आ सकूँगा, मेरा पुत्र गणेश आएगा।"
+  },
+  {
+   "id": "k5_3",
+   "text": "बाल गणेश आए, और खाना शुरू किया… थाल पर थाल, पकवान पर पकवान। रसोई खाली हो गई, पर भूख नहीं मिटी!"
+  },
+  {
+   "id": "k5_4",
+   "text": "फिर वे महल की सजावट तक खाने लगे। घबराए कुबेर दौड़कर कैलाश पहुँचे — प्रभु, बचाइए!"
+  },
+  {
+   "id": "k5_5",
+   "text": "शिवजी ने प्रेम से एक मुट्ठी भुने हुए चावल दिए। गणेश जी ने वो खाए… और उनकी भूख तुरंत शांत हो गई।"
+  },
+  {
+   "id": "k5_6",
+   "text": "कुबेर का घमंड टूट गया। वे समझ गए — भगवान को वैभव नहीं, प्रेम से दिया गया एक दाना ही तृप्त करता है।"
+  },
+  {
+   "id": "k5_7",
+   "text": "कथा अच्छी लगी तो कमेंट में लिखिए — गणपति बप्पा मोरया! और ऐसी ही कथाओं के लिए, सब्सक्राइब करें।"
+  },
+  {
+   "id": "k6_0",
+   "text": "क्या आप जानते हैं? हनुमान जी ने भी एक रामायण लिखी थी… और फिर उसे खुद समुद्र में बहा दिया!"
+  },
+  {
+   "id": "k6_1",
+   "text": "लंका विजय के बाद, हनुमान जी हिमालय चले गए। वहाँ वे अपने नाखूनों से चट्टानों पर, प्रभु श्रीराम की कथा लिखते रहे।"
+  },
+  {
+   "id": "k6_2",
+   "text": "जब महर्षि वाल्मीकि अपनी रामायण लेकर वहाँ पहुँचे, तो वे चट्टानें पढ़कर मौन हो गए।"
+  },
+  {
+   "id": "k6_3",
+   "text": "हनुमान जी की रामायण इतनी सुंदर थी, कि वाल्मीकि जी उदास हो गए — अब मेरी रामायण कौन पढ़ेगा?"
+  },
+  {
+   "id": "k6_4",
+   "text": "ये सुनते ही हनुमान जी ने वो सारी चट्टानें उठाईं… और समुद्र में बहा दीं।"
+  },
+  {
+   "id": "k6_5",
+   "text": "मुस्कुराकर बोले — आपको रामायण चाहिए, ताकि दुनिया राम को याद रखे। मुझे तो बस… राम चाहिए।"
+  },
+  {
+   "id": "k6_6",
+   "text": "कहते हैं, इसी प्रेम का ऋण चुकाने, वाल्मीकि जी ने कलियुग में तुलसीदास बनकर जन्म लिया… और हनुमान जी की महिमा गाई।"
+  },
+  {
+   "id": "k6_7",
+   "text": "कमेंट में लिखिए — जय श्री राम! और ऐसी ही कथाओं के लिए, सब्सक्राइब करें।"
+  }
+ ],
+ "imgs": [
+  {
+   "id": "k4a",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: A misty ancient South Indian forest on a rocky hill at golden hour, a simple stone Shiva lingam under a big tree glowing with soft divine light, fireflies, deep green and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k4b",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: A young humble tribal hunter of ancient South India with a bow on his shoulder and wildflowers tucked in his hair, kneeling with folded hands and deep love before a stone Shiva lingam decorated with forest flowers and leaves, soft golden rays through the trees, green and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k4c",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: Twilight in the forest shrine: the devoted hunter kneels before the Shiva lingam, worried and determined, a bow and arrow beside him, mysterious glow around the lingam, dramatic but gentle mood, no blood, deep teal and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k4d",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: Lord Shiva appearing in a radiant burst of divine light in the forest shrine (ash-blue skin, crescent moon and flowing Ganga in matted hair, rudraksha, trident), lovingly holding the hand of the kneeling young hunter who looks up in tears of joy, flowers raining, green and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k5a",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: A grand golden palace banquet hall of Kubera, the lord of wealth (portly, jewelled crown, rich silk), proudly presenting endless rows of silver and gold thalis full of Indian sweets and dishes, chandeliers and lamps, royal purple and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k5b",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: Cute little child Lord Ganesha (elephant head, one tusk, red dhoti, golden ornaments) happily eating from a mountain of sweets and laddoos in a golden palace hall, many empty thalis around, astonished servants in the background, warm festive light, royal purple and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k5c",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: Snowy Mount Kailash at golden hour: Lord Shiva and Goddess Parvati lovingly offering a small handful of puffed rice to little Lord Ganesha, who smiles content; Kubera in jewels bows humbly nearby, soft divine glow, purple and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k6a",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: Lord Hanuman (strong, gentle face, saffron-orange skin tone, golden crown, mace resting beside him) in the snowy Himalayas, devotedly carving long lines of abstract engraved patterns on huge rock faces with his fingernail, sunrise light on peaks, saffron and ice-blue palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k6b",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: The aged sage Valmiki (long white beard, saffron robes, bundle of palm-leaf manuscripts) standing amazed before giant carved Himalayan rock slabs, gentle wonder on his face, Lord Hanuman standing humbly with folded hands, morning mist, saffron and ice-blue palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k6c",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: Lord Hanuman lifting a giant carved rock slab above his head on a cliff by the ocean at sunset, about to let it go into the sea, waves and golden sky, heroic yet peaceful, saffron and blue palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k6d",
+   "prompt": "Original devotional illustration, rich painterly digital art, warm divine light, reverent and sacred mood, highly detailed, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. No gore. Absolutely no text, letters, words, script, watermark or logo. Scene: Lord Hanuman seated in peaceful meditation on a Himalayan rock with closed eyes and a gentle blissful smile, hands folded at his heart, soft golden halo, sunrise clouds, saffron and ice-blue palette.",
+   "aspect": "9:16"
+  }
+ ]
+}
