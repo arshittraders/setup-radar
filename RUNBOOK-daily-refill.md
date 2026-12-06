@@ -95,3 +95,16 @@ anything that failed. If something could not be fixed, say so plainly.
 - 2 Dec (Claude-2): no new GTA 6 VODs (newest: 2946582020 Roblox Mouse, 2945664633 "Jupiter Incident with my wife" = ROBLOX → scanned kreek-wife 600-6500, unusable).
   Chat-mode rescan of DAY 2 (kreek-d2chat 2000-22000) gave chat=0 → same loudness peaks as d2a/d2b (duplicates; only new = 13456 cutscene, weak).
   Used: fm2 kc5 (nodogs 10-46.5). Skip fm2 kc4 (speedrun: underwear NPC frames). GTA 6 KreekCraft pool EMPTY → Himanshu must give a new source / OK Dom clips.
+
+## Tingu signature tune + trend formats (6 Dec, Himanshu's choice: "sirf signature tune", Tingu first)
+- `builders/tgw/theme.js` = Tingu's own tune (code-made bansuri + dholak, copyright-safe). build.js plays it as the
+  background bed in EVERY episode (0-0.9 s clean intro, ducked under speech) + outro card "टिंगू की पाठशाला / FOLLOW"
+  with the cadence. Don't swap it for other music — same tune every video = channel identity.
+- Tingu studio_jobs: add `"audio_name": "Tingu Ki Pathshala Theme"` in plan → studio.ts sends it as IG Reels audio_name
+  (falls back to no name if IG rejects). Other channels can get their own tune the same way later.
+- Write new Tingu scripts in TREND formats (rotate, keep teacher vs Tingu + 11 lines): (1) "POV: exam se ek raat pehle"
+  style POV; (2) "X ke 5 stages" numbered progression; (3) Topper vs Tingu (same question, two answers);
+  (4) fill-in-the-blank ("Madam: agar tum principal hote toh..."); (5) "Wait — sach mein?" surprising-claim hook.
+  Own jokes only — never copy punchlines from other creators' reels.
+- FYI: Instagram Audio API (`/ig_audio` + `audio_configuration`) can attach licensed library music to Reels via API
+  (Business/Creator + FB Page). NOT enabled — Himanshu chose own tune only; ask him before using it.
