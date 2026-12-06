@@ -63,7 +63,7 @@ window.render = (t) => { if (window.KIN) KIN.grain(t, .1);
   const speak = l && t < l.t + l.d ? l.who : null;
   const env = (x) => x.env[Math.min(x.env.length - 1, Math.floor((t - x.t) * 30))] || 0;
   const moodOf = (w) => { if (!l) return w === "G" ? "happy" : "grumpy"; return l.who === w ? l.mood : l.lmood; };
-  const PRO = D.cast === "mr" || D.cast === "mb";
+  const PRO = D.cast === "mr" || D.cast === "mb" || D.cast === "yk";
   const blinkOf = (w) => { if (!PRO) return (Math.floor(t * 10 + (w === "G" ? 0 : 5)) % 41) === 0;
     const o = w === "G" ? 0.7 : 2.1, P = 3.3, k = Math.floor((t + o) / P), ph = (t + o) - k * P, at = 0.4 + ((k * 7919 + (w === "G" ? 3 : 7)) % 13) / 13 * 2.2;
     return (ph > at && ph < at + 0.12) || (k % 3 === 1 && ph > at + 0.24 && ph < at + 0.34); };   // irregular blinks, sometimes a double blink
@@ -121,7 +121,7 @@ window.render = (t) => { if (window.KIN) KIN.grain(t, .1);
   for (const x of L) {
     const k = t - (x.t + x.d * 0.8); if (k < 0 || k > 1.7) continue;
     const a = back(k / 0.3), o = k > 1.4 ? 1 - (k - 1.4) / 0.3 : 1;
-    if (x.emoji) st += `<div class="st" style="left:${(x.who === "G") !== (D.cast === "mr" || D.cast === "mb") ? 700 : 110}px;top:300px;opacity:${o};transform:scale(${a}) rotate(${Math.sin(k * 10) * 8}deg)">${x.emoji}</div>`;
+    if (x.emoji) st += `<div class="st" style="left:${(x.who === "G") !== (D.cast === "mr" || D.cast === "mb" || D.cast === "yk") ? 700 : 110}px;top:300px;opacity:${o};transform:scale(${a}) rotate(${Math.sin(k * 10) * 8}deg)">${x.emoji}</div>`;
     if (x.laugh) st += `<div class="haha" style="left:${x.laugh > 1 ? 250 : 330}px;top:${1000 - k * 40}px;opacity:${o};transform:scale(${a * (x.laugh > 1 ? 1.3 : 1)}) rotate(-8deg)">HA HA HA!</div>`;
   }
   $("stk").innerHTML = st;

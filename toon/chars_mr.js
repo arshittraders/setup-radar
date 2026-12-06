@@ -58,7 +58,14 @@
       <path d="${d}" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>` + tache(-jaw * 0.2) + extra;
   }
   const MAA = () => typeof window !== 'undefined' && window.MR_MAA;
+  const YK = () => typeof window !== 'undefined' && window.MR_YK;   // cast 'yk' (Yaari Ke Kaand): SONU ('G') simple dost, green hoodie, neat side-part · LALLAN ('B') hawabaaz, spiky quiff + shades on head, black jacket + gold chain
   function hair(who, t) {
+    if (YK() && who === 'G') return `<path d="M-152,-36 Q-162,-178 0,-188 Q152,-182 154,-40 Q132,-118 44,-128 Q-20,-152 -92,-122 Q-132,-100 -152,-36Z" fill="${INK}"/>
+      <path d="M44,-130 Q22,-168 -22,-186" stroke="#fdfdfd" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>`;
+    if (YK() && who === 'B') { const sw = Math.sin(t * 3) * 3;
+      return `<path d="M-150,-40 Q-166,-150 -104,-182 L${-132 + sw},-262 L-44,-200 L${-14 + sw},-292 L40,-204 L${118 + sw},-268 L104,-182 Q162,-140 152,-40 Q122,-104 62,-112 Q0,-92 -62,-114 Q-112,-100 -150,-40Z" fill="${INK}"/>
+      <g transform="translate(0,-172) rotate(-4)"><rect x="-124" y="-28" width="104" height="54" rx="24" fill="#1c3f52" stroke="#e5b52c" stroke-width="7"/><rect x="20" y="-28" width="104" height="54" rx="24" fill="#1c3f52" stroke="#e5b52c" stroke-width="7"/>
+        <path d="M-20,-8 Q0,-20 20,-8" stroke="#e5b52c" stroke-width="7" fill="none"/><path d="M-104,-12 l34,0 M40,-12 l34,0" stroke="#9fe7ff" stroke-width="7" stroke-linecap="round"/></g>`; }
     if (who === 'G' && MAA()) return `<path d="M-146,-30 Q-150,-150 0,-170 Q150,-150 146,-30 Q120,-110 0,-118 Q-120,-110 -146,-30Z" fill="${INK}"/><path d="M0,-170 L0,-118" stroke="#444" stroke-width="5"/>
       <path d="M-196,40 Q-190,-200 0,-214 Q190,-200 196,40 Q186,-150 0,-168 Q-186,-150 -196,40Z" fill="#d9362b" stroke="${INK}" stroke-width="7"/>
       <path d="M-186,10 Q-176,-170 0,-186 Q176,-170 186,10" stroke="#f2c230" stroke-width="10" fill="none"/>
@@ -109,6 +116,16 @@
         ${arms(who, o)}`;
     }
     const legs = limb(-34, 200, 6 + step, 250, -4, 'shoe') + limb(34, 200, -6 - step, 250, 4, 'shoe');
+    if (YK()) {
+      const torsoY = who === 'G'
+        ? `<path d="M-76,0 Q0,-18 76,0 L94,236 Q0,250 -94,236Z" fill="#3fae6a" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><path d="M-66,-4 Q0,46 66,-4" stroke="#2a8550" stroke-width="16" fill="none"/>
+           <path d="M-16,34 L-20,96 M16,34 L20,96" stroke="#fdfdfd" stroke-width="6" stroke-linecap="round"/><path d="M-56,150 h112 l14,56 h-140z" fill="#2a8550" stroke="${INK}" stroke-width="5"/>`
+        : `<path d="M-74,0 Q0,-18 74,0 L80,204 Q0,216 -80,204Z" fill="#fdfdfd" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
+           <path d="M-36,-4 Q0,74 36,-4" stroke="#e8b923" stroke-width="7" fill="none"/><circle cx="0" cy="64" r="12" fill="#e8b923" stroke="${INK}" stroke-width="4"/>
+           <path d="M-74,0 L-30,-6 L-40,40 L-22,206 L-80,204Z" fill="#26262e" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M74,0 L30,-6 L40,40 L22,206 L80,204Z" fill="#26262e" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+           <path d="M-58,140 h22 M36,140 h22" stroke="#55555f" stroke-width="5"/>`;
+      return `${legs}${torsoY}${arms(who, o)}`;
+    }
     const torso = who === 'G'
       ? `<path d="M-74,0 Q0,-18 74,0 L92,236 Q0,250 -92,236Z" fill="${c.shirt}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><path d="M0,-6 L0,80" stroke="${c.shirtD}" stroke-width="6"/><circle cx="0" cy="30" r="5" fill="${INK}"/><circle cx="0" cy="58" r="5" fill="${INK}"/>`
       : `<path d="M-74,0 Q0,-18 74,0 L80,200 Q0,212 -80,200Z" fill="${c.shirt}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><path d="M-30,-8 Q0,24 30,-8" stroke="${INK}" stroke-width="6" fill="none"/>

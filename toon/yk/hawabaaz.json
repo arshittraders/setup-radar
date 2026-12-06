@@ -1,0 +1,21 @@
+{
+ "cast": "yk",
+ "title": "हर ग्रुप में एक हवाबाज़ दोस्त 💀",
+ "names": { "G": "SONU 🙂", "B": "LALLAN 😎", "cta": "TAG KARO APNE HAWABAAZ DOST KO", "vs": "YAARI KE KAAND" },
+ "tempo": 1.05,
+ "free": {
+  "G": { "voice": "Puck", "who": "Sonu, a simple, honest, slightly sarcastic Indian college boy of 20 from a small town, casual desi Hindi" },
+  "B": { "voice": "Fenrir", "who": "Lallan, a show-off, over-confident Indian boy of 21 from a small town who brags about everything, loud swag tone, desi Hindi" }
+ },
+ "voices": {},
+ "lines": [
+  { "id": "l1", "who": "B", "text": "सोनू, कल मैंने नई बाइक ली... *दो लाख* की!", "scene": "home", "mood": "smug", "lmood": "shock", "emo": "proud", "laugh": 0, "sfx": "", "emoji": "😎" },
+  { "id": "l2", "who": "G", "text": "सच में? चल, दिखा ना!", "scene": "home", "mood": "shock", "lmood": "smug", "emo": "excited", "laugh": 0, "sfx": "", "emoji": "" },
+  { "id": "l3", "who": "B", "text": "अभी शोरूम में है... बोले इतनी महँगी बाइक पहले *गंगाजल* से धुलेगी!", "scene": "home", "mood": "smug", "lmood": "confused", "emo": "proud", "laugh": 1, "sfx": "huh", "emoji": "" },
+  { "id": "l4", "who": "G", "text": "अच्छा... फ़ोटो तो होगी?", "scene": "home", "mood": "confused", "lmood": "smug", "emo": "suspicious", "laugh": 0, "sfx": "", "emoji": "🤨" },
+  { "id": "l5", "who": "B", "text": "फ़ोटो? भाई, उसकी चमक से मेरा *फ़ोन हैंग* हो गया!", "scene": "home", "mood": "smug", "lmood": "disgust", "emo": "proud", "laugh": 1, "sfx": "", "emoji": "" },
+  { "id": "l6", "who": "G", "text": "कोई बात नहीं... अभी तेरे पापा का फ़ोन आया था।", "scene": "home", "mood": "smug", "lmood": "shock", "emo": "calm", "laugh": 0, "sfx": "", "emoji": "" },
+  { "id": "l7", "who": "B", "text": "क... क्या बोले?", "scene": "home", "mood": "shock", "lmood": "smug", "emo": "scared", "laugh": 0, "sfx": "", "emoji": "😰" },
+  { "id": "l8", "who": "G", "text": "बोले लल्लन से कहना... *साइकिल* की चेन चढ़वा के, आटा लेता आए!", "scene": "home", "mood": "laugh", "lmood": "shock", "emo": "laugh", "laugh": 2, "sfx": "rimshot", "emoji": "💀" }
+ ]
+}
