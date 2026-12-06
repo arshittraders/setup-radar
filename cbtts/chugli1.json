@@ -1,0 +1,56 @@
+[
+ {
+  "who_desc": "Chugli Aunty, a gossip-loving, dramatic Indian mohalla aunty of 50 who knows everyone's secrets, nosy and juicy tone",
+  "voice": "Gacrux",
+  "emo": "whisper",
+  "text": "अरे रिंकी, सुना तूने? शर्मा जी का लड़का कल रात दो बजे घर आया!"
+ },
+ {
+  "who_desc": "Rinki, a young Indian bahu of 25 from the same mohalla, innocent but witty",
+  "voice": "Aoede",
+  "emo": "shock",
+  "text": "हाय राम! सच में?"
+ },
+ {
+  "who_desc": "Chugli Aunty, a gossip-loving, dramatic Indian mohalla aunty of 50 who knows everyone's secrets, nosy and juicy tone",
+  "voice": "Gacrux",
+  "emo": "suspicious",
+  "text": "और हाथ में एक बड़ा सा डिब्बा भी था... पता नहीं क्या छुपा रहा था!"
+ },
+ {
+  "who_desc": "Rinki, a young Indian bahu of 25 from the same mohalla, innocent but witty",
+  "voice": "Aoede",
+  "emo": "suspicious",
+  "text": "पर आंटी, आपको कैसे पता?"
+ },
+ {
+  "who_desc": "Chugli Aunty, a gossip-loving, dramatic Indian mohalla aunty of 50 who knows everyone's secrets, nosy and juicy tone",
+  "voice": "Gacrux",
+  "emo": "proud",
+  "text": "मैं तो बस... बालकनी में तुलसी को पानी दे रही थी।"
+ },
+ {
+  "who_desc": "Rinki, a young Indian bahu of 25 from the same mohalla, innocent but witty",
+  "voice": "Aoede",
+  "emo": "sarcastic",
+  "text": "रात के दो बजे? तुलसी को पानी?"
+ },
+ {
+  "who_desc": "Chugli Aunty, a gossip-loving, dramatic Indian mohalla aunty of 50 who knows everyone's secrets, nosy and juicy tone",
+  "voice": "Gacrux",
+  "emo": "angry",
+  "text": "तो? तुलसी को प्यास नहीं लगती क्या?"
+ },
+ {
+  "who_desc": "Rinki, a young Indian bahu of 25 from the same mohalla, innocent but witty",
+  "voice": "Aoede",
+  "emo": "tired",
+  "text": "आंटी... आप सोती कब हो?"
+ },
+ {
+  "who_desc": "Chugli Aunty, a gossip-loving, dramatic Indian mohalla aunty of 50 who knows everyone's secrets, nosy and juicy tone",
+  "voice": "Gacrux",
+  "emo": "proud",
+  "text": "बेटा, मोहल्ले का न्यूज़ चैनल... चौबीस घंटे चलता है!"
+ }
+]

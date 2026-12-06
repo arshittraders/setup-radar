@@ -1,0 +1,20 @@
+name: img-gen
+# one Gemini illustration via Studio w_img (key stays server-side, OIDC) → release studio-debug <tag>.png
+on:
+  workflow_dispatch:
+    inputs:
+      req: { description: "json file with {prompt, aspect}", default: "toon/ca/bg_prompt.json" }
+      tag: { default: "img" }
+permissions: { contents: write, id-token: write }
+jobs:
+  i:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "news\ntoon" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          U=$(node news/call.js w_img "${{ inputs.req }}" | jq -r '.url // empty'); [ -n "$U" ] || exit 1
+          curl -sL "$U" -o "${{ inputs.tag }}.png" && file "${{ inputs.tag }}.png" && gh release upload studio-debug "${{ inputs.tag }}.png" --clobber -R ${{ github.repository }}
