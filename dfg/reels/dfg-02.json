@@ -1,0 +1,140 @@
+{
+ "slug": "make-the-film-skill",
+ "keyword": "FILM",
+ "seed": 2,
+ "format": "deep-dive",
+ "voice": "dfg/assets/dfg13-Charon.mp3",
+ "segs": "dfg/assets/dfg13-Charon-segs.json",
+ "accent": [
+  236,
+  72,
+  98
+ ],
+ "accent2": [
+  37,
+  99,
+  235
+ ],
+ "head": "FREE SKILL: MAKE THE FILM",
+ "scenes": [
+  {
+   "line": 8,
+   "type": "hook",
+   "tag": "1 line = 1 film",
+   "big": [
+    "1 LINE",
+    "=",
+    [
+     "1 FILM",
+     "acc"
+    ],
+    "+ SOUND"
+   ],
+   "sizes": [
+    150,
+    90,
+    170,
+    110
+   ],
+   "box": 2,
+   "prompt": "make a 10s film about a tiny robot",
+   "cap": "Ek line likho... aur Claude poori *film* bana de, sound ke saath! Ye *FREE* skill dekho."
+  },
+  {
+   "line": 9,
+   "type": "repo",
+   "repo": "JamesDimachkie/make-the-film",
+   "stars": 607,
+   "license": "Apache-2.0",
+   "desc": "Short film aur motion piece banane ki skill — picture + sound",
+   "tags": [
+    "Film",
+    "Motion",
+    "Sound"
+   ],
+   "cmd": "npx skills add JamesDimachkie/make-the-film",
+   "term": "terminal",
+   "pr": "$ ",
+   "cap": "Naam hai, *Make the Film*. GitHub par bilkul free, open source."
+  },
+  {
+   "line": 10,
+   "type": "chat",
+   "title": "Claude",
+   "user": "Mere app ke liye 10 second ki launch film banao",
+   "skill": "make-the-film",
+   "steps": [
+    "Kahani: kya hota hai",
+    "Code se picture",
+    "Same clock par sound"
+   ],
+   "step_dt": 0.6,
+   "film": true,
+   "film_t": 2.6,
+   "cap": "Ye Claude ko sikhati hai ki short film kaise banti hai — code se *picture*, aur usi timing par *sound*."
+  },
+  {
+   "line": 11,
+   "type": "usecase",
+   "num": "01",
+   "icon": "rocket",
+   "title": "Product launch film",
+   "sub": "naya app / product",
+   "cap": "Use case number ek: apne product ki *launch film*."
+  },
+  {
+   "line": 12,
+   "type": "usecase",
+   "num": "02",
+   "icon": "title",
+   "title": "Channel title sequence",
+   "sub": "intro jo yaad rahe",
+   "cap": "Number do: apne channel ka *title sequence*."
+  },
+  {
+   "line": 13,
+   "type": "usecase",
+   "num": "03",
+   "icon": "reel",
+   "title": "Showreel from 1 line",
+   "sub": "ek idea se poora reel",
+   "cap": "Number teen: ek line ke idea se poora *showreel*."
+  },
+  {
+   "line": 14,
+   "type": "checks",
+   "title": "KHUD CHECK KARTI HAI",
+   "items": [
+    "First frame",
+    "Last frame",
+    "Har cut",
+    "Sound sync"
+   ],
+   "dt": 0.5,
+   "cap": "Aur ye khud *check* karti hai — pehla frame, aakhri frame, har cut, aur sound sync."
+  },
+  {
+   "line": 15,
+   "type": "chat",
+   "title": "Kaise lagaye",
+   "user": "Ek film banao: baarish mein naachta robot",
+   "skill": "make-the-film",
+   "steps": [
+    "Folder skills mein daalo",
+    "Bolo: film banao",
+    "Film ready"
+   ],
+   "step_dt": 0.7,
+   "cap": "Lagana aasan hai: skill ka folder, Claude ki skills mein daalo, aur bolo — ek *film* banao."
+  },
+  {
+   "line": 16,
+   "type": "end",
+   "dm": "skill DM mein",
+   "cap": "*Follow* karo, aur comment mein *FILM* likho — ye skill main aapko DM mein bhej dunga!"
+  }
+ ],
+ "atempo": 1.08,
+ "gap": 0.3,
+ "tail": 3.4
+}

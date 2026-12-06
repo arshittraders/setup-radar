@@ -1,0 +1,161 @@
+{
+ "slug": "5-free-claude-skills",
+ "keyword": "SKILL",
+ "seed": 1,
+ "format": "listicle",
+ "voice": "dfg/assets/dfg13-Charon.mp3",
+ "segs": "dfg/assets/dfg13-Charon-segs.json",
+ "accent": [
+  255,
+  92,
+  38
+ ],
+ "accent2": [
+  108,
+  76,
+  241
+ ],
+ "head": "5 FREE CLAUDE SKILLS",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "GitHub par FREE",
+   "big": [
+    "5",
+    [
+     "FREE",
+     "acc"
+    ],
+    "CLAUDE",
+    "SKILLS"
+   ],
+   "sizes": [
+    190,
+    140,
+    125,
+    125
+   ],
+   "box": 1,
+   "badges": [
+    "Open source",
+    "₹0"
+   ],
+   "cap": "Ruko! GitHub par aisi *FREE* Claude skills padi hain, jo ghanton ka kaam minutes mein kar deti hain!"
+  },
+  {
+   "line": 1,
+   "type": "repo",
+   "rank": "01",
+   "repo": "anthropics/skills",
+   "stars": 204894,
+   "license": "Apache-2.0",
+   "desc": "Official skills: PDF, PowerPoint, Excel, design aur bahut kuch",
+   "tags": [
+    "PDF",
+    "PPT",
+    "Excel",
+    "Design"
+   ],
+   "cmd": "/plugin marketplace add anthropics/skills",
+   "term": "Claude Code",
+   "pr": "> ",
+   "cap": "Pehli, Anthropic ki *official* skills. PDF, PowerPoint, Excel, design — *15+* ready skills."
+  },
+  {
+   "line": 2,
+   "type": "repo",
+   "rank": "02",
+   "repo": "obra/superpowers",
+   "stars": 333482,
+   "license": "MIT",
+   "desc": "Code se pehle plan, phir test, phir code + debugging system",
+   "tags": [
+    "Plan",
+    "Test",
+    "Debug"
+   ],
+   "cmd": "/plugin install superpowers@claude-plugins-official",
+   "term": "Claude Code",
+   "pr": "> ",
+   "cap": "Doosri, *Superpowers*. Code se pehle plan, phir test, phir code — aur bug pakadne ka poora system."
+  },
+  {
+   "line": 3,
+   "type": "repo",
+   "rank": "03",
+   "repo": "coreyhaines31/marketingskills",
+   "stars": 64624,
+   "license": "MIT",
+   "desc": "50+ marketing skills: copywriting, SEO, ads, emails",
+   "tags": [
+    "Copy",
+    "SEO",
+    "Ads",
+    "Email"
+   ],
+   "cmd": "npx skills add coreyhaines31/marketingskills",
+   "term": "terminal",
+   "pr": "$ ",
+   "cap": "Teesri, *Marketing* Skills. 50 se zyada skills — copywriting, SEO, ads aur email."
+  },
+  {
+   "line": 4,
+   "type": "repo",
+   "rank": "04",
+   "repo": "Nutlope/hallmark",
+   "stars": 67484,
+   "license": "MIT",
+   "desc": "Website design jo AI-made lagti hi nahi — 50 themes",
+   "tags": [
+    "Web design",
+    "50 themes"
+   ],
+   "cmd": "npx skills add nutlope/hallmark -g",
+   "term": "terminal",
+   "pr": "$ ",
+   "cap": "Chauthi, *Hallmark*. Aisi website design, jo AI se bani hui lagti hi nahi — 50 themes ke saath."
+  },
+  {
+   "line": 5,
+   "type": "repo",
+   "rank": "05",
+   "repo": "tt-a1i/archify",
+   "stars": 104038,
+   "license": "Apache-2.0 / MIT",
+   "desc": "Koi bhi idea ya plan, seedha interactive diagram",
+   "tags": [
+    "Idea",
+    "Plan",
+    "Diagram"
+   ],
+   "cmd": "Use Archify to diagram my app idea",
+   "term": "Claude",
+   "pr": "> ",
+   "cap": "Paanchvi, *Archify*. Koi bhi idea ya plan batao — interactive *diagram* taiyaar."
+  },
+  {
+   "line": 6,
+   "type": "recap",
+   "title": "SAB FREE · OPEN SOURCE",
+   "items": [
+    "Official skills",
+    "Superpowers",
+    "Marketing Skills",
+    "Hallmark",
+    "Archify"
+   ],
+   "foot": "100% FREE",
+   "cap": "Sab open source, sab bilkul *FREE!*"
+  },
+  {
+   "line": 7,
+   "type": "end",
+   "dm": "5 skills DM mein",
+   "cap": "*Follow* karo, aur comment mein *SKILL* likho — ye paanchon skills main aapko DM mein bhej dunga!"
+  }
+ ],
+ "atempo": 1.12,
+ "gap": 0.22,
+ "tail": 2.4
+}

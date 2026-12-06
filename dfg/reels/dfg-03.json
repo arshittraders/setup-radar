@@ -1,0 +1,145 @@
+{
+ "slug": "claude-free-plan-skills",
+ "keyword": "TRICK",
+ "seed": 3,
+ "format": "feature",
+ "voice": "dfg/assets/dfg13-Charon.mp3",
+ "segs": "dfg/assets/dfg13-Charon-segs.json",
+ "accent": [
+  16,
+  150,
+  120
+ ],
+ "accent2": [
+  234,
+  88,
+  12
+ ],
+ "head": "FREE CLAUDE TRICK",
+ "scenes": [
+  {
+   "line": 17,
+   "type": "hook",
+   "tag": "Free plan secret",
+   "big": [
+    "FREE PLAN",
+    "mein bhi",
+    [
+     "SKILLS",
+     "acc"
+    ],
+    "CHALTI HAIN!"
+   ],
+   "sizes": [
+    130,
+    95,
+    170,
+    120
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "3 steps"
+   ],
+   "cap": "Claude ke *FREE* plan mein bhi skills chalti hain! Zyadatar logon ko ye pata hi nahi."
+  },
+  {
+   "line": 18,
+   "type": "usecase",
+   "kicker": "SKILL KYA HAI?",
+   "num": "?",
+   "icon": "folder",
+   "title": "1 folder = Claude ke instructions",
+   "sub": "ek baar daalo, har baar same kaam",
+   "cap": "Skill matlab — ek *folder*, jismein Claude ke liye instructions. Ek baar daalo, Claude har baar waise hi kaam karega."
+  },
+  {
+   "line": 19,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Settings › Capabilities",
+   "active": 0,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Code execution and file creation",
+     false
+    ],
+    [
+     "Web search",
+     true
+    ]
+   ],
+   "cap": "Step ek: Settings mein *Capabilities* kholo, aur file banane wala option *ON* karo.",
+   "note": "Naye layout mein naam: 'Create and edit files'"
+  },
+  {
+   "line": 20,
+   "type": "settings",
+   "step": "STEP 2",
+   "path": "Customize › Skills",
+   "active": -1,
+   "rows": [
+    [
+     "skill-creator",
+     true
+    ],
+    [
+     "my-brand-style",
+     false
+    ]
+   ],
+   "menu": [
+    "+ Create skill",
+    "Upload a skill"
+   ],
+   "menu_t": 1.0,
+   "cap": "Step do: Customize mein *Skills* kholo — plus dabao, aur *Upload a skill*.",
+   "note": "+  ›  Create skill  ›  Upload a skill"
+  },
+  {
+   "line": 21,
+   "type": "upload",
+   "step": "STEP 3",
+   "file": "my-skill.zip",
+   "skill": "my-skill",
+   "cap": "Step teen: GitHub se skill folder ki *ZIP* file daalo. Bas, skill *ON!*"
+  },
+  {
+   "line": 22,
+   "type": "chat",
+   "title": "Bonus trick",
+   "user": "Meri reports ke format ki ek skill bana do",
+   "skill": "skill-creator",
+   "steps": [
+    "SKILL.md likha",
+    "Test kiya",
+    "Nayi skill ready"
+   ],
+   "step_dt": 0.6,
+   "cap": "Bonus trick: *Skill Creator* se, Claude khud aapki nayi skill bana dega."
+  },
+  {
+   "line": 23,
+   "type": "recap",
+   "title": "EK BAAR SIKHAO",
+   "items": [
+    "Brand style",
+    "Report format",
+    "Email tone",
+    "Kuch bhi"
+   ],
+   "foot": "Baar-baar kaam aayega",
+   "cap": "Apna brand style, report format, kuch bhi — ek baar sikhao, *baar-baar* kaam aayega."
+  },
+  {
+   "line": 24,
+   "type": "end",
+   "dm": "skill DM mein",
+   "cap": "*Follow* karo, aur comment mein *TRICK* likho — ye skill main aapko DM mein bhej dunga!"
+  }
+ ],
+ "atempo": 1.08,
+ "gap": 0.3,
+ "tail": 3.4
+}
