@@ -1,0 +1,43 @@
+name: el-tts
+# ElevenLabs lines (via Studio w_el, key stays in Supabase, OIDC) + optional Gemini images (w_img) + optional public file fetches.
+# req JSON: {voice_id, model_id?, voice_settings?, out: "dir/in/repo", lines:[{id,text}], imgs?:[{id,prompt,aspect}], fetch?:[{url,name}]}
+# Results are committed to <out>/ (mp3 per line, png per image, fetched files) + <out>/chars.txt (characters sent to ElevenLabs).
+on:
+  workflow_dispatch:
+    inputs:
+      req: { description: "repo path of the request json", required: true }
+permissions: { contents: write, id-token: write }
+concurrency: { group: el-tts, cancel-in-progress: false }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Generate
+        run: |
+          R="${{ inputs.req }}"; OUT=$(jq -r .out "$R"); mkdir -p "$OUT"; chars=0
+          for k in $(seq 0 $(( $(jq '.lines|length' "$R") - 1 ))); do
+            id=$(jq -r ".lines[$k].id" "$R"); [ -s "$OUT/$id.mp3" ] && continue
+            jq "{voice_id, model_id, voice_settings, text: .lines[$k].text}" "$R" > /tmp/el.json
+            chars=$(( chars + $(jq -r '.text|length' /tmp/el.json) ))
+            for a in 1 2 3; do node news/call.js w_el /tmp/el.json > /tmp/el.out && jq -r .mp3 /tmp/el.out | base64 -d > "$OUT/$id.mp3" && break; sleep 15; done
+            ls -la "$OUT/$id.mp3"
+          done
+          echo "$chars" >> "$OUT/chars.txt"
+          for k in $(seq 0 $(( $(jq '.imgs // [] |length' "$R") - 1 ))); do
+            id=$(jq -r ".imgs[$k].id" "$R"); [ -s "$OUT/$id.png" ] && continue
+            jq ".imgs[$k]" "$R" > /tmp/im.json
+            for a in 1 2; do U=$(node news/call.js w_img /tmp/im.json | jq -r '.url // empty') && [ -n "$U" ] && curl -sfL "$U" -o "$OUT/$id.png" && break; sleep 10; done
+            ls -la "$OUT/$id.png" || true
+          done
+          for k in $(seq 0 $(( $(jq '.fetch // [] |length' "$R") - 1 ))); do
+            curl -sfL "$(jq -r ".fetch[$k].url" "$R")" -o "$OUT/$(jq -r ".fetch[$k].name" "$R")" || echo "fetch $k failed"
+          done
+      - name: Commit
+        run: |
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          OUT=$(jq -r .out "${{ inputs.req }}"); git add "$OUT"; git commit -m "el-tts: $OUT" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

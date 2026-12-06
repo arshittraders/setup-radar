@@ -1,0 +1,180 @@
+{
+ "voice_id": "Be3X8pg7kLN4vyyMC3QN",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.6,
+  "similarity_boost": 0.8,
+  "style": 0.15,
+  "use_speaker_boost": true,
+  "speed": 0.9
+ },
+ "out": "kb/assets",
+ "lines": [
+  {
+   "id": "k1_0",
+   "text": "श्रीमद्भगवद्गीता… अध्याय दो, श्लोक सैंतालीस।"
+  },
+  {
+   "id": "k1_1",
+   "text": "कर्मण्येवाधिकारस्ते, मा फलेषु कदाचन।"
+  },
+  {
+   "id": "k1_2",
+   "text": "मा कर्मफलहेतुर्भूः, मा ते सङ्गोऽस्त्वकर्मणि॥"
+  },
+  {
+   "id": "k1_3",
+   "text": "भगवान श्रीकृष्ण कहते हैं — तुम्हारा अधिकार केवल कर्म करने में है, उसके फल में कभी नहीं।"
+  },
+  {
+   "id": "k1_4",
+   "text": "फल की इच्छा को अपने कर्म का कारण मत बनाओ… और कर्म न करने में भी, मन मत लगाओ।"
+  },
+  {
+   "id": "k1_5",
+   "text": "आज का संदेश — पूरे मन से अपना काम कीजिए, और परिणाम कान्हा पर छोड़ दीजिए। मन हल्का रहेगा।"
+  },
+  {
+   "id": "k1_6",
+   "text": "जय श्री कृष्ण। ऐसे ही भक्ति वीडियो के लिए, सब्सक्राइब करें।"
+  },
+  {
+   "id": "k2_0",
+   "text": "द्वारका के महल के द्वार पर, एक दिन एक गरीब ब्राह्मण आया… नाम था सुदामा।"
+  },
+  {
+   "id": "k2_1",
+   "text": "सुदामा, श्रीकृष्ण के बचपन के मित्र थे। दोनों ने सांदीपनि मुनि के आश्रम में साथ पढ़ाई की थी।"
+  },
+  {
+   "id": "k2_2",
+   "text": "भेंट में उनके पास बस एक छोटी सी पोटली थी… मुट्ठी भर चिवड़ा।"
+  },
+  {
+   "id": "k2_3",
+   "text": "पर जैसे ही कान्हा ने मित्र का नाम सुना, वे दौड़कर आए, सुदामा को गले लगाया, और प्रेम से उनके चरण धोए।"
+  },
+  {
+   "id": "k2_4",
+   "text": "फिर बड़े प्रेम से वही चिवड़ा खाया। सुदामा संकोच में कुछ माँग भी न सके… पर कृष्ण तो सब जानते थे।"
+  },
+  {
+   "id": "k2_5",
+   "text": "घर लौटे, तो टूटी कुटिया की जगह, सुंदर महल खड़ा था।"
+  },
+  {
+   "id": "k2_6",
+   "text": "सीख यही है — भगवान भेंट का मूल्य नहीं, भाव का मूल्य देखते हैं।"
+  },
+  {
+   "id": "k2_7",
+   "text": "जय श्री कृष्ण। ऐसे ही भक्ति वीडियो के लिए, सब्सक्राइब करें।"
+  },
+  {
+   "id": "k3_0",
+   "text": "राधे राधे… सुप्रभात।"
+  },
+  {
+   "id": "k3_1",
+   "text": "हर नई सुबह, कान्हा का दिया हुआ एक नया उपहार है।"
+  },
+  {
+   "id": "k3_2",
+   "text": "आज दिन की शुरुआत शिकायत से नहीं… धन्यवाद से कीजिए।"
+  },
+  {
+   "id": "k3_3",
+   "text": "जो मिला है, उसके लिए आभार… और जो नहीं मिला, उसके लिए भरोसा।"
+  },
+  {
+   "id": "k3_4",
+   "text": "क्योंकि जिसकी डोर साँवरे के हाथ में हो, उसे किस बात का डर?"
+  },
+  {
+   "id": "k3_5",
+   "text": "बस एक बार, मन से कहिए… राधे राधे।"
+  },
+  {
+   "id": "k3_6",
+   "text": "जय श्री कृष्ण। ऐसे ही भक्ति वीडियो के लिए, सब्सक्राइब करें।"
+  }
+ ],
+ "imgs": [
+  {
+   "id": "k1a",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: Kurukshetra battlefield at sunrise seen from behind a golden chariot: the divine charioteer Krishna (blue skin, peacock feather in his crown, yellow silk garments) seen from behind holding the reins of four white horses, the archer prince Arjuna beside him with bowed head, dust and golden god rays, epic yet serene, warm amber palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k1b",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: Close-up of the blue-skinned hand of Lord Krishna raised in a gentle teaching gesture (jnana mudra), a peacock feather, golden halo light, soft bokeh and floating golden dust, warm dawn haze; face out of frame.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k1c",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: A humble Indian farmer sowing seeds in a green field at sunrise, a lotus pond and a small lit clay diya in the foreground, peaceful mood of selfless work, warm golden palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k2a",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: A thin poor Brahmin man in a simple white dhoti with a small cloth bundle walking barefoot on a dusty coastal path towards the magnificent golden city of Dwarka by the sea with palaces and flags, evening light, teal and gold palette, inspired by traditional Indian art but original.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k2b",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: Inside a grand palace hall with carved marble pillars and oil lamps, a royal blue-skinned Krishna in yellow silk with a peacock feather crown warmly embracing his poor old friend in a white dhoti, tears of joy, soft warm lamp light, emotional and gentle, teal and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k2c",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: Close-up of hands: the blue-skinned hand of Krishna with gold bangles lovingly taking a handful of flattened rice (poha) from a small worn cloth bundle held by the rough hands of his humble friend, warm golden lamp light, teal and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k2d",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: A small village at dawn where a simple thatched hut has been transformed into a shining white-and-gold palace, a surprised humble Brahmin in white dhoti seen from behind standing at the gate, soft morning light, teal and gold palette.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k3a",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: Vrindavan at sunrise: the Yamuna river with soft mist, a big kadamba tree, a peacock on the riverbank, distant temple spires, pastel pink, peach and gold sky, dreamy and calm.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k3b",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: Distant silhouette of Radha and Krishna sitting together under a kadamba tree on the riverbank at dawn, Krishna playing a bamboo flute, soft backlight, mist on the water, pastel pink and gold, serene and pure.",
+   "aspect": "9:16"
+  },
+  {
+   "id": "k3c",
+   "prompt": "Original devotional illustration, soft painterly digital art, cinematic gentle light, rich detail, vertical 9:16 composition. Original character design, NOT resembling any TV serial, film, animation studio or famous painter. Absolutely no text, letters, words, watermark or logo. Scene: A small brass diya glowing beside a tulsi plant in a clay pot in a quiet courtyard at early morning, marigold flowers, soft sunlight rays through mist, pastel peach palette.",
+   "aspect": "9:16"
+  }
+ ],
+ "fetch": [
+  {
+   "url": "https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit/files/tiro-devanagari-sanskrit-devanagari-400-normal.woff2",
+   "name": "tiro-sanskrit.woff2"
+  },
+  {
+   "url": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-600-normal.woff2",
+   "name": "noto-serif-600.woff2"
+  },
+  {
+   "url": "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-500-normal.woff2",
+   "name": "noto-serif-500.woff2"
+  },
+  {
+   "url": "https://cdn.jsdelivr.net/npm/@fontsource/baloo-2/files/baloo-2-devanagari-600-normal.woff2",
+   "name": "baloo-600.woff2"
+  },
+  {
+   "url": "https://cdn.jsdelivr.net/npm/@fontsource/baloo-2/files/baloo-2-latin-600-normal.woff2",
+   "name": "baloo-latin-600.woff2"
+  },
+  {
+   "url": "https://cdn.jsdelivr.net/npm/@fontsource/yatra-one/files/yatra-one-devanagari-400-normal.woff2",
+   "name": "yatra.woff2"
+  }
+ ]
+}
