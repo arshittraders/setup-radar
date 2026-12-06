@@ -1,0 +1,49 @@
+{
+ "voice_dir": "/tmp/oz/gfb",
+ "prefix": "tn-l",
+ "mood": "calm",
+ "lift_line": 2,
+ "scenes": [
+  {
+   "type": "habit",
+   "line": 0
+  },
+  {
+   "type": "family",
+   "line": 1
+  },
+  {
+   "type": "spot",
+   "line": 2,
+   "p": "joint",
+   "b": "घुटनों और जोड़ों की रोज़ की देखभाल"
+  },
+  {
+   "type": "spot",
+   "line": 3,
+   "p": "carti",
+   "b": "जोड़ों की सेहत और लचीलेपन में सहायक",
+   "rot": 3
+  },
+  {
+   "type": "spot",
+   "line": 4,
+   "p": "uri",
+   "b": "जोड़ों का आराम + यूरिक एसिड का<br>सामान्य स्तर बनाए रखने में सहायक",
+   "rot": -3
+  },
+  {
+   "type": "spot",
+   "line": 5,
+   "p": "flexi",
+   "b": "हल्की मालिश के लिए आयुर्वेदिक तेल 🤲"
+  },
+  {
+   "type": "ask",
+   "line": 6
+  }
+ ],
+ "gap": 0.35,
+ "tail": 2.3,
+ "voice": "Gemini lines-tts cbtts/oz-d07b.json, atempo 1.08"
+}
