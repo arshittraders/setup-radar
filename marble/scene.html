@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from '/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+const W = 720, H = 1280, FPS = 30, DUR = 18.5;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0xeeeeee);
+const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; S.environmentIntensity = 0.55;
+const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 100);
+
+// ---------- seeded random ----------
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- wall with soft window light ----------
+const wc = document.createElement('canvas'); wc.width = 1024; wc.height = 2048; const wx = wc.getContext('2d');
+let g = wx.createLinearGradient(0, 0, 0, 2048); g.addColorStop(0, '#fbfbfb'); g.addColorStop(1, '#dedede'); wx.fillStyle = g; wx.fillRect(0, 0, 1024, 2048);
+for (let k = 0; k < 9; k++) { const x = 60 + k * 110; const gg = wx.createLinearGradient(0, 0, 0, 900); gg.addColorStop(0, 'rgba(255,255,255,.75)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); wx.fillStyle = gg; wx.fillRect(x, 0, 70, 900); }
+for (let i = 0; i < 26000; i++) { wx.fillStyle = `rgba(0,0,0,${rnd() * 0.025})`; wx.fillRect(rnd() * 1024, rnd() * 2048, 2, 2); }
+const wallTex = new THREE.CanvasTexture(wc); wallTex.colorSpace = THREE.SRGBColorSpace; wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(2, 3);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 110), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95 }));
+wall.position.set(0, -12, 0); wall.receiveShadow = true; S.add(wall);
+
+// ---------- lights ----------
+S.add(new THREE.HemisphereLight(0xffffff, 0xd8d8d8, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -11; sun.shadow.camera.right = 11; sun.shadow.camera.top = 11; sun.shadow.camera.bottom = -11; sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 30;
+sun.shadow.radius = 6; sun.shadow.bias = -0.0005; S.add(sun); S.add(sun.target);
+
+// ---------- path ----------
+const Z = 0.62, ctrl = [];
+const legs = [
+  { kind: 'wire', wave: 0 }, { kind: 'chute', wave: 0 }, { kind: 'wire', wave: 0, glow: true }, { kind: 'wire', wave: 0.35 },
+  { kind: 'drop' }, { kind: 'chute', wave: 0 }, { kind: 'wire', wave: 0.3 }, { kind: 'wire', wave: 0 }];
+let y = 0, dir = 1; const secMarks = [];
+ctrl.push(new THREE.Vector3(-2.3, 0.35, Z));
+for (const L of legs) {
+  const startIdx = ctrl.length - 1;
+  if (L.kind === 'drop') {   // steep drop between pegs
+    const x0 = ctrl[ctrl.length - 1].x;
+    for (let k = 1; k <= 5; k++) ctrl.push(new THREE.Vector3(x0 + dir * 0.25 * Math.sin(k), y - k * 0.75, Z));
+    y -= 3.75; secMarks.push({ kind: 'drop', a: startIdx, b: ctrl.length - 1 }); continue;
+  }
+  const n = 6;
+  for (let k = 1; k <= n; k++) {
+    const t = k / n, x = -2.3 * dir + 4.6 * dir * t;
+    ctrl.push(new THREE.Vector3(x, y - 0.95 * t + (L.wave ? L.wave * Math.sin(t * Math.PI * 2) * (1 - t * 0.2) : 0), Z));
+  }
+  y -= 0.95; secMarks.push({ kind: L.kind, glow: L.glow, a: startIdx, b: ctrl.length - 1 });
+  // U-turn
+  const e = ctrl[ctrl.length - 1];
+  ctrl.push(new THREE.Vector3(e.x + dir * 0.45, y - 0.35, Z), new THREE.Vector3(e.x + dir * 0.2, y - 0.75, Z));
+  secMarks.push({ kind: 'turn', a: ctrl.length - 3, b: ctrl.length - 1 });
+  y -= 0.95; ctrl.push(new THREE.Vector3(e.x - dir * 0.15, y, Z)); dir = -dir;
+}
+const curve = new THREE.CatmullRomCurve3(ctrl, false, 'centripetal', 0.5);
+const NS = 6000, LEN = curve.getLength();
+// section of an arc-length u in [0,1]: map via control index ~ uniform param approx
+const ctrlU = ctrl.map((p) => { let best = 0, bd = 1e9; for (let i = 0; i <= 600; i++) { const q = curve.getPointAt(i / 600); const d = q.distanceTo(p); if (d < bd) { bd = d; best = i / 600; } } return best; });
+const secs = secMarks.map((m) => ({ ...m, u0: ctrlU[m.a], u1: ctrlU[m.b] }));
+const secAt = (u) => secs.find((s) => u >= s.u0 && u <= s.u1) || { kind: 'wire' };
+
+// ---------- materials ----------
+const steel = new THREE.MeshStandardMaterial({ color: 0xe8eaee, metalness: 1, roughness: 0.18 });
+const darkM = new THREE.MeshStandardMaterial({ color: 0x303236, metalness: 0.75, roughness: 0.3, side: THREE.DoubleSide });
+const pinM = new THREE.MeshStandardMaterial({ color: 0xd0d3d8, metalness: 1, roughness: 0.22 });
+const add = (m, cast = true) => { m.castShadow = cast; m.receiveShadow = true; S.add(m); return m; };
+const zA = new THREE.Vector3(0, 0, 1);
+function frameAt(u) { const p = curve.getPointAt(u), T = curve.getTangentAt(u).normalize(); let D = new THREE.Vector3().crossVectors(T, zA).normalize(); if (D.y > 0) D.negate(); return { p, T, D }; }
+// rails: sample each wire/turn region and build tubes from offset points
+function railPts(u0, u1, off, dz) { const pts = []; const n = Math.max(8, Math.round((u1 - u0) * LEN / 0.08)); for (let i = 0; i <= n; i++) { const { p, D } = frameAt(u0 + (u1 - u0) * i / n); pts.push(p.clone().addScaledVector(D, off).add(new THREE.Vector3(0, 0, dz))); } return pts; }
+const rungGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.3, 6); rungGeo.rotateX(Math.PI / 2);
+const pinGeo = new THREE.CylinderGeometry(0.016, 0.016, 1, 6); pinGeo.rotateX(Math.PI / 2);
+const capGeo = new THREE.SphereGeometry(0.035, 10, 8);
+const rungS = [];   // arc positions of rungs (for click sounds)
+for (const s of secs) {
+  if (s.kind === 'wire' || s.kind === 'turn') {
+    for (const dz of [-0.12, 0.12]) add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(railPts(s.u0, s.u1, 0.11, dz)), 200, 0.018, 6), steel));
+    const step = 0.2 / LEN;
+    for (let u = s.u0; u < s.u1; u += step) { const { p, T, D } = frameAt(u); const r = add(new THREE.Mesh(rungGeo, steel)); r.position.copy(p).addScaledVector(D, 0.13); rungS.push(u); }
+    const pstep = 0.75 / LEN;
+    for (let u = s.u0 + pstep / 2; u < s.u1; u += pstep) { const { p, D } = frameAt(u); const len = Z - 0.12; const q = add(new THREE.Mesh(pinGeo, pinM)); q.scale.z = len; q.position.set(p.x + D.x * 0.11, p.y + D.y * 0.11, len / 2); const c = add(new THREE.Mesh(capGeo, pinM)); c.position.set(q.position.x, q.position.y, 0.02); }
+    if (s.glow) {   // glowing landing pad mid-leg
+      const um = (s.u0 + s.u1) / 2, { p, T, D } = frameAt(um);
+      const pad = add(new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.07, 0.5), new THREE.MeshStandardMaterial({ color: 0x1d1d22, roughness: 0.4 })));
+      pad.position.copy(p).addScaledVector(D, 0.2); pad.rotation.z = Math.atan2(T.y, T.x);
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.02, 0.52), new THREE.MeshStandardMaterial({ color: 0xb44dff, emissive: 0xb44dff, emissiveIntensity: 3 }));
+      strip.position.copy(pad.position).addScaledVector(D, 0.045); strip.rotation.copy(pad.rotation); S.add(strip);
+      const pl = new THREE.PointLight(0xb44dff, 0, 4, 1.6); pl.position.copy(p).add(new THREE.Vector3(0, 0, 0.5)); S.add(pl); s.light = pl; s.um = um;
+    }
+  } else if (s.kind === 'chute') {   // half-pipe gutter, dark
+    const n = Math.round((s.u1 - s.u0) * LEN / 0.06);
+    const shape = []; for (let k = 0; k <= 12; k++) { const a = Math.PI * (k / 12); shape.push([Math.cos(a) * 0.19, -Math.sin(a) * 0.19]); }
+    const pos = [], idx = [];
+    for (let i = 0; i <= n; i++) { const { p, D } = frameAt(s.u0 + (s.u1 - s.u0) * i / n); for (const [zz, dd] of shape) { const v = p.clone().addScaledVector(D, -dd + 0.02); v.z += zz; pos.push(v.x, v.y, v.z); } }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 12; k++) { const a = i * 13 + k, b = a + 13; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    add(new THREE.Mesh(geo, darkM));
+    for (let u = s.u0 + 0.4 / LEN; u < s.u1; u += 0.9 / LEN) { const { p, D } = frameAt(u); const q = add(new THREE.Mesh(pinGeo, pinM)); q.scale.z = Z - 0.2; q.position.set(p.x + D.x * 0.2, p.y + D.y * 0.2, (Z - 0.2) / 2); }
+  } else if (s.kind === 'drop') {   // staggered dark pegs either side
+    for (let u = s.u0; u < s.u1; u += 0.35 / LEN) { const { p, D, T } = frameAt(u); for (const sd of [-1, 1]) { const peg = add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 14), darkM)); const side = new THREE.Vector3(-T.y, T.x, 0).normalize(); peg.position.copy(p).addScaledVector(side, sd * (0.3 + 0.08 * Math.sin(u * 400))); peg.rotation.x = Math.PI / 2; peg.position.z = Z - 0.05; } }
+  }
+}
+// ---------- wall text (own handle — no brand logos) ----------
+function wallText(txt, x, y, size = 0.55, rot = 0) {
+  const c = document.createElement('canvas'), k = c.getContext('2d'); c.width = 1024; c.height = 256;
+  k.font = 'italic 700 120px "DejaVu Serif", Georgia, serif'; k.textAlign = 'center'; k.textBaseline = 'middle';
+  k.shadowColor = 'rgba(0,0,0,.35)'; k.shadowBlur = 10; k.shadowOffsetX = 6; k.shadowOffsetY = 8; k.fillStyle = '#7d7f84'; k.fillText(txt, 512, 128);
+  k.shadowColor = 'transparent'; k.fillStyle = 'rgba(255,255,255,.35)'; k.fillText(txt, 509, 124);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size * 4, size), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.6 }));
+  m.position.set(x, y, 0.03); m.rotation.z = rot; m.receiveShadow = true; S.add(m);
+}
+const labels = ['like & follow', 'subscribe', '@kiwtechstudio', 'satisfying', 'like & follow', 'subscribe', '@kiwtechstudio', 'wait for it…'];
+for (let i = 0; i < 16; i++) { const u = (i + 0.5) / 16, p = curve.getPointAt(u); wallText(labels[i % labels.length], p.x * -0.35 + (i % 2 ? 1.2 : -1.2), p.y - 0.75, 0.42 + rnd() * 0.12, (rnd() - 0.5) * 0.15); }
+
+// ---------- ball ----------
+const bc = document.createElement('canvas'); bc.width = 512; bc.height = 256; const bx = bc.getContext('2d');
+let bg = bx.createLinearGradient(0, 0, 0, 256); bg.addColorStop(0, '#ff3b2f'); bg.addColorStop(1, '#b3120c'); bx.fillStyle = bg; bx.fillRect(0, 0, 512, 256);
+bx.fillStyle = '#ffd5cf'; bx.fillRect(0, 118, 512, 20); bx.fillStyle = '#5a0a07'; for (let i = 0; i < 8; i++) bx.fillRect(i * 64 + 20, 60, 8, 140);
+const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
+const ball = add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 48, 32), new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.22, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08 })));
+
+// ---------- physics: precompute ball arc position over time ----------
+const tl = []; { let s = 0, v = 1.2; const dt = 1 / 600;
+  for (let t = 0; t <= DUR + 0.01; t += dt) {
+    const u = Math.min(s / LEN, 1), T = curve.getTangentAt(u), sec = secAt(u).kind;
+    const fr = sec === 'chute' ? 0.55 : sec === 'drop' ? 0.25 : 0.42;
+    v += (-9.8 * T.y * 0.42 - fr * v - 0.25) * dt; v = Math.min(Math.max(v, 0.9), sec === 'drop' ? 5.5 : 3.6);
+    s += v * dt; if ((Math.round(t * 600)) % 20 === 0) tl.push([t, s, v]);
+  } }
+const at = (t) => { const i = Math.min(tl.length - 1, Math.round(t * 30)); return tl[i]; };
+// sound events for the mixer
+const ev = []; { let ri = 0, last = 'x'; const rs = rungS.map((u) => u * LEN).sort((a, b) => a - b);
+  for (const [t, s, v] of tl) { while (ri < rs.length && rs[ri] <= s) { ev.push(['tick', +t.toFixed(3), +v.toFixed(2)]); ri++; } const k = secAt(s / LEN).kind; if (k !== last) { ev.push(['sec', +t.toFixed(3), k]); last = k; } ev.push(['v', +t.toFixed(3), +v.toFixed(2)]); } }
+window.EVENTS = ev; window.INFO = { LEN, endS: tl[tl.length - 1][1] };
+
+// ---------- camera follow ----------
+const camPos = new THREE.Vector3(), look = new THREE.Vector3(); let init = false, spin = 0;
+window.draw = (t) => {
+  const [, s, v] = at(t), u = Math.min(s / LEN, 0.999), { p, T, D } = frameAt(u);
+  ball.position.copy(p).addScaledVector(D, -0.02 - 0.0);
+  ball.rotation.z -= v / 0.15 / 30 * Math.sign(T.x || 1); ball.rotation.y += 0.02;
+  const ang = 0.35 * Math.sin(t * 0.35) + 0.25;
+  const want = p.clone().add(new THREE.Vector3(Math.sin(ang) * 2.2 + T.x * 0.5, 1.5, 4.6 + 0.5 * Math.sin(t * 0.5)));
+  if (!init) { camPos.copy(want); look.copy(p); init = true; }
+  camPos.lerp(want, 0.08); look.lerp(p.clone().addScaledVector(T, 0.4).add(new THREE.Vector3(0, -0.9, 0)), 0.18);
+  cam.position.copy(camPos); cam.lookAt(look);
+  sun.position.set(p.x - 3, p.y + 6, 6); sun.target.position.copy(p);
+  for (const s2 of secs) if (s2.light) { const d = Math.abs(u - s2.um) * LEN; s2.light.intensity = Math.max(0, 6 - d * 3) + 1.2; }
+  R.render(S, cam);
+};
+window.ready = true;
+</script></body></html>
