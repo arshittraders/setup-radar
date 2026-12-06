@@ -1,7 +1,7 @@
 """Krishna Bhakti Reels: python3 kb/build.py N  → kb/out/kbN.mp4  (voice lines kb/assets/kN_*.mp3, images kb/assets/kN?.png)"""
 import sys, os, json, subprocess, numpy as np, wave
 N = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__)); O = D + '/out'; os.makedirs(O, exist_ok=True)
-REQ = json.load(open(D + ('/req2.json' if int(N) >= 4 else '/req.json'))); A = D + ('/assets2' if int(N) >= 4 else '/assets'); TXT = {l['id']: l['text'] for l in REQ['lines']}
+REQ = json.load(open(D + ('/req2.json' if int(N) >= 4 else '/req.json'))); A = D + ('/assets3' if N == '7' else '/assets2' if int(N) >= 4 else '/assets'); TXT = {l['id']: l['text'] for l in REQ['lines']}
 SR = 44100
 def dec(p, tempo=1.0, cut=None):
     raw = subprocess.run(['ffmpeg', '-v', 'error'] + (['-t', str(cut)] if cut else []) + ['-i', p, '-af', f'atempo={tempo}', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
@@ -36,11 +36,14 @@ CFG = {
  '6': dict(style='hanuman', seed=67, tempo=1.05, music=(146.8, 'yaman', 33), chip='हनुमान जी की रामायण', cta1='जय श्री राम 🙏', cta2='कमेंट में लिखें · ऐसी ही कथाओं के लिए<br>सब्सक्राइब करें',
            kinds={'k6_0': 'hook', 'k6_7': 'cta'}, title={}, gap={'k6_0': 0.8, 'k6_6': 0.9},
            imgs=[('k6a', 'k6_0', 'k6_1', (1.0, 1.12, 0, 0.2, 0, -0.2)), ('k6b', 'k6_2', 'k6_3', (1.12, 1.0, 0, 0, 0, 0.2)), ('k6c', 'k6_4', 'k6_4', (1.0, 1.15, 0, 0, 0, -0.3)), ('k6d', 'k6_5', 'k6_7', (1.12, 1.0, 0, 0.2, 0, -0.1))]),
+ '7': dict(style='hanuman', seed=67, tempo=1.15, music=(146.8, 'yaman', 33), chip='हनुमान जी की रामायण', cta1='जय श्री राम 🙏', cta2='कमेंट में लिखें · ऐसी ही कथाओं के लिए<br>सब्सक्राइब करें',
+           kinds={'k6_0': 'hook', 'k6_7': 'cta'}, title={}, gap={'k6_0': 0.8, 'k6_6': 0.9},
+           imgs=[('p1', 'k6_0', 'k6_1', (1.0, 1.1, 0, 0.2, 0, -0.2)), ('p2', 'k6_2', 'k6_2', (1.1, 1.0, -0.9, 0, -0.7, 0)), ('p3', 'k6_3', 'k6_3', (1.0, 1.1, -0.3, 0, 0.3, 0)), ('p5', 'k6_4', 'k6_4', (1.0, 1.12, 0, 0, 0, -0.3)), ('p6', 'k6_5', 'k6_5', (1.1, 1.0, 0, 0.2, 0, -0.1)), ('p4', 'k6_6', 'k6_6', (1.0, 1.1, 0.3, 0, -0.2, 0)), ('p6', 'k6_7', 'k6_7', (1.0, 1.08, 0, 0, 0, 0))]),
 }[N]
-ids = sorted([k for k in TXT if k.startswith(f'k{N}_')], key=lambda k: int(k.split('_')[1]))
+ids = sorted([k for k in TXT if k.startswith(f"k{'6' if N == '7' else N}_")], key=lambda k: int(k.split('_')[1]))
 t = 1.2; segs = []; clips = []
 for k in ids:
-    a = dec(f'{A}/{k}.mp3', CFG.get('tempo', 1.0), CFG.get('cut', {}).get(k)); d = len(a) / SR; clips.append((t, a))
+    a = dec(f"{A}/vc/tn-l{int(k.split('_')[1]) + 1}.mp3" if N == '7' else f'{A}/{k}.mp3', CFG.get('tempo', 1.0), CFG.get('cut', {}).get(k)); d = len(a) / SR; clips.append((t, a))
     kind = CFG['kinds'].get(k, 'line'); s = dict(id=k, t0=round(t, 3), t1=round(t + d, 3), text=CFG.get('txt', {}).get(k, TXT[k]).replace('—', '–'), kind=kind)
     if kind == 'title': s['big'], s['small'] = CFG['title'][k]
     segs.append(s); t += d + CFG['gap'].get(k, 0.4 if int(N) >= 4 else 0.5)
@@ -55,7 +58,7 @@ for s in segs:
 im = []
 by = {s['id']: s for s in segs}
 for src, a, b, kb in CFG['imgs']:
-    im.append(dict(src=f"{'assets2' if int(N) >= 4 else 'assets'}/{src}.png", t0=by[a]['t0'] - (1.2 if a.endswith('_0') else 0.35), t1=by[b]['t1'] + 0.6, kb=dict(zip(['s0', 's1', 'x0', 'y0', 'x1', 'y1'], kb))))
+    im.append(dict(src=f"{'assets3' if N == '7' else 'assets2' if int(N) >= 4 else 'assets'}/{src}.png", t0=by[a]['t0'] - (1.2 if a.endswith('_0') else 0.35), t1=by[b]['t1'] + 0.6, kb=dict(zip(['s0', 's1', 'x0', 'y0', 'x1', 'y1'], kb))))
 im[0]['t0'] = 0; im[-1]['t1'] = dur
 TL = dict(style=CFG['style'], seed=CFG['seed'], chip=CFG['chip'], cta1=CFG.get('cta1'), cta2=CFG.get('cta2'), dur=dur, segs=segs, imgs=im)
 json.dump(TL, open(f'{O}/tl{N}.json', 'w'), ensure_ascii=False, indent=1)
