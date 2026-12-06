@@ -1,0 +1,156 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Tiro;src:url(assets/tiro-sanskrit.woff2)}
+@font-face{font-family:NSerif;font-weight:600;src:url(assets/noto-serif-600.woff2)}
+@font-face{font-family:NSerif;font-weight:500;src:url(assets/noto-serif-500.woff2)}
+@font-face{font-family:Baloo;font-weight:600;src:url(assets/baloo-600.woff2)}
+@font-face{font-family:Baloo;font-weight:600;src:url(assets/baloo-latin-600.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Yatra;src:url(assets/yatra.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0}
+.lay{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.brand{position:absolute;top:120px;left:0;right:0;text-align:center;font:600 34px Baloo;letter-spacing:2px;color:#fff6dc;text-shadow:0 2px 10px #0008}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:180px;padding:14px 38px;border-radius:60px;font:600 40px NSerif;white-space:nowrap}
+.cap{position:absolute;left:80px;right:80px;text-align:center;border-radius:36px;padding:34px 40px}
+.w{display:inline-block}
+.card{border-radius:40px;padding:34px 36px;box-shadow:0 10px 40px #0007}
+.center{position:absolute;left:60px;right:60px;text-align:center}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="lay" id="L"></div>
+<script>
+const TL = window.TL; const S = TL.style; const W = 1080, H = 1920;
+const P = { // palette per reel
+  gita:   { glow:'255,190,90', ray:'255,214,140', part:'255,205,120', card:'rgba(40,18,4,.62)', cardB:'rgba(255,200,110,.55)', txt:'#fff4de', acc:'#ffcf6e', chipBg:'rgba(60,25,5,.65)' },
+  sudama: { glow:'120,220,210', ray:'255,226,160', part:'255,232,170', card:'rgba(4,38,44,.66)', cardB:'rgba(120,230,220,.5)', txt:'#f3fffd', acc:'#ffd77a', chipBg:'rgba(3,45,52,.7)' },
+  radhe:  { glow:'255,170,200', ray:'255,225,235', part:'255,236,200', card:'rgba(70,20,50,.5)', cardB:'rgba(255,190,220,.6)', txt:'#fff8fb', acc:'#ffd98a', chipBg:'rgba(80,20,55,.6)' },
+}[S];
+const cv = document.getElementById('c'), g = cv.getContext('2d'), Lay = document.getElementById('L');
+const imgs = {}; const ready = [];
+for (const im of TL.imgs) { const o = new Image(); o.src = im.src; imgs[im.src] = o; ready.push(new Promise(r => { o.onload = r; o.onerror = r; })); }
+ready.push(document.fonts.load('40px Tiro','कर्म'), document.fonts.load('600 40px NSerif','कर्म'), document.fonts.load('500 40px NSerif','कर्म'), document.fonts.load('600 40px Baloo','कर्म A'), document.fonts.load('40px Yatra','राधे'));
+window.ready = Promise.all(ready).then(() => document.fonts.ready);
+// deterministic random
+let seed = TL.seed || 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const parts = Array.from({ length: 70 }, () => ({ x: rnd() * W, y: rnd() * H, r: 1.5 + rnd() * 4.5, sp: 12 + rnd() * 30, ph: rnd() * 6.28, dr: rnd() * 2 - 1 }));
+const petals = Array.from({ length: 16 }, () => ({ x: rnd() * W, y: rnd() * H, s: 16 + rnd() * 16, sp: 40 + rnd() * 50, ph: rnd() * 6.28, rot: rnd() * 6.28 }));
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+function drawImg(o, t0, t1, kb, t, alpha) {
+  if (!o || !o.naturalWidth || alpha <= 0) return;
+  const p = (t - t0) / (t1 - t0); const e = p; // linear drift
+  const sc = kb.s0 + (kb.s1 - kb.s0) * e, cx = kb.x0 + (kb.x1 - kb.x0) * e, cy = kb.y0 + (kb.y1 - kb.y0) * e;
+  const base = Math.max(W / o.naturalWidth, H / o.naturalHeight) * sc; const w = o.naturalWidth * base, h = o.naturalHeight * base;
+  let x = W / 2 - w / 2 + cx * (w - W) / 2, y = H / 2 - h / 2 + cy * (h - H) / 2;
+  x = Math.min(0, Math.max(W - w, x)); y = Math.min(0, Math.max(H - h, y));
+  g.globalAlpha = alpha; g.drawImage(o, x, y, w, h); g.globalAlpha = 1;
+}
+function rays(t) {
+  g.save(); g.globalCompositeOperation = 'screen';
+  const ox = S === 'sudama' ? 900 : 540, oy = S === 'radhe' ? 700 : -200;
+  for (let i = 0; i < 9; i++) {
+    const a = (S === 'sudama' ? 1.9 : 1.57) + (i - 4) * 0.13 + 0.04 * Math.sin(t * 0.3 + i);
+    const al = 0.05 + 0.04 * Math.sin(t * 0.5 + i * 1.7);
+    const gr = g.createLinearGradient(ox, oy, ox + Math.cos(a) * 1900, oy + Math.sin(a) * 1900);
+    gr.addColorStop(0, `rgba(${P.ray},${al})`); gr.addColorStop(1, `rgba(${P.ray},0)`);
+    g.fillStyle = gr; g.beginPath(); g.moveTo(ox, oy);
+    g.lineTo(ox + Math.cos(a - 0.045) * 2200, oy + Math.sin(a - 0.045) * 2200); g.lineTo(ox + Math.cos(a + 0.045) * 2200, oy + Math.sin(a + 0.045) * 2200); g.fill();
+  }
+  g.restore();
+}
+function particles(t) {
+  g.save(); g.globalCompositeOperation = 'screen';
+  for (const p of parts) {
+    const y = ((p.y - t * p.sp) % H + H) % H, x = p.x + Math.sin(t * 0.6 + p.ph) * 30 * p.dr;
+    const a = 0.35 + 0.35 * Math.sin(t * 2 + p.ph);
+    const gr = g.createRadialGradient(x, y, 0, x, y, p.r * 4); gr.addColorStop(0, `rgba(${P.part},${a})`); gr.addColorStop(1, `rgba(${P.part},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, p.r * 4, 0, 6.28); g.fill();
+  }
+  g.restore();
+}
+function mandala(t, cx, cy, R, a) {   // rotating line mandala (gita)
+  if (a <= 0) return; g.save(); g.translate(cx, cy); g.rotate(t * 0.08); g.globalAlpha = a; g.strokeStyle = `rgba(${P.glow},0.9)`; g.lineWidth = 2;
+  for (let ring = 0; ring < 3; ring++) {
+    const r = R * (0.55 + ring * 0.22), n = 12 + ring * 6;
+    g.beginPath(); g.arc(0, 0, r, 0, 6.28); g.stroke();
+    for (let i = 0; i < n; i++) { g.save(); g.rotate(i * 6.28 / n + ring * 0.2);
+      g.beginPath(); g.moveTo(r, 0); g.quadraticCurveTo(r + 40, -22, r + 70 - ring * 10, 0); g.quadraticCurveTo(r + 40, 22, r, 0); g.stroke(); g.restore(); }
+  }
+  g.restore();
+}
+function petal(t) {   // falling lotus/marigold petals (sudama)
+  for (const p of petals) {
+    const y = (p.y + t * p.sp) % (H + 100) - 50, x = p.x + Math.sin(t * 0.8 + p.ph) * 60;
+    g.save(); g.translate(x, y); g.rotate(p.rot + t * 0.7); g.globalAlpha = 0.75;
+    const gr = g.createLinearGradient(0, -p.s, 0, p.s); gr.addColorStop(0, '#ffd1dc'); gr.addColorStop(1, '#f07aa0');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(0, -p.s); g.quadraticCurveTo(p.s * 0.8, 0, 0, p.s); g.quadraticCurveTo(-p.s * 0.8, 0, 0, -p.s); g.fill(); g.restore();
+  }
+}
+function feather(t, x, y, sc, rot) {   // peacock feather (radhe)
+  g.save(); g.translate(x, y); g.rotate(rot + 0.05 * Math.sin(t * 0.9)); g.scale(sc, sc); g.globalAlpha = 0.92;
+  g.strokeStyle = '#c9a94a'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(10, 200, 0, 420); g.stroke();
+  for (let i = 0; i < 60; i++) { const yy = 20 + i * 6.5, l = 60 + 50 * Math.sin(i / 60 * 3.14); g.strokeStyle = `rgba(60,160,110,${0.35 + 0.3 * (i % 2)})`; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(1, yy); g.quadraticCurveTo(-l * 0.6, yy - 18, -l, yy - 30); g.moveTo(1, yy); g.quadraticCurveTo(l * 0.6, yy - 18, l, yy - 30); g.stroke(); }
+  const eye = (r, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(0, 40, r * 0.8, r, 0, 0, 6.28); g.fill(); };
+  eye(80, 'rgba(40,140,90,.85)'); eye(62, '#c9a94a'); eye(52, '#1d7f86'); eye(36, '#173c8c'); eye(22, '#0b1a40');
+  g.restore();
+}
+function diyas(t, a) {   // row of glowing diyas (radhe)
+  if (a <= 0) return; g.save(); g.globalAlpha = a;
+  for (let i = 0; i < 5; i++) { const x = 150 + i * 195, y = 1700;
+    const fl = 1 + 0.08 * Math.sin(t * 9 + i * 2) + 0.05 * Math.sin(t * 13 + i);
+    const gl = g.createRadialGradient(x, y - 40, 0, x, y - 40, 120); gl.addColorStop(0, 'rgba(255,190,90,.55)'); gl.addColorStop(1, 'rgba(255,190,90,0)'); g.fillStyle = gl; g.beginPath(); g.arc(x, y - 40, 120, 0, 6.28); g.fill();
+    g.fillStyle = '#8a4a1c'; g.beginPath(); g.ellipse(x, y, 48, 20, 0, 0, 3.14); g.fill(); g.fillStyle = '#b8682c'; g.beginPath(); g.ellipse(x, y, 48, 9, 0, 0, 6.28); g.fill();
+    g.save(); g.translate(x, y - 8); g.scale(1, fl); const fg = g.createRadialGradient(0, -22, 2, 0, -22, 30); fg.addColorStop(0, '#fffbe0'); fg.addColorStop(0.5, '#ffc44d'); fg.addColorStop(1, 'rgba(255,120,30,0)');
+    g.fillStyle = fg; g.beginPath(); g.moveTo(0, -60); g.quadraticCurveTo(18, -20, 0, 0); g.quadraticCurveTo(-18, -20, 0, -60); g.fill(); g.restore(); }
+  g.restore();
+}
+function grade() {   // vignette + bottom darkening for text
+  let gr = g.createRadialGradient(W / 2, H * 0.45, H * 0.25, W / 2, H * 0.5, H * 0.75); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  gr = g.createLinearGradient(0, H * 0.5, 0, H); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = gr; g.fillRect(0, H * 0.5, W, H * 0.5);
+}
+// ---------- text layer ----------
+function words(seg, t, cls) {   // word-by-word reveal proportional to characters
+  const ws = seg.text.split(/\s+/).filter(Boolean); const tot = ws.reduce((s, w) => s + w.length + 1, 0); let acc = 0;
+  const span = Math.max(0.3, (seg.t1 - seg.t0) * 0.92);
+  return ws.map(w => { if (w === '|') return '<br>'; const st = seg.t0 + span * acc / tot - 0.1; acc += w.length + 1; const a = ease((t - st) / 0.35);
+    return `<span class="w" style="opacity:${0.35 + 0.65 * a};transform:translateY(${(1 - a) * 10}px)">${w}</span>`; }).join(' ');
+}
+function render(t) {
+  g.clearRect(0, 0, W, H);
+  // background images with crossfade
+  for (let i = 0; i < TL.imgs.length; i++) { const im = TL.imgs[i];
+    const a = i === 0 ? 1 : ease((t - im.t0 + 0.6) / 1.2);
+    if (t > im.t0 - 0.7 && t < im.t1 + 0.7) drawImg(imgs[im.src], im.t0 - 0.7, im.t1 + 0.7, im.kb, t, a);
+  }
+  grade(); rays(t);
+  const shl = TL.segs.filter(s => s.kind === 'shloka');
+  if (S === 'gita' && shl.length) { const a = ease((t - shl[0].t0 + 0.5) / 1.2) * (1 - ease((t - shl[shl.length - 1].t1 - 0.6) / 1.0)); mandala(t, 540, 880, 420, a * 0.55); }
+  if (S === 'sudama') petal(t);
+  if (S === 'radhe') { feather(t, 930, 230, 0.75, 0.5); feather(t, 150, 260, 0.6, -0.45); diyas(t, 1); }
+  particles(t);
+  const fade = 1 - ease((t - TL.dur + 0.9) / 0.9); if (fade < 1) { g.fillStyle = `rgba(0,0,0,${1 - fade})`; g.fillRect(0, 0, W, H); }
+  // ---- DOM text
+  let h = `<div class="brand" style="opacity:${fade}">KRISHNA BHAKTI REELS</div>`;
+  if (TL.chip) { const a = ease((t - 0.3) / 0.8) * fade; h += `<div class="chip" style="opacity:${a};background:${P.chipBg};color:${P.acc};border:2px solid ${P.cardB}">${TL.chip}</div>`; }
+  for (const s of TL.segs) {
+    const a = ease((t - s.t0 + 0.35) / 0.45) * (1 - ease((t - s.hold - 0.0) / 0.45));
+    if (a <= 0.001) continue;
+    if (s.kind === 'title') {
+      h += `<div class="center card" style="top:${S === 'radhe' ? 620 : 680}px;opacity:${a};transform:scale(${0.94 + 0.06 * a});background:${P.card};border:2px solid ${P.cardB}">` +
+        (S === 'radhe' ? `<div style="font:150px Yatra;color:${P.acc};text-shadow:0 0 40px rgba(${P.glow},.9),0 4px 18px #0009">${s.big}</div><div style="font:600 64px NSerif;color:${P.txt};margin-top:10px;text-shadow:0 3px 14px #000c">${s.small}</div>`
+        : `<div style="font:600 84px NSerif;color:${P.acc};text-shadow:0 0 30px rgba(${P.glow},.8),0 4px 16px #000c;line-height:1.35">${s.big}</div><div style="font:500 58px NSerif;color:${P.txt};margin-top:18px;text-shadow:0 3px 14px #000c">${s.small}</div>`) + `</div>`;
+    } else if (s.kind === 'shloka') {
+      h += `<div class="center card" style="top:${s.top}px;opacity:${a};background:${P.card};border:2px solid ${P.cardB};font:70px/1.5 Tiro;color:${P.acc};text-shadow:0 0 26px rgba(${P.glow},.75),0 4px 14px #000d">${words(s, t)}</div>`;
+    } else if (s.kind === 'cta') {
+      const b = ease((t - s.t0 - 0.4) / 0.6);
+      h += `<div class="center card" style="top:820px;opacity:${a};background:${P.card};border:2px solid ${P.cardB};padding-bottom:50px"><div style="font:600 88px NSerif;color:${P.acc};text-shadow:0 0 34px rgba(${P.glow},.9),0 4px 16px #000c">जय श्री कृष्ण 🙏</div>` +
+        `<div style="font:500 52px/1.5 NSerif;color:${P.txt};margin:30px 40px 0;text-shadow:0 3px 14px #000d">ऐसे ही भक्ति वीडियो के लिए<br>सब्सक्राइब करें</div>` +
+        `<div style="display:inline-block;margin-top:44px;padding:20px 56px;border-radius:60px;background:#e8262b;color:#fff;font:600 50px Baloo;box-shadow:0 8px 30px #0008;transform:scale(${0.85 + 0.15 * b});opacity:${b}">🔔 SUBSCRIBE</div></div>`;
+    } else {
+      h += `<div class="cap" style="top:${s.top || 1180}px;opacity:${a};background:${P.card};border:2px solid ${P.cardB};box-shadow:0 10px 40px #0007;font:600 ${s.fs || 58}px/1.5 NSerif;color:${P.txt}">${words(s, t)}</div>`;
+    }
+  }
+  Lay.innerHTML = h;
+}
+window.render = render;
+</script></body></html>

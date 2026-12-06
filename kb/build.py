@@ -1,0 +1,65 @@
+"""Krishna Bhakti Reels: python3 kb/build.py N  → kb/out/kbN.mp4  (voice lines kb/assets/kN_*.mp3, images kb/assets/kN?.png)"""
+import sys, os, json, subprocess, numpy as np, wave
+N = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__)); A = D + '/assets'; O = D + '/out'; os.makedirs(O, exist_ok=True)
+REQ = json.load(open(D + '/req.json')); TXT = {l['id']: l['text'] for l in REQ['lines']}
+SR = 44100
+def dec(p, tempo=1.0, cut=None):
+    raw = subprocess.run(['ffmpeg', '-v', 'error'] + (['-t', str(cut)] if cut else []) + ['-i', p, '-af', f'atempo={tempo}', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+    a = np.frombuffer(raw, '<i2').astype(np.float32) / 32768
+    # shorten long internal pauses (> 0.5 s → 0.42 s) so the reel stays short but calm
+    blk = int(0.02 * SR); e = np.array([np.abs(a[i:i + blk]).max() for i in range(0, len(a), blk)]) > 0.012
+    keep = np.ones(len(e), bool); run = 0
+    for i, on in enumerate(e):
+        run = 0 if on else run + 1
+        if run > 21: keep[i] = False
+    a = np.concatenate([a[i * blk:(i + 1) * blk] for i in range(len(e)) if keep[i]])
+    nz = np.where(np.abs(a) > 0.01)[0]   # trim silence at both ends
+    return a[max(0, nz[0] - 800): nz[-1] + 2000] if len(nz) else a
+CFG = {
+ '1': dict(style='gita', seed=11, tempo=1.04, txt={'k1_1': 'कर्मण्येवाधिकारस्ते | मा फलेषु कदाचन।', 'k1_2': 'मा कर्मफलहेतुर्भूर्मा | ते सङ्गोऽस्त्वकर्मणि॥'}, music=(146.8, 'bhupali', 3), chip='श्रीमद्भगवद्गीता · 2.47',
+           kinds={'k1_0': 'title', 'k1_1': 'shloka', 'k1_2': 'shloka', 'k1_6': 'cta'},
+           title={'k1_0': ('श्रीमद्भगवद्गीता', 'अध्याय 2 · श्लोक 47')},
+           gap={'k1_0': 0.8, 'k1_1': 0.4, 'k1_2': 0.9, 'k1_5': 0.8},
+           imgs=[('k1a', 'k1_0', 'k1_2', (1.12, 1.0, 0, 0, 0.6, -0.2)), ('k1b', 'k1_3', 'k1_4', (1.0, 1.12, 0, 0, -0.3, 0.3)), ('k1c', 'k1_5', 'k1_6', (1.1, 1.0, -0.4, 0.3, 0.2, 0))]),
+ '2': dict(style='sudama', seed=23, tempo=1.1, cut={'k2_1': 3.8}, txt={'k2_1': 'सुदामा, श्रीकृष्ण के बचपन के मित्र थे।'}, music=(130.8, 'yaman', 5), chip='कृष्ण – सुदामा की मित्रता',
+           kinds={'k2_7': 'cta'}, title={}, gap={'k2_5': 0.8, 'k2_6': 0.9},
+           imgs=[('k2a', 'k2_0', 'k2_2', (1.0, 1.14, 0, 0.3, 0, -0.3)), ('k2b', 'k2_3', 'k2_3', (1.12, 1.0, 0.2, 0, -0.2, 0)), ('k2c', 'k2_4', 'k2_4', (1.0, 1.1, 0, 0, 0, 0.3)), ('k2d', 'k2_5', 'k2_7', (1.15, 1.0, 0, -0.3, 0, 0.2))]),
+ '3': dict(style='radhe', seed=37, music=(164.8, 'durga', 9), chip='',
+           kinds={'k3_0': 'title', 'k3_6': 'cta'}, title={'k3_0': ('राधे राधे', 'सुप्रभात')}, gap={'k3_0': 0.9, 'k3_5': 0.9},
+           imgs=[('k3a', 'k3_0', 'k3_1', (1.0, 1.12, -0.3, 0, 0.3, 0)), ('k3b', 'k3_2', 'k3_4', (1.12, 1.0, 0, 0.2, 0, -0.2)), ('k3c', 'k3_5', 'k3_6', (1.0, 1.1, 0, -0.2, 0, 0.2))]),
+}[N]
+ids = sorted([k for k in TXT if k.startswith(f'k{N}_')], key=lambda k: int(k.split('_')[1]))
+t = 1.2; segs = []; clips = []
+for k in ids:
+    a = dec(f'{A}/{k}.mp3', CFG.get('tempo', 1.0), CFG.get('cut', {}).get(k)); d = len(a) / SR; clips.append((t, a))
+    kind = CFG['kinds'].get(k, 'line'); s = dict(id=k, t0=round(t, 3), t1=round(t + d, 3), text=CFG.get('txt', {}).get(k, TXT[k]).replace('—', '–'), kind=kind)
+    if kind == 'title': s['big'], s['small'] = CFG['title'][k]
+    segs.append(s); t += d + CFG['gap'].get(k, 0.5)
+dur = round(segs[-1]['t1'] + 2.6, 2)
+for i, s in enumerate(segs):   # when each text leaves the screen
+    nxt = segs[i + 1]['t0'] if i + 1 < len(segs) else dur + 5
+    s['hold'] = round(max(s['t1'], nxt - 0.75), 3)
+sh = [s for s in segs if s['kind'] == 'shloka']
+for j, s in enumerate(sh): s['top'] = 500 + j * 330; s['hold'] = sh[-1]['hold']
+for s in segs:
+    if s['kind'] == 'line': s['fs'] = 58 if len(s['text']) < 80 else 54; s['top'] = (860 if CFG['style'] == 'radhe' else 1120 if len(s['text']) > 70 else 1180)
+im = []
+by = {s['id']: s for s in segs}
+for src, a, b, kb in CFG['imgs']:
+    im.append(dict(src=f'assets/{src}.png', t0=by[a]['t0'] - (1.2 if a.endswith('_0') else 0.35), t1=by[b]['t1'] + 0.6, kb=dict(zip(['s0', 's1', 'x0', 'y0', 'x1', 'y1'], kb))))
+im[0]['t0'] = 0; im[-1]['t1'] = dur
+TL = dict(style=CFG['style'], seed=CFG['seed'], chip=CFG['chip'], dur=dur, segs=segs, imgs=im)
+json.dump(TL, open(f'{O}/tl{N}.json', 'w'), ensure_ascii=False, indent=1)
+# ---- audio: voice + own music, ducked under the voice
+n = int((dur + 0.2) * SR); v = np.zeros(n, np.float32); act = np.zeros(n, np.float32)
+for t0, a in clips: i = int(t0 * SR); v[i:i + len(a)] += a; act[i:i + len(a)] = 1
+f0, sc, sd = CFG['music']; mp = f'{O}/m{N}.wav'
+subprocess.run(['python3', D + '/music.py', mp, str(dur + 0.2), str(sd), str(f0), sc], check=True)
+w = wave.open(mp); m = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32).reshape(-1, 2) / 32768; m = m[:n]
+k = int(0.35 * SR); env = np.convolve(act, np.ones(k) / k, 'same'); env = np.clip(env * 1.5, 0, 1)
+gain = 0.30 - 0.20 * env   # music −10 dB-ish while she speaks
+vr = v / (np.abs(v).max() + 1e-9) * 0.85
+mix = m * gain[:len(m), None] + vr[:len(m), None]
+mix = np.tanh(mix * 1.0) * 0.95
+pcm = (mix * 32767).astype('<i2'); w = wave.open(f'{O}/a{N}.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
+print('dur', dur, 'segs', [(s['id'], s['t0'], s['t1']) for s in segs])
