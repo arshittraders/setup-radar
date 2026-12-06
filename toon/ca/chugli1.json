@@ -1,20 +1,135 @@
 {
  "cast": "ca",
  "title": "Mohalle ka asli news channel 😂",
+ "tempo": 1.06,
  "free": {
-  "G": { "voice": "Gacrux", "who": "Chugli Aunty, a gossip-loving, dramatic Indian mohalla aunty of 50 who knows everyone's secrets, nosy and juicy tone" },
-  "B": { "voice": "Aoede", "who": "Rinki, a young Indian bahu of 25 from the same mohalla, innocent but witty" }
+  "G": {
+   "voice": "Gacrux",
+   "who": "Chugli Aunty, a gossip-loving, dramatic Indian mohalla aunty of 50 who knows everyone's secrets, nosy and juicy tone"
+  },
+  "B": {
+   "voice": "Aoede",
+   "who": "Rinki, a young Indian bahu of 25 from the same mohalla, innocent but witty"
+  }
  },
  "voices": {},
  "lines": [
-  { "id": "l1", "who": "G", "text": "अरे रिंकी, सुना तूने? शर्मा जी का लड़का कल रात दो बजे घर आया!", "scene": "gali", "mood": "smug", "lmood": "confused", "emo": "whisper", "gest": "beckon", "laugh": 0, "sfx": "", "emoji": "" },
-  { "id": "l2", "who": "B", "text": "हाय राम! सच में?", "scene": "gali", "mood": "shock", "lmood": "smug", "emo": "shock", "gest": "cheek", "laugh": 0, "sfx": "", "emoji": "" },
-  { "id": "l3", "who": "G", "text": "और हाथ में एक बड़ा सा डिब्बा भी था... पता नहीं क्या छुपा रहा था!", "scene": "gali", "mood": "suspicious", "lmood": "shock", "emo": "suspicious", "gest": "box", "laugh": 0, "sfx": "", "emoji": "" },
-  { "id": "l4", "who": "B", "text": "पर आंटी, आपको कैसे पता?", "scene": "gali", "mood": "confused", "lmood": "smug", "emo": "suspicious", "gest": "palm", "laugh": 0, "sfx": "", "emoji": "" },
-  { "id": "l5", "who": "G", "text": "मैं तो बस... बालकनी में तुलसी को पानी दे रही थी।", "scene": "gali", "mood": "smug", "lmood": "suspicious", "emo": "proud", "gest": "chest", "laugh": 0, "sfx": "", "emoji": "" },
-  { "id": "l6", "who": "B", "text": "रात के दो बजे? तुलसी को पानी?", "scene": "gali", "mood": "suspicious", "lmood": "angry", "emo": "sarcastic", "gest": "point", "laugh": 0, "sfx": "", "emoji": "" },
-  { "id": "l7", "who": "G", "text": "तो? तुलसी को प्यास नहीं लगती क्या?", "scene": "gali", "mood": "angry", "lmood": "disgust", "emo": "angry", "gest": "point", "laugh": 0, "sfx": "", "emoji": "" },
-  { "id": "l8", "who": "B", "text": "आंटी... आप सोती कब हो?", "scene": "gali", "mood": "tired", "lmood": "smug", "emo": "tired", "gest": "palm", "laugh": 0, "sfx": "", "emoji": "" },
-  { "id": "l9", "who": "G", "text": "बेटा, मोहल्ले का न्यूज़ चैनल... चौबीस घंटे चलता है!", "scene": "gali", "mood": "smug", "lmood": "shock", "emo": "proud", "gest": "chest", "laugh": 0, "sfx": "", "emoji": "" }
+  {
+   "id": "l1",
+   "who": "G",
+   "text": "अरे रिंकी, सुना तूने? शर्मा जी का लड़का कल रात दो बजे घर आया!",
+   "scene": "gali",
+   "mood": "smug",
+   "lmood": "confused",
+   "emo": "whisper",
+   "gest": "beckon",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  },
+  {
+   "id": "l2",
+   "who": "B",
+   "text": "हाय राम! सच में?",
+   "scene": "gali",
+   "mood": "shock",
+   "lmood": "smug",
+   "emo": "shock",
+   "gest": "cheek",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  },
+  {
+   "id": "l3",
+   "who": "G",
+   "text": "और हाथ में एक बड़ा सा डिब्बा भी था... पता नहीं क्या छुपा रहा था!",
+   "scene": "gali",
+   "mood": "suspicious",
+   "lmood": "shock",
+   "emo": "suspicious",
+   "gest": "box",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  },
+  {
+   "id": "l4",
+   "who": "B",
+   "text": "पर आंटी, आपको कैसे पता?",
+   "scene": "gali",
+   "mood": "confused",
+   "lmood": "smug",
+   "emo": "suspicious",
+   "gest": "palm",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  },
+  {
+   "id": "l5",
+   "who": "G",
+   "text": "मैं तो बस... बालकनी में तुलसी को पानी दे रही थी।",
+   "scene": "gali",
+   "mood": "smug",
+   "lmood": "suspicious",
+   "emo": "proud",
+   "gest": "chest",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  },
+  {
+   "id": "l6",
+   "who": "B",
+   "text": "रात के दो बजे? तुलसी को पानी?",
+   "scene": "gali",
+   "mood": "suspicious",
+   "lmood": "angry",
+   "emo": "sarcastic",
+   "gest": "point",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  },
+  {
+   "id": "l7",
+   "who": "G",
+   "text": "तो? तुलसी को प्यास नहीं लगती क्या?",
+   "scene": "gali",
+   "mood": "angry",
+   "lmood": "disgust",
+   "emo": "angry",
+   "gest": "point",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  },
+  {
+   "id": "l8",
+   "who": "B",
+   "text": "आंटी... आप सोती कब हो?",
+   "scene": "gali",
+   "mood": "tired",
+   "lmood": "smug",
+   "emo": "tired",
+   "gest": "palm",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  },
+  {
+   "id": "l9",
+   "who": "G",
+   "text": "बेटा, मोहल्ले का न्यूज़ चैनल... चौबीस घंटे चलता है!",
+   "scene": "gali",
+   "mood": "smug",
+   "lmood": "shock",
+   "emo": "proud",
+   "gest": "chest",
+   "laugh": 0,
+   "sfx": "",
+   "emoji": ""
+  }
  ]
 }

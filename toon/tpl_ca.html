@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Chugli Aunty cast ('ca'): comic dialogue-skit look — static camera, illustrated gali background (toon/ca/gali.jpg),
+     background stick people on small loops, two big characters mid-frame, one fixed Roman-Hinglish hook caption on top. -->
+<style>
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(FONTDIR/baloo-2-latin-800-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e9dcc3;font-family:'Baloo 2','Noto Color Emoji',sans-serif}
+#bgimg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:60px;right:60px;top:150px;text-align:center;font-weight:800;font-size:76px;line-height:1.12;color:#fff;-webkit-text-stroke:10px #111;paint-order:stroke fill;text-shadow:0 5px 0 #111}
+#cap .e{-webkit-text-stroke:0;text-shadow:none;font-family:'Noto Color Emoji';font-size:66px}
+</style></head><body>
+<img id="bgimg" src="ca/gali.jpg">
+<svg id="crowd" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<svg id="chars" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="cap"></div>
+<script src="chars_ca.js"></script>
+<script>
+const $ = (i) => document.getElementById(i);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+const INK = '#1b1714';
+// ---------- background stick people (white round heads, thin limbs) on small loops ----------
+function fig(o) {   // o: x,y (feet), s scale, shirt, parts: {la, ra} arm angles deg (0 = down), lean, extra svg in local coords
+  const k = o.s, ln = (x1, y1, x2, y2) => `<path d="M${x1},${y1} L${x2},${y2}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`;
+  const arm = (sx, a, b) => { const r = (d) => d * Math.PI / 180, ex = sx - Math.sin(r(a)) * 60, ey = -330 + Math.cos(r(a)) * 60, hx = ex - Math.sin(r(a + b)) * 56, hy = ey + Math.cos(r(a + b)) * 56;
+    return `<path d="M${sx},-330 L${ex.toFixed(1)},${ey.toFixed(1)} L${hx.toFixed(1)},${hy.toFixed(1)}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="9" fill="${INK}"/>`; };
+  return `<g transform="translate(${o.x},${o.y}) scale(${k}) rotate(${o.lean || 0})">
+    <ellipse cx="0" cy="0" rx="60" ry="10" fill="#000" opacity=".15"/>${ln(-14, -200, -18 + (o.lg || 0), 0)}${ln(14, -200, 18 - (o.lg || 0), 0)}
+    <path d="M-36,-338 Q0,-348 36,-338 L44,-190 Q0,-182 -44,-190Z" fill="${o.shirt}" stroke="${INK}" stroke-width="5"/>
+    <path d="M-4,-350 L-4,-338 M4,-350 L4,-338" stroke="${INK}" stroke-width="5"/>
+    <g transform="rotate(${o.ht || 0} 0 -350)"><circle cx="0" cy="-400" r="54" fill="#fff" stroke="${INK}" stroke-width="6"/>
+    <circle cx="${-14 + (o.lk || 0)}" cy="-404" r="12" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${14 + (o.lk || 0)}" cy="-404" r="12" fill="#fff" stroke="${INK}" stroke-width="3"/>
+    <circle cx="${-12 + (o.lk || 0) * 1.4}" cy="-403" r="5" fill="${INK}"/><circle cx="${16 + (o.lk || 0) * 1.4}" cy="-403" r="5" fill="${INK}"/>
+    <path d="M${-10 + (o.lk || 0)},-372 q10,${o.smile ? 8 : 2} 20,0" stroke="${INK}" stroke-width="4" fill="none"/></g>
+    ${arm(-36, o.la || 15, o.lb || 0)}${arm(36, o.ra || -15, o.rb || 0)}${o.extra || ''}</g>`;
+}
+function crowd(t) {
+  let s = '';
+  // 1) sweeper at the middle door, sweeping left-right
+  const sw = Math.sin(t * 3.6);
+  s += fig({ x: 548, y: 1392, s: 0.56, shirt: '#8a7f6a', lean: 14, la: 40 + sw * 14, lb: -30, ra: 30 + sw * 14, rb: -20, ht: 6, lk: -4,
+    extra: `<g transform="rotate(${(sw * 16).toFixed(1)} 0 -250)"><path d="M0,-250 L-20,-10" stroke="#7a5a2a" stroke-width="8"/><path d="M-50,10 L-22,-20 L-4,-14 L-10,14Z" fill="#c9a15a" stroke="${INK}" stroke-width="4"/></g>` });
+  // 2) left balcony: nosy neighbour leaning on the railing, head turns to listen (clipped above the rail)
+  const turn = Math.sin(t * 0.7) > 0.2 ? 1 : -1;
+  s += `<defs><clipPath id="balL"><rect x="0" y="0" width="300" height="384"/></clipPath><clipPath id="balR"><rect x="860" y="0" width="220" height="378"/></clipPath></defs>`;
+  s += `<g clip-path="url(#balL)">${fig({ x: 104, y: 520, s: 0.5, shirt: '#b5654a', lean: 4, la: 120, lb: 40, ra: -120, rb: -40, ht: turn * 8 + Math.sin(t * 2) * 2, lk: turn * 7, smile: 1 })}</g>`;
+  // 3) right balcony: uncle sipping chai, watching the gossip
+  const sip = Math.max(0, Math.sin(t * 1.1 - 1)) ** 2;
+  s += `<g clip-path="url(#balR)">${fig({ x: 992, y: 516, s: 0.5, shirt: '#5f7d6b', la: 30, lb: 10, ra: -60 - 70 * sip, rb: -60 - 30 * sip, ht: -6 + 4 * sip, lk: -7 })}</g>`;
+  return s;
+}
+// ---------- dialogue state ----------
+let D;
+window.setup = (d) => { D = d; const t = String(d.title || ''); const m = t.match(/^(.*?)\s*(\p{Extended_Pictographic}[\u{FE0F}\u{200D}\p{Extended_Pictographic}]*)?\s*$/u);
+  const words = (m ? m[1] : t).split(' '), half = Math.ceil(words.length / 2);
+  $('cap').innerHTML = words.slice(0, half).join(' ') + '<br>' + words.slice(half).join(' ') + (m && m[2] ? ` <span class="e">${m[2]}</span>` : ''); };
+const POS = { G: 300, B: 792 }, FEET = 1792, DIR = { G: 1, B: -1 };
+function blinkOf(w, t, mood) { if (mood === 'shock') return false;
+  const o = w === 'G' ? 0.7 : 2.1, P = 3.1, k = Math.floor((t + o) / P), ph = (t + o) - k * P, at = 0.4 + ((k * 7919 + (w === 'G' ? 3 : 7)) % 13) / 13 * 2.2;
+  return (ph > at && ph < at + 0.12) || (k % 3 === 1 && ph > at + 0.24 && ph < at + 0.34); }
+const REACT_ARMS = { G: { angry: 'hips', disgust: 'hips', shock: 'chest' }, B: { shock: 'cheek', angry: 'fold', smug: 'fold' } };
+window.render = (t) => {
+  if (window.KIN) KIN.grain(t, 0.05);
+  $('crowd').innerHTML = crowd(t);
+  const L = D.lines; let li = -1; for (let i = 0; i < L.length; i++) if (t >= L[i].t - 0.001) li = i;
+  const l = li >= 0 ? L[li] : null, speak = l && t < l.t + l.d ? l.who : null;
+  const parts = {};
+  for (const w of ['G', 'B']) {
+    const dir = DIR[w], act = speak === w;
+    // own most recent line → gesture weight (rises at line start, falls after it ends)
+    let own = null; for (let i = li; i >= 0; i--) if (L[i].who === w) { own = L[i]; break; }
+    let mood = w === 'G' ? 'smug' : 'neutral', react = '', rt = 0, gest = null, gw = 0, gt = 0;
+    if (own) { const g = String(own.gest || 'palm').split('+'), lt = t - own.t; gest = g.length > 1 && lt > own.d * 0.55 ? g[1] : g[0];
+      gw = Math.min(sm(lt / 0.28), 1 - sm((t - own.t - own.d - 0.05) / 0.4)); gt = lt; }
+    if (act) mood = l.mood;
+    else if (l && l.who !== w) { react = l.lmood || ''; rt = t - l.t - 0.2; mood = rt > 0 ? (react || 'neutral') : (own ? own.mood : mood);
+      const ra = REACT_ARMS[w][react]; if (ra && rt > 0 && gw < 0.05) { gest = ra; gw = sm(rt / 0.35) * (ra === 'chest' ? (1 - sm((rt - 1.6) / 0.4)) : 1); gt = rt; } }
+    else if (l) mood = l.mood;   // own line just ended: keep the face a moment
+    if (!l && w === 'B') mood = 'neutral';
+    // gaze: talk to the other, glance at the viewer now and then; listener watches the speaker, eye-roll / side-eye by reaction
+    let look = { x: dir * 0.85, y: 0.05 };
+    if (act) { const ph = (t - l.t) % 2.8; if (ph > 1.7 && ph < 2.15 && l.d > 2) look = { x: 0, y: 0.1 }; }
+    else if (react === 'disgust' || (react === 'smug' && w === 'B')) { if (rt > 0.1 && rt < 1.1) { const a = Math.PI * sm((rt - 0.1) / 1.0); look = { x: dir * Math.cos(a) * 0.9, y: -Math.sin(a) * 0.95 }; } else if (rt >= 1.1) look = { x: -dir * 0.5, y: -0.2 }; }
+    else if (react === 'suspicious' && rt > 0) look = { x: dir * 1, y: 0.1 };
+    else if (!speak) { const ph = (t * 0.6 + (w === 'G' ? 0 : 0.5)) % 3; look = ph < 0.6 ? { x: 0, y: 0 } : look; }
+    let vis = null, env = 0;
+    if (act) { const fr = Math.min(l.vis.length - 1, Math.max(0, Math.floor((t - l.t) * 30))); vis = l.vis[fr]; env = l.env[Math.min(l.env.length - 1, fr)] || 0; }
+    parts[w] = `<g transform="translate(${POS[w]},${FEET})">${TOON.draw(w, { t, dir, act, vis, env, mood, gest, gw: cl(gw), gt, blink: blinkOf(w, t, mood), look, react, rt })}</g>`;
+  }
+  $('chars').innerHTML = speak === 'G' ? parts.B + parts.G : parts.G + parts.B;   // speaker drawn on top
+};
+</script></body></html>
