@@ -108,3 +108,7 @@ anything that failed. If something could not be fixed, say so plainly.
   Own jokes only — never copy punchlines from other creators' reels.
 - FYI: Instagram Audio API (`/ig_audio` + `audio_configuration`) can attach licensed library music to Reels via API
   (Business/Creator + FB Page). NOT enabled — Himanshu chose own tune only; ask him before using it.
+- STYLE REFERENCE (6 Dec): table `style_refs` (filled daily 03:15 IST by studio `style_scan`, list in `style_watch`; first: aaryankelvin → Tingu).
+  Before writing Tingu scripts: `select username, likes, comments, posted_at, left(caption,100) from style_refs where posted_at > now()-interval '10 days' order by likes desc limit 10`
+  → copy only FORMAT/TOPIC/HOOK (e.g. "That one friend in every group", "Average X in a day", "X ❌ Y ✅", festival situation,
+  twist ending "wait for the end", "Tag your friend" CTA). Never his jokes, characters, names or catchphrases.
