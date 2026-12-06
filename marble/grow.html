@@ -1,0 +1,245 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from '/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+const Q = new URLSearchParams(location.search), SEED = +(Q.get('seed') || 7), ENDING = Q.get('end') || 'fit', LEVEL = +(Q.get('level') || 1);
+const W = 720, H = 1280, FPS = 30, HOOK = 1.5;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+const ov = document.createElement('div'); ov.innerHTML = `
+<style>@font-face{font-family:P;src:url(Poppins-Bold.ttf)}
+#top{position:absolute;left:0;right:0;top:46px;text-align:center;font-family:P,sans-serif}
+.lv{display:inline-block;background:#111;color:#fff;border-radius:30px;padding:8px 26px;font-size:30px;letter-spacing:2px}
+.q{margin-top:14px;font-size:50px;color:#111;text-shadow:0 3px 0 #fff,0 0 18px #fff;font-weight:800}
+.bar{margin:16px auto 0;width:520px;height:16px;border-radius:10px;background:rgba(0,0,0,.12);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc93c,#ff3b5c)}
+#size{position:absolute;right:30px;top:250px;font-family:P;font-size:34px;background:#fff;border-radius:20px;padding:6px 18px;box-shadow:0 6px 18px rgba(0,0,0,.15);color:#111}
+#res{position:absolute;left:0;right:0;top:860px;text-align:center;font-family:P;opacity:0}
+#res b{display:inline-block;font-size:110px;color:#fff;padding:10px 46px;border-radius:30px;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+#res div{margin-top:24px;font-size:44px;color:#111;text-shadow:0 0 14px #fff}
+#pop{position:absolute;font-family:P;font-size:46px;color:#ff8a00;text-shadow:0 3px 0 #fff;opacity:0}</style>
+<div id="top"><span class="lv">LEVEL ${LEVEL}</span><div class="q">Will it fit? 🤔</div><div class="bar"><i id="pb"></i></div></div>
+<div id="size">size ×1.0</div><div id="pop">+ grow!</div>
+<div id="res"><b id="rb"></b><div id="rt"></div></div>`; document.body.appendChild(ov);
+for (const e of ov.querySelectorAll('div,#top')) e.style.zIndex = 5; ov.style.position = 'absolute'; ov.style.inset = '0'; ov.style.pointerEvents = 'none';
+const S = new THREE.Scene(); S.background = new THREE.Color(0xeeeeee);
+const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; S.environmentIntensity = 0.55;
+const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 100);
+
+// ---------- seeded random ----------
+let seed = SEED * 9973 + 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- wall with soft window light ----------
+const wc = document.createElement('canvas'); wc.width = 1024; wc.height = 2048; const wx = wc.getContext('2d');
+let g = wx.createLinearGradient(0, 0, 0, 2048); g.addColorStop(0, '#fbfbfb'); g.addColorStop(1, '#dedede'); wx.fillStyle = g; wx.fillRect(0, 0, 1024, 2048);
+for (let k = 0; k < 9; k++) { const x = 60 + k * 110; const gg = wx.createLinearGradient(0, 0, 0, 900); gg.addColorStop(0, 'rgba(255,255,255,.75)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); wx.fillStyle = gg; wx.fillRect(x, 0, 70, 900); }
+for (let i = 0; i < 26000; i++) { wx.fillStyle = `rgba(0,0,0,${rnd() * 0.025})`; wx.fillRect(rnd() * 1024, rnd() * 2048, 2, 2); }
+const wallTex = new THREE.CanvasTexture(wc); wallTex.colorSpace = THREE.SRGBColorSpace; wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(2, 3);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 110), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95 }));
+wall.position.set(0, -12, 0); wall.receiveShadow = true; S.add(wall);
+
+// ---------- lights ----------
+S.add(new THREE.HemisphereLight(0xffffff, 0xd8d8d8, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -11; sun.shadow.camera.right = 11; sun.shadow.camera.top = 11; sun.shadow.camera.bottom = -11; sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 30;
+sun.shadow.radius = 6; sun.shadow.bias = -0.0005; S.add(sun); S.add(sun.target);
+
+// ---------- path ----------
+const Z = 0.62, ctrl = [];
+const KINDS = ['wire', 'chute', 'wire', 'wire'];
+const legs = []; for (let i = 0; i < 6; i++) { const k = i === 3 ? 'drop' : KINDS[Math.floor(rnd() * KINDS.length)]; legs.push({ kind: k, wave: k === 'wire' && rnd() < .5 ? .2 + rnd() * .2 : 0, glow: k === 'wire' && rnd() < .35 }); }
+let y = 0, dir = 1; const secMarks = [];
+ctrl.push(new THREE.Vector3(-2.3, 0.35, Z));
+for (const L of legs) {
+  const startIdx = ctrl.length - 1;
+  if (L.kind === 'drop') {   // steep drop between pegs
+    const x0 = ctrl[ctrl.length - 1].x;
+    for (let k = 1; k <= 5; k++) ctrl.push(new THREE.Vector3(x0 + dir * 0.25 * Math.sin(k), y - k * 0.75, Z));
+    y -= 3.75; secMarks.push({ kind: 'drop', a: startIdx, b: ctrl.length - 1 }); continue;
+  }
+  const n = 6;
+  for (let k = 1; k <= n; k++) {
+    const t = k / n, x = -2.3 * dir + 4.6 * dir * t;
+    ctrl.push(new THREE.Vector3(x, y - 0.95 * t + (L.wave ? L.wave * Math.sin(t * Math.PI * 2) * (1 - t * 0.2) : 0), Z));
+  }
+  y -= 0.95; secMarks.push({ kind: L.kind, glow: L.glow, a: startIdx, b: ctrl.length - 1 });
+  // U-turn
+  const e = ctrl[ctrl.length - 1];
+  ctrl.push(new THREE.Vector3(e.x + dir * 0.45, y - 0.35, Z), new THREE.Vector3(e.x + dir * 0.2, y - 0.75, Z));
+  secMarks.push({ kind: 'turn', a: ctrl.length - 3, b: ctrl.length - 1 });
+  y -= 0.95; ctrl.push(new THREE.Vector3(e.x - dir * 0.15, y, Z)); dir = -dir;
+}
+{ // straight, level finish run (replace last U-turn) so the gate stands upright
+  ctrl.splice(ctrl.length - 3, 3); secMarks.pop(); const fd = -dir, e = ctrl[ctrl.length - 1], a0 = ctrl.length - 1;
+  ctrl.push(new THREE.Vector3(e.x + fd * 0.7, e.y - 0.1, Z), new THREE.Vector3(e.x + fd * 1.5, e.y - 0.14, Z), new THREE.Vector3(e.x + fd * 2.2, e.y - 0.15, Z));
+  secMarks.push({ kind: 'wire', a: a0, b: ctrl.length - 1 }); }
+const curve = new THREE.CatmullRomCurve3(ctrl, false, 'centripetal', 0.5);
+const NS = 6000, LEN = curve.getLength();
+// section of an arc-length u in [0,1]: map via control index ~ uniform param approx
+const ctrlU = ctrl.map((p) => { let best = 0, bd = 1e9; for (let i = 0; i <= 600; i++) { const q = curve.getPointAt(i / 600); const d = q.distanceTo(p); if (d < bd) { bd = d; best = i / 600; } } return best; });
+const secs = secMarks.map((m) => ({ ...m, u0: ctrlU[m.a], u1: ctrlU[m.b] }));
+const secAt = (u) => secs.find((s) => u >= s.u0 && u <= s.u1) || { kind: 'wire' };
+
+// ---------- materials ----------
+const steel = new THREE.MeshStandardMaterial({ color: 0xe8eaee, metalness: 1, roughness: 0.18 });
+const darkM = new THREE.MeshStandardMaterial({ color: 0x303236, metalness: 0.75, roughness: 0.3, side: THREE.DoubleSide });
+const pinM = new THREE.MeshStandardMaterial({ color: 0xd0d3d8, metalness: 1, roughness: 0.22 });
+const add = (m, cast = true) => { m.castShadow = cast; m.receiveShadow = true; S.add(m); return m; };
+const zA = new THREE.Vector3(0, 0, 1);
+function frameAt(u) { const p = curve.getPointAt(u), T = curve.getTangentAt(u).normalize(); let D = new THREE.Vector3().crossVectors(T, zA).normalize(); if (D.y > 0) D.negate(); return { p, T, D }; }
+// rails: sample each wire/turn region and build tubes from offset points
+function railPts(u0, u1, off, dz) { const pts = []; const n = Math.max(8, Math.round((u1 - u0) * LEN / 0.08)); for (let i = 0; i <= n; i++) { const { p, D } = frameAt(u0 + (u1 - u0) * i / n); pts.push(p.clone().addScaledVector(D, off).add(new THREE.Vector3(0, 0, dz))); } return pts; }
+const rungGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.3, 6); rungGeo.rotateX(Math.PI / 2);
+const pinGeo = new THREE.CylinderGeometry(0.016, 0.016, 1, 6); pinGeo.rotateX(Math.PI / 2);
+const capGeo = new THREE.SphereGeometry(0.035, 10, 8);
+const rungS = [];   // arc positions of rungs (for click sounds)
+for (const s of secs) {
+  if (s.kind === 'wire' || s.kind === 'turn') {
+    for (const dz of [-0.12, 0.12]) add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(railPts(s.u0, s.u1, 0.11, dz)), 200, 0.018, 6), steel));
+    const step = 0.2 / LEN;
+    for (let u = s.u0; u < s.u1; u += step) { const { p, T, D } = frameAt(u); const r = add(new THREE.Mesh(rungGeo, steel)); r.position.copy(p).addScaledVector(D, 0.13); rungS.push(u); }
+    const pstep = 0.75 / LEN;
+    for (let u = s.u0 + pstep / 2; u < s.u1; u += pstep) { const { p, D } = frameAt(u); const len = Z - 0.12; const q = add(new THREE.Mesh(pinGeo, pinM)); q.scale.z = len; q.position.set(p.x + D.x * 0.11, p.y + D.y * 0.11, len / 2); const c = add(new THREE.Mesh(capGeo, pinM)); c.position.set(q.position.x, q.position.y, 0.02); }
+    if (s.glow) {   // glowing landing pad mid-leg
+      const um = (s.u0 + s.u1) / 2, { p, T, D } = frameAt(um);
+      const pad = add(new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.07, 0.5), new THREE.MeshStandardMaterial({ color: 0x1d1d22, roughness: 0.4 })));
+      pad.position.copy(p).addScaledVector(D, 0.2); pad.rotation.z = Math.atan2(T.y, T.x);
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.02, 0.52), new THREE.MeshStandardMaterial({ color: 0xb44dff, emissive: 0xb44dff, emissiveIntensity: 3 }));
+      strip.position.copy(pad.position).addScaledVector(D, 0.045); strip.rotation.copy(pad.rotation); S.add(strip);
+      const pl = new THREE.PointLight(0xb44dff, 0, 4, 1.6); pl.position.copy(p).add(new THREE.Vector3(0, 0, 0.5)); S.add(pl); s.light = pl; s.um = um;
+    }
+  } else if (s.kind === 'chute') {   // half-pipe gutter, dark
+    const n = Math.round((s.u1 - s.u0) * LEN / 0.06);
+    const shape = []; for (let k = 0; k <= 12; k++) { const a = Math.PI * (k / 12); shape.push([Math.cos(a) * 0.19, -Math.sin(a) * 0.19]); }
+    const pos = [], idx = [];
+    for (let i = 0; i <= n; i++) { const { p, D } = frameAt(s.u0 + (s.u1 - s.u0) * i / n); for (const [zz, dd] of shape) { const v = p.clone().addScaledVector(D, -dd + 0.02); v.z += zz; pos.push(v.x, v.y, v.z); } }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 12; k++) { const a = i * 13 + k, b = a + 13; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    add(new THREE.Mesh(geo, darkM));
+    for (let u = s.u0 + 0.4 / LEN; u < s.u1; u += 0.9 / LEN) { const { p, D } = frameAt(u); const q = add(new THREE.Mesh(pinGeo, pinM)); q.scale.z = Z - 0.2; q.position.set(p.x + D.x * 0.2, p.y + D.y * 0.2, (Z - 0.2) / 2); }
+  } else if (s.kind === 'drop') {   // staggered dark pegs either side
+    for (let u = s.u0; u < s.u1; u += 0.35 / LEN) { const { p, D, T } = frameAt(u); for (const sd of [-1, 1]) { const peg = add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.55, 14), darkM)); const side = new THREE.Vector3(-T.y, T.x, 0).normalize(); peg.position.copy(p).addScaledVector(side, sd * (0.3 + 0.08 * Math.sin(u * 400))); peg.rotation.x = Math.PI / 2; peg.position.z = Z - 0.05; } }
+  }
+}
+// ---------- wall text (own handle — no brand logos) ----------
+function wallText(txt, x, y, size = 0.55, rot = 0) {
+  const c = document.createElement('canvas'), k = c.getContext('2d'); c.width = 1024; c.height = 256;
+  k.font = 'italic 700 120px "DejaVu Serif", Georgia, serif'; k.textAlign = 'center'; k.textBaseline = 'middle';
+  k.shadowColor = 'rgba(0,0,0,.35)'; k.shadowBlur = 10; k.shadowOffsetX = 6; k.shadowOffsetY = 8; k.fillStyle = '#7d7f84'; k.fillText(txt, 512, 128);
+  k.shadowColor = 'transparent'; k.fillStyle = 'rgba(255,255,255,.35)'; k.fillText(txt, 509, 124);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size * 4, size), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.6 }));
+  m.position.set(x, y, 0.03); m.rotation.z = rot; m.receiveShadow = true; S.add(m);
+}
+const labels = ['like & follow', 'subscribe', '@kiwtechstudio', 'wait for it…', 'like & follow', 'subscribe', '@kiwtechstudio', 'level ' + LEVEL];
+for (let i = 0; i < 16; i++) { const u = (i + 0.5) / 16, p = curve.getPointAt(u); wallText(labels[i % labels.length], p.x * -0.35 + (i % 2 ? 1.2 : -1.2), p.y - 0.75, 0.42 + rnd() * 0.12, (rnd() - 0.5) * 0.15); }
+
+// ---------- growth orbs + finish gate ----------
+const NORB = 7, R0 = 0.13, GROW = 0.11, orbs = [];
+const orbM = new THREE.MeshStandardMaterial({ color: 0xffc93c, emissive: 0xffa800, emissiveIntensity: 1.6, roughness: .3 });
+for (let i = 0; i < NORB; i++) { const u = 0.1 + 0.78 * (i + .5) / NORB, { p, D } = frameAt(u); const o = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 14), orbM); o.position.copy(p).addScaledVector(D, -0.05); o.castShadow = true; S.add(o); orbs.push({ u, m: o, t: null }); }
+const RF = R0 * (1 + GROW * NORB);   // final radius
+const HOLE = ENDING === 'fit' ? RF * 1.07 : RF * 0.9;
+const endF = frameAt(0.999);
+const gate = new THREE.Group(); S.add(gate);
+{ const sh = new THREE.Shape(); sh.moveTo(-0.9, -0.9); sh.lineTo(0.9, -0.9); sh.lineTo(0.9, 0.9); sh.lineTo(-0.9, 0.9); sh.lineTo(-0.9, -0.9);
+  const hp = new THREE.Path(); hp.absarc(0, 0, HOLE, 0, Math.PI * 2, true); sh.holes.push(hp);
+  const board = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.12, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, curveSegments: 48 }), new THREE.MeshStandardMaterial({ color: 0x2f6bff, roughness: .35, metalness: .1 }));
+  board.castShadow = board.receiveShadow = true; gate.add(board);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(HOLE, 0.025, 12, 64), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.2 })); ring.position.z = 0.14; gate.add(ring);
+  const ring2 = ring.clone(); ring2.position.z = -0.02; gate.add(ring2); }
+const gp = endF.p.clone().addScaledVector(endF.T, 0.3).addScaledVector(endF.D, 0.11 - Math.sqrt(Math.max(RF * RF - 0.0144, 0)));
+gate.position.copy(gp); gate.lookAt(gp.clone().add(endF.T)); gate.translateZ(-0.06);
+// confetti
+const conf = []; const confCols = [0xff3b5c, 0xffc93c, 0x34d399, 0x3b82f6, 0xa855f7];
+for (let i = 0; i < 140; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.05, .025, .005), new THREE.MeshStandardMaterial({ color: confCols[i % 5], roughness: .5 })); m.visible = false; S.add(m); conf.push({ m, v: new THREE.Vector3((rnd() - .5) * 4, 2 + rnd() * 3.5, (rnd() - .2) * 2.5), w: new THREE.Vector3(rnd() * 9, rnd() * 9, rnd() * 9) }); }
+// ---------- ball ----------
+const bc = document.createElement('canvas'); bc.width = 512; bc.height = 256; const bx = bc.getContext('2d');
+let bg = bx.createLinearGradient(0, 0, 0, 256); bg.addColorStop(0, '#ff3b2f'); bg.addColorStop(1, '#b3120c'); bx.fillStyle = bg; bx.fillRect(0, 0, 512, 256);
+bx.fillStyle = '#ffd5cf'; bx.fillRect(0, 118, 512, 20); bx.fillStyle = '#5a0a07'; for (let i = 0; i < 8; i++) bx.fillRect(i * 64 + 20, 60, 8, 140);
+const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
+const ball = add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 48, 32), new THREE.MeshPhysicalMaterial({ map: bt, roughness: 0.22, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08 })));
+
+// mascot face (always looks at camera)
+const face = new THREE.Group(); S.add(face);
+const eyeW = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .25 }), eyeB = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .2 });
+const eyes = [-1, 1].map((sd) => { const e = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), eyeW); e.scale.set(.3, .36, .2); e.position.set(sd * .36, .22, .93); const pu = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), eyeB); pu.scale.set(.15, .17, .1); pu.position.set(sd * .36, .2, 1.08); face.add(e, pu); return pu; });
+const mouthHappy = new THREE.Mesh(new THREE.TorusGeometry(.3, .055, 8, 24, Math.PI), eyeB); mouthHappy.rotation.z = Math.PI; mouthHappy.position.set(0, -.18, .97);
+const mouthSad = new THREE.Mesh(new THREE.TorusGeometry(.26, .055, 8, 24, Math.PI), eyeB); mouthSad.position.set(0, -.42, .95); mouthSad.visible = false;
+const mouthO = new THREE.Mesh(new THREE.TorusGeometry(.13, .05, 8, 20), eyeB); mouthO.position.set(0, -.25, .96); mouthO.visible = false;
+face.add(mouthHappy, mouthSad, mouthO);
+// ---------- physics: precompute ball arc position over time ----------
+const tl = []; let T_END = 0; { let s = 0, v = 1.2; const dt = 1 / 600;
+  for (let t = 0; t <= 40; t += dt) { if (s >= LEN * 0.999) { T_END = t; tl.push([t, LEN * 0.999, v]); break; }
+    const u = Math.min(s / LEN, 1), T = curve.getTangentAt(u), sec = secAt(u).kind;
+    const fr = sec === 'chute' ? 0.55 : sec === 'drop' ? 0.25 : 0.42;
+    v += (-9.8 * T.y * 0.42 - fr * v - 0.25) * dt; v = Math.min(Math.max(v, 0.9), sec === 'drop' ? 5.5 : 3.6);
+    s += v * dt; if ((Math.round(t * 600)) % 20 === 0) tl.push([t, s, v]);
+  } }
+const at = (t) => { const i = Math.min(tl.length - 1, Math.max(0, Math.round(t * 30))); return tl[i]; };
+const DUR = HOOK + T_END + 4.2;
+for (const o of orbs) { const k = tl.find((x) => x[1] / LEN >= o.u); o.t = k ? k[0] : 99; }
+// sound events for the mixer
+const ev = []; { let ri = 0, last = 'x'; const rs = rungS.map((u) => u * LEN).sort((a, b) => a - b);
+  for (const [t, s, v] of tl) { while (ri < rs.length && rs[ri] <= s) { ev.push(['tick', +t.toFixed(3), +v.toFixed(2)]); ri++; } const k = secAt(s / LEN).kind; if (k !== last) { ev.push(['sec', +t.toFixed(3), k]); last = k; } ev.push(['v', +t.toFixed(3), +v.toFixed(2)]); } }
+for (const o of orbs) ev.push(['orb', +(o.t + HOOK).toFixed(3)]);
+ev.forEach((e) => { if (e[0] !== 'orb') e[1] = +(e[1] + HOOK).toFixed(3); });
+ev.push(['cut', 0.0], ['go', HOOK], ['end', +(HOOK + T_END + 0.15).toFixed(3), ENDING]);
+window.EVENTS = ev; window.INFO = { LEN, T_END, DUR, HOLE, RF };
+
+// ---------- camera follow ----------
+const camPos = new THREE.Vector3(), look = new THREE.Vector3(); let init = false, spin = 0;
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+window.draw = (tt) => {
+  const t = tt - HOOK, ended = t > T_END;
+  const [, sArc, v] = at(Math.min(Math.max(t, 0), T_END)), u = Math.min(sArc / LEN, 0.999), { p, T, D } = frameAt(u);
+  let n = 0; for (const o of orbs) { const got = t >= o.t; o.m.visible = !got; if (!got) o.m.position.y += 0; }
+  n = orbs.filter((o) => t >= o.t).length;
+  const lastO = orbs.filter((o) => t >= o.t).pop(); const popK = lastO ? Math.max(0, 1 - (t - lastO.t) / 0.25) : 0;
+  const r = R0 * (1 + GROW * n) * (1 + 0.18 * popK);
+  ball.scale.setScalar(r / 0.15);
+  const sec = secAt(u).kind, lift = sec === 'chute' ? (0.21 - r) : (0.11 - Math.sqrt(Math.max(r * r - 0.0144, 0.0004)));
+  const bp = p.clone().addScaledVector(D, lift);
+  // ending motion
+  let mood = popK > 0 ? 'o' : 'happy';
+  if (ended) {
+    const e = t - T_END, dir = endF.T.clone();
+    if (ENDING === 'fit') { const k = Math.min(e * 1.4, 1.6); bp.copy(gp).addScaledVector(dir, -0.3 + k * 1.1); mood = e > 0.6 ? 'happy' : 'o'; }
+    else { const k = e < 0.35 ? e / 0.35 * 0.55 - 0.0 : 0.55 - 0.12 * Math.abs(Math.sin((e - 0.35) * 9)) * Math.exp(-(e - 0.35) * 3); bp.copy(gp).addScaledVector(dir, -0.3 + Math.min(k * 0.3 / 0.55, 0.3) - RF - 0.02); mood = e > 0.4 ? 'sad' : 'o'; }
+  } else if (t < 0) mood = 'happy';
+  ball.position.copy(bp);
+  if (!ended) { ball.rotation.z -= v / r / 30 * Math.sign(T.x || 1); ball.rotation.y += 0.02; }
+  // face
+  face.position.copy(bp); face.lookAt(cam.position); face.scale.setScalar(r * 0.98);
+  for (const pu of eyes) { pu.position.x = Math.sign(pu.position.x) * .36 + T.x * .05; pu.position.y = .2 + T.y * .06; }
+  mouthHappy.visible = mood === 'happy'; mouthSad.visible = mood === 'sad'; mouthO.visible = mood === 'o';
+  // camera: hook shot on the gate, then follow
+  const ang = 0.35 * Math.sin(tt * 0.35) + 0.25;
+  let want, lk;
+  if (t < 0) { want = gp.clone().addScaledVector(endF.T, -2.4).add(v3(0, 0.45, 1.3)); lk = gp.clone(); }
+  else if (ended) { want = gp.clone().addScaledVector(endF.T, -1.9).add(v3(0, 0.6, 2.1 + Math.sin(t) * .15)); lk = gp.clone().addScaledVector(endF.T, -0.2); }
+  else { want = p.clone().add(v3(Math.sin(ang) * 2.2 + T.x * 0.5, 1.5, 4.6 + 0.5 * Math.sin(tt * 0.5))); lk = p.clone().addScaledVector(T, 0.4).add(v3(0, -0.9, 0)); }
+  const snap = !init || (t >= 0 && t < 1 / 30 + 0.001) || (t < 0 && tt < 0.04);
+  if (snap) { camPos.copy(want); look.copy(lk); init = true; }
+  camPos.lerp(want, ended ? 0.06 : 0.08); look.lerp(lk, 0.18);
+  cam.position.copy(camPos); cam.lookAt(look);
+  const sp = t < 0 ? gp : p; sun.position.set(sp.x - 3, sp.y + 6, 6); sun.target.position.copy(sp);
+  for (const s2 of secs) if (s2.light) { const d = Math.abs(u - s2.um) * LEN; s2.light.intensity = Math.max(0, 6 - d * 3) + 1.2; }
+  // confetti
+  const ce = t - T_END - 0.75;
+  for (const c of conf) { c.m.visible = ENDING === 'fit' && ce > 0 && ce < 3.5; if (c.m.visible) { c.m.position.copy(gp).add(v3(c.v.x * ce, c.v.y * ce - 4.9 * ce * ce * .6, c.v.z * ce + .3)); c.m.rotation.set(c.w.x * ce, c.w.y * ce, c.w.z * ce); } }
+  // overlay
+  document.getElementById('pb').style.width = (t < 0 ? 0 : Math.min(100, u * 100)) + '%';
+  document.getElementById('size').textContent = 'size ×' + (1 + GROW * n).toFixed(2);
+  const pop = document.getElementById('pop'); pop.style.opacity = popK; pop.style.left = '420px'; pop.style.top = (330 - (1 - popK) * 60) + 'px';
+  const q = document.querySelector('.q'); q.style.transform = `scale(${t < 0 ? 1.15 + .05 * Math.sin(tt * 8) : 1})`;
+  const res = document.getElementById('res'), re = t - T_END - (ENDING === 'fit' ? 0.7 : 0.45);
+  if (re > 0) { res.style.opacity = Math.min(1, re * 4); res.style.transform = `scale(${0.6 + 0.4 * Math.min(1, re * 4) + 0.03 * Math.sin(re * 10)})`;
+    document.getElementById('rb').textContent = ENDING === 'fit' ? 'IT FITS! ✅' : 'STUCK! ❌'; document.getElementById('rb').style.background = ENDING === 'fit' ? '#16a34a' : '#ef4444';
+    document.getElementById('rt').textContent = ENDING === 'fit' ? `Level ${LEVEL + 1}: smaller hole 😳 follow!` : `Level ${LEVEL} again tomorrow… follow 👀`; } else res.style.opacity = 0;
+  R.render(S, cam);
+};
+window.ready = true;
+</script></body></html>
