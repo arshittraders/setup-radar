@@ -1,0 +1,140 @@
+{
+ "slug": "humanizer-skill",
+ "keyword": "HUMAN",
+ "seed": 5,
+ "format": "deep-dive",
+ "voice": "dfg/assets/dfg45-Charon.mp3",
+ "segs": "dfg/assets/dfg45-Charon-segs.json",
+ "accent": [
+  220,
+  38,
+  38
+ ],
+ "accent2": [
+  37,
+  99,
+  235
+ ],
+ "head": "FREE SKILL: HUMANIZER",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "AI likhawat? Pakdi gayi",
+   "big": [
+    "AI WALI",
+    "POST?",
+    [
+     "INSAAN",
+     "acc"
+    ],
+    "JAISI BANAO"
+   ],
+   "sizes": [
+    120,
+    140,
+    170,
+    100
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Open source"
+   ],
+   "cap": "AI se likhi post, log ek second mein *pakad* lete hain! Ye *FREE* skill use insaan jaisa bana deti hai."
+  },
+  {
+   "line": 10,
+   "type": "repo",
+   "repo": "blader/humanizer",
+   "stars": 77728,
+   "license": "MIT",
+   "desc": "AI-likhe text ke nishaan hatakar use insaan jaisa banati hai",
+   "tags": [
+    "Writing",
+    "Posts",
+    "Email"
+   ],
+   "cmd": "Code → Download ZIP",
+   "term": "GitHub",
+   "pr": "",
+   "cap": "Naam hai, *Humanizer*. GitHub par bilkul free, open source — *70 hazaar* se zyada stars."
+  },
+  {
+   "line": 11,
+   "type": "checks",
+   "title": "26 AI PATTERNS PAKADTI HAI",
+   "items": [
+    "\"Ye sirf X nahi, Y hai\"",
+    "Dramatic closing line",
+    "Gehri lagne wali baatein",
+    "Bina wajah ka build-up"
+   ],
+   "dt": 0.55,
+   "cap": "Ye AI wali likhawat ke *26 pattern* pakadti hai — jaise, ye sirf feature nahi, ye *kranti* hai!"
+  },
+  {
+   "line": 12,
+   "type": "chat",
+   "title": "Claude",
+   "user": "Is post ko humanize karo: [AI text]",
+   "skill": "humanizer",
+   "steps": [
+    "Pattern pakde",
+    "Baat wahi rakhi",
+    "Seedhi bhasha"
+   ],
+   "step_dt": 0.55,
+   "cap": "Phir baat *wahi* rakhti hai, bas bhasha badal deti hai — seedhi, saaf, *insaan* jaisi."
+  },
+  {
+   "line": 13,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Aapki apni style",
+   "sub": "writing sample do",
+   "cap": "Apni likhawat ka *sample* do — to ye aapki hi *style* mein likhegi."
+  },
+  {
+   "line": 14,
+   "type": "recap",
+   "title": "KAHAN KAAM AAYEGI",
+   "items": [
+    "Post",
+    "Email",
+    "Caption",
+    "Blog"
+   ],
+   "foot": "Kahin bhi",
+   "cap": "*Post*, email, caption, blog — kahin bhi kaam aayegi."
+  },
+  {
+   "line": 15,
+   "type": "usecase",
+   "num": "!",
+   "kicker": "IMAANDAR SKILL",
+   "icon": "folder",
+   "title": "Padhne walon ke liye likhti hai",
+   "sub": "detector ko dhokha nahi",
+   "cap": "Aur ye detector ko *dhokha* dene ke liye nahi, *padhne walon* ke liye likhti hai."
+  },
+  {
+   "line": 16,
+   "type": "upload",
+   "step": "LAGANA AASAN",
+   "file": "humanizer.zip",
+   "skill": "humanizer",
+   "cap": "Lagana aasan: GitHub se *ZIP* download karo, aur Claude ki *Skills* mein upload karo."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "skill DM mein",
+   "cap": "*Follow* karo, aur comment mein *HUMAN* likho — ye skill main aapko DM mein bhej dunga!"
+  }
+ ],
+ "atempo": 1.08,
+ "gap": 0.3,
+ "tail": 3.4
+}

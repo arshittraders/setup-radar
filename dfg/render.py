@@ -354,7 +354,7 @@ def s_upload(im, d, sc, t, i):
         tx = x1 - 200; d.rounded_rectangle((tx, y0 + 777, tx + 130, y0 + 843), 33, fill=GREEN); d.ellipse((tx + 70, y0 + 783, tx + 124, y0 + 837), fill=WHITE)
         if t < 1.6: pass
     if 1.6 <= t:
-        d.text((fx, y0 + 360), 'Drop ✓', font=F(HB, 70), fill=GREEN, anchor='mm')
+        d.text((fx - 30, y0 + 360), 'Drop', font=F(HB, 70), fill=GREEN, anchor='mm'); check(d, fx + 110, y0 + 360, 34, col=GREEN, w=10)
 
 def s_recap(im, d, sc, t, i):
     box = CARD; shadow_card(im, box, 44); x0, y0, x1, y1 = box

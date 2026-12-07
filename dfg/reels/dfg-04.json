@@ -1,0 +1,131 @@
+{
+ "slug": "prompt-master-skill",
+ "keyword": "PROMPT",
+ "seed": 4,
+ "format": "deep-dive",
+ "voice": "dfg/assets/dfg45-Charon.mp3",
+ "segs": "dfg/assets/dfg45-Charon-segs.json",
+ "accent": [
+  124,
+  58,
+  237
+ ],
+ "accent2": [
+  13,
+  148,
+  136
+ ],
+ "head": "FREE SKILL: PROMPT MASTER",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Pehli baar mein sahi",
+   "big": [
+    "BAAR-BAAR",
+    "PROMPT?",
+    [
+     "1 BAAR",
+     "acc"
+    ],
+    "BAS!"
+   ],
+   "sizes": [
+    110,
+    140,
+    170,
+    120
+   ],
+   "box": 2,
+   "prompt": "ek cyberpunk city ki photo banao",
+   "cap": "Kisi bhi AI se baar-baar *prompt* badalkar thak gaye? Ye *FREE* skill pehli baar mein sahi prompt likh deti hai!"
+  },
+  {
+   "line": 1,
+   "type": "repo",
+   "repo": "nidhinjs/prompt-master",
+   "stars": 16649,
+   "license": "MIT",
+   "desc": "Kisi bhi AI tool ke liye sateek prompt likhne wali Claude skill",
+   "tags": [
+    "Prompts",
+    "Image AI",
+    "Coding AI"
+   ],
+   "cmd": "git clone https://github.com/nidhinjs/prompt-master",
+   "term": "terminal",
+   "pr": "$ ",
+   "cap": "Naam hai, *Prompt Master*. GitHub par bilkul free, open source — *16 hazaar* se zyada stars."
+  },
+  {
+   "line": 2,
+   "type": "chat",
+   "title": "Claude",
+   "user": "Mujhe ek logo ki image chahiye, prompt bana do",
+   "skill": "prompt-master",
+   "steps": [
+    "Target tool pehchana",
+    "Image AI ke liye"
+   ],
+   "step_dt": 0.6,
+   "cap": "Aap bas apna *rough idea* batao — ye pehle pehchanti hai, prompt kis AI tool ke liye hai."
+  },
+  {
+   "line": 3,
+   "type": "checks",
+   "title": "KAISE KAAM KARTI HAI",
+   "items": [
+    "Asli maqsad samjha",
+    "Max 3 sawaal",
+    "Faltu shabd hataye",
+    "1 clean prompt"
+   ],
+   "dt": 0.5,
+   "cap": "Phir aapka *asli maqsad* samajhti hai, zaroorat ho to sirf *3 sawaal*, aur har faltu shabd hata deti hai."
+  },
+  {
+   "line": 4,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Image AI ke liye sateek prompt",
+   "sub": "lighting, mood, ratio sab",
+   "cap": "Use case number ek: photo banane wale AI ke liye, ekdum *sateek* image prompt."
+  },
+  {
+   "line": 5,
+   "type": "usecase",
+   "num": "02",
+   "icon": "rocket",
+   "title": "Coding AI ke liye pura plan",
+   "sub": "stack, steps, done-when",
+   "cap": "Number do: *coding AI* ke liye, poora plan wala prompt."
+  },
+  {
+   "line": 6,
+   "type": "usecase",
+   "num": "03",
+   "icon": "folder",
+   "title": "Kharab prompt? Paste karo",
+   "sub": "ye use sudhaar degi",
+   "cap": "Number teen: apna *kharab prompt* paste karo — ye use sudhaar degi."
+  },
+  {
+   "line": 7,
+   "type": "upload",
+   "step": "LAGANA AASAN",
+   "file": "prompt-master.zip",
+   "skill": "prompt-master",
+   "cap": "Lagana aasan: GitHub se *ZIP* download karo, aur Claude mein Customize, Skills, *Upload a skill*."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "skill DM mein",
+   "cap": "*Follow* karo, aur comment mein *PROMPT* likho — ye skill main aapko DM mein bhej dunga!"
+  }
+ ],
+ "atempo": 1.08,
+ "gap": 0.3,
+ "tail": 3.4
+}
