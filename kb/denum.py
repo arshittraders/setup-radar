@@ -7,5 +7,5 @@ for f in sys.argv[1:]:
     m = ((g > 225) | (g < 40)).astype(np.uint8) * 255
     m = cv2.dilate(m, np.ones((9, 9), np.uint8))
     full = np.zeros((h, w), np.uint8); full[:bh, w - bw:] = m
-    if m.mean() > 1: im = cv2.inpaint(im, full, 9, cv2.INPAINT_TELEA)
+    if m.mean() > 25: im = cv2.inpaint(im, full, 9, cv2.INPAINT_TELEA)
     cv2.imwrite(f, im); print(f, round(m.mean(), 1))
