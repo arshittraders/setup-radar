@@ -1,5 +1,5 @@
 """Remove a panel number badge (white digit with black outline) from the top-right corner of grid panels.
-python3 kb/denum.py p1.png p2.png …  (in place)"""
+python3 kb/denum.py p1.png p2.png …  (in place) — run ONLY on grids that actually show number badges (bright halos also trigger it)"""
 import sys, cv2, numpy as np
 for f in sys.argv[1:]:
     im = cv2.imread(f); h, w = im.shape[:2]; bw, bh = int(w * 0.16), int(h * 0.17)
