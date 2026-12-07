@@ -36,6 +36,7 @@ const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9%₹]/g, '');
 const ttl = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
 // scene themes: start light or dark, then cycle so neighbours differ
+const LT = (th) => th === 'light' || (th === 'ray' && S.rayInk === 'dark');   // yellow ray scenes use dark ink
 const TH = Array.isArray(S.themes) && S.themes.length ? S.themes : ['light', 'ray', 'dark'];   // S.themes e.g. ['light','ray'] = no dark scenes
 let tk = Math.floor(rnd() * 3);
 const L = S.lines.map((l, i) => {
@@ -134,7 +135,7 @@ function widget(id, l, dur, start) {
       #${id} .in .tx{flex:1;font:600 40px/1.25 Montserrat;color:#16122B;white-space:nowrap;overflow:hidden}
       #${id} .in .cur{display:inline-block;width:4px;height:44px;background:${P.acc};vertical-align:middle;margin-left:4px}
       #${id} .in .go{width:86px;height:86px;border-radius:50%;background:${P.acc};color:#fff;font:900 44px Montserrat;display:flex;align-items:center;justify-content:center}
-      #${id} .lab{position:absolute;left:90px;top:${w.reply ? 500 : 640}px;font:700 26px 'JetBrains Mono',monospace;letter-spacing:.14em;color:${l.th === 'light' ? '#6B6585' : 'rgba(255,255,255,.75)'}}
+      #${id} .lab{position:absolute;left:90px;top:${w.reply ? 500 : 640}px;font:700 26px 'JetBrains Mono',monospace;letter-spacing:.14em;color:${LT(l.th) ? '#6B6585' : 'rgba(255,255,255,.75)'}}
       #${id} .rp{position:absolute;left:90px;width:760px;top:790px;padding:30px 36px;${CARD};border-bottom-left-radius:10px}
       #${id} .rp .ln{height:22px;border-radius:11px;background:#E7E3F5;margin:14px 0;transform-origin:left}
       #${id} .rp .hl{background:${P.soft};border-left:8px solid ${P.acc};border-radius:10px;padding:14px 18px;font:700 36px/1.3 Montserrat;margin-top:6px}`;
@@ -191,7 +192,7 @@ function widget(id, l, dur, start) {
     t.forEach((x) => SFX.push({ t: start + x, cat: 'whoosh', g: 0.18 }));
   } else if (T === 'timeline') {
     const n = w.items.length;
-    css = `#${id} .tl{position:absolute;left:180px;top:560px;width:8px;height:${n * 190 - 60}px;border-radius:4px;background:${l.th === 'light' ? '#DAD4EF' : 'rgba(255,255,255,.3)'};transform-origin:top}
+    css = `#${id} .tl{position:absolute;left:180px;top:560px;width:8px;height:${n * 190 - 60}px;border-radius:4px;background:${LT(l.th) ? '#DAD4EF' : 'rgba(255,255,255,.3)'};transform-origin:top}
       #${id} .ti{position:absolute;left:130px;right:100px;height:150px;display:flex;align-items:center;gap:40px}
       #${id} .ti .dt{width:108px;height:108px;border-radius:50%;background:${P.acc};border:8px solid #fff;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.2)}
       #${id} .ti .cd{flex:1;${CARD};border-radius:26px;padding:24px 30px}
@@ -267,7 +268,7 @@ L.forEach((l, i) => {
   const start = i === 0 ? 0 : r2(l.s - 0.12);
   const end = nxt ? r2(nxt.s - 0.12) : D;
   const dur = r2(end - start);
-  const dark = l.th !== 'light';
+  const dark = !LT(l.th);
   const tc = dark ? '#fff' : '#16122B', em = dark ? P.hi : P.acc;
   const m0 = meter, m1 = Math.min(98, Math.round(meter + (96 - (S.meter0 ?? 12)) / L.length));
   meter = m1;
@@ -283,6 +284,8 @@ L.forEach((l, i) => {
     #${id} .hdx{position:absolute;left:60px;right:60px;top:200px;display:flex;flex-direction:column;align-items:center;gap:18px}
     #${id} .tt{text-align:center;font:900 ${(l.t || '').replace(/\*/g, '').length > 22 ? 68 : 80}px/1.08 Montserrat;color:${tc};letter-spacing:-.01em}
     #${id} .tt em{font:italic 600 1.08em 'Playfair Display',serif;color:${em};letter-spacing:0}
+    ${S.font === 'bold' ? `#${id} .tt{font:900 ${(l.t || '').replace(/\*/g, '').length > 20 ? 78 : 98}px/1.02 Montserrat;text-transform:uppercase;letter-spacing:-.02em}
+    #${id} .tt em{font:inherit;font-style:normal;color:${dark ? '#16122B' : '#fff'};background:${dark ? (S.emBg || '#fff') : P.acc};padding:0 .14em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}` : ''}
     #${id} .ch{text-align:center}
     #${id} .ch span{display:inline-block;padding:10px 24px;border-radius:12px;background:${dark ? '#fff' : '#16122B'};color:${dark ? '#16122B' : '#fff'};font:800 26px 'JetBrains Mono',monospace;letter-spacing:.1em}
     #${id} .wm{position:absolute;right:60px;top:1800px;font:700 26px Montserrat;color:${dark ? 'rgba(255,255,255,.55)' : 'rgba(22,18,43,.45)'}}
@@ -318,7 +321,7 @@ const capHtml = [], capJs = [];
 groups.forEach((G, n) => {
   const g = G.w, gs = r2(Math.max(0.1, g[0].st - 0.06)), nx = groups[n + 1];
   const ge = r2(Math.min(nx ? nx.w[0].st - 0.04 : D - 0.3, g[g.length - 1].st + 1.6));
-  capHtml.push(`<div class="cg ${G.th === 'light' ? 'lt' : ''}" id="cg${n}">${g.map((w, k) => `<span id="cw${n}_${k}">${esc(w.t.replace(/\.\.\.$/, '…'))}</span>`).join(' ')}</div>`);
+  capHtml.push(`<div class="cg ${LT(G.th) ? 'lt' : ''}" id="cg${n}">${g.map((w, k) => `<span id="cw${n}_${k}">${esc(w.t.replace(/\.\.\.$/, '…'))}</span>`).join(' ')}</div>`);
   capJs.push(`tl.set('#cg${n}',{visibility:'visible'},${gs});tl.fromTo('#cg${n}',{y:24,opacity:0},{y:0,opacity:1,duration:.12,ease:'power3.out'},${gs});`);
   g.forEach((w, k) => {
     const on = r2(Math.max(gs, w.st)), off = r2(k + 1 < g.length ? Math.max(on + 0.08, g[k + 1].st) : ge);

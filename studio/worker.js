@@ -115,7 +115,7 @@ async function one() {
   try {
     fs.mkdirSync(path.join(job, 'img'), { recursive: true }); fs.mkdirSync(path.join(job, 'panels'), { recursive: true });
     let plan;
-    if (J.kind === 'sim' || J.kind === 'horror' || J.kind === 'xr') { plan = J.plan || {}; if (J.kind === 'xr' && !(plan.script && plan.voice_url)) throw new Error('xr: script/voice missing'); if (J.kind === 'horror' && !(plan.lines || []).length) throw new Error('horror script missing'); } else if (J.kind === 'toon') { plan = J.plan; if (!plan || !(plan.lines || []).length) throw new Error('toon script missing'); } else if (J.kind === 'ai') { if (!c.series) throw new Error('series missing'); plan = await aiPart(J, CH, c.series); } else {
+    if (J.kind === 'sim' || J.kind === 'horror' || J.kind === 'xr') { plan = J.plan || {}; if (J.kind === 'xr' && !(plan.script && (plan.voice_url || plan.free_voice))) throw new Error('xr: script/voice missing'); if (J.kind === 'horror' && !(plan.lines || []).length) throw new Error('horror script missing'); } else if (J.kind === 'toon') { plan = J.plan; if (!plan || !(plan.lines || []).length) throw new Error('toon script missing'); } else if (J.kind === 'ai') { if (!c.series) throw new Error('series missing'); plan = await aiPart(J, CH, c.series); } else {
     // 1) storyboard -> panels
     const b = await fetch(c.board_url); if (!b.ok) throw new Error('board download ' + b.status);
     fs.writeFileSync(path.join(job, 'board.png'), Buffer.from(await b.arrayBuffer()));
@@ -157,10 +157,26 @@ async function one() {
       sh('node', [path.join(__dirname, '..', 'horror2', 'render.js'), job]);
     } else if (J.kind === 'xr') {   // Explainer Reel (xr/build.mjs, HyperFrames): given voice mp3 + exact word timings (ElevenLabs alignment)
       const R = path.join(__dirname, '..'), S = { ...plan.script, handle: plan.handle || plan.script.handle }, W = plan.words || [];
-      fs.writeFileSync(path.join(job, 'voice.mp3'), Buffer.from(await (await fetch(plan.voice_url)).arrayBuffer()));
+      let freeSegs = null;
+      if (plan.voice_url) fs.writeFileSync(path.join(job, 'voice.mp3'), Buffer.from(await (await fetch(plan.voice_url)).arrayBuffer()));
+      else {   // free voice: Gemini TTS per line (Studio w_tts) → trimmed wavs + 0.4 s gaps; segs come from exact durations
+        const parts = [], dur = (f) => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();
+        let t = 0; freeSegs = [];
+        for (let i = 0; i < S.lines.length; i++) {
+          const txt = S.lines[i].sp || S.lines[i].text; let j;
+          const tries = [[plan.voice || 'Puck', plan.voice_style || ''], [plan.voice || 'Puck', ''], ['Charon', ''], ['Kore', '']];   // Gemini sometimes returns no audio for a line → plainer retry
+          for (let k = 0; k < tries.length; k++) { j = await sup({ action: 'w_tts', job_id: J.id, text: txt, voice: tries[k][0], style: tries[k][1] }).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; await new Promise((r) => setTimeout(r, 5000)); }
+          if (!j || !j.pcm) throw new Error('xr voice: ' + JSON.stringify(j).slice(0, 200));
+          const pcm = path.join(job, `v${i}.pcm`), wav = path.join(job, `v${i}.wav`); fs.writeFileSync(pcm, Buffer.from(j.pcm, 'base64'));
+          sh('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String((/rate=(\d+)/.exec(j.mime || '') || [0, 24000])[1]), '-ac', '1', '-i', pcm, '-af', `silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse${plan.tempo ? ',atempo=' + plan.tempo : ''},apad=pad_dur=0.4`, '-ar', '44100', wav]);
+          const d = dur(wav); freeSegs.push([+t.toFixed(2), +(t + d - 0.4).toFixed(2)]); t += d; parts.push(wav);
+        }
+        fs.writeFileSync(path.join(job, 'vl.txt'), parts.map((f) => `file '${f}'`).join('\n'));
+        sh('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(job, 'vl.txt'), '-c:a', 'libmp3lame', '-q:a', '2', path.join(job, 'voice.mp3')]);
+      }
       // line windows from the word list (TTS text = line texts joined by blank lines, so word order == line token order)
-      let k = 0; const segs = plan.segs && plan.segs.length === S.lines.length ? plan.segs : S.lines.map((l) => { const n = String(l.text).split(/\s+/).filter(Boolean).length; const a = W[Math.min(k, W.length - 1)], b = W[Math.min(k + n - 1, W.length - 1)]; k += n; return [+(a ? a.start : 0).toFixed(2), +(b ? b.end : 0).toFixed(2)]; });
-      if (!W.length) throw new Error('xr: no word timings');
+      let k = 0; const segs = freeSegs || (plan.segs && plan.segs.length === S.lines.length ? plan.segs : null) || S.lines.map((l) => { const n = String(l.text).split(/\s+/).filter(Boolean).length; const a = W[Math.min(k, W.length - 1)], b = W[Math.min(k + n - 1, W.length - 1)]; k += n; return [+(a ? a.start : 0).toFixed(2), +(b ? b.end : 0).toFixed(2)]; });
+      if (!W.length && !freeSegs && !(plan.segs && plan.segs.length === S.lines.length)) throw new Error('xr: no word timings');
       for (const [f, v] of [['script.json', S], ['segs.json', segs], ['words.json', W]]) fs.writeFileSync(path.join(job, f), JSON.stringify(v));
       const P = (f) => path.join(job, f);
       sh('python3', [path.join(R, 'graphic', 'mix.py'), P('voice.mp3'), P('sfx.json'), P('mix.wav'), P('amp.json')]);
