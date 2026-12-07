@@ -1,0 +1,2 @@
+pitch [158, 166, 172, None, None, 182, None, None]
+3,4,6,7
