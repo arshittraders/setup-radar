@@ -1,0 +1,5 @@
+{"voice_dir":"/tmp/oz8/b2","prefix":"tn-l","mood":"emo","lift_line":4,
+ "scenes":[{"type":"kitchen","line":0},{"type":"tired","line":1},{"type":"bahu","line":2},{"type":"tips","line":3},
+  {"type":"one","line":4,"p":"uri","b":"जोड़ों का आराम + यूरिक एसिड का<br>सामान्य स्तर बनाए रखने में सहायक","rot":-3},
+  {"type":"dance","line":5}],
+ "gap":0.35,"tail":2.3,"voice":"Gemini lines-tts cbtts/oz-d08b.json (Aoede), atempo 1.07"}
