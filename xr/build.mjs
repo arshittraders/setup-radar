@@ -12,7 +12,8 @@ const segs = JSON.parse(fs.readFileSync(SEGS, 'utf8'));
 let W = [];
 try { if (WORDS && WORDS !== '-') { const j = JSON.parse(fs.readFileSync(WORDS, 'utf8')); W = (Array.isArray(j) ? j : j.words || []).map((w) => ({ start: w.start ?? w.s, end: w.end ?? w.e, word: w.word ?? w.w })).filter((w) => w.start != null); } } catch (e) { W = []; }
 
-let seed = ((+(SEEDA || S.seed || 7)) * 48271 + 12345) % 2147483647;
+const SEEDN = Number.isFinite(+SEEDA) && SEEDA !== '' ? +SEEDA : (SEEDA ? [...String(SEEDA)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 100000, 7) : (S.seed || 7));   // non-numeric seed (e.g. 'pib1') used to give NaN → every scene fell back to dark
+let seed = (SEEDN * 48271 + 12345) % 2147483647;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const pick = (a) => a[Math.floor(rnd() * a.length)];
 
