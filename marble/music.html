@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222;overflow:hidden}canvas{display:block}
+@font-face{font-family:P;src:url(Poppins-Bold.ttf)}
+#top{position:absolute;left:0;right:0;top:54px;text-align:center;font-family:P,sans-serif;z-index:5}
+#top span{display:inline-block;background:rgba(255,255,255,.92);color:#111;border-radius:30px;padding:10px 30px;font-size:38px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#end{position:absolute;left:0;right:0;top:880px;text-align:center;font-family:P;z-index:5;opacity:0}
+#end b{display:inline-block;background:#ffc93c;color:#111;font-size:56px;padding:16px 40px;border-radius:28px;box-shadow:0 12px 0 rgba(0,0,0,.35)}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body>
+<div id="top"><span>🎵 Guess the song?</span></div><div id="end"><b>Comment the song 👇</b></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from '/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+const Q = new URLSearchParams(location.search), HANDLE = Q.get('handle') || '@oldisgold.marble', SEED = +(Q.get('seed') || 5);
+const ON = await (await fetch(Q.get('on') || 'onsets.json')).json(), DUR = +(Q.get('dur') || 41.2);
+const W = 720, H = 1280;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0x2b2b2d); S.fog = new THREE.Fog(0x2b2b2d, 6, 16);
+const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; S.environmentIntensity = 1.0;
+const cam = new THREE.PerspectiveCamera(44, W / H, 0.1, 60);
+let sd = SEED * 7919 + 3; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+// dark wall with blurred window light
+const wc = document.createElement('canvas'); wc.width = 1024; wc.height = 2048; const wx = wc.getContext('2d');
+let g = wx.createLinearGradient(0, 0, 0, 2048); g.addColorStop(0, '#4a4a4c'); g.addColorStop(1, '#2c2c2e'); wx.fillStyle = g; wx.fillRect(0, 0, 1024, 2048);
+wx.filter = 'blur(28px)'; for (let k = 0; k < 6; k++) { wx.fillStyle = 'rgba(235,235,240,.28)'; wx.fillRect(120 + k * 140, 120, 80, 700); wx.fillRect(120 + k * 140, 900, 80, 500); } wx.filter = 'none';
+for (let i = 0; i < 30000; i++) { wx.fillStyle = `rgba(255,255,255,${rnd() * 0.025})`; wx.fillRect(rnd() * 1024, rnd() * 2048, 2, 2); }
+const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace; wt.wrapS = wt.wrapT = THREE.RepeatWrapping; wt.repeat.set(2, 5);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 160), new THREE.MeshStandardMaterial({ map: wt, roughness: .9 })); wall.position.set(0, -60, 0); wall.receiveShadow = true; S.add(wall);
+S.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 30 }); sun.shadow.radius = 5; sun.shadow.bias = -0.0005; S.add(sun, sun.target);
+const flash = new THREE.PointLight(0x66ffee, 0, 3.5, 1.5); S.add(flash);
+// ---------- hit points ----------
+const ZB = 0.7, BR = 0.12, hits = []; let x = 0, y = 0, dx = 0.45;
+for (let i = 0; i < ON.length; i++) {
+  const gap = i ? ON[i] - ON[i - 1] : 0.6;
+  if (i) { if (rnd() < 0.3 || Math.abs(x + dx) > 1.5) dx = -dx; x += dx * (0.6 + rnd() * 0.6); y -= 0.22 + gap * 0.55; }
+  hits.push({ t: ON[i], p: new THREE.Vector3(x, y, ZB) });
+}
+// ---------- instruments ----------
+const chrome = new THREE.MeshStandardMaterial({ color: 0xf2f4f8, metalness: 1, roughness: .12 });
+const dark = new THREE.MeshStandardMaterial({ color: 0x1c1d20, metalness: .5, roughness: .35 });
+const COLS = [0x3cf2d8, 0x46ff7a, 0xff4fd8, 0x4fa3ff, 0xffc93c];
+const add = (m) => { m.castShadow = true; m.receiveShadow = true; S.add(m); return m; };
+const pinG = new THREE.CylinderGeometry(.015, .015, 1, 6); pinG.rotateX(Math.PI / 2);
+function instrument(kind, p, col) {
+  const g = new THREE.Group(), glowM = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.15, metalness: .3, roughness: .3 });
+  if (kind === 'bell') { const b = new THREE.Mesh(new THREE.CylinderGeometry(.07, .16, .16, 28, 1, true), chrome); b.material = chrome; const r = new THREE.Mesh(new THREE.TorusGeometry(.16, .012, 8, 30), glowM); r.rotation.x = Math.PI / 2; r.position.y = -.08; g.add(b, r); b.rotation.x = Math.PI; }
+  else if (kind === 'drum') { const b = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .13, 32), dark); const sk = new THREE.Mesh(new THREE.CylinderGeometry(.165, .165, .01, 32), new THREE.MeshStandardMaterial({ color: 0xe9e4d8, roughness: .7 })); sk.position.y = .07; const r = new THREE.Mesh(new THREE.TorusGeometry(.17, .014, 8, 32), glowM); r.rotation.x = Math.PI / 2; r.position.y = .07; g.add(b, sk, r); }
+  else if (kind === 'plate') { const c = new THREE.Mesh(new THREE.CylinderGeometry(.21, .21, .012, 40), chrome); const hub = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 8), glowM); hub.position.y = .01; g.add(c, hub); g.rotation.z = (rnd() - .5) * .5; }
+  else if (kind === 'speaker') { const b = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .1, 28), dark); const cone = new THREE.Mesh(new THREE.ConeGeometry(.12, .07, 28, 1, true), chrome); cone.rotation.x = Math.PI; cone.position.y = .06; const r = new THREE.Mesh(new THREE.TorusGeometry(.13, .012, 8, 28), glowM); r.rotation.x = Math.PI / 2; r.position.y = .055; g.add(b, cone, r); }
+  else { const b = new THREE.Mesh(new THREE.BoxGeometry(.36, .05, .3), dark); const e = new THREE.Mesh(new THREE.BoxGeometry(.38, .015, .32), glowM); e.position.y = .03; g.add(b, e); }
+  g.position.copy(p).add(new THREE.Vector3(0, -BR - (kind === 'drum' ? .075 : kind === 'speaker' ? .06 : kind === 'plate' ? .01 : kind === 'bell' ? -.06 : .045), 0));
+  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(g);
+  const pin = add(new THREE.Mesh(pinG, chrome)); pin.scale.z = ZB; pin.position.set(g.position.x, g.position.y - .02, ZB / 2);
+  return { g, glowM, col };
+}
+const KIND = ['bell', 'drum', 'plate', 'speaker', 'tile'];
+let ki = 0; for (let i = 0; i < hits.length; i++) { if (i % 6 === 0) ki = Math.floor(rnd() * KIND.length); hits[i].ins = instrument(KIND[ki], hits[i].p, COLS[(ki + Math.floor(i / 6)) % COLS.length]); }
+// decorative chrome wire tracks + labels on the wall
+for (let i = 0; i < hits.length; i += 5) {
+  const p = hits[i].p, side = rnd() < .5 ? -1 : 1, pts = [];
+  for (let k = 0; k < 6; k++) pts.push(new THREE.Vector3(p.x + side * (0.9 + k * 0.35), p.y + 0.6 - k * 0.18 + Math.sin(k) * 0.12, 0.35 + rnd() * .2));
+  const c = new THREE.CatmullRomCurve3(pts); for (const dz of [-.08, .08]) add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.getPoints(30).map((q) => q.clone().setZ(q.z + dz))), 60, .012, 6), chrome));
+  for (let u = 0; u <= 1; u += .07) { const q = c.getPointAt(u); const r = add(new THREE.Mesh(new THREE.CylinderGeometry(.01, .01, .17, 5), chrome)); r.rotation.x = Math.PI / 2; r.position.copy(q).add(new THREE.Vector3(0, -.03, 0)); }
+}
+function wallText(txt, x, y, size, rot) {
+  const c = document.createElement('canvas'), k = c.getContext('2d'); c.width = 1024; c.height = 256;
+  k.font = 'italic 700 112px "DejaVu Serif", Georgia, serif'; k.textAlign = 'center'; k.textBaseline = 'middle';
+  k.shadowColor = 'rgba(0,0,0,.6)'; k.shadowBlur = 10; k.shadowOffsetX = 6; k.shadowOffsetY = 8; k.fillStyle = '#cfd0d4'; k.fillText(txt, 512, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size * 4, size), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: .6 }));
+  m.position.set(x, y, .03); m.rotation.z = rot; S.add(m);
+}
+const LBL = [HANDLE, 'like & follow', 'subscribe', 'old is gold', HANDLE, 'guess the song'];
+for (let i = 0; i < hits.length; i += 4) { const p = hits[i].p; wallText(LBL[(i / 4) % LBL.length], p.x + (rnd() < .5 ? -1.1 : 1.1), p.y - .3, .34 + rnd() * .1, (rnd() - .5) * .2); }
+// ball
+const bc = document.createElement('canvas'); bc.width = 512; bc.height = 256; const bx = bc.getContext('2d');
+let bg = bx.createLinearGradient(0, 0, 0, 256); bg.addColorStop(0, '#ff4a2b'); bg.addColorStop(1, '#a8160b'); bx.fillStyle = bg; bx.fillRect(0, 0, 512, 256);
+bx.fillStyle = '#ffd9cf'; bx.fillRect(0, 118, 512, 18); bx.fillStyle = '#4a0805'; for (let i = 0; i < 8; i++) bx.fillRect(i * 64 + 20, 50, 7, 156);
+const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
+const ball = add(new THREE.Mesh(new THREE.SphereGeometry(BR, 40, 28), new THREE.MeshPhysicalMaterial({ map: bt, roughness: .2, metalness: .15, clearcoat: 1, clearcoatRoughness: .06 })));
+// ball path: parabolic hops between hits
+function ballAt(t) {
+  if (t <= hits[0].t) { const k = t / hits[0].t; return hits[0].p.clone().add(new THREE.Vector3(-0.5 * (1 - k), 1.2 * (1 - k * k), 0)); }
+  for (let i = 0; i < hits.length - 1; i++) { const a = hits[i], b = hits[i + 1]; if (t <= b.t) { const k = (t - a.t) / (b.t - a.t), h = 0.12 + (b.t - a.t) * 0.55; const p = a.p.clone().lerp(b.p, k); p.y += 4 * h * k * (1 - k); return p; } }
+  const a = hits[hits.length - 1], e = t - a.t; return a.p.clone().add(new THREE.Vector3(0.6 * e, 0.8 * e - 4.9 * e * e, 0));
+}
+window.INFO = { n: hits.length, drop: hits[hits.length - 1].p.y };
+const camPos = new THREE.Vector3(), look = new THREE.Vector3(); let init = false;
+window.draw = (t) => {
+  const p = ballAt(t); ball.position.copy(p); ball.rotation.z = -t * 9; ball.rotation.x = t * 3;
+  let last = -1; for (let i = 0; i < hits.length; i++) if (hits[i].t <= t) last = i;
+  for (let i = Math.max(0, last - 8); i < Math.min(hits.length, last + 4); i++) { const h = hits[i], e = t - h.t; const k = e >= 0 ? Math.exp(-e * 5) : 0; h.ins.glowM.emissiveIntensity = 0.15 + 4 * k; h.ins.g.scale.setScalar(1 + 0.12 * Math.exp(-e * 14) * (e >= 0 ? 1 : 0)); }
+  if (last >= 0) { const h = hits[last], e = t - h.t; flash.position.copy(h.p).add(new THREE.Vector3(0, -.05, .25)); flash.color.setHex(h.ins.col); flash.intensity = 5 * Math.exp(-e * 6); }
+  const want = p.clone().add(new THREE.Vector3(0.9 + 0.3 * Math.sin(t * .3), 0.55, 3.0)), lk = p.clone().add(new THREE.Vector3(0, -0.35, 0));
+  if (!init) { camPos.copy(want); look.copy(lk); init = true; }
+  camPos.lerp(want, 0.09); look.lerp(lk, 0.16); cam.position.copy(camPos); cam.lookAt(look);
+  sun.position.set(p.x - 2, p.y + 5, 5); sun.target.position.copy(p);
+  const en = document.getElementById('end'); const ek = Math.max(0, Math.min(1, (t - (DUR - 3)) * 3)); en.style.opacity = ek; en.style.transform = `scale(${.7 + .3 * ek})`;
+  R.render(S, cam);
+};
+window.ready = true;
+</script></body></html>
