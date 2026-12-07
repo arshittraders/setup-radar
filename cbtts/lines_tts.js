@@ -16,6 +16,7 @@ const tok = async () => (await (await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST
   const ONLY = (process.env.ONLY || '').split(',').filter(Boolean).map(Number);   // regenerate just these lines (voice check)
   for (let i = 0; i < L.length; i++) {
     if (ONLY.length && !ONLY.includes(i)) continue;
+    if (process.env.KEEP && fs.existsSync(`${OUT}/tn-l${i + 1}.mp3`)) { console.log(i, 'keep existing'); continue; }   // re-run after 429: only missing lines
     const l = L[i], who = l.who_desc || 'an Indian character';
     const style = l.style || `You are ${who}. Speak natural, colloquial Hindi (Indian accent, not news-reader Hindi), ${EMO[l.emo] || 'natural and expressive'}. Act it like a cartoon voice actor. Say exactly:`;
     for (let a = 1; a <= 6; a++) {
