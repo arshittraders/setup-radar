@@ -117,5 +117,17 @@
     "sub": "Daily Bangalore property insights"
    }
   }
- ]
+ ],
+ "pal": {
+  "acc": "#F26B0F",
+  "ray": "#FF8A1F",
+  "ray2": "#E8500A",
+  "soft": "#FFEBD6",
+  "hi": "#FFE34D"
+ },
+ "themes": [
+  "light",
+  "ray"
+ ],
+ "lightBg": "linear-gradient(165deg,#FFF7EE 0%,#FFE9D2 55%,#FFF6DD 100%)"
 }

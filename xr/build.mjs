@@ -24,7 +24,8 @@ const PALS = [
   { acc: '#1F7AEC', ray: '#2563EB', ray2: '#1747B8', soft: '#E4EEFF', hi: '#FFD34D' },
   { acc: '#D6336C', ray: '#C2255C', ray2: '#9C1B47', soft: '#FFE3EE', hi: '#FFE066' },
 ];
-const P = S.palette != null ? PALS[S.palette % PALS.length] : pick(PALS);
+const P0 = S.palette != null ? PALS[S.palette % PALS.length] : pick(PALS);
+const P = S.pal ? { ...P0, ...S.pal } : P0;   // per-channel brand colours (e.g. client orange theme)
 const HANDLE = S.handle || '@kiwtech.studio', METER = S.meter || 'CLARITY', WM = S.watermark ?? '© Studio Kiwtech';
 const vdur = segs[segs.length - 1][1];
 const D = +(vdur + LEAD + TAIL).toFixed(2);
@@ -34,10 +35,10 @@ const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9%₹]/g, '');
 const ttl = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
 // scene themes: start light or dark, then cycle so neighbours differ
-const TH = ['light', 'ray', 'dark'];
+const TH = Array.isArray(S.themes) && S.themes.length ? S.themes : ['light', 'ray', 'dark'];   // S.themes e.g. ['light','ray'] = no dark scenes
 let tk = Math.floor(rnd() * 3);
 const L = S.lines.map((l, i) => {
-  const th = l.theme || TH[(tk + i) % 3];
+  const th = l.theme || TH[(tk + i) % TH.length];
   return { ...l, i, th, s: segs[i][0] + LEAD, e: segs[i][1] + LEAD };
 });
 
@@ -60,7 +61,7 @@ for (const l of L) {
 
 const BASE = `*{box-sizing:border-box;margin:0;padding:0}`;
 const bgCSS = (id, th) => th === 'light'
-  ? `#${id} .bg{position:absolute;inset:0;background:linear-gradient(165deg,#FBF8FF 0%,#FFF6EC 55%,#EEF5FF 100%)}
+  ? `#${id} .bg{position:absolute;inset:0;background:${S.lightBg || 'linear-gradient(165deg,#FBF8FF 0%,#FFF6EC 55%,#EEF5FF 100%)'}}
      #${id} .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}`
   : th === 'ray'
   ? `#${id} .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,${P.ray} 0%,${P.ray2} 75%)}
