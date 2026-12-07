@@ -89,9 +89,9 @@
   {
    "t": "But *why* North?",
    "chip": "THE REASON",
-   "text": "Why? Airport, Aerospace Park, and new metro and road links.",
+   "text": "So why North Bangalore? The airport, Aerospace Park, and new metro and road links.",
    "key": [
-    "Airport,"
+    "airport,"
    ],
    "w": {
     "type": "check",
