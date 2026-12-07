@@ -1,0 +1,121 @@
+{
+ "title": "Top 3 rising areas",
+ "niche": "Real Estate",
+ "meter": "GROWTH",
+ "palette": 1,
+ "handle": "Property Investment Hub",
+ "watermark": "© Property Investment Hub",
+ "lines": [
+  {
+   "t": "Bangalore's *fastest* risers",
+   "chip": "BANGALORE 2026",
+   "text": "These 3 Bangalore areas grew faster than almost anywhere else.",
+   "key": [
+    "3"
+   ],
+   "w": {
+    "type": "fact",
+    "emoji": "🏙️",
+    "head": "Top 3 areas",
+    "body": "MagicBricks data · June 2026"
+   }
+  },
+  {
+   "t": "#3 *Bagalur* Main Road",
+   "chip": "NUMBER 3",
+   "text": "Number 3: Bagalur Main Road — prices up 16% in one year.",
+   "key": [
+    "16%"
+   ],
+   "w": {
+    "type": "counter",
+    "from": 0,
+    "to": 16.2,
+    "dec": 1,
+    "suffix": "%",
+    "label": "Bagalur Main Road",
+    "sub": "1-year price growth"
+   }
+  },
+  {
+   "t": "#2 *Devanahalli*",
+   "chip": "NUMBER 2",
+   "text": "Number 2: Devanahalli — almost 20% up, right next to the airport.",
+   "key": [
+    "20%"
+   ],
+   "w": {
+    "type": "counter",
+    "from": 0,
+    "to": 19.8,
+    "dec": 1,
+    "suffix": "%",
+    "label": "Devanahalli",
+    "sub": "1-year price growth"
+   }
+  },
+  {
+   "t": "#1 *Yelahanka*",
+   "chip": "NUMBER 1",
+   "text": "And number 1: Yelahanka — up over 21%!",
+   "key": [
+    "21%!"
+   ],
+   "w": {
+    "type": "bars",
+    "head": "1-year price growth",
+    "items": [
+     [
+      "Yelahanka",
+      21.6,
+      "21.6%",
+      "#16A34A"
+     ],
+     [
+      "Devanahalli",
+      19.8,
+      "19.8%",
+      "#0EA5E9"
+     ],
+     [
+      "Bagalur Rd",
+      16.2,
+      "16.2%",
+      "#F59E0B"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "But *why* North?",
+   "chip": "THE REASON",
+   "text": "Why? Airport, Aerospace Park, and new metro and road links.",
+   "key": [
+    "Airport,"
+   ],
+   "w": {
+    "type": "check",
+    "head": "Growth drivers",
+    "items": [
+     "Airport nearby",
+     "Aerospace Park",
+     "Metro + road links"
+    ]
+   }
+  },
+  {
+   "t": "Planning to *invest*?",
+   "chip": "FOLLOW",
+   "text": "Planning to invest? Follow for daily Bangalore property insights.",
+   "key": [
+    "invest?"
+   ],
+   "w": {
+    "type": "end",
+    "emoji": "🏡",
+    "name": "Property Investment Hub",
+    "sub": "Daily Bangalore property insights"
+   }
+  }
+ ]
+}
