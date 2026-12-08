@@ -5,7 +5,7 @@ const { spawn, execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const OUT = path.resolve(process.argv[2] || 'ball.mp4'), FPS = 30, SR = 44100; let SEED = Number(process.argv[4]) || 0;
 const HM = process.env.HMODE ? { mode: Number(process.env.HMODE) } : {};
-const FORMATS = ['country', 'floors', 'rings', 'breakout', 'hex', 'overflow', 'lastin', 'grow', 'takeover', 'plinko', 'race', 'quizgrid', 'quiztrack', 'quizmissing', 'quizflag', 'hypno', 'follow', 'oddone', 'wyr', 'lab', 'domino', 'spin', 'spotdiff', 'layers', 'ringcore', 'tipgrow'];
+const FORMATS = ['country', 'floors', 'rings', 'breakout', 'hex', 'overflow', 'lastin', 'grow', 'takeover', 'plinko', 'race', 'quizgrid', 'quiztrack', 'quizmissing', 'quizflag', 'hypno', 'follow', 'oddone', 'wyr', 'lab', 'domino', 'spin', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice'];
 let FMT = process.argv[3] || 'country'; if (!FORMATS.includes(FMT)) FMT = FORMATS[Math.floor(Math.random() * FORMATS.length)];
 const PAGE = FMT === 'country' ? 'sim.html' : FMT + '.html';
 
@@ -62,13 +62,21 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
   const add = (t0, len, fn) => { const s = Math.floor(t0 * SR); for (let i = 0; i < len * SR && s + i < N; i++) a[s + i] += fn(i / SR); };
   let seed = 1; const rn = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
   // soft ambient pad (two detuned sines, very quiet)
-  const MUSIC = FMT !== 'hypno' && FMT !== 'domino' && process.env.MUSIC !== '0';
-  if (MUSIC) music(a, N, process.env.BRAND || '', SEED); else if (process.env.DRONE !== '0' && FMT !== 'domino') for (let i = 0; i < N; i++) { const t = i / SR; a[i] += 0.025 * Math.sin(2 * Math.PI * 110 * t) * (0.6 + 0.4 * Math.sin(t * 0.5)) + 0.02 * Math.sin(2 * Math.PI * 164.8 * t); }
+  const MUSIC = FMT !== 'hypno' && FMT !== 'domino' && FMT !== 'slice' && process.env.MUSIC !== '0';
+  if (MUSIC) music(a, N, process.env.BRAND || '', SEED); else if (FMT === 'slice') for (let i = 0; i < N; i++) { const t = i / SR; a[i] += 0.016 * Math.sin(2 * Math.PI * 130.8 * t) + 0.012 * Math.sin(2 * Math.PI * 196 * t + Math.sin(t * .3)) + 0.008 * Math.sin(2 * Math.PI * 261.6 * t) * (0.5 + 0.5 * Math.sin(t * .4)); }
+  else if (process.env.DRONE !== '0' && FMT !== 'domino') for (let i = 0; i < N; i++) { const t = i / SR; a[i] += 0.025 * Math.sin(2 * Math.PI * 110 * t) * (0.6 + 0.4 * Math.sin(t * 0.5)) + 0.02 * Math.sin(2 * Math.PI * 164.8 * t); }
   let lastTick = -1;
   for (const e of events) {
     const t = e.f / FPS;
     if (e.k === 'pad' && MUSIC) continue;   // the music bed already carries the harmony
     if (e.k === 'pad') { const roots = [[220, 277.2, 329.6], [196, 246.9, 293.7], [174.6, 220, 261.6], [196, 261.6, 329.6]][e.n % 4]; add(t, 4.4, (x) => { const env = Math.min(1, x / 1.2) * Math.min(1, (4.4 - x) / 1.2); return 0.07 * env * roots.reduce((s, f) => s + Math.sin(2 * Math.PI * f * x) + 0.3 * Math.sin(2 * Math.PI * f * 2 * x + Math.sin(x * 3)), 0) * (0.8 + 0.2 * Math.sin(x * 4)); }); continue; }
+    if (e.k === 'chop') {   // slice: knife crunch + board thock; several cuts in one frame are spread across it
+      const m = Math.min(e.n, 5), g = e.n > 1 ? 0.55 : 1; for (let j = 0; j < m; j++) { const tj = t + j / FPS / m; let lp = 0;
+        add(tj, 0.07, (x) => { const w = rn(); lp += 0.35 * (w - lp); return 0.5 * g * (w - lp) * Math.exp(-x * 55); });
+        add(tj + 0.03, 0.12, (x) => 0.5 * g * Math.sin(2 * Math.PI * (210 - 500 * x) * x) * Math.exp(-x * 38)); } continue; }
+    if (e.k === 'crumble') { let s2 = 7 + Math.floor(t * 10); const u = () => ((s2 = (s2 * 16807) % 2147483647) / 2147483647);
+      for (let k = 0; k < e.dens * e.len; k++) { const tk = t + u() * e.len, f = 1800 + u() * 4200, gg = 0.05 + u() * 0.1; add(tk, 0.02, (x) => gg * Math.sin(2 * Math.PI * f * x) * Math.exp(-x * 260) + gg * 0.6 * rn() * Math.exp(-x * 400)); }
+      let lp = 0; add(t, e.len, (x) => { lp += 0.15 * (rn() - lp); return 0.16 * lp * Math.sin(Math.PI * Math.min(1, x / e.len)); }); continue; }
     if (e.k === 'chime') { const f = 880 * Math.pow(2, [0, 3, 5, 7, 10][e.n % 5] / 12); add(t, 1.6, (x) => 0.05 * Math.sin(2 * Math.PI * f * x) * Math.exp(-x * 2.2)); continue; }
     if (e.k === 'piano') {   // domino song: soft piano-like tone (additive partials, fast attack, long decay)
       const f = 440 * Math.pow(2, (e.m - 69) / 12), v = e.v || 0.22; add(t, 1.8, (x) => { const env = Math.min(1, x * 400) * Math.exp(-x * 2.6);
@@ -92,7 +100,7 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
 }
 
 (async () => {
-  const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
+  const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] }); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto('file://' + path.join(__dirname, PAGE)); await pg.evaluate(([b, k]) => { window.BRAND = b; window.SKIN = k; }, [process.env.BRAND || '', Number(process.env.SKIN || 0)]); await pg.addScriptTag({ path: path.join(__dirname, 'theme.js') }); await pg.addScriptTag({ path: path.join(__dirname, 'kintext.js') }); if (process.env.LANGX === 'hi') await pg.addScriptTag({ path: path.join(__dirname, 'hinglish.js') });
   await pg.evaluate(async () => { if (window.FONTS) await window.FONTS; await document.fonts.ready; });
   const [D0, D1] = await pg.evaluate(() => window.DUR || [35, 55]);
@@ -130,7 +138,7 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
   const dt = (t, y, size, col) => `drawtext=fontfile=${FONT}:text='${t}':fontsize=${size}:fontcolor=${col}:x=(w-text_w)/2:y=${y}:enable='gte(t,${D})'`;
   const vf = `[0:v]tpad=stop_mode=clone:stop_duration=${END},drawbox=x=0:y=1470:w=iw:h=450:color=black@0.8:t=fill:enable='gte(t,${D})',${dt(L[0], 1510, 62, 'white')},${dt(L[1], 1595, 50, '0xffd23f')},drawbox=x=110:y=1690:w=860:h=125:color=0xff2d55@1:t=fill:enable='gte(t,${D})',${dt(L[2], 1724, 60, 'white')}[v]`;
   const af = ding ? `[1:a]apad=pad_dur=${END}[a1];[2:a]adelay=${Math.round(dur * 1000)}|${Math.round(dur * 1000)},volume=0.6[a2];[a1][a2]amix=inputs=2:duration=first:normalize=0[a]` : `[1:a]apad=pad_dur=${END}[a]`;
-  const OWN_END = ['follow', 'oddone', 'spotdiff', 'layers', 'ringcore', 'tipgrow'].includes(FMT) || process.env.ENDCARD === '0';   // ENDCARD=0: long episodes (no per-clip end card)   // these pages draw their own question/CTA ending
+  const OWN_END = ['follow', 'oddone', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice'].includes(FMT) || process.env.ENDCARD === '0';   // ENDCARD=0: long episodes (no per-clip end card)   // these pages draw their own question/CTA ending
   try {
     if (OWN_END) throw new Error('own ending');
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', vid, '-i', wav, ...(ding ? ['-i', ding] : []), '-filter_complex', vf + ';' + af, '-map', '[v]', '-map', '[a]', '-t', (dur + END).toFixed(2), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '5500k', '-bufsize', '11M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT]);
