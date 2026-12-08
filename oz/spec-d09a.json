@@ -1,0 +1,39 @@
+{
+ "voice_dir": "/tmp/oz9/va",
+ "prefix": "tn-l",
+ "mood": "emo",
+ "lift_line": 3,
+ "scenes": [
+  {
+   "type": "garden",
+   "line": 0
+  },
+  {
+   "type": "bend",
+   "line": 1
+  },
+  {
+   "type": "naatin",
+   "line": 2
+  },
+  {
+   "type": "doctor",
+   "line": 3
+  },
+  {
+   "type": "combo",
+   "line": 4,
+   "p1": "carti",
+   "p2": "joint",
+   "h": "कार्टी-शील्ड + जॉइंट एंड नी केयर",
+   "b": "जोड़ों की सेहत और लचीलेपन में सहायक"
+  },
+  {
+   "type": "bloom",
+   "line": 5
+  }
+ ],
+ "gap": 0.35,
+ "tail": 2.3,
+ "voice": "edge-tts fallback (Gemini TTS 429 quota): hi-IN-MadhurNeural -8%/-8Hz, trimmed + atempo 1.13; Gemini lines ready in cbtts/oz-d09a.json"
+}
