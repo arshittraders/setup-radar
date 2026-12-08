@@ -1,2 +1,2 @@
-pitch [None, None, None, None, None, None, 170, None]
-0,1,2,3,4,5,7
+pitch [174, 205, 179, 172, 162, 193, 170, 167]
+
