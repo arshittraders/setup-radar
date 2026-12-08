@@ -37,7 +37,7 @@ const OBJS = [
 ];
 // ---------------- renderer / scene ----------------
 const GL = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas: GL, antialias: true, alpha: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas: GL, antialias: false, alpha: true, preserveDrawingBuffer: true });
 renderer.setSize(810, 1440, false); renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.localClippingEnabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -55,7 +55,7 @@ function woodTex(tone) { const c = document.createElement('canvas'); c.width = 1
     for (let y = 0; y <= 2048; y += 32) x.lineTo(x0 + Math.sin(y / 300 + i) * 18 + Math.sin(y / 70 + i * 3) * 4, y); x.stroke(); }
   return tex(c); }
 const BOARDS = [['#b97a43', '#c98a50'], ['#d8b07a', '#e6c494'], ['#8a5530', '#9c6a3e'], ['#c9a06a', '#d9b47e']];
-const boardMat = new THREE.MeshPhysicalMaterial({ roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+const boardMat = new THREE.MeshStandardMaterial({ roughness: 0.6 });
 const board = new THREE.Mesh(new THREE.BoxGeometry(9, 0.3, 15), boardMat); board.position.set(0.6, -0.15, -0.6); board.rotation.y = -0.38; board.receiveShadow = true; scene.add(board);
 const table = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.18 })); table.rotation.x = -Math.PI / 2; table.position.y = -0.3; table.receiveShadow = true; scene.add(table);
 // ---------------- cut-line + cross-section shaders ----------------
@@ -115,7 +115,7 @@ function shapeOf(o) {
 function build(o) {
   while (grp.children.length) { const m = grp.children.pop(); m.geometry && m.geometry.dispose(); }
   const S0 = shapeOf(o); const mats = [];
-  const mk = (face) => { const m = new THREE.MeshPhysicalMaterial({ map: tex(skinCanvas(o, face)), roughness: o.g === 'g' ? 0.35 : 0.42, clearcoat: o.skin[2] === 'gloss' || o.g === 'g' ? 0.8 : 0.45, clearcoatRoughness: 0.3, side: THREE.DoubleSide }); m.clippingPlanes = [clip]; addLines(m); mats.push(m); return m; };
+  const mk = (face) => { const m = new THREE.MeshStandardMaterial({ map: tex(skinCanvas(o, face)), roughness: o.g === 'g' || o.skin[2] === 'gloss' ? 0.25 : 0.38, side: THREE.DoubleSide }); m.clippingPlanes = [clip]; addLines(m); mats.push(m); return m; };
   let body;
   if (o.kind === 'box') { const base = mk(); const top = o.top ? mk(o.top) : base, front = o.front ? mk(o.front) : base;
     const geo = new THREE.BoxGeometry(o.w, o.h, o.d, 1, 1, 1); geo.translate(0, o.h / 2, 0); body = new THREE.Mesh(geo, [base, base, top, base, front, base]); }
@@ -134,7 +134,7 @@ function build(o) {
   geo.setIndex(idx); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('rq', new THREE.BufferAttribute(rq, 2));
   const cap = new THREE.Mesh(geo, capMat); cap.castShadow = true; grp.add(cap);
   CU.uPat.value = o.pat; ['uC1', 'uC2', 'uC3', 'uC4'].forEach((k, i) => CU[k].value.set(o.c[i])); CU.uYC.value = S0.by / 2; CU.uLay.value = o.lay || 5;
-  U.uLX.value = S0.bx; U.uLZ.value = S0.bz; U.uCL.value.set(o.c[0]);
+  U.uLX.value = S0.bx; U.uLZ.value = S0.bz; U.uCL.value.set(o.g === 'g' ? '#d9dde4' : o.c[0]);
   OB = { o, S: S0, body, cap, geo, pos, rq, N, extras };
 }
 function setCap(zc) { const { S: S0, cap, geo, pos, rq, N } = OB; if (zc >= S0.bz || zc <= -S0.bz) { cap.visible = false; return; } cap.visible = true; let k = 0;
@@ -144,9 +144,9 @@ function setCap(zc) { const { S: S0, cap, geo, pos, rq, N } = OB; if (zc >= S0.b
 // ---------------- knife ----------------
 const knife = new THREE.Group(); scene.add(knife);
 { const s = new THREE.Shape(); s.moveTo(-1.4, 0.02); s.quadraticCurveTo(-1.55, 0.25, -1.25, 0.62); s.lineTo(1.9, 0.62); s.lineTo(1.9, 0.0); s.lineTo(-1.2, -0.02); s.quadraticCurveTo(-1.38, -0.01, -1.4, 0.02);
-  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelSegments: 2, curveSegments: 24 }), new THREE.MeshPhysicalMaterial({ color: '#e9edf1', metalness: 0.85, roughness: 0.28, envMapIntensity: 1.6, clearcoat: .5, transparent: true }));
+  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.022, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006, bevelSegments: 2, curveSegments: 24 }), new THREE.MeshStandardMaterial({ color: '#e9edf1', metalness: 0.85, roughness: 0.28, envMapIntensity: 1.6, transparent: true }));
   blade.geometry.translate(0, 0, -0.011); blade.castShadow = true; knife.add(blade);
-  const hd = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.38, 0.16), new THREE.MeshPhysicalMaterial({ color: '#2b1a12', roughness: 0.35, clearcoat: .6, transparent: true })); hd.position.set(2.65, 0.36, 0); hd.castShadow = true; knife.add(hd);
+  const hd = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.38, 0.16), new THREE.MeshStandardMaterial({ color: '#2b1a12', roughness: 0.35, transparent: true })); hd.position.set(2.65, 0.36, 0); hd.castShadow = true; knife.add(hd);
   [2.2, 2.65, 3.1].forEach((px) => { const r = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .17, 12), new THREE.MeshStandardMaterial({ color: '#c0c4c8', metalness: 1, roughness: .2 })); r.rotation.x = Math.PI / 2; r.position.set(px, .36, 0); knife.add(r); }); }
 const ghosts = [0, 1, 2].map(() => { const g = knife.clone(true); g.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = 0.22; m.castShadow = false; } }); scene.add(g); return g; });
 const BAS = { x: new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)),
@@ -157,7 +157,7 @@ function placeKnife(obj, ax, c, ph) { const S0 = OB.S, H = S0.by; const q = new 
   else if (ax === 'z') obj.position.set(-0.25, H + 0.45 - (H + 0.47) * dn, c);
   else obj.position.set(-S0.bx - 0.9 + (2 * S0.bx + 1.05) * dn, c, 0.15); }
 // ---------------- cubes ----------------
-const MAXI = 9000; const cubes = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.5, color: '#ffffff' }), MAXI); cubes.castShadow = true; cubes.receiveShadow = true; scene.add(cubes); cubes.count = 0;
+const MAXI = 5000; const cubes = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.5, color: '#ffffff' }), MAXI); cubes.castShadow = false; cubes.receiveShadow = false; scene.add(cubes); cubes.count = 0;
 const tmpC = new THREE.Color();
 // ---------------- timeline ----------------
 const ENTER = 0.9, HOLD = 0.8, ENDT = 3.4;
@@ -246,5 +246,5 @@ window.frame = (fast) => { S.t = S.f / FPS; const t = S.t; const r = sceneAt(Mat
     X.textAlign = 'center'; X.fillStyle = '#a3165d'; X.font = '900 28px Arial'; X.fillText('NEXT OBJECT?', 0, -48); X.fillStyle = '#1d1210'; X.font = '900 60px Arial'; X.fillText('COMMENT KARO', 0, 22); X.fillStyle = '#555'; X.font = '700 32px Arial'; X.fillText('Hum use 2000 cuts mein kaatenge', 0, 74); X.restore(); }
   const bn = String(window.BRAND || '').trim(); if (bn) { X.textAlign = 'center'; X.fillStyle = 'rgba(40,20,10,.35)'; X.font = '700 28px Arial'; X.fillText('@' + bn.toLowerCase().replace(/[^a-z0-9]/g, ''), W / 2, 1880); }
   return out(false, done, { ok: true }); };
-window.READY = true;
+window.READY = true; window.R3 = { renderer, cubes, scene, board, grp, knife, ghosts, cam };
 </script></body></html>
