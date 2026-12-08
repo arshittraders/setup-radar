@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="common.js"></script><script>
+// RING CORE — an everyday object (football, egg, die, marble, coin) bounces inside a big circle and
+// smashes through rotating concentric rings of segments to reach the core. Top strip shows the object line-up with real sizes.
+// Seed → object, ring count, gap pattern, colours. Ends when the core is hit (or 45 s).
+window.DUR = [25, 45];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const OBJ = [{ n: 'FOOTBALL', sz: '22 cm', r: 44, m: 1.6, k: 'foot' }, { n: 'EGG', sz: '6 cm', r: 30, m: 0.8, k: 'egg' }, { n: 'DIE', sz: '1.6 cm', r: 26, m: 1.0, k: 'die' },
+  { n: 'MARBLE', sz: '1.5 cm', r: 22, m: 1.2, k: 'marble' }, { n: 'COIN', sz: '2.5 cm', r: 26, m: 1.1, k: 'coin' }, { n: 'TENNIS BALL', sz: '6.7 cm', r: 34, m: 1.0, k: 'tennis' }];
+const CX = 540, CY = 1000, RB = 470;
+window.init = (cfg) => { rnd = mulberry(cfg.seed || 7); EV = [];
+  const oi = cfg.mode != null ? cfg.mode % OBJ.length : Math.floor(rnd() * OBJ.length), O = OBJ[oi];
+  const nR = 6 + Math.floor(rnd() * 4), hue = rnd() * 360, segs = [], rings = [];
+  for (let k = 0; k < nR; k++) { const rr = 90 + k * (330 / nR), n = 14 + k * 4, sp = (rnd() < 0.5 ? -1 : 1) * (0.2 + rnd() * 0.5), hp = 1;
+    rings.push({ rr, sp, a: rnd() * 6.28, hue: (hue + k * 18) % 360 }); for (let j = 0; j < n; j++) segs.push({ k, j, n, hp, alive: true }); }
+  const a = rnd() * 6.28;
+  S = { t: 0, f: 0, O, oi, rings, segs, x: CX + Math.cos(a) * 400, y: CY + Math.sin(a) * 400, vx: -Math.cos(a) * 520 + (rnd() - 0.5) * 300, vy: -Math.sin(a) * 520, sh: [], broken: 0, total: segs.length, done: false, endT: 0, last: 0, spin: 0, line: OBJ.slice().sort(() => rnd() - 0.5).slice(0, 5) };
+  if (!S.line.includes(O)) S.line[2] = O;
+};
+function shatter(x, y, c, n) { for (let i = 0; i < n; i++) S.sh.push({ x, y, vx: (rnd() - 0.5) * 700, vy: (rnd() - 0.5) * 700, r: rnd() * 6, vr: (rnd() - 0.5) * 18, s: 8 + rnd() * 16, c, life: 1.2 + rnd() }); }
+function step() { const dt = 1 / FPS; S.t += dt; for (const p of S.sh) { p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.life -= dt; } S.sh = S.sh.filter((p) => p.life > 0);
+  if (S.done) return; const R = S.O.r; S.spin += Math.hypot(S.vx, S.vy) * dt / R * 0.3;
+  for (const r of S.rings) r.a += r.sp * dt;
+  S.vy += 700 * dt; S.x += S.vx * dt; S.y += S.vy * dt;
+  let dx = S.x - CX, dy = S.y - CY, d = Math.hypot(dx, dy);
+  if (d > RB - R) { const nx = dx / d, ny = dy / d, vn = S.vx * nx + S.vy * ny; if (vn > 0) { S.vx -= 2 * vn * nx; S.vy -= 2 * vn * ny; const sp = Math.hypot(S.vx, S.vy), want = 980; S.vx *= want / sp; S.vy *= want / sp; } S.x = CX + nx * (RB - R); S.y = CY + ny * (RB - R); if (S.t - S.last > 0.08) { EV.push({ t: S.t, k: 'tick', p: 0.7 }); S.last = S.t; } }
+  dx = S.x - CX; dy = S.y - CY; d = Math.hypot(dx, dy);
+  // segments: a ring segment is hit if ball overlaps its radius band and angle span
+  for (const s of S.segs) { if (!s.alive) continue; const rg = S.rings[s.k]; if (Math.abs(d - rg.rr) > R + 9) continue;
+    let a = Math.atan2(dy, dx) - rg.a - (s.j + 0.5) * 6.283 / s.n; a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(a) * rg.rr > 6.283 * rg.rr / s.n / 2 + R * 0.7) continue;
+    s.hp -= S.O.m; const nx = dx / d, ny = dy / d, vn = S.vx * nx + S.vy * ny, out = d > rg.rr ? 1 : -1;
+    if (s.hp <= 0) { s.alive = false; S.broken++; const ca = rg.a + (s.j + 0.5) * 6.283 / s.n; shatter(CX + Math.cos(ca) * rg.rr, CY + Math.sin(ca) * rg.rr, `hsl(${rg.hue},95%,60%)`, 5); EV.push({ t: S.t, k: 'pop' }); EV.push({ t: S.t, k: 'note', n: S.broken % 15 }); }
+    if (vn * out < 0) { S.vx -= 2 * vn * nx; S.vy -= 2 * vn * ny; } break; }
+  if (d < 48 + R && !S.done) { S.done = true; S.endT = S.t; S.big = S.O.n + ' REACHED THE CORE!'; shatter(CX, CY, '#ffd23f', 60); EV.push({ t: S.t, k: 'win' }); }
+  if (S.t > 38 && !S.done) { S.done = true; S.endT = S.t; S.big = S.O.n + ' COULDN\'T MAKE IT!'; EV.push({ t: S.t, k: 'win' }); }
+}
+function obj(x, y, R) { const k = S.O.k; X.save(); X.translate(x, y); X.rotate(S.spin);
+  if (k === 'foot') { X.fillStyle = '#fff'; X.beginPath(); X.arc(0, 0, R, 0, 7); X.fill(); X.fillStyle = '#111'; for (let i = 0; i < 5; i++) { const a = i * 1.2566; X.beginPath(); for (let j = 0; j < 5; j++) { const b = a + j * 1.2566; X.lineTo(Math.cos(a) * R * 0.62 + Math.cos(b) * R * 0.22, Math.sin(a) * R * 0.62 + Math.sin(b) * R * 0.22); } X.fill(); } X.beginPath(); for (let j = 0; j < 5; j++) { const b = j * 1.2566 - 1.57; X.lineTo(Math.cos(b) * R * 0.28, Math.sin(b) * R * 0.28); } X.fill(); }
+  else if (k === 'egg') { X.fillStyle = '#f6ead4'; X.beginPath(); X.ellipse(0, 0, R * 0.82, R, 0, 0, 7); X.fill(); }
+  else if (k === 'die') { X.fillStyle = '#fff'; X.beginPath(); X.roundRect(-R, -R, 2 * R, 2 * R, 8); X.fill(); X.fillStyle = '#111'; [[-1, -1], [1, 1], [0, 0], [1, -1], [-1, 1]].forEach(([a, b]) => { X.beginPath(); X.arc(a * R * 0.5, b * R * 0.5, R * 0.16, 0, 7); X.fill(); }); }
+  else if (k === 'coin') { X.fillStyle = '#e8b93a'; X.beginPath(); X.arc(0, 0, R, 0, 7); X.fill(); X.strokeStyle = '#a77a10'; X.lineWidth = 4; X.beginPath(); X.arc(0, 0, R * 0.75, 0, 7); X.stroke(); }
+  else if (k === 'tennis') { X.fillStyle = '#d7f03c'; X.beginPath(); X.arc(0, 0, R, 0, 7); X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 4; X.beginPath(); X.arc(-R, 0, R * 0.8, -1, 1); X.stroke(); X.beginPath(); X.arc(R, 0, R * 0.8, 2.14, 4.14); X.stroke(); }
+  else { const g = X.createRadialGradient(-R * 0.3, -R * 0.3, 2, 0, 0, R); g.addColorStop(0, '#b8f0ff'); g.addColorStop(1, '#1a6fd1'); X.fillStyle = g; X.beginPath(); X.arc(0, 0, R, 0, 7); X.fill(); }
+  X.restore(); }
+function draw() { const t = S.t; X.fillStyle = '#030305'; X.fillRect(0, 0, W, H);
+  // object line-up
+  const n = S.line.length; X.textAlign = 'center'; X.fillStyle = 'rgba(255,255,255,.08)'; X.beginPath(); X.roundRect(40, 120, 1000, 190, 30); X.fill();
+  S.line.forEach((o, i) => { const x = 40 + (i + 0.5) * 1000 / n, on = o === S.O; X.globalAlpha = on ? 1 : 0.45; const sv = S.O; S.O = o; obj(x, 190, 34); S.O = sv; X.fillStyle = on ? '#ffd23f' : '#fff'; X.font = `${on ? 800 : 500} 24px Arial`; X.fillText(o.n, x, 262); X.font = '400 20px Arial'; X.fillText(o.sz, x, 290); X.globalAlpha = 1; });
+  // container + rings
+  X.strokeStyle = 'rgba(255,255,255,.85)'; X.lineWidth = 6; X.beginPath(); X.arc(CX, CY, RB, 0, 7); X.stroke();
+  for (const s of S.segs) { if (!s.alive) continue; const rg = S.rings[s.k], a0 = rg.a + s.j * 6.283 / s.n, a1 = a0 + 6.283 / s.n * 0.86;
+    X.strokeStyle = `hsl(${rg.hue},95%,${45 + 10 * s.hp}%)`; X.lineWidth = 16; X.beginPath(); X.arc(CX, CY, rg.rr, a0, a1); X.stroke(); }
+  const pulse = 1 + 0.06 * Math.sin(t * 6); X.fillStyle = '#ffd23f'; X.beginPath(); X.arc(CX, CY, 46 * pulse, 0, 7); X.fill(); X.fillStyle = '#222'; X.beginPath(); X.arc(CX, CY, 30, 0, 7); X.fill(); X.fillStyle = '#ffd23f'; X.font = '800 30px Arial'; X.fillText('CORE', CX, CY + 10);
+  for (const p of S.sh) { X.save(); X.globalAlpha = clamp(p.life); X.translate(p.x, p.y); X.rotate(p.r); X.fillStyle = p.c; X.beginPath(); X.moveTo(-p.s / 2, -p.s / 4); X.lineTo(p.s / 2, -p.s / 2); X.lineTo(0, p.s / 2); X.closePath(); X.fill(); X.restore(); }
+  obj(S.x, S.y, S.O.r);
+  X.fillStyle = '#fff'; X.font = '300 52px Arial'; X.fillText('Can the', W / 2 - 200, 1580); X.fillStyle = '#ffd23f'; X.font = '700 52px Arial'; X.fillText(S.O.n, W / 2 + 60, 1580); X.fillStyle = '#fff'; X.font = '300 52px Arial'; X.fillText('reach the core?', W / 2, 1650);
+  X.textAlign = 'left'; X.fillStyle = 'rgba(255,255,255,.6)'; X.font = '500 28px Arial'; X.fillText('Pieces broken:', 60, 1740); X.fillStyle = '#7cf08a'; X.font = '700 48px Arial'; X.fillText(`${S.broken} / ${S.total}`, 60, 1792);
+  X.textAlign = 'right'; X.fillStyle = 'rgba(255,255,255,.6)'; X.font = '500 28px Arial'; X.fillText('Rings:', 1020, 1740); X.fillStyle = '#ff9f43'; X.font = '700 48px Arial'; X.fillText(String(S.rings.length), 1020, 1792);
+  if (S.done) { const k = clamp((t - S.endT) / 0.5); X.fillStyle = `rgba(0,0,0,${0.5 * k})`; X.fillRect(0, 0, W, H); X.save(); X.translate(W / 2, 960); X.scale(back(k), back(k)); X.textAlign = 'center'; X.fillStyle = '#ffd23f'; X.font = '800 70px Arial'; X.fillText(S.big, 0, 0); X.fillStyle = '#fff'; X.font = '500 42px Arial'; X.fillText('Which object next? Comment 👇', 0, 80); X.restore(); }
+  const b = String(window.BRAND || '').trim(); if (b) { X.textAlign = 'center'; X.fillStyle = 'rgba(255,255,255,.28)'; X.font = '600 28px Arial'; X.fillText('@' + b.toLowerCase().replace(/[^a-z0-9]/g, ''), W / 2, 1880); } }
+window.frame = (fast) => { step(); if (!fast) draw(); return out(fast, S.done && S.t - S.endT > 2.6, { ok: true }); };
+</script></body></html>

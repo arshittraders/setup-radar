@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="common.js"></script><script>
+// LAYERS — a heavy ball falls into a tube of stacked layers and smashes through them.
+// mode 0 "mass": every broken layer makes the ball heavier (Layers broken N / 200 · Ball mass ×).
+// mode 1 "materials": sections of different materials (ice → wood → rubber → gold → tungsten), each harder; which one stops it?
+// Camera follows the ball; depth ruler on the left; shards + sounds per break. All code-drawn, seed → new layout.
+window.DUR = [28, 45];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const MATS = [
+  { n: 'ICE', hp: 1.0, c: ['#bff3ff', '#5cc8ff'] }, { n: 'GLASS', hp: 1.4, c: ['#d8fff4', '#59d6b8'] }, { n: 'WOOD', hp: 2.2, c: ['#e8b77a', '#9a5b2a'] },
+  { n: 'RUBBER', hp: 3.0, c: ['#ff8fa3', '#c2185b'] }, { n: 'BRICK', hp: 3.8, c: ['#ff9b6a', '#b3401a'] }, { n: 'STEEL', hp: 6, c: ['#e6edf5', '#7d8fa3'] },
+  { n: 'GOLD', hp: 8, c: ['#ffe27a', '#d19a00'] }, { n: 'TUNGSTEN', hp: 13, c: ['#b8c2cc', '#4a5560'] }];
+const TX = 300, TW = 480, LH = 22, TOP = 520;
+window.init = (cfg) => { rnd = mulberry(cfg.seed || 7); EV = [];
+  const mode = cfg.mode != null ? cfg.mode % 2 : Math.floor(rnd() * 2);
+  const L = []; let total;
+  if (mode === 0) { total = 160 + Math.floor(rnd() * 5) * 20; const h0 = rnd() * 360; for (let i = 0; i < total; i++) L.push({ hp: 1 + i * 0.07, max: 1 + i * 0.07, hue: (h0 + i * 2.2) % 360, mat: -1 }); }
+  else { const pick = [0, 1, 2, 3, 4, 5, 6, 7].filter(() => rnd() < 0.8).slice(0, 5); while (pick.length < 4) pick.push(7); pick.sort((a, b) => a - b); S0 = pick;
+    for (const m of pick) { const n = 20 + Math.floor(rnd() * 30); for (let i = 0; i < n; i++) L.push({ hp: MATS[m].hp, max: MATS[m].hp, mat: m }); } total = L.length; }
+  const obj = mode === 1 ? ['crate', 'ball', 'anvil'][Math.floor(rnd() * 3)] : 'ball';
+  S = { t: 0, f: 0, mode, L, total, top: 0, broken: 0, mass: 1, y: TOP - 300, vy: 0, x: TX + TW / 2, vx: (rnd() - 0.5) * 60, r: 46, cam: 0, sh: [], obj, done: false, endT: 0, lastTick: 0, rot: 0,
+    secs: mode === 1 ? (() => { const s = []; let i = 0; for (const l of L) { if (!s.length || s[s.length - 1].m !== l.mat) s.push({ m: l.mat, i0: i, n: 0 }); s[s.length - 1].n++; i++; } return s; })() : [], hook: mode ? 'Which material stops it?' : `Every broken layer makes the ball heavier`, hue0: rnd() * 360 };
+};
+let S0 = [];
+function layerY(i) { return TOP + i * LH; }
+function shards(x, y, col, n) { for (let i = 0; i < n; i++) S.sh.push({ x: x + (rnd() - 0.5) * TW * 0.9, y, vx: (rnd() - 0.5) * 900, vy: -200 - rnd() * 700, r: rnd() * 6.28, vr: (rnd() - 0.5) * 20, s: 6 + rnd() * 14, c: col, life: 1.6 }); }
+function step() { const dt = 1 / FPS; S.t += dt; if (S.done) { S.sh.forEach(upd); return; }
+  S.vy += 2600 * dt; S.y += S.vy * dt; S.x += S.vx * dt; S.rot += S.vx * dt / S.r;
+  if (S.x < TX + S.r) { S.x = TX + S.r; S.vx = Math.abs(S.vx); } if (S.x > TX + TW - S.r) { S.x = TX + TW - S.r; S.vx = -Math.abs(S.vx); }
+  const sy = layerY(S.top);
+  if (S.top < S.total && S.y + S.r > sy && S.vy > 0) { const L = S.L[S.top], imp = S.vy / 900 * S.mass * 1.4; L.hp -= imp; S.y = sy - S.r;
+    const col = L.mat >= 0 ? MATS[L.mat].c[0] : `hsl(${L.hue},90%,60%)`;
+    if (L.hp <= 0) { S.lastBreak = S.t; const carry = Math.max(0, -L.hp); S.top++; S.broken++; if (S.mode === 0) S.mass = 1 + S.broken * 0.06; shards(S.x, sy, col, 10); EV.push({ t: S.t, k: 'pop' }); EV.push({ t: S.t, k: 'note', n: S.broken % 15 });
+      S.vy = Math.max(260, S.vy * (0.55 + Math.min(0.35, carry * 0.2))); }
+    else { shards(S.x, sy, col, 3); S.vy = -Math.max(380, S.vy * 0.62); S.vx += (rnd() - 0.5) * 240; if (S.t - S.lastTick > 0.06) { EV.push({ t: S.t, k: 'tick', p: 0.7 + (L.hp / L.max) * 0.6 }); S.lastTick = S.t; } }
+  }
+  if (S.mode === 1 && S.top < S.total) { // stuck detector: if the ball keeps bouncing on a hard layer for long → it stopped
+    const L = S.L[S.top]; if (S.t - (S.lastBreak || 0) > 6 || S.t > 40) { S.done = true; S.endT = S.t; S.big = MATS[L.mat].n + ' STOPPED IT'; EV.push({ t: S.t, k: 'win' }); } }
+  if (S.top >= S.total && !S.done) { S.done = true; S.endT = S.t; S.big = 'ALL ' + S.total + ' LAYERS BROKEN'; EV.push({ t: S.t, k: 'win' }); }
+  if (S.mode === 0 && S.t > 42 && !S.done) { S.done = true; S.endT = S.t; S.big = S.broken + ' LAYERS!'; EV.push({ t: S.t, k: 'win' }); }
+  S.sh.forEach(upd); S.sh = S.sh.filter((p) => p.life > 0);
+  const want = S.y - 820; S.cam += (want - S.cam) * 0.12;
+}
+function upd(p) { const dt = 1 / FPS; p.vy += 1600 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.life -= dt; }
+function hud(label, val, x, y, col, al = 'left') { X.textAlign = al; X.fillStyle = 'rgba(255,255,255,.65)'; X.font = '500 30px Arial'; X.fillText(label, x, y); X.fillStyle = col; X.font = '700 52px Arial'; X.fillText(val, x, y + 54); }
+function draw() { const t = S.t; X.fillStyle = '#05060a'; X.fillRect(0, 0, W, H);
+  X.save(); X.translate(0, -S.cam);
+  // tube walls
+  X.fillStyle = 'rgba(255,255,255,.06)'; X.fillRect(TX - 14, TOP - 600, 14, S.total * LH + 1400); X.fillRect(TX + TW, TOP - 600, 14, S.total * LH + 1400);
+  const v0 = Math.max(S.top, Math.floor((S.cam - TOP) / LH)), v1 = Math.min(S.total, Math.ceil((S.cam + H - TOP) / LH) + 1);
+  for (let i = v0; i < v1; i++) { const L = S.L[i], y = layerY(i), d = 1 - clamp(L.hp / L.max) * 0;
+    const g = X.createLinearGradient(TX, 0, TX + TW, 0); const c = L.mat >= 0 ? MATS[L.mat].c : [`hsl(${L.hue},90%,62%)`, `hsl(${L.hue},85%,38%)`]; g.addColorStop(0, c[1]); g.addColorStop(0.5, c[0]); g.addColorStop(1, c[1]);
+    X.fillStyle = g; X.fillRect(TX, y + 1, TW, LH - 3);
+    if (i === S.top && L.hp < L.max) { X.strokeStyle = 'rgba(0,0,0,.55)'; X.lineWidth = 2; const k = 1 - L.hp / L.max; for (let j = 0; j < 6 * k; j++) { X.beginPath(); const cx = S.x + (j - 3) * 26; X.moveTo(cx, y); X.lineTo(cx + 14, y + LH - 2); X.stroke(); } } }
+  // ruler
+  X.fillStyle = 'rgba(255,255,255,.45)'; X.font = '500 24px Arial'; X.textAlign = 'right'; for (let i = 0; i <= S.total; i += 10) { const y = layerY(i); if (y < S.cam - 40 || y > S.cam + H + 40) continue; X.fillRect(TX - 60, y, 30, 2); X.fillText(String(i), TX - 70, y + 8); }
+  // section labels (materials)
+  if (S.mode === 1) { X.textAlign = 'left'; for (const s of S.secs) { const y = layerY(s.i0); X.fillStyle = MATS[s.m].c[0]; X.font = '700 30px Arial'; X.fillText(MATS[s.m].n, TX + TW + 30, y + 36); X.fillStyle = 'rgba(255,255,255,.5)'; X.font = '500 24px Arial'; X.fillText(s.n + ' layers', TX + TW + 30, y + 66); } }
+  // object
+  X.save(); X.translate(S.x, S.y); X.rotate(S.rot);
+  if (S.obj === 'crate') { X.fillStyle = '#c8935a'; X.fillRect(-S.r, -S.r, 2 * S.r, 2 * S.r); X.strokeStyle = '#7a4f24'; X.lineWidth = 6; X.strokeRect(-S.r + 4, -S.r + 4, 2 * S.r - 8, 2 * S.r - 8); X.beginPath(); X.moveTo(-S.r + 4, -S.r + 4); X.lineTo(S.r - 4, S.r - 4); X.stroke(); }
+  else if (S.obj === 'anvil') { X.fillStyle = '#5a6470'; X.beginPath(); X.moveTo(-S.r, -S.r * 0.6); X.lineTo(S.r * 1.1, -S.r * 0.6); X.lineTo(S.r * 0.6, -S.r * 0.1); X.lineTo(S.r * 0.4, S.r); X.lineTo(-S.r * 0.4, S.r); X.lineTo(-S.r * 0.5, -S.r * 0.1); X.closePath(); X.fill(); }
+  else { const g = X.createRadialGradient(-S.r * 0.4, -S.r * 0.4, 4, 0, 0, S.r); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#9aa4b0'); X.fillStyle = g; X.beginPath(); X.arc(0, 0, S.r, 0, 7); X.fill(); }
+  X.restore();
+  for (const p of S.sh) { X.save(); X.globalAlpha = clamp(p.life); X.translate(p.x, p.y); X.rotate(p.r); X.fillStyle = p.c; X.beginPath(); X.moveTo(-p.s / 2, -p.s / 3); X.lineTo(p.s / 2, -p.s / 2); X.lineTo(p.s / 3, p.s / 2); X.closePath(); X.fill(); X.restore(); }
+  X.restore();
+  // header / HUD (screen space)
+  X.fillStyle = 'rgba(5,6,10,.85)'; X.fillRect(0, 0, W, 300);
+  X.textAlign = 'center'; X.fillStyle = '#fff'; X.font = '300 50px Arial'; const hk = S.hook.split(' ');
+  if (S.mode === 0) { X.fillText('Every broken layer makes', W / 2, 110); X.fillStyle = '#ffb347'; X.fillText('the ball heavier', W / 2, 172); }
+  else { X.fillText('Which material', W / 2, 110); X.fillStyle = '#7cf0ff'; X.fillText('stops it?', W / 2, 172); }
+  if (S.mode === 1) { const n = S.secs.length, w = 900 / n; S.secs.forEach((s, i) => { const x = 90 + i * w + w / 2, on = S.top >= s.i0 && S.top < s.i0 + s.n; X.fillStyle = on ? MATS[s.m].c[0] : 'rgba(255,255,255,.35)'; X.font = `${on ? 700 : 500} 26px Arial`; X.fillText(MATS[s.m].n, x, 250); }); }
+  hud('Layers Broken:', `${S.broken} / ${S.total}`, 1040, 1700, '#7cf08a', 'right');
+  if (S.mode === 0) hud('Ball Mass:', S.mass.toFixed(1) + 'x', 1040, 1560, '#ffb347', 'right');
+  if (S.done) { const k = clamp((t - S.endT) / 0.5); X.fillStyle = `rgba(0,0,0,${0.55 * k})`; X.fillRect(0, 0, W, H); X.save(); X.translate(W / 2, 960); X.scale(back(k), back(k)); X.textAlign = 'center'; X.fillStyle = '#ffd23f'; X.font = '800 84px Arial'; X.fillText(S.big, 0, 0); X.fillStyle = '#fff'; X.font = '500 44px Arial'; X.fillText('Did you guess right? Comment 👇', 0, 80); X.restore(); }
+  const b = String(window.BRAND || '').trim(); if (b) { X.textAlign = 'center'; X.fillStyle = 'rgba(255,255,255,.28)'; X.font = '600 28px Arial'; X.fillText('@' + b.toLowerCase().replace(/[^a-z0-9]/g, ''), W / 2, 1880); } }
+window.frame = (fast) => { step(); if (!fast) draw(); return out(fast, S.done && S.t - S.endT > 2.6, { ok: true }); };
+</script></body></html>
