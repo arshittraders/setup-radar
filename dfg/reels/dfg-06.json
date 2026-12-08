@@ -1,0 +1,137 @@
+{
+ "slug": "marketing-skills",
+ "keyword": "MARKETING",
+ "seed": 6,
+ "format": "deep-dive",
+ "voice": "dfg/assets/dfg06-Charon.mp3",
+ "segs": "dfg/assets/dfg06-Charon-segs.json",
+ "accent": [
+  234,
+  88,
+  12
+ ],
+ "accent2": [
+  22,
+  163,
+  74
+ ],
+ "head": "FREE SKILLS: MARKETING",
+ "atempo": 1.08,
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Agency ka kharcha? Ruko!",
+   "big": [
+    "FREE",
+    [
+     "MARKETING",
+     "acc"
+    ],
+    "EXPERT",
+    "IN CLAUDE"
+   ],
+   "sizes": [
+    130,
+    150,
+    130,
+    100
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Open source"
+   ],
+   "cap": "Business ki marketing ke liye *agency* ka bhaari kharcha? Ruko! Ye *FREE* skills Claude ko aapka marketing expert bana deti hain."
+  },
+  {
+   "line": 1,
+   "type": "repo",
+   "repo": "coreyhaines31/marketingskills",
+   "stars": 64624,
+   "license": "MIT",
+   "desc": "Claude ke liye 50+ marketing skills — copy, SEO, ads, email, launch",
+   "tags": [
+    "Copy",
+    "SEO",
+    "Ads",
+    "Email"
+   ],
+   "cmd": "Code → Download ZIP",
+   "term": "GitHub",
+   "pr": "",
+   "cap": "Naam hai, *Marketing Skills*. GitHub par bilkul free, open source — *60 hazaar* se zyada stars."
+  },
+  {
+   "line": 2,
+   "type": "recap",
+   "title": "EK HI JAGAH",
+   "items": [
+    "Copywriting",
+    "SEO",
+    "Ads",
+    "Email",
+    "Launch"
+   ],
+   "foot": "50+ skills",
+   "cap": "Isme *50 se zyada* marketing skills hain — sab ek hi jagah."
+  },
+  {
+   "line": 3,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Copywriting",
+   "sub": "website + ad ki lines",
+   "cap": "Number ek: *copywriting* — website aur ad ke liye damdaar lines."
+  },
+  {
+   "line": 4,
+   "type": "usecase",
+   "num": "02",
+   "icon": "rocket",
+   "title": "SEO",
+   "sub": "page ko behtar banao",
+   "cap": "Number do: *SEO* — Google ke liye apne page ko behtar banane mein madad."
+  },
+  {
+   "line": 5,
+   "type": "chat",
+   "title": "Claude",
+   "user": "Mere cafe ke liye Diwali offer ka email aur ad likho",
+   "skill": "marketing skills",
+   "steps": [
+    "Ad copy",
+    "Email draft",
+    "Campaign ready"
+   ],
+   "step_dt": 0.55,
+   "cap": "Number teen: *ads* aur *email* — campaign ka poora draft, minuton mein."
+  },
+  {
+   "line": 6,
+   "type": "usecase",
+   "num": "04",
+   "icon": "reel",
+   "title": "Product launch plan",
+   "sub": "naya product? plan ready",
+   "cap": "Aur naya product *launch* karna hai? Uski planning mein bhi madad."
+  },
+  {
+   "line": 7,
+   "type": "upload",
+   "step": "LAGANA AASAN",
+   "file": "copywriting.zip",
+   "skill": "copywriting",
+   "cap": "Lagana aasan: jo skill chahiye, uska *folder ZIP* karo, aur Claude ki *Skills* mein upload karo."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "skills DM mein",
+   "cap": "*Follow* karo, aur comment mein *MARKETING* likho — ye skills main aapko DM mein bhej dunga!"
+  }
+ ]
+}

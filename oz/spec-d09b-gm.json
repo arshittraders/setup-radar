@@ -1,0 +1,39 @@
+{
+ "voice_dir": "/tmp/oz9g/gb",
+ "prefix": "tn-l",
+ "mood": "calm",
+ "lift_line": 3,
+ "scenes": [
+  {
+   "type": "office",
+   "line": 0
+  },
+  {
+   "type": "heavy",
+   "line": 1
+  },
+  {
+   "type": "advice",
+   "line": 2
+  },
+  {
+   "type": "one",
+   "line": 3,
+   "p": "uri",
+   "b": "जोड़ों का आराम + यूरिक एसिड के<br>सामान्य स्तर में सहायक",
+   "pill": "☀️ मेरी दिनचर्या",
+   "rot": -3
+  },
+  {
+   "type": "night",
+   "line": 4
+  },
+  {
+   "type": "eveningwalk",
+   "line": 5
+  }
+ ],
+ "gap": 0.35,
+ "tail": 2.3,
+ "voice": "Gemini lines-tts cbtts/oz-d09b.json (Leda), trimmed + atempo 1.10"
+}
