@@ -7,6 +7,7 @@ on:
       voices: { description: "Gemini source voices", default: "Charon,Fenrir" }
       style: { default: "Speak in natural Hindi as a passionate Indian storyteller narrating a devotional epic to a crowd — real emotion: awe, excitement, pride, wonder, dramatic pauses, rising energy on the climax, joyful 'Jai Shri Ram'. Not robotic, not a news reader. Say exactly:" }
       tag: { default: "vc" }
+      edge: { description: "fallback when Gemini TTS 429: edge-tts voice as source (single entry in voices)", default: "" }
       ref_secs: { default: "20" }
       out: { description: "optional repo dir: also commit the mp3s + segs there (release downloads are blocked in Claude sandboxes)", default: "" }
 permissions: { contents: write, id-token: write }
@@ -26,7 +27,9 @@ jobs:
           (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null) &
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts; wait
       - name: Emotional source (Gemini)
-        run: node cbtts/gm_src.js "${{ inputs.lines }}" "${{ inputs.voices }}" "${{ inputs.style }}"
+        run: |
+          mkdir -p src; if [ -n "${{ inputs.edge }}" ]; then pip install -q edge-tts && python3 cbtts/edge_src.py "${{ inputs.lines }}" "${{ inputs.edge }}" "src/${{ inputs.voices }}-{i}.wav"; exit 0; fi
+          node cbtts/gm_src.js "${{ inputs.lines }}" "${{ inputs.voices }}" "${{ inputs.style }}"
       - name: Reference voice
         run: |
           T=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=studio-worker" | jq -r .value)

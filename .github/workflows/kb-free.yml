@@ -8,6 +8,7 @@ on:
       img: { default: "kb/free6-img.json" }
       out: { default: "kb/assets3" }
       ref_lines: { description: "1-based tn-l files joined for the ~10 s reference (only if ref is empty)", default: "2,7" }
+      edge: { description: "fallback when Gemini TTS 429: edge-tts voice (e.g. hi-IN-SwaraNeural) as source, VC keeps the fixed voice", default: "" }
       ref: { description: "FIXED narrator reference for every reel (Himanshu 6 Dec: Aoede final)", default: "kb/ref-aoede.mp3" }
 permissions: { contents: write, id-token: write }
 concurrency: { group: kb-free, cancel-in-progress: false }
@@ -27,6 +28,7 @@ jobs:
           (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts) > /tmp/inst.log 2>&1 &
           if [ ! -s $OUT/grid.png ]; then U=$(node news/call.js w_img ${{ inputs.img }} | jq -r '.url // empty') && curl -sfL "$U" -o $OUT/grid.png || echo "image failed"; fi
           wait; tail -2 /tmp/inst.log
+          if [ -n "${{ inputs.edge }}" ]; then pip install -q edge-tts && python3 cbtts/edge_src.py ${{ inputs.lines }} "${{ inputs.edge }}" "$OUT/raw/tn-l{n}.mp3"; fi
           KEEP=1 node cbtts/lines_tts.js ${{ inputs.lines }} $OUT/raw
           python3 cbtts/voicecheck.py ${{ inputs.lines }} $OUT/raw > $OUT/voicecheck-raw.txt 2>&1 || true; cat $OUT/voicecheck-raw.txt
       - name: Reference + VC
