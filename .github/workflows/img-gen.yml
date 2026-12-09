@@ -1,20 +1,31 @@
 name: img-gen
-# one Gemini illustration via Studio w_img (key stays server-side, OIDC) → release studio-debug <tag>.png
+# one illustration → release studio-debug <tag>.png. engine=sdxl (FREE, default) or gemini (Studio w_img, for SPECIAL images only)
 on:
   workflow_dispatch:
     inputs:
       req: { description: "json file with {prompt, aspect}", default: "toon/ca/bg_prompt.json" }
       tag: { default: "img" }
+      engine: { description: "sdxl (free) | gemini (special)", default: "sdxl" }
 permissions: { contents: write, id-token: write }
 jobs:
   i:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "news\ntoon" }
+        with: { sparse-checkout: "news\ntoon\nimggen" }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - env: { GH_TOKEN: "${{ github.token }}" }
+      - if: inputs.engine != 'gemini'
+        uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\n~/.cache/pip", key: hf-sdxl-turbo-v1 }
+      - if: inputs.engine != 'gemini'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          bash imggen/setup.sh
+          jq --arg o "${{ inputs.tag }}.png" '. + {out: $o}' "${{ inputs.req }}" > /tmp/j.json && python imggen/sdxl.py /tmp/j.json
+          [ -s "${{ inputs.tag }}.png" ] && gh release upload studio-debug "${{ inputs.tag }}.png" --clobber -R ${{ github.repository }}
+      - if: inputs.engine == 'gemini'
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           U=$(node news/call.js w_img "${{ inputs.req }}" | jq -r '.url // empty'); [ -n "$U" ] || exit 1
           curl -sL "$U" -o "${{ inputs.tag }}.png" && file "${{ inputs.tag }}.png" && gh release upload studio-debug "${{ inputs.tag }}.png" --clobber -R ${{ github.repository }}

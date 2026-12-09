@@ -11,9 +11,11 @@ concurrency: { group: el-tts, cancel-in-progress: false }
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\n~/.cache/pip", key: hf-sdxl-turbo-v1 }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Generate
@@ -27,6 +29,9 @@ jobs:
             ls -la "$OUT/$id.mp3"
           done
           echo "$chars" >> "$OUT/chars.txt"
+          # images: FREE SDXL by default; only imgs with "engine":"gemini" go to Gemini (w_img)
+          jq --arg d "$OUT" '[.imgs // [] | .[] | select((.engine // "sdxl") != "gemini") | {prompt, aspect: (.aspect // "9:16"), out: ($d + "/" + .id + ".png")}]' "$R" > /tmp/sdxl.json
+          if [ "$(jq length /tmp/sdxl.json)" -gt 0 ]; then bash imggen/setup.sh && python imggen/sdxl.py /tmp/sdxl.json || echo "sdxl failed"; fi
           for k in $(seq 0 $(( $(jq '.imgs // [] |length' "$R") - 1 ))); do
             id=$(jq -r ".imgs[$k].id" "$R"); [ -s "$OUT/$id.png" ] && continue
             jq ".imgs[$k]" "$R" > /tmp/im.json

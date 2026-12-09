@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: sr }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\n~/.cache/pip", key: hf-sdxl-turbo-v1 }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Claim job
@@ -61,7 +63,8 @@ jobs:
           print(len(s['items']), 'stories:', [i['headline'] for i in s['items']])
           PY
           # photos off (Himanshu, 3 Dec): motion-graphics background instead — set plan.images=true to bring them back
-          if [ "$(P images)" = "true" ]; then for f in w/img*.json; do k=$(basename $f .json | tr -dc 0-9); U=$(node sr/news/call.js w_img $f | jq -r '.url // empty') || true; [ -n "$U" ] && curl -sL "$U" -o w/img/i$k.png; done; fi; ls -la w/img
+          if [ "$(P images)" = "true" ] && [ "$(P img_engine)" != "gemini" ]; then mkdir -p w/img; python3 -c "import json,glob,re; json.dump([dict(json.load(open(f)), out='w/img/i'+re.sub(r'\\D','',f.split('/')[-1])+'.png') for f in sorted(glob.glob('w/img*.json'))], open('w/sdxl.json','w'))" && bash sr/imggen/setup.sh && python3 sr/imggen/sdxl.py w/sdxl.json || true; fi   # FREE SDXL default; plan.img_engine=gemini for Gemini
+          if [ "$(P images)" = "true" ] && [ "$(P img_engine)" = "gemini" ]; then for f in w/img*.json; do k=$(basename $f .json | tr -dc 0-9); U=$(node sr/news/call.js w_img $f | jq -r '.url // empty') || true; [ -n "$U" ] && curl -sL "$U" -o w/img/i$k.png; done; fi; ls -la w/img
           FV=sr/news/voice/agam
           if [ "${{ inputs.free }}" = "1" ] || [ "$(P free_voice)" = "true" ]; then python3 sr/news/gm_tts.py w/script.json w/v w/fv "$(P gm_voice)"; FV=w/fv
           else VID="$(P voice_id)"; python3 sr/news/el_tts.py w/script.json w/v "${VID:-y3Sdenq4vy5sBxqkzTVG}"; fi   # default = client clone; free = Gemini (input free=1 or plan.free_voice=true)
