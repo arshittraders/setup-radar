@@ -12,6 +12,9 @@ def runs(frac):   # content intervals along an axis = runs of lines that are NOT
     if s is not None: out.append((s, len(ok)))
     return [r for r in out if r[1] - r[0] > len(ok) * 0.12]
 cols = runs(dark.mean(0)); rows = runs(dark.mean(1))
+import os, json as _j   # manual override for grids with light frames: COLS='[[31,367],[400,735]]' ROWS='[[25,447],...]'
+if os.environ.get('COLS'): cols = _j.loads(os.environ['COLS'])
+if os.environ.get('ROWS'): rows = _j.loads(os.environ['ROWS'])
 print('cols', cols, 'rows', rows)
 k = 0
 for (y0, y1) in rows:
