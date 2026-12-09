@@ -1,0 +1,138 @@
+{
+ "slug": "playwright-skill",
+ "keyword": "BROWSER",
+ "seed": 7,
+ "format": "deep-dive",
+ "voice": "dfg/assets/dfg78e-Charon.mp3",
+ "segs": "dfg/assets/dfg78e-Charon-segs.json",
+ "accent": [
+  2,
+  132,
+  199
+ ],
+ "accent2": [
+  219,
+  39,
+  119
+ ],
+ "head": "FREE SKILL: PLAYWRIGHT",
+ "atempo": 1.22,
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Roz wahi clicks?",
+   "big": [
+    "CLAUDE",
+    "CHALAYE",
+    [
+     "BROWSER",
+     "acc"
+    ],
+    "KHUD"
+   ],
+   "sizes": [
+    120,
+    120,
+    150,
+    110
+   ],
+   "box": 2,
+   "prompt": "meri website ka login test karo",
+   "cap": "Website par roz wahi click, wahi form, wahi screenshot? Ye *FREE* skill Claude ko *browser* chalana sikha deti hai!"
+  },
+  {
+   "line": 1,
+   "type": "repo",
+   "repo": "lackeyjb/playwright-skill",
+   "stars": 3355,
+   "license": "MIT",
+   "desc": "Claude khud Playwright code likhe aur browser chalaye",
+   "tags": [
+    "Testing",
+    "Screenshots",
+    "Automation"
+   ],
+   "cmd": "/plugin marketplace add lackeyjb/playwright-skill",
+   "term": "Claude Code",
+   "pr": "> ",
+   "cap": "Naam hai, *Playwright Skill*. GitHub par bilkul free, open source — *3 hazaar* se zyada stars."
+  },
+  {
+   "line": 2,
+   "type": "chat",
+   "title": "Claude",
+   "user": "Meri website ka login aur contact form check karo",
+   "skill": "playwright-skill",
+   "steps": [
+    "Playwright code likha",
+    "Browser khola",
+    "Test pass"
+   ],
+   "step_dt": 0.6,
+   "cap": "Aap bas bolo kya karna hai — Claude khud *Playwright* ka code likhta hai, aur browser mein chala deta hai."
+  },
+  {
+   "line": 3,
+   "type": "usecase",
+   "num": "01",
+   "icon": "rocket",
+   "title": "Website test",
+   "sub": "login, button, form",
+   "cap": "Number ek: apni *website test* karo — login, button, form, sab check."
+  },
+  {
+   "line": 4,
+   "type": "usecase",
+   "num": "02",
+   "icon": "reel",
+   "title": "Screenshots",
+   "sub": "mobile + desktop size",
+   "cap": "Number do: page ke *screenshot* — mobile aur desktop, dono size mein."
+  },
+  {
+   "line": 5,
+   "type": "usecase",
+   "num": "03",
+   "icon": "rocket",
+   "title": "Link check",
+   "sub": "toota link turant pakdo",
+   "cap": "Number teen: *link check* — kaun sa link toota hai, turant pata."
+  },
+  {
+   "line": 6,
+   "type": "checks",
+   "title": "LIVE DEKHO",
+   "items": [
+    "Browser saamne khulta",
+    "Har click dikhe",
+    "Screenshot save",
+    "Script dobara chalao"
+   ],
+   "dt": 0.45,
+   "cap": "Aur browser aapke saamne khulta hai — sab kuch *live* dekho."
+  },
+  {
+   "line": 7,
+   "type": "chat",
+   "title": "Kaise lagaye",
+   "user": "/plugin install playwright-skill",
+   "skill": "playwright-skill",
+   "steps": [
+    "Marketplace add",
+    "Plugin install",
+    "Ready"
+   ],
+   "step_dt": 0.6,
+   "cap": "Lagana aasan: *Claude Code* mein, plugin ki ek command."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "skill DM mein",
+   "cap": "*Follow* karo, aur comment mein *BROWSER* likho — ye skill main aapko DM mein bhej dunga!"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "slug": "n8n-skills",
+ "keyword": "N8N",
+ "seed": 8,
+ "format": "deep-dive",
+ "voice": "dfg/assets/dfg78e-Charon.mp3",
+ "segs": "dfg/assets/dfg78e-Charon-segs.json",
+ "accent": [
+  234,
+  75,
+  113
+ ],
+ "accent2": [
+  79,
+  70,
+  229
+ ],
+ "head": "FREE SKILLS: N8N",
+ "atempo": 1.22,
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "Automation mein atke?",
+   "big": [
+    "CLAUDE",
+    "BANE",
+    [
+     "N8N",
+     "acc"
+    ],
+    "EXPERT"
+   ],
+   "sizes": [
+    130,
+    120,
+    180,
+    130
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Open source"
+   ],
+   "cap": "Automation banana hai, par *n8n* mein nodes jodte-jodte atak jaate ho? Ye *FREE* skills Claude ko n8n *expert* bana deti hain!"
+  },
+  {
+   "line": 10,
+   "type": "repo",
+   "repo": "czlonkowski/n8n-skills",
+   "stars": 6775,
+   "license": "MIT",
+   "desc": "n8n workflows ke liye Claude Code skills",
+   "tags": [
+    "Workflows",
+    "Nodes",
+    "Errors"
+   ],
+   "cmd": "/plugin install czlonkowski/n8n-skills",
+   "term": "Claude Code",
+   "pr": "> ",
+   "cap": "Naam hai, *n8n Skills*. GitHub par bilkul free, open source — *saadhe 6 hazaar* se zyada stars."
+  },
+  {
+   "line": 11,
+   "type": "checks",
+   "title": "14 SKILLS",
+   "items": [
+    "Expressions",
+    "Node setting",
+    "Code",
+    "Error handling"
+   ],
+   "dt": 0.45,
+   "cap": "Isme *14 skills* hain — expression, node setting, code, error handling, sab ek jagah."
+  },
+  {
+   "line": 12,
+   "type": "recap",
+   "title": "5 PATTERNS",
+   "items": [
+    "Webhook",
+    "API",
+    "Database",
+    "AI",
+    "Schedule"
+   ],
+   "foot": "aazmaaye hue",
+   "cap": "Number ek: *5 aazmaaye hue* workflow pattern — webhook, API, database, AI, aur schedule."
+  },
+  {
+   "line": 13,
+   "type": "usecase",
+   "num": "02",
+   "icon": "title",
+   "title": "Expression galtiyan",
+   "sub": "aur unka sahi tareeka",
+   "cap": "Number do: *expression* ki aam galtiyan — aur unka sahi tareeka."
+  },
+  {
+   "line": 14,
+   "type": "chat",
+   "title": "Claude",
+   "user": "Mera workflow validation error de raha hai",
+   "skill": "n8n-validation-expert",
+   "steps": [
+    "Error samjha",
+    "Node config theek",
+    "Validation pass"
+   ],
+   "step_dt": 0.6,
+   "cap": "Number teen: *validation error* aaye, to Claude use samajhkar theek karta hai."
+  },
+  {
+   "line": 15,
+   "type": "usecase",
+   "num": "04",
+   "icon": "folder",
+   "title": "Apne server par n8n",
+   "sub": "self-hosting guide",
+   "cap": "Aur apne *server* par n8n lagane ki guide bhi hai."
+  },
+  {
+   "line": 16,
+   "type": "chat",
+   "title": "Kaise lagaye",
+   "user": "/plugin install czlonkowski/n8n-skills",
+   "skill": "n8n-skills",
+   "steps": [
+    "n8n-mcp server",
+    "Plugin install",
+    "Ready"
+   ],
+   "step_dt": 0.6,
+   "cap": "Ye *n8n-mcp* server ke saath kaam karti hain — Claude Code mein, plugin ki ek command."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "skills DM mein",
+   "cap": "*Follow* karo, aur comment mein *N8N* likho — ye skills main aapko DM mein bhej dunga!"
+  }
+ ]
+}
