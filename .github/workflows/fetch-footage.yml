@@ -15,7 +15,7 @@ jobs:
         run: |
           sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg unzip >/dev/null
           mkdir raw out; k=0
-          echo "$U" | tr ';' '\n' | while read -r u; do [ -z "$u" ] && continue; k=$((k+1)); curl -sSfL -o "raw/d$k" "$u"; if unzip -tq "raw/d$k" >/dev/null 2>&1; then (cd raw && unzip -q "d$k" && rm "d$k"); else mv "raw/d$k" "raw/d$(printf %02d $k).mp4"; fi; done
+          echo "$U" | tr ';' '\n' | while read -r u; do [ -z "$u" ] && continue; k=$((k+1)); case "$u" in *drive.google.com/file/d/*|*drive.google.com/drive/folders/*) pip -q install gdown >/dev/null; case "$u" in *folders*) gdown -q --folder "$u" -O "raw/f$k" || true; continue;; *) gdown -q --fuzzy "$u" -O "raw/d$k";; esac;; *) curl -sSfL -o "raw/d$k" "$u";; esac; if unzip -tq "raw/d$k" >/dev/null 2>&1; then (cd raw && unzip -q "d$k" && rm "d$k"); else mv "raw/d$k" "raw/d$(printf %02d $k).mp4"; fi; done
           find raw -type f \( -iname '*.mp4' -o -iname '*.mov' -o -iname '*.m4v' -o -iname '*.mkv' \) | sort > files.txt
           if [ -n "$C" ]; then
             j=0; echo "$C" | tr ';' '\n' | while IFS='|' read -r ix a b; do [ -z "$ix" ] && continue; j=$((j+1)); f=$(sed -n "${ix}p" files.txt)
