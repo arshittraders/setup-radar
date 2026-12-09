@@ -1,6 +1,7 @@
 // Story Studio worker (GitHub Actions): claim a queued job from Supabase, plan, voice, render, upload.
 // env: OIDC_S (aud studio-worker → Supabase), OIDC_V (aud setup-radar-shorts → Vercel API), ESR (optional realesrgan binary)
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const { batchTts, pace } = require(path.join(__dirname, '..', 'cbtts', 'gm_batch.js'));
 const FN = process.env.STUDIO_FN || 'https://ceoehwleopykotddcxxk.supabase.co/functions/v1/studio';
 const API = process.env.SHORTS_API || 'https://setup-radar.vercel.app/api/shorts';
 const job = path.resolve(process.argv[2] || 'sjob');
@@ -147,9 +148,11 @@ async function one() {
         F: { voice: 'Kore', style: 'Speak in Hindi as a scared young Indian woman, trembling, breathy, frightened. Say exactly:' },
         M: { voice: 'Puck', style: 'Speak in Hindi as a nervous young Indian man, tense and scared. Say exactly:' },
         G: { voice: 'Leda', style: 'Speak in Hindi as a ghost: very slow, cold, eerie whisper, drawn-out words. Say exactly:' } };
+      const W = async (text, voice, style) => { await pace(); return sup({ action: 'w_tts', job_id: J.id, text, voice, style }); };
+      const pre = await batchTts(plan.lines.map((l) => ({ text: l.text, voice: (HV[l.who] || HV.N).voice, style: (HV[l.who] || HV.N).style })), W);   // 1 Gemini request per voice (Tier 1: 100/day)
       for (let i = 0; i < plan.lines.length; i++) { const l = plan.lines[i], v = HV[l.who] || HV.N;
-        let j; const tries = [[v.voice, v.style], [v.voice, ''], ['Charon', HV.N.style], ['Charon', '']];   // Gemini sometimes refuses a styled scary line → retry plainer
-        for (let k = 0; k < tries.length; k++) { j = await sup({ action: 'w_tts', job_id: J.id, text: l.text, voice: tries[k][0], style: tries[k][1] }).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; await new Promise((r) => setTimeout(r, 4000)); }
+        let j = pre[i]; if (!j) { const tries = [[v.voice, v.style], [v.voice, ''], ['Charon', HV.N.style], ['Charon', '']];   // Gemini sometimes refuses a styled scary line → retry plainer
+        for (let k = 0; k < tries.length; k++) { j = await W(l.text, tries[k][0], tries[k][1]).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; await new Promise((r) => setTimeout(r, 4000)); } }
         if (!j || !j.pcm) throw new Error('horror voice: ' + JSON.stringify(j).slice(0, 200));
         fs.writeFileSync(path.join(job, `a${i}.pcm`), Buffer.from(j.pcm, 'base64'));
         sh('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String((/rate=(\d+)/.exec(j.mime || '') || [0, 24000])[1]), '-ac', '1', '-i', path.join(job, `a${i}.pcm`), path.join(job, `a${i}.wav`)]); }
@@ -162,10 +165,12 @@ async function one() {
       else {   // free voice: Gemini TTS per line (Studio w_tts) → trimmed wavs + 0.4 s gaps; segs come from exact durations
         const parts = [], dur = (f) => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();
         let t = 0; freeSegs = [];
+        const W = async (text, voice, style) => { await pace(); return sup({ action: 'w_tts', job_id: J.id, text, voice, style }); };
+        const pre = await batchTts(S.lines.map((l) => ({ text: l.sp || l.text, voice: plan.voice || 'Puck', style: plan.voice_style || '' })), W);   // whole script in 1 request
         for (let i = 0; i < S.lines.length; i++) {
-          const txt = S.lines[i].sp || S.lines[i].text; let j;
+          const txt = S.lines[i].sp || S.lines[i].text; let j = pre[i];
           const tries = [[plan.voice || 'Puck', plan.voice_style || ''], [plan.voice || 'Puck', ''], ['Charon', ''], ['Kore', '']];   // Gemini sometimes returns no audio for a line → plainer retry
-          for (let k = 0; k < tries.length; k++) { j = await sup({ action: 'w_tts', job_id: J.id, text: txt, voice: tries[k][0], style: tries[k][1] }).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; await new Promise((r) => setTimeout(r, 5000)); }
+          if (!j) for (let k = 0; k < tries.length; k++) { j = await W(txt, tries[k][0], tries[k][1]).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; await new Promise((r) => setTimeout(r, 5000)); }
           if (!j || !j.pcm) throw new Error('xr voice: ' + JSON.stringify(j).slice(0, 200));
           const pcm = path.join(job, `v${i}.pcm`), wav = path.join(job, `v${i}.wav`); fs.writeFileSync(pcm, Buffer.from(j.pcm, 'base64'));
           sh('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String((/rate=(\d+)/.exec(j.mime || '') || [0, 24000])[1]), '-ac', '1', '-i', pcm, '-af', `silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse${plan.tempo ? ',atempo=' + plan.tempo : ''},apad=pad_dur=0.4`, '-ar', '44100', wav]);
