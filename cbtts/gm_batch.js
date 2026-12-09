@@ -4,7 +4,7 @@
 // usage: const pre = await batchTts(items, call)   items [{text, voice, style}], call(text, voice, style) → {pcm, mime}
 //        pre[i] = {pcm (base64 s16le 24 kHz mono), mime} or null
 const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
-const { splitTake } = require('../toon/split');
+const { splitTake } = require('./split');
 const clean = (s) => String(s || '').replace(/\s*Say exactly:?\s*$/i, '').trim();
 let lastCall = 0;
 async function pace() { const w = lastCall + 7000 - Date.now(); if (w > 0) await new Promise((r) => setTimeout(r, w)); lastCall = Date.now(); }   // ≤ ~8 requests/min per process
