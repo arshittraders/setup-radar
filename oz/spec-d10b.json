@@ -1,0 +1,5 @@
+{"voice_dir":"/tmp/oz10/b","prefix":"tn-l","mood":"calm","lift_line":1,
+ "scenes":[{"type":"inout","line":0},{"type":"morning","line":1},{"type":"daytips","line":2},{"type":"moonrub","line":3},
+  {"type":"combo","line":4,"p1":"carti","p2":"flexi","h":"रोज़ की जोड़ी 🌿","b":"अंदर से साथ + बाहर से आराम"},
+  {"type":"outro","line":5}],
+ "gap":0.35,"tail":2.3,"voice":"edge-tts fallback hi-IN-MadhurNeural (Gemini TTS 429), trimmed + atempo 1.05; Gemini lines ready in cbtts/oz-d10b.json"}

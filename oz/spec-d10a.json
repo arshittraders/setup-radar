@@ -1,0 +1,5 @@
+{"voice_dir":"/tmp/oz10/a","prefix":"tn-l","mood":"emo","lift_line":3,
+ "scenes":[{"type":"mela","line":0},{"type":"climb","line":1},{"type":"scold","line":2},{"type":"doctor","line":3},
+  {"type":"combo","line":4,"p1":"uri","p2":"carti","h":"यूरी-काम + कार्टी-शील्ड","b":"जोड़ों के आराम और सेहत में सहायक"},
+  {"type":"sangeet","line":5}],
+ "gap":0.35,"tail":2.3,"voice":"edge-tts fallback hi-IN-SwaraNeural (Gemini TTS 429), trimmed + atempo 1.05; Gemini lines ready in cbtts/oz-d10a.json"}

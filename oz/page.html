@@ -31,6 +31,7 @@ function person(o){
    aunty:{h:1,leg:180,body:185,head:66,shirt:o.shirt||'#c2185b',pants:o.shirt||'#c2185b',skin:'#c48659',hair:'#2b2b2b'},
    nana:{h:1,leg:190,body:200,head:70,shirt:o.shirt||'#dceaf7',pants:'#f3efe4',skin:'#b97a50',hair:'#ececec'},
    girl:{h:1,leg:115,body:115,head:60,shirt:o.shirt||'#ff5d8f',pants:'#ffd6e0',skin:'#d39a6a',hair:'#1b1b1b'},
+   papa:{h:1,leg:195,body:195,head:66,shirt:o.shirt||'#e9d8a6',pants:'#3d405b',skin:'#c08052',hair:o.hair||'#8d8d8d'},
    lady:{h:1,leg:185,body:180,head:62,shirt:o.shirt||'#f4a261',pants:o.shirt||'#f4a261',skin:'#d39a6a',hair:'#1b1b1b'}};
   const P=PK[k]||PK.dada, fem=k==='aunty'||k==='lady';
   const hipY=-P.leg, shY=hipY-P.body, hy=shY-P.head-8;
@@ -46,7 +47,7 @@ function person(o){
   else if(k==='nana') head+=`<path d="M${-P.head+2} ${hy-30} q${P.head-2} -${P.head*.95} ${2*P.head-4} 0 z" fill="#fff" stroke="#ddd" stroke-width="4"/><rect x="${-P.head+2}" y="${hy-34}" width="${2*P.head-4}" height="14" fill="#f4f4f4"/>`+
      `<circle cx="-24" cy="${hy-4}" r="7" fill="#222"/><circle cx="24" cy="${hy-4}" r="7" fill="#222"/><path d="M-36 ${hy-20} h20 M16 ${hy-20} h20" stroke="#ddd" stroke-width="7" stroke-linecap="round"/>`+
      `<path d="M-46 ${hy+20} q23 -16 46 -4 q23 -12 46 4 q-23 12 -46 2 q-23 10 -46 -2z" fill="#f2f2f2"/>`;
-  else if(k==='man') head+=`<path d="M${-P.head} ${hy-6} q${P.head} -${P.head*1.5} ${P.head*2} 0 q-24 -26 -${P.head} -22 q-30 0 -${P.head} 22z" fill="${P.hair}"/><circle cx="-22" cy="${hy-4}" r="7" fill="#222"/><circle cx="22" cy="${hy-4}" r="7" fill="#222"/><path d="M-30 ${hy-22} h16 M14 ${hy-22} h16" stroke="#222" stroke-width="6" stroke-linecap="round"/><path d="M${-P.head+10} ${hy+20} q${P.head-10} ${P.head*.9} ${2*P.head-20} 0" stroke="#3a2a1e" stroke-width="5" fill="none" opacity=".35"/>`;
+  else if(k==='man'||k==='papa') head+=(k==='papa'?`<path d="M-30 ${hy+12} q15 -10 30 0 q15 -10 30 0 q-15 10 -30 4 q-15 6 -30 -4z" fill="#6d6d6d"/>`:'')+`<path d="M${-P.head} ${hy-6} q${P.head} -${P.head*1.5} ${P.head*2} 0 q-24 -26 -${P.head} -22 q-30 0 -${P.head} 22z" fill="${P.hair}"/><circle cx="-22" cy="${hy-4}" r="7" fill="#222"/><circle cx="22" cy="${hy-4}" r="7" fill="#222"/><path d="M-30 ${hy-22} h16 M14 ${hy-22} h16" stroke="#222" stroke-width="6" stroke-linecap="round"/><path d="M${-P.head+10} ${hy+20} q${P.head-10} ${P.head*.9} ${2*P.head-20} 0" stroke="#3a2a1e" stroke-width="5" fill="none" opacity=".35"/>`;
   else if(fem) head=(k==='lady'?`<path d="M${P.head-10} ${hy} q40 80 10 190" stroke="${P.hair}" stroke-width="26" fill="none" stroke-linecap="round"/>`:'')+head+`<path d="M${-P.head-2} ${hy+6} q-4 -${P.head*1.25} ${P.head+2} -${P.head*.95} q${P.head+6} -4 ${P.head} ${P.head*.95} q-30 -40 -${P.head} -36 q-34 -2 -${P.head+2} 36z" fill="${P.hair}"/>`+(k==='aunty'?`<circle cx="0" cy="${hy-P.head-18}" r="30" fill="${P.hair}"/><path d="M-30 ${hy-P.head+2} q30 -14 60 0" stroke="#bbb" stroke-width="5" fill="none"/>`:'')+
      `<circle cx="-22" cy="${hy-2}" r="7" fill="#222"/><circle cx="22" cy="${hy-2}" r="7" fill="#222"/><circle cx="0" cy="${hy-26}" r="7" fill="#d62828"/>`;
   else head+=`<path d="M${-P.head-4} ${hy+4} q-6 -40 16 -52 M${P.head+4} ${hy+4} q6 -40 -16 -52" stroke="${P.hair}" stroke-width="22" fill="none" stroke-linecap="round"/>`+
@@ -54,7 +55,7 @@ function person(o){
      `<circle cx="-24" cy="${hy-6}" r="6" fill="#222"/><circle cx="24" cy="${hy-6}" r="6" fill="#222"/>`+
      `<path d="M-34 ${hy+18} q34 -18 68 0 q-34 14 -68 0z" fill="#f4f4f4"/>`;
   if(o.mood==='sad'&&k==='boy') head+=`<path d="M24 ${hy+8} q8 16 0 22 q-8 -6 0 -22z" fill="#6fc3ff" opacity="${.5+.5*Math.sin(o.t*3)}"/>`;
-  const body=fem?`<path d="M-50 ${shY+16} q0 -22 24 -22 h52 q24 0 24 22 l${30} ${P.body+P.leg-20} h-160z" fill="${P.shirt}"/><path d="M-40 ${shY} l90 ${P.body*.9}" stroke="#ffd166" stroke-width="22" opacity=".9"/><path d="M-80 ${-24} h160" stroke="#ffd166" stroke-width="10"/>`:k==='man'?`<rect x="-52" y="${shY}" width="104" height="${P.body+10}" rx="30" fill="${P.shirt}"/>`:k==='boy'?`<rect x="-46" y="${shY}" width="92" height="${P.body+10}" rx="30" fill="${P.shirt}"/>`:k==='girl'?`<path d="M-36 ${shY+10} q0 -16 18 -16 h36 q18 0 18 16 l34 ${P.body+20} h-140z" fill="${P.shirt}"/><path d="M-70 ${shY+P.body+30} h140" stroke="#fff" stroke-width="8" opacity=".7"/>`:`<path d="M-56 ${shY+20} q0 -24 26 -24 h60 q26 0 26 24 v${P.body+40} h-112z" fill="${P.shirt}" stroke="#e0d6bf" stroke-width="4"/><line x1="0" y1="${shY}" x2="0" y2="${shY+70}" stroke="#d8ccb0" stroke-width="4"/>`;
+  const body=fem?`<path d="M-50 ${shY+16} q0 -22 24 -22 h52 q24 0 24 22 l${30} ${P.body+P.leg-20} h-160z" fill="${P.shirt}"/><path d="M-40 ${shY} l90 ${P.body*.9}" stroke="#ffd166" stroke-width="22" opacity=".9"/><path d="M-80 ${-24} h160" stroke="#ffd166" stroke-width="10"/>`:(k==='man'||k==='papa')?`<rect x="-52" y="${shY}" width="104" height="${P.body+10}" rx="30" fill="${P.shirt}"/>`:k==='boy'?`<rect x="-46" y="${shY}" width="92" height="${P.body+10}" rx="30" fill="${P.shirt}"/>`:k==='girl'?`<path d="M-36 ${shY+10} q0 -16 18 -16 h36 q18 0 18 16 l34 ${P.body+20} h-140z" fill="${P.shirt}"/><path d="M-70 ${shY+P.body+30} h140" stroke="#fff" stroke-width="8" opacity=".7"/>`:`<path d="M-56 ${shY+20} q0 -24 26 -24 h60 q26 0 26 24 v${P.body+40} h-112z" fill="${P.shirt}" stroke="#e0d6bf" stroke-width="4"/><line x1="0" y1="${shY}" x2="0" y2="${shY+70}" stroke="#d8ccb0" stroke-width="4"/>`;
   const stick=o.stick?`<line x1="${o.dir<0?-70:70}" y1="${shY+P.body*.8}" x2="${o.dir<0?-90:90}" y2="0" stroke="#7a4a22" stroke-width="12" stroke-linecap="round"/>`:'';
   return `<g transform="translate(${o.x} ${o.y-b}) scale(${s*(o.dir||1)} ${s}) rotate(${o.tilt||0} 0 ${hipY})">${leg(-sw,P.pants)}${leg(sw,P.pants)}${fem?'':knee}${arm(al,P.shirt,alen)}${body}${fem?knee:''}${stick}${arm(ar,P.shirt,alen)}${head}${mouth}</g>`;
 }
@@ -188,6 +189,48 @@ const S={
  eveningwalk(lt,t){return svg(`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf9e"/><stop offset="1" stop-color="#ffe9cf"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sk)"/>${sun(540,1240,90,t)}<rect x="0" y="1300" width="1080" height="620" fill="#9fd08a"/><path d="M0 1640 q540 -110 1080 0 v220 h-1080z" fill="#ecd9a8"/>${tree(110,1320,1)}${tree(960,1320,1.1)}`+
    person({kind:'lady',x:360+lt*25,y:1760,s:1.0,mood:'laugh',walk:1,ph:t*5,t,shirt:'#5e60ce'})+`<text x="${450+lt*25}" y="${1300-20*Math.sin(t*3)}" font-size="60">🎵</text>`)+endCard(lt,130)+
    `<div class="pill" style="top:1060px;opacity:${ap(lt,0)};background:#c8780a">💛 अपना ख़याल भी ज़रूरी</div>`},
+ // ===== d10a: beti & papa (shaadi ki taiyari) =====
+ mela(lt,t){let fl='';for(let i=0;i<8;i++){const a=i/8*6.283+t*.5;fl+=`<line x1="800" y1="900" x2="${800+230*Math.cos(a)}" y2="${900+230*Math.sin(a)}" stroke="#e76f51" stroke-width="8"/><rect x="${770+230*Math.cos(a)}" y="${880+230*Math.sin(a)}" width="60" height="44" rx="10" fill="${['#ffb703','#8ecae6','#e63946','#90be6d'][i%4]}"/>`}
+  let fl2='';for(let i=0;i<9;i++)fl2+=`<path d="M${i*130} 520 l65 70 l65 -70" fill="${['#e63946','#ffb703','#2a9d8f'][i%3]}" opacity=".9"/>`;
+  const bob=Math.abs(Math.sin(t*4))*10;
+  return svg(`<rect width="1080" height="1920" fill="#fff3dc"/>${fl2}<circle cx="800" cy="900" r="240" fill="none" stroke="#e76f51" stroke-width="10"/>${fl}<line x1="800" y1="900" x2="700" y2="1420" stroke="#b5651d" stroke-width="16"/><line x1="800" y1="900" x2="900" y2="1420" stroke="#b5651d" stroke-width="16"/><rect x="0" y="1420" width="1080" height="500" fill="#e9c48a"/>`+
+   person({kind:'papa',x:360,y:1700-bob,s:1.2,mood:'laugh',walk:1,ph:t*4,t,armL:160,armR:-160,shirt:'#2a9d8f',hair:'#1b1b1b'})+person({kind:'girl',x:360,y:1700-bob-1.2*540+60,s:.62,mood:'laugh',armL:150+20*Math.sin(t*5),armR:-150-20*Math.sin(t*5),t}))+
+   hdr('बचपन का मेला 🎡','पापा के कंधे पर',lt)},
+ climb(lt,t){let s='';for(let i=0;i<7;i++)s+=`<rect x="${560-i*0}" y="${1000+i*110}" width="${520}" height="110" fill="${i%2?'#c9a27a':'#d6b28b'}"/>`;
+  let lamp='';for(let i=0;i<8;i++)lamp+=`<circle cx="${70+i*135}" cy="${520+18*Math.sin(i)}" r="16" fill="${['#ffd166','#ff6b6b','#8ecae6'][i%3]}" opacity="${.6+.4*Math.sin(t*4+i)}"/>`;
+  const p=ap(lt,0,1.0),stop=lt>1.1;
+  return svg(`<rect width="1080" height="1920" fill="#fdeedc"/>${lamp}<path d="M40 520 q500 60 1000 0" stroke="#7a5a3a" stroke-width="4" fill="none"/>${s}<rect x="0" y="1660" width="1080" height="260" fill="#b88d63"/>`+
+   `<rect x="${170+120*p}" y="${1430-100*p}" width="150" height="110" rx="12" fill="#e63946"/><text x="${200+120*p}" y="${1500-100*p}" font-size="50">🎁</text>`+
+   person({kind:'papa',x:470+120*p,y:1690-130*p,s:1.15,mood:stop?'pain':'smile',pain:stop,armL:-60,armR:40,t,tilt:stop?6:0,shirt:'#e9d8a6'}))+
+   hdr('शादी की तैयारी 🪔','पर सीढ़ियों पर रुक जाते पापा',lt,'#d23a2a')},
+ scold(lt,t){return svg(`<rect width="1080" height="1920" fill="#fdeef0"/><rect x="0" y="1500" width="1080" height="420" fill="#e3c1b0"/><rect x="380" y="560" width="320" height="420" rx="20" fill="#fff" stroke="#d9a6a6" stroke-width="8"/><circle cx="540" cy="720" r="70" fill="#ffd166"/><path d="M470 860 h140" stroke="#d9a6a6" stroke-width="10"/>`+
+   person({kind:'papa',x:330,y:1640,s:1.2,mood:lt>1.6?'laugh':'smile',armL:10,armR:-10,t,shirt:'#e9d8a6'})+person({kind:'lady',x:760,y:1640,s:1.2,mood:'smile',armL:60+8*Math.sin(t*4),armR:-10,t,dir:-1,shirt:'#e76f8a'}))+
+   `<div class="bub" style="left:230px;top:${1030-20*ap(lt,.3)}px;opacity:${ap(lt,.3)};--tx:520px;font-size:50px">पापा, अब अपना भी ख़याल रखो ❤️</div>`+hdr('सबका ख़याल रखने वाले...','',lt)},
+ sangeet(lt,t){const sw=Math.sin(t*5);let lt2='';for(let i=0;i<14;i++)lt2+=`<circle cx="${40+i*78}" cy="${480+30*Math.sin(i*.9)}" r="14" fill="${['#ffd166','#ff6b6b','#8ecae6','#b5e48c'][i%4]}" opacity="${.5+.5*Math.sin(t*6+i)}"/>`;
+  let conf='';for(let i=0;i<22;i++){const x=(i*97+t*40*(i%3+1))%1080,y=(i*211+t*160)%1920;conf+=`<rect x="${x}" y="${y}" width="14" height="24" fill="${['#e63946','#ffb703','#2a9d8f','#8338ec'][i%4]}" transform="rotate(${t*90+i*30} ${x} ${y})"/>`}
+  return svg(`<rect width="1080" height="1920" fill="#fff4d6"/>${conf}${lt2}<rect x="0" y="1580" width="1080" height="340" fill="#f2c57c"/>`+
+   person({kind:'papa',x:380,y:1820,s:.95,mood:'laugh',armL:150+25*sw,armR:-150+25*sw,t,tilt:8*sw,shirt:'#ffb703'})+person({kind:'lady',x:760,y:1820,s:.95,mood:'laugh',armL:130+30*Math.sin(t*6),armR:-130-30*Math.sin(t*6),t,dir:-1,shirt:'#e76f8a'}))+endCard(lt,130)+
+   `<div class="pill" style="top:1060px;opacity:${ap(lt,0)};background:#c8780a">💃 संगीत की रात, पापा सबसे आगे!</div>`},
+ // ===== d10b: andar se + bahar se (Carti-Shield + Flexi-Rub routine, no people) =====
+ inout(lt,t){const a=back((lt-.3)/.6),b=back((lt-.9)/.6);
+  const box=(x,v,em,h1,h2,c)=>`<div class="ab" style="left:${x}px;top:${700+Math.sin(t*1.5+x)*10}px;width:440px;height:720px;background:#fff;border-radius:40px;box-shadow:0 14px 40px #0002;text-align:center;opacity:${cl(v)};transform:scale(${cl(v,0,1.1)});border-top:18px solid ${c}"><div style="font-size:200px;margin-top:70px">${em}</div><div style="font-size:84px;color:${c};margin-top:30px">${h1}</div><div style="font-size:48px;color:#5b4a2e;margin-top:20px">${h2}</div></div>`;
+  return rays(t)+box(80,a,'🌿','अंदर से','सुबह का साथ','#0d5a2c')+box(560,b,'✋','बाहर से','रात की मालिश','#c8780a')+hdr('जोड़ों की देखभाल','दो हिस्सों में',lt)},
+ morning(lt,t){const a=back((lt-.2)/.6),r=ap(lt,0,1.2);
+  return svg(`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3b3"/><stop offset="1" stop-color="#fff8ea"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#mg)"/>${sun(880,1500-420*r,90,t)}<rect x="0" y="1560" width="1080" height="360" fill="#ffe8c4"/>`)+
+   card('carti',540-280,560+Math.sin(t*1.4)*10,560,780,-3,cl(a,0,1.15),cl(a))+hdr('☀️ सुबह','कार्टी-शील्ड',lt)+
+   `<div class="pill" style="top:1450px;opacity:${ap(lt,1)};font-size:42px">जोड़ों की सेहत + लचीलेपन में सहायक</div>`},
+ daytips(lt,t){const T=[['🚶','थोड़ी सैर'],['🧘','थोड़ा स्ट्रेच'],['💧','भरपूर पानी']];let c='';T.forEach((x,i)=>{const a=back((lt-.2-i*.5)/.45);
+   c+=`<div class="ab" style="left:${140+(i%2)*60}px;top:${600+i*320}px;width:760px;height:250px;background:#fff;border-radius:40px;box-shadow:0 10px 30px #0002;opacity:${cl(a)};transform:scale(${cl(a,0,1.1)}) rotate(${i%2?2:-2}deg);display:flex;align-items:center;gap:40px;padding-left:60px"><span style="font-size:130px">${x[0]}</span><span style="font-size:76px;color:#0d5a2c">${x[1]}</span></div>`});
+  return svg(`<rect width="1080" height="1920" fill="#eaf6ee"/>`)+c+hdr('🌤️ दिन भर','छोटी आदतें, बड़ा फ़र्क',lt)},
+ moonrub(lt,t){const a=back((lt-.3)/.6);let stars='';for(let i=0;i<26;i++)stars+=`<circle cx="${(i*173)%1080}" cy="${450+(i*97)%1300}" r="${3+(i%3)}" fill="#fff" opacity="${.3+.4*Math.sin(t*3+i)}"/>`;
+  let glow='';for(let i=0;i<3;i++){const r=(t*90+i*120)%360;glow+=`<circle cx="540" cy="1080" r="${200+r}" fill="none" stroke="#ffd166" stroke-width="6" opacity="${.5*(1-r/360)}"/>`}
+  return svg(`<rect width="1080" height="1920" fill="#1f2a4d"/>${stars}<circle cx="880" cy="560" r="70" fill="#fff4c2"/><circle cx="910" cy="542" r="62" fill="#1f2a4d"/>${glow}`)+
+   card('flexi',540-190,700+Math.sin(t*1.4)*10,380,640,3,cl(a,0,1.15),cl(a))+
+   `<div class="hd" style="top:${210-30*(1-ap(lt,0))}px;opacity:${ap(lt,0)};color:#fff">🌙 रात को</div><div class="sb" style="top:318px;opacity:${ap(lt,.35)};color:#ffd166">फ्लेक्सी-रब से हल्की मालिश</div>`+
+   `<div class="pill" style="top:1450px;opacity:${ap(lt,1)};background:#6a4c93;font-size:42px">थके जोड़ों को आराम का एहसास</div>`},
+ outro(lt,t){let lv='';for(let i=0;i<12;i++){const a=i/12*6.283+t*.4;lv+=`<ellipse cx="${540+420*Math.cos(a)}" cy="${1250+260*Math.sin(a)}" rx="16" ry="34" fill="#3f9b3a" opacity=".6" transform="rotate(${a*57} ${540+420*Math.cos(a)} ${1250+260*Math.sin(a)})"/>`}
+  return rays(t)+svg(lv)+endCard(lt,130)+card('carti',220,1090+Math.sin(t*1.5)*8,260,360,-5,1,ap(lt,.6))+card('flexi',600,1080-Math.sin(t*1.5)*8,220,380,5,1,ap(lt,.8))+
+   `<div class="pill" style="top:1540px;opacity:${ap(lt,1.2)};background:#c8780a">❤️ अपनों के साथ शेयर करें</div>`},
 };
 let SP=null;
 window.setSpec=s=>{SP=s};
