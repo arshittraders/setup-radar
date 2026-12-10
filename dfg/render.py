@@ -232,7 +232,7 @@ def s_chat(im, d, sc, t, i):
     y = y0 + 190 + bh
     # skill loaded pill
     if sc.get('skill') and t > 0.7:
-        q = back((t - 0.7) * 4); w = chip(d, x0 + 40, y, 'SKILL: ' + sc['skill'], fill=mix(WHITE, YEL, .25), fg=INK, ol=YEL, font=F(PB, int(32 * q) + 1), h=64); y += 96
+        q = back((t - 0.7) * 4); w = chip(d, x0 + 40, y, SPEC.get('chip', 'SKILL: ') + sc['skill'], fill=mix(WHITE, YEL, .25), fg=INK, ol=YEL, font=F(PB, int(32 * q) + 1), h=64); y += 96
     # assistant steps
     for k, st in enumerate(sc.get('steps', [])):
         tk = 1.0 + k * sc.get('step_dt', 0.45)
@@ -262,7 +262,7 @@ def icon(d, kind, cx, cy, s, t):
         d.polygon([(cx - s * .25, cy + s * .55), (cx + s * .25, cy + s * .55), (cx, cy + s * .55 + fl)], fill=YEL)
     elif kind == 'title':
         d.rounded_rectangle((cx - s, cy - s * .62, cx + s, cy + s * .62), 22, fill=INK)
-        tw = 'TITLE'[:max(1, int(t * 6))]
+        tw = SPEC.get('titleword', 'TITLE')[:max(1, int(t * 6))]
         d.text((cx, cy), tw, font=F(HB, int(s * .45)), fill=YEL, anchor='mm')
     elif kind == 'reel':
         d.ellipse((cx - s, cy - s, cx + s, cy + s), fill=ACC2)
@@ -272,7 +272,7 @@ def icon(d, kind, cx, cy, s, t):
     elif kind == 'folder':
         d.rounded_rectangle((cx - s, cy - s * .55, cx - s * .1, cy - s * .3), 12, fill=mix(YEL, ACC, .3))
         d.rounded_rectangle((cx - s, cy - s * .4, cx + s, cy + s * .7), 20, fill=YEL)
-        d.text((cx, cy + s * .15), 'SKILL.md', font=F(MONO, int(s * .26)), fill=INK, anchor='mm')
+        d.text((cx, cy + s * .15), SPEC.get('folder', 'SKILL.md'), font=F(MONO, int(s * .26)), fill=INK, anchor='mm')
 
 def s_usecase(im, d, sc, t, i):
     box = CARD; a = ease(t * 4); shadow_card(im, box, 44)

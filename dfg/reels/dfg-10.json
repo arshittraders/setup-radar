@@ -1,0 +1,145 @@
+{
+ "slug": "claude-artifacts",
+ "keyword": "APP",
+ "seed": 10,
+ "format": "feature",
+ "voice": "dfg/assets/dfg910-Charon.mp3",
+ "segs": "dfg/assets/dfg910-Charon-segs.json",
+ "accent": [
+  147,
+  51,
+  234
+ ],
+ "accent2": [
+  20,
+  184,
+  166
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.06,
+ "chip": "",
+ "titleword": "QUIZ",
+ "folder": "HTML",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "Coding nahi aati?",
+   "big": [
+    "APNA",
+    "APP",
+    [
+     "BANAO",
+     "acc"
+    ],
+    "BINA CODE"
+   ],
+   "sizes": [
+    120,
+    190,
+    160,
+    120
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "No coding"
+   ],
+   "cap": "Coding nahi aati, phir bhi apna chhota sa *app* banana hai? Claude mein ye, bilkul *FREE* hai!"
+  },
+  {
+   "line": 10,
+   "type": "chat",
+   "title": "Artifacts",
+   "user": "Mere liye ek chhota app banao",
+   "skill": "Artifact",
+   "steps": [
+    "Samjha",
+    "Banaya",
+    "Saamne khul gaya"
+   ],
+   "step_dt": 0.7,
+   "cap": "Is feature ka naam hai, *Artifacts*. Aap bolte ho, aur Claude banakar, *saamne* dikha deta hai."
+  },
+  {
+   "line": 11,
+   "type": "settings",
+   "step": "PEHLE YE",
+   "path": "Settings › Capabilities",
+   "active": 0,
+   "flip": 2.2,
+   "rows": [
+    [
+     "Code execution and file creation",
+     false
+    ],
+    [
+     "Web search",
+     true
+    ]
+   ],
+   "note": "Naye layout mein naam: 'Create and edit files'",
+   "cap": "Pehle ek setting: Settings mein *Capabilities* kholo, aur file banane wala option *ON* karo."
+  },
+  {
+   "line": 12,
+   "type": "usecase",
+   "num": "01",
+   "icon": "rocket",
+   "title": "EMI / discount calculator",
+   "sub": "apni dukaan ke liye",
+   "cap": "Idea ek: apni dukaan ke liye, *EMI* ya *discount* calculator."
+  },
+  {
+   "line": 13,
+   "type": "usecase",
+   "num": "02",
+   "icon": "title",
+   "title": "Notes se quiz",
+   "sub": "bachchon ki padhai mazedaar",
+   "cap": "Idea do: apne notes se, ek *quiz* — bachchon ki padhai, mazedaar."
+  },
+  {
+   "line": 14,
+   "type": "usecase",
+   "num": "03",
+   "icon": "folder",
+   "title": "1-page website",
+   "sub": "apne kaam ki",
+   "cap": "Idea teen: apne kaam ki, ek page ki *website*."
+  },
+  {
+   "line": 15,
+   "type": "chat",
+   "title": "Badlaav bhi bolkar",
+   "user": "Button bada karo, rang neela karo",
+   "skill": "Artifact",
+   "steps": [
+    "Button bada",
+    "Rang badla",
+    "Update ready"
+   ],
+   "step_dt": 0.8,
+   "cap": "Pasand nahi aaya? Bas bolo — button bada karo, rang badlo. Claude usi ko *sudhaar* deta hai."
+  },
+  {
+   "line": 16,
+   "type": "checks",
+   "title": "PRIVATE",
+   "items": [
+    "Shuru mein private",
+    "Sirf aap dekho"
+   ],
+   "dt": 0.8,
+   "cap": "Aur aapka artifact, shuru mein *private* rehta hai — sirf aap dekh sakte ho."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *APP* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

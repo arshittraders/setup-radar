@@ -1,0 +1,148 @@
+{
+ "slug": "claude-projects",
+ "keyword": "PROJECT",
+ "seed": 9,
+ "format": "feature",
+ "voice": "dfg/assets/dfg910-Charon.mp3",
+ "segs": "dfg/assets/dfg910-Charon-segs.json",
+ "accent": [
+  37,
+  99,
+  235
+ ],
+ "accent2": [
+  245,
+  158,
+  11
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.06,
+ "chip": "",
+ "titleword": "QUIZ",
+ "folder": "FILES",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Free feature",
+   "big": [
+    "BAAR-BAAR",
+    "SAMJHANA",
+    [
+     "BAND!",
+     "acc"
+    ]
+   ],
+   "sizes": [
+    135,
+    135,
+    190
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "3 steps"
+   ],
+   "cap": "Claude ko har baar, wahi saari baatein *dobara* samjhate ho? Ye *FREE* feature aapka time bacha dega!"
+  },
+  {
+   "line": 1,
+   "type": "usecase",
+   "kicker": "CLAUDE FEATURE",
+   "num": "5",
+   "icon": "folder",
+   "title": "Projects",
+   "sub": "free account mein 5 tak",
+   "cap": "Naam hai, *Projects*. Aur *free* account mein bhi, aap *5 project* bana sakte ho."
+  },
+  {
+   "line": 2,
+   "type": "recap",
+   "title": "1 KAAM = 1 KAMRA",
+   "items": [
+    "Files",
+    "Niyam",
+    "Saari chat"
+   ],
+   "foot": "sab ek jagah",
+   "cap": "Project matlab, ek kaam ka apna *alag kamra* — uski files, uske niyam, aur uski saari chat, ek jagah."
+  },
+  {
+   "line": 3,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Projects",
+   "active": -1,
+   "rows": [
+    [
+     "Meri dukaan",
+     true
+    ],
+    [
+     "Class 10 padhai",
+     true
+    ]
+   ],
+   "menu": [
+    "+ New Project"
+   ],
+   "menu_t": 1.0,
+   "cap": "Step ek: baayin taraf *Projects* kholo, aur *New Project* dabao."
+  },
+  {
+   "line": 4,
+   "type": "upload",
+   "step": "STEP 2",
+   "file": "price-list.pdf",
+   "skill": "Meri dukaan",
+   "cap": "Step do: plus dabakar apni *files* daalo — notes, price list, ya syllabus."
+  },
+  {
+   "line": 5,
+   "type": "chat",
+   "title": "Step 3: Instructions",
+   "user": "Aasaan Hindi mein, chhote points mein jawab do",
+   "skill": "Project instructions",
+   "steps": [
+    "Niyam save",
+    "Files judi",
+    "Har chat par laagu"
+   ],
+   "step_dt": 0.7,
+   "cap": "Step teen: *Project instructions* mein likho — jawab kaisa chahiye. Jaise, aasaan Hindi mein, chhote points."
+  },
+  {
+   "line": 6,
+   "type": "checks",
+   "title": "NAYI CHAT",
+   "items": [
+    "Files yaad",
+    "Niyam yaad",
+    "Seedha kaam"
+   ],
+   "dt": 0.6,
+   "cap": "Ab us project ki har *nayi chat*, aapki files aur niyam, pehle se *jaanti* hai!"
+  },
+  {
+   "line": 7,
+   "type": "recap",
+   "title": "HAR KAAM KA PROJECT",
+   "items": [
+    "Padhai",
+    "Dukaan",
+    "Content",
+    "Naukri"
+   ],
+   "foot": "5 tak, bilkul free",
+   "cap": "Padhai, dukaan, content, naukri — har kaam ka, *apna project*."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *PROJECT* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
