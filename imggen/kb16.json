@@ -1,0 +1,30 @@
+[
+ {
+  "prompt": "an old Indian poet saint with white turban and short grey beard, white dhoti, sitting on the floor of a simple mud house, writing a letter on paper with a reed pen, oil lamp beside him, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb16write.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4
+ },
+ {
+  "prompt": "long row of Indian sadhus in saffron robes sitting on the ground eating food from green banana leaf plates, village courtyard, joyful community feast, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb16feast.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4
+ },
+ {
+  "prompt": "ancient Indian seaside temple town, tall carved stone temple tower with a flag, narrow market street with small shops, pilgrims with walking sticks, sea behind, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb16dwarka.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4
+ },
+ {
+  "prompt": "an old Indian poet saint with white turban and short grey beard singing with eyes closed in front of a small home shrine with oil lamps and marigold flowers, humble mud house, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb16pray.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4
+ }
+]
