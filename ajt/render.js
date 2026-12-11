@@ -39,8 +39,9 @@ execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', v, '-i', mus, '-filter_comple
     const buf = await pg.screenshot({ type: 'jpeg', quality: 88 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (process.env.STILLS && f % Math.round(FPS * 4) === 0) fs.writeFileSync(path.join(dir, `st${f}.jpg`), buf);
+    if (f % 300 === 0) console.log('frame', f, '/', N);
     if (f === Math.round(1.5 * FPS)) fs.writeFileSync(path.join(dir, 'thumb.jpg'), buf);
   }
-  ff.stdin.end(); await new Promise((r, j) => ff.on('close', c => c ? j(new Error('ffmpeg ' + c)) : r())); await br.close();
-  console.log('done', out, TOTAL.toFixed(1) + 's');
+  const closed = new Promise((r, j) => ff.on('close', c => c ? j(new Error('ffmpeg ' + c)) : r())); ff.stdin.end(); await closed;
+  console.log('done', out, TOTAL.toFixed(1) + 's'); setTimeout(() => process.exit(0), 5000); br.close().then(() => process.exit(0));
 })().catch(e => { console.error(e); process.exit(1); });
