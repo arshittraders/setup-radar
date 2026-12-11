@@ -32,16 +32,18 @@ execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', v, '-i', mus, '-filter_comple
   await pg.evaluate(d => window.setup(d), { date: META.date, total: TOTAL, scenes });
   const out = path.join(dir, 'out.mp4');
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', path.join(dir, 'audio.m4a'),
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', TOTAL.toFixed(2), '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  let ffDone = false; ff.on('exit', () => { ffDone = true; });
   const N = Math.ceil(TOTAL * FPS);
   for (let f = 0; f < N; f++) {
     await pg.evaluate(x => window.render(x), f / FPS);
     const buf = await pg.screenshot({ type: 'jpeg', quality: 88 });
-    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    if (ffDone) break;
+    if (!ff.stdin.write(buf)) await new Promise(r => { ff.stdin.once('drain', r); ff.once('exit', r); });
     if (process.env.STILLS && f % Math.round(FPS * 4) === 0) fs.writeFileSync(path.join(dir, `st${f}.jpg`), buf);
     if (f % 300 === 0) console.log('frame', f, '/', N);
     if (f === Math.round(1.5 * FPS)) fs.writeFileSync(path.join(dir, 'thumb.jpg'), buf);
   }
-  const closed = new Promise((r, j) => ff.on('close', c => c ? j(new Error('ffmpeg ' + c)) : r())); ff.stdin.end(); await closed;
+  const closed = ffDone ? Promise.resolve() : new Promise((r, j) => ff.on('exit', c => c ? j(new Error('ffmpeg ' + c)) : r())); ff.stdin.end(); await closed;
   console.log('done', out, TOTAL.toFixed(1) + 's'); setTimeout(() => process.exit(0), 5000); br.close().then(() => process.exit(0));
 })().catch(e => { console.error(e); process.exit(1); });
