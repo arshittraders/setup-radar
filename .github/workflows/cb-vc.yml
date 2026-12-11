@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "cbtts\nsetu" }
+        with: { sparse-checkout: "cbtts\nsetu\najt\nstudio/voices" }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - uses: actions/setup-node@v4
@@ -32,9 +32,10 @@ jobs:
           node cbtts/gm_src.js "${{ inputs.lines }}" "${{ inputs.voices }}" "${{ inputs.style }}"
       - name: Reference voice
         run: |
+          if [ -f "${{ inputs.ref }}" ]; then cp "${{ inputs.ref }}" ref.in; else
           T=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=studio-worker" | jq -r .value)
           R=$(curl -sS -X POST https://ceoehwleopykotddcxxk.supabase.co/functions/v1/studio -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d '{"action":"w_asset","pats":["${{ inputs.ref }}"]}')
-          curl -sSfL -o ref.in "$(echo "$R" | jq -r '.urls["${{ inputs.ref }}"]')"
+          curl -sSfL -o ref.in "$(echo "$R" | jq -r '.urls["${{ inputs.ref }}"]')"; fi
           ffmpeg -v error -y -i ref.in -ac 1 -ar 24000 -af "silenceremove=start_periods=1:start_threshold=-40dB,afftdn" -t ${{ inputs.ref_secs }} ref.wav
       - name: Convert to owner voice
         run: python3 cbtts/vc.py ref.wav "${{ inputs.voices }}" $(python3 -c "import json;print(len(json.load(open('${{ inputs.lines }}'))))") "${{ inputs.tag }}"
