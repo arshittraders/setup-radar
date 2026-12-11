@@ -1,0 +1,62 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(file:///usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(file:///usr/share/fonts/truetype/google-fonts/Poppins-Regular.ttf);font-weight:400}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;background:#fff;color:#16213a}
+#bg{position:absolute;inset:0;background:linear-gradient(160deg,#fff7ec 0%,#eef4ff 45%,#f3ecff 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+#hdr{position:absolute;top:70px;left:60px;right:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:18px;font-weight:700;font-size:40px}
+.logo i{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#ff7a18,#ff3d77 55%,#7b5cff);display:grid;place-items:center;font-style:normal;color:#fff;font-size:34px;box-shadow:0 10px 30px #ff3d7755}
+.date{background:#16213a;color:#fff;padding:12px 26px;border-radius:40px;font-size:30px;font-weight:500}
+#stage{position:absolute;top:200px;left:0;right:0;height:1080px}
+.sc{position:absolute;inset:0;padding:0 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0}
+.tag{font-size:34px;font-weight:700;padding:12px 30px;border-radius:40px;color:#fff;background:linear-gradient(90deg,#7b5cff,#ff3d77)}
+.big{font-size:96px;font-weight:700;line-height:1.12;text-align:center}
+.grad{background:linear-gradient(90deg,#ff7a18,#ff3d77,#7b5cff);-webkit-background-clip:text;color:transparent}
+.card{width:100%;background:#fff;border-radius:44px;padding:40px 46px;box-shadow:0 24px 60px #2a2f6a22;border:3px solid #eef0ff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.lbl{font-size:40px;font-weight:500;color:#59627a}
+.val{font-size:84px;font-weight:700}
+.chg{font-size:46px;font-weight:700;padding:8px 24px;border-radius:24px}
+.up{color:#0a9b55;background:#e3f8ec}.dn{color:#e2334b;background:#ffe6ea}
+.chip{font-size:38px;font-weight:700;padding:16px 30px;border-radius:30px;background:#fff;box-shadow:0 10px 28px #2a2f6a1f}
+.note{font-size:28px;color:#7a8296;font-weight:500}
+svg text{font-family:P}
+#cap{position:absolute;left:50px;right:50px;top:1330px;height:360px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 20px;text-align:center}
+#cap span{font-size:62px;font-weight:700;color:#16213a;padding:2px 12px;border-radius:18px;line-height:1.3}
+#cap span.on{color:#fff;transform:scale(1.08)}
+#bar{position:absolute;left:60px;right:60px;top:1745px;height:12px;border-radius:8px;background:#e5e8f5;overflow:hidden}
+#bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a18,#ff3d77,#7b5cff)}
+#disc{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:28px;color:#7a8296;font-weight:500}
+</style></head><body>
+<div id="bg"><div class="blob" style="width:520px;height:520px;background:#ffb36b;left:-120px;top:240px"></div><div class="blob" style="width:600px;height:600px;background:#9d8bff;right:-160px;top:900px"></div><div class="blob" style="width:420px;height:420px;background:#7ff0c2;left:300px;top:1500px"></div></div>
+<div id="hdr"><div class="logo"><i>₹</i>Aarav Jaiswal Trader</div><div class="date" id="date"></div></div>
+<div id="stage"></div>
+<div id="cap"></div><div id="bar"><b></b></div>
+<div id="disc">📚 Sirf jaankari ke liye · Nivesh salah nahi</div>
+<script>
+const COLORS=['#ff3d77','#7b5cff','#ff7a18','#0a9b55','#1e88ff'];
+let D,scEls=[],capWords=[],curCap=-1;
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+function setup(d){D=d;document.getElementById('date').textContent=d.date;
+ const st=document.getElementById('stage');
+ d.scenes.forEach((s,i)=>{const e=document.createElement('div');e.className='sc';e.innerHTML=s.html;st.appendChild(e);scEls.push(e);});}
+function render(t){
+ D.scenes.forEach((s,i)=>{const e=scEls[i],lt=t-s.start,on=t>=s.start&&t<s.end;
+  const a=on?Math.min(1,lt/0.35,(s.end-t)/0.25):0;e.style.opacity=a;e.style.transform=`translateY(${(1-ease(lt/0.4))*60}px) scale(${0.96+0.04*ease(lt/0.4)})`;
+  if(on){e.querySelectorAll('[data-count]').forEach(n=>{const v=+n.dataset.count,dd=+(n.dataset.dec||0);const k=ease((lt-(+n.dataset.at||0.2))/1.1);n.textContent=(n.dataset.pre||'')+(dd?(v*k).toFixed(dd):fmt(v*k))+(n.dataset.suf||'');});
+   e.querySelectorAll('[data-pop]').forEach(n=>{const k=ease((lt-(+n.dataset.pop))/0.35);n.style.opacity=k;n.style.transform=`scale(${0.6+0.4*k})`;});
+   e.querySelectorAll('[data-draw]').forEach(n=>{const L=+n.dataset.len,k=ease((lt-(+n.dataset.draw))/1.6);n.style.strokeDasharray=L;n.style.strokeDashoffset=L*(1-k);});
+   e.querySelectorAll('[data-pulse]').forEach(n=>{n.style.transform=`scale(${1+0.06*Math.sin(lt*6)})`;});}
+ });
+ // captions: show ~6 words window of current scene
+ const si=D.scenes.findIndex(s=>t>=s.start&&t<s.end);const cap=document.getElementById('cap');
+ if(si<0){cap.innerHTML='';}else{const s=D.scenes[si];const W=s.words;let wi=W.findIndex(w=>t<w.e);if(wi<0)wi=W.length-1;
+  const g=Math.floor(wi/6);if(g!==curCap||si!==cap._si){cap._si=si;curCap=g;cap.innerHTML=W.slice(g*6,g*6+6).map(w=>`<span>${w.w}</span>`).join('');}
+  [...cap.children].forEach((sp,k)=>{const idx=g*6+k,w=W[idx];const on=t>=w.s&&t<w.e;sp.className=on?'on':'';sp.style.background=on?COLORS[(idx+si)%COLORS.length]:'transparent';sp.style.color=on?'#fff':(t>=w.e?COLORS[(idx+si)%COLORS.length]:'#16213a');});}
+ document.querySelector('#bar b').style.width=(100*t/D.total)+'%';
+}
+</script></body></html>
