@@ -1,0 +1,66 @@
+name: AJT daily (Aarav Jaiswal Trader market shorts)
+# Studio books kind "mkt" jobs (pg_cron ajt-book: 10:00 IST lesson, 19:00 IST closing). This claims one, builds it from live Yahoo data,
+# edge-tts → Chatterbox VC into Bunty's voice (studio/voices/bunty.wav), renders ajt/render.js, hands it to Studio (status ready → auto-post).
+on:
+  schedule:
+    - cron: '20 21 * * *'   # 02:50 IST  (10:00 lesson)
+    - cron: '50 22 * * *'   # 04:20 IST  backup
+    - cron: '35 10 * * *'   # 16:05 IST  (19:00 closing)
+    - cron: '15 11 * * *'   # 16:45 IST  backup
+  workflow_dispatch:
+    inputs:
+      sample: { description: "role close|learn → no Studio job, video to release studio-debug", default: '' }
+permissions: { contents: write, id-token: write }
+concurrency: { group: ajt-daily, cancel-in-progress: false }
+jobs:
+  mkt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ajt\ncbtts\nshorts\nlong\nstudio/voices" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Claim
+        id: c
+        run: |
+          mkdir -p w
+          if [ -n "${{ inputs.sample }}" ]; then echo '{"id":"","plan":{"role":"${{ inputs.sample }}","episode":1}}' > w/job.json
+          else node ajt/io.js claim > w/job.json; fi
+          if [ "$(jq -r '.id // "null"' w/job.json)" = "null" ] && [ -z "${{ inputs.sample }}" ]; then echo "no job"; echo "go=0" >> $GITHUB_OUTPUT; exit 0; fi
+          echo "go=1" >> $GITHUB_OUTPUT; cat w/job.json | jq -c '{id, plan}'
+      - name: Install
+        if: steps.c.outputs.go == '1'
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null) &
+          (cd ajt && npm init -y >/dev/null && npm i -s playwright@1 && npx playwright install --with-deps chromium >/dev/null) &
+          pip install -q edge-tts && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts; wait
+      - name: Build + voice + render
+        if: steps.c.outputs.go == '1'
+        run: |
+          R=$(jq -r '.plan.role // "learn"' w/job.json); E=$(jq -r '.plan.episode // 1' w/job.json)
+          python3 ajt/build.py "$R" w/d "$E"
+          mkdir -p src && python3 cbtts/edge_src.py w/d/lines.json hi-IN-MadhurNeural "src/hi-IN-MadhurNeural-{i}.wav"
+          ffmpeg -v error -y -i studio/voices/bunty.wav -ac 1 -ar 24000 -af "silenceremove=start_periods=1:start_threshold=-40dB,afftdn" -t 10 ref.wav
+          python3 cbtts/vc.py ref.wav hi-IN-MadhurNeural $(jq length w/d/lines.json) ajt
+          mkdir -p w/d/vo && cp ajt-*.mp3 ajt-*segs.json w/d/vo/
+          TEMPO=$(python3 -c "import subprocess as s;d=float(s.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0']+[__import__('glob').glob('w/d/vo/*.mp3')[0]]));print(max(1.05,min(1.45,d/56)))")
+          echo "tempo $TEMPO"; TEMPO=$TEMPO node ajt/render.js w/d
+          mkdir -p out && cp w/d/out.mp4 out/out.mp4 && cp w/d/thumb.jpg out/thumb.jpg && : > out/chapters.txt
+          python3 -c "import json,subprocess as s;d=float(s.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','out/out.mp4']));json.dump({'duration':round(d,1)},open('out/meta.json','w'))"
+      - name: Sample → release
+        if: steps.c.outputs.go == '1' && inputs.sample != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: cp out/out.mp4 ajt-sample-${{ inputs.sample }}.mp4 && gh release upload studio-debug ajt-sample-${{ inputs.sample }}.mp4 --clobber -R ${{ github.repository }}
+      - name: Hand to Studio
+        if: steps.c.outputs.go == '1' && inputs.sample == ''
+        run: |
+          J=$(jq -r .id w/job.json)
+          jq -s '.[0].plan + {yt_title: .[1].yt_title, caption: .[1].caption, hashtags: .[1].hashtags, role_done: .[1].role}' w/job.json w/d/meta.json > w/plan.json
+          node ajt/io.js plan "$J" w/plan.json
+          node long/studio_io.js done "$J" out
+      - name: Fail job
+        if: failure() && inputs.sample == ''
+        run: '[ -f w/job.json ] && J=$(jq -r ".id // empty" w/job.json) && [ -n "$J" ] && node long/studio_io.js fail "$J" "ajt build failed (run ${{ github.run_id }})" || true'
