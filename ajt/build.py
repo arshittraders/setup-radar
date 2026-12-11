@@ -106,7 +106,7 @@ else:
         card.n = 0; c1 = card('NIFTY 50 · last close', f'<span data-count="{round(n["last"])}" data-at="0.3"></span>', (n['chg'], f"{abs(n['pct']):.2f}%"))
         card.n = 1; c2 = card('SENSEX · last close', f'<span data-count="{round(s["last"])}" data-at="1.2"></span>', (s['chg'], f"{abs(s['pct']):.2f}%"))
         add(f"और याद रखो, पिछले trading दिन Nifty {ind(round(n['last']))} पर, {abs(n['pct']):.2f} प्रतिशत {'ऊपर' if n['chg'] >= 0 else 'नीचे'} बंद हुआ था।", f'<div class="tag" data-pop="0.1">📊 PICHHLA CLOSE</div>{c1}{c2}')
-    add(f"एक लाइन में याद रखो: {L['k']}", f'<div class="tag" data-pop="0.1">💡 YAAD RAKHO</div><div style="font-size:140px" data-pulse>💡</div><div class="card" data-pop="0.3" style="text-align:center"><div class="big" style="font-size:62px">{L["k"]}</div></div>')
+    add(rnd.choice(["तो आज की यह बात याद रखना, और कोई सवाल हो तो comment में पूछो!", "बस यही एक बात याद रखो, और अपने दोस्तों को भी बताओ!"]), f'<div class="tag" data-pop="0.1">💡 YAAD RAKHO</div><div style="font-size:140px" data-pulse>💡</div><div class="card" data-pop="0.3" style="text-align:center"><div class="big" style="font-size:62px">{L["k"]}</div></div>')
     title = f"{L['t']} | Market ki Paathshala #{ep} 📚"
     yt = f"{L['t']} | Share Market Basics in Hindi #shorts #sharemarket #nifty #stockmarket"
 add(rnd.choice(["रोज़ ऐसे ही आसान भाषा में market समझने के लिए follow करो! यह video सिर्फ़ जानकारी के लिए है, निवेश की सलाह नहीं।",
