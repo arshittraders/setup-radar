@@ -34,8 +34,7 @@ jobs:
       - name: Install
         if: steps.c.outputs.go == '1'
         run: |
-          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null) &
-          (cd ajt && npm init -y >/dev/null && npm i -s playwright@1 && node node_modules/playwright/cli.js install --with-deps chromium chromium-headless-shell > pw.log 2>&1 || (cat pw.log; exit 1)) &
+          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && cd ajt && npm init -y >/dev/null && npm i -s playwright@1 && node node_modules/playwright/cli.js install --with-deps chromium chromium-headless-shell > pw.log 2>&1 || cat ajt/pw.log pw.log) &
           pip install -q edge-tts && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts; wait; ls ~/.cache/ms-playwright
       - name: Build + voice + render
         if: steps.c.outputs.go == '1'
