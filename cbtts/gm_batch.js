@@ -39,6 +39,7 @@ async function batchTts(items, call, log = console.log) {
         log('gm batch ok', voice, ix.length, 'lines in 1 request'); break;
       } catch (e) {
         const m = String(e.message || e); log('gm batch retry', voice, a, m.slice(0, 160));
+        if (/\b402\b|prepayment|credits are depleted/i.test(m)) return res;   // Gemini credits out → caller's fallback (edge-tts)
         if (/split/.test(m) && a >= 2) break;   // keeps mis-splitting → per-line fallback
         await new Promise((r) => setTimeout(r, (/429/.test(m) ? 25000 : 8000) * a));
       }

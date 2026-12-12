@@ -29,6 +29,20 @@ async function api(body, tries = 3) {
 // retry wrapper: long renders leave idle keep-alive sockets that the server closes
 const _fetch = global.fetch;
 global.fetch = async (u, o) => { let e; for (let i = 1; i <= 4; i++) { try { return await _fetch(u, o); } catch (x) { e = x; await new Promise(r => setTimeout(r, 1500 * i)); } } throw e; };
+// FREE fallback when Gemini TTS is out (402 credits / 429 quota): edge-tts → same {pcm, mime} shape as Studio w_tts
+let GM_DEAD = false;
+const gmDeadErr = (j) => /\b402\b|prepayment|credits are depleted/i.test(JSON.stringify(j || ''));
+function edgePcm(text, voice, rate = '-4%', pitch = '+0Hz') {
+  const f = path.join(job, 'edge' + Math.random().toString(36).slice(2));
+  for (let a = 0; a < 4; a++) {
+    try {
+      execFileSync('python3', ['-c', 'import sys,asyncio,edge_tts;asyncio.run(edge_tts.Communicate(sys.argv[1],sys.argv[2],rate=sys.argv[3],pitch=sys.argv[4]).save(sys.argv[5]))', text, voice, rate, pitch, f + '.mp3'], { stdio: 'ignore', timeout: 120000 });
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', f + '.mp3', '-f', 's16le', '-ac', '1', '-ar', '24000', f + '.pcm']);
+      return { pcm: fs.readFileSync(f + '.pcm').toString('base64'), mime: 'audio/L16;rate=24000', edge: true };
+    } catch (e) { console.log('edge retry', a, String(e).slice(0, 120)); execFileSync('sleep', [String(3 * (a + 1))]); }
+  }
+  return null;
+}
 const sh = (cmd, args) => {
   try { return execFileSync(cmd, args, { stdio: ['ignore', 'inherit', 'pipe'] }); }
   catch (e) {
@@ -151,8 +165,10 @@ async function one() {
       const W = async (text, voice, style) => { await pace(); return sup({ action: 'w_tts', job_id: J.id, text, voice, style }); };
       const pre = await batchTts(plan.lines.map((l) => ({ text: l.text, voice: (HV[l.who] || HV.N).voice, style: (HV[l.who] || HV.N).style })), W);   // 1 Gemini request per voice (Tier 1: 100/day)
       for (let i = 0; i < plan.lines.length; i++) { const l = plan.lines[i], v = HV[l.who] || HV.N;
-        let j = pre[i]; if (!j) { const tries = [[v.voice, v.style], [v.voice, ''], ['Charon', HV.N.style], ['Charon', '']];   // Gemini sometimes refuses a styled scary line → retry plainer
-        for (let k = 0; k < tries.length; k++) { j = await W(l.text, tries[k][0], tries[k][1]).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; await new Promise((r) => setTimeout(r, 4000)); } }
+        let j = pre[i]; if (!j && !GM_DEAD) { const tries = [[v.voice, v.style], [v.voice, ''], ['Charon', HV.N.style], ['Charon', '']];   // Gemini sometimes refuses a styled scary line → retry plainer
+        for (let k = 0; k < tries.length; k++) { j = await W(l.text, tries[k][0], tries[k][1]).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; if (gmDeadErr(j)) { GM_DEAD = true; break; } await new Promise((r) => setTimeout(r, 4000)); } }
+        if (!j || !j.pcm) { const EV = { N: ['hi-IN-MadhurNeural', '-12%', '-6Hz'], F: ['hi-IN-SwaraNeural', '-4%', '+0Hz'], M: ['hi-IN-MadhurNeural', '-2%', '+4Hz'], G: ['hi-IN-SwaraNeural', '-22%', '-10Hz'] }[l.who] || ['hi-IN-MadhurNeural', '-12%', '-6Hz'];
+          const e = edgePcm(l.text, ...EV); if (e) { j = e; console.log('horror line', i, 'edge-tts fallback'); } }
         if (!j || !j.pcm) throw new Error('horror voice: ' + JSON.stringify(j).slice(0, 200));
         fs.writeFileSync(path.join(job, `a${i}.pcm`), Buffer.from(j.pcm, 'base64'));
         sh('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String((/rate=(\d+)/.exec(j.mime || '') || [0, 24000])[1]), '-ac', '1', '-i', path.join(job, `a${i}.pcm`), path.join(job, `a${i}.wav`)]); }
@@ -170,7 +186,8 @@ async function one() {
         for (let i = 0; i < S.lines.length; i++) {
           const txt = S.lines[i].sp || S.lines[i].text; let j = pre[i];
           const tries = [[plan.voice || 'Puck', plan.voice_style || ''], [plan.voice || 'Puck', ''], ['Charon', ''], ['Kore', '']];   // Gemini sometimes returns no audio for a line → plainer retry
-          if (!j) for (let k = 0; k < tries.length; k++) { j = await W(txt, tries[k][0], tries[k][1]).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; await new Promise((r) => setTimeout(r, 5000)); }
+          if (!j && !GM_DEAD) for (let k = 0; k < tries.length; k++) { j = await W(txt, tries[k][0], tries[k][1]).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; if (gmDeadErr(j)) { GM_DEAD = true; break; } await new Promise((r) => setTimeout(r, 5000)); }
+          if (!j || !j.pcm) { const hi = /[\u0900-\u097F]/.test(txt); const e = edgePcm(txt, hi ? 'hi-IN-MadhurNeural' : 'en-IN-PrabhatNeural', '+6%'); if (e) { j = e; console.log('xr line', i, 'edge-tts fallback'); } }
           if (!j || !j.pcm) throw new Error('xr voice: ' + JSON.stringify(j).slice(0, 200));
           const pcm = path.join(job, `v${i}.pcm`), wav = path.join(job, `v${i}.wav`); fs.writeFileSync(pcm, Buffer.from(j.pcm, 'base64'));
           sh('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String((/rate=(\d+)/.exec(j.mime || '') || [0, 24000])[1]), '-ac', '1', '-i', pcm, '-af', `silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse${plan.tempo ? ',atempo=' + plan.tempo : ''},apad=pad_dur=0.4`, '-ar', '44100', wav]);
