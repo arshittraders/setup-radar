@@ -1,0 +1,133 @@
+{
+ "slug": "claude-voice-mode",
+ "keyword": "VOICE",
+ "seed": 13,
+ "format": "feature",
+ "voice": "dfg/assets/dfg1214-Charon.mp3",
+ "segs": "dfg/assets/dfg1214-Charon-segs.json",
+ "accent": [
+  124,
+  58,
+  237
+ ],
+ "accent2": [
+  234,
+  179,
+  8
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "titleword": "HELLO",
+ "folder": "MIC",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 8,
+   "type": "hook",
+   "tag": "Typing band",
+   "big": [
+    "CLAUDE",
+    "SE",
+    [
+     "BAAT",
+     "acc"
+    ],
+    "KARO"
+   ],
+   "sizes": [
+    130,
+    110,
+    190,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Type karte-karte thak gaye? Ab Claude se, *phone* ki tarah *baat* karo — bilkul *FREE*!"
+  },
+  {
+   "line": 9,
+   "type": "recap",
+   "title": "VOICE MODE",
+   "items": [
+    "Mobile app",
+    "Desktop",
+    "Web"
+   ],
+   "foot": "free plan par bhi",
+   "cap": "Is feature ka naam hai, *Voice mode*. Free plan par bhi — mobile app, desktop, aur web par."
+  },
+  {
+   "line": 10,
+   "type": "chat",
+   "title": "Shuru karo",
+   "user": "Mic ke paas wala sound-wave button",
+   "skill": "Voice mode",
+   "steps": [
+    "Button dabaya",
+    "Bolna shuru"
+   ],
+   "step_dt": 0.8,
+   "cap": "Shuru karna aasan: nayi chat mein, *mic* ke paas wala *sound wave* button dabao, aur bolna shuru karo."
+  },
+  {
+   "line": 11,
+   "type": "usecase",
+   "num": "01",
+   "icon": "reel",
+   "title": "Agle video ke ideas",
+   "sub": "chalte-chalte baat",
+   "cap": "Idea ek: chalte-chalte, apne agle *video* ke ideas par baat karo."
+  },
+  {
+   "line": 12,
+   "type": "usecase",
+   "num": "02",
+   "icon": "rocket",
+   "title": "Interview practice",
+   "sub": "bolkar taiyaari",
+   "cap": "Idea do: *interview* se pehle, bolkar *practice* karo."
+  },
+  {
+   "line": 13,
+   "type": "usecase",
+   "num": "03",
+   "icon": "title",
+   "title": "Mushkil topic, aasaan",
+   "sub": "baatcheet mein samjho",
+   "cap": "Idea teen: koi bhi *mushkil* topic, baatcheet mein aasaani se samjho."
+  },
+  {
+   "line": 14,
+   "type": "settings",
+   "step": "AAWAZ CHUNO",
+   "path": "Settings › Voice settings",
+   "active": -1,
+   "rows": [
+    [
+     "Voice 1",
+     false
+    ],
+    [
+     "Voice 2",
+     true
+    ],
+    [
+     "Voice 3",
+     false
+    ]
+   ],
+   "cap": "Aawaz bhi aap *chun* sakte ho — Settings mein, *Voice settings* se."
+  },
+  {
+   "line": 15,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *VOICE* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

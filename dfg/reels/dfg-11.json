@@ -1,0 +1,130 @@
+{
+ "slug": "claude-web-search",
+ "keyword": "SEARCH",
+ "seed": 11,
+ "format": "feature",
+ "voice": "dfg/assets/dfg11-Charon.mp3",
+ "segs": "dfg/assets/dfg11-Charon-segs.json",
+ "accent": [
+  220,
+  38,
+  38
+ ],
+ "accent2": [
+  13,
+  148,
+  136
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "titleword": "LIVE",
+ "folder": "NEWS",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Latest jaankari",
+   "big": [
+    "CLAUDE",
+    "SE",
+    [
+     "LIVE",
+     "acc"
+    ],
+    "SEARCH"
+   ],
+   "sizes": [
+    130,
+    110,
+    190,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Aaj ka petrol rate, kal ka match, ya nayi sarkari scheme — Claude se *latest* jaankari, bilkul *FREE*!"
+  },
+  {
+   "line": 1,
+   "type": "chat",
+   "title": "Web search",
+   "user": "Is hafte ki nayi sarkari scheme batao",
+   "skill": "Web search",
+   "steps": [
+    "Internet par dhoondha",
+    "Jawab ready"
+   ],
+   "step_dt": 0.8,
+   "cap": "Is feature ka naam hai, *Web search*. Free account mein bhi, Claude *internet* par dhoondhkar jawab deta hai."
+  },
+  {
+   "line": 2,
+   "type": "settings",
+   "step": "CHALU KARO",
+   "path": "Chat › + button",
+   "active": 0,
+   "flip": 2.0,
+   "rows": [
+    [
+     "Web search",
+     false
+    ],
+    [
+     "Add files or photos",
+     true
+    ]
+   ],
+   "note": "Naye Claude mein toggle nahi — zaroorat par khud search karta hai",
+   "cap": "Chalu karna aasan: chat mein neeche baayin taraf *plus* dabao, aur *Web search* par tick lagao."
+  },
+  {
+   "line": 3,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Is hafte ka trending topic",
+   "sub": "apne business ke liye",
+   "cap": "Idea ek: apne business ke liye, is hafte ka *trending* topic dhoondho."
+  },
+  {
+   "line": 4,
+   "type": "usecase",
+   "num": "02",
+   "icon": "rocket",
+   "title": "Phone / product compare",
+   "sub": "features ek jagah",
+   "cap": "Idea do: koi bhi naya phone ya product — features ki *tulna*, ek jagah."
+  },
+  {
+   "line": 5,
+   "type": "usecase",
+   "num": "03",
+   "icon": "folder",
+   "title": "Scheme ya niyam ki taaza info",
+   "sub": "aasaan Hindi mein",
+   "cap": "Idea teen: kisi scheme ya niyam ki *taaza* jaankari, aasaan Hindi mein."
+  },
+  {
+   "line": 6,
+   "type": "checks",
+   "title": "HAR JAWAB KE SAATH",
+   "items": [
+    "Source ke link",
+    "Khud check karo"
+   ],
+   "dt": 0.8,
+   "cap": "Aur sabse badhiya baat — har jawab ke saath *source* ke link aate hain, taaki aap khud *check* kar sako."
+  },
+  {
+   "line": 7,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *SEARCH* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

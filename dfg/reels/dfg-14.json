@@ -1,0 +1,127 @@
+{
+ "slug": "claude-incognito",
+ "keyword": "INCOGNITO",
+ "seed": 14,
+ "format": "feature",
+ "voice": "dfg/assets/dfg1214-Charon.mp3",
+ "segs": "dfg/assets/dfg1214-Charon-segs.json",
+ "accent": [
+  67,
+  56,
+  202
+ ],
+ "accent2": [
+  236,
+  72,
+  153
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "titleword": "SHH",
+ "folder": "PRIVATE",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 16,
+   "type": "hook",
+   "tag": "History mein nahi",
+   "big": [
+    "SECRET",
+    "SAWAAL?",
+    [
+     "INCOGNITO",
+     "acc"
+    ]
+   ],
+   "sizes": [
+    140,
+    140,
+    140
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Kuch aisa poochhna hai, jo chat *history* mein save na ho? Claude ka ye *free* feature, aapke liye hai!"
+  },
+  {
+   "line": 17,
+   "type": "usecase",
+   "kicker": "CLAUDE FEATURE",
+   "num": "1",
+   "icon": "folder",
+   "title": "Incognito chat",
+   "sub": "sabhi users ke liye",
+   "cap": "Naam hai, *Incognito chat*. Free plan samet, *sabhi* users ke liye."
+  },
+  {
+   "line": 18,
+   "type": "settings",
+   "step": "SHURU KARO",
+   "path": "Nayi chat › upar daayin taraf",
+   "active": 0,
+   "flip": 2.0,
+   "rows": [
+    [
+     "Ghost icon (Incognito)",
+     false
+    ]
+   ],
+   "cap": "Shuru karna aasan: nayi chat kholo, aur upar daayin taraf, *bhoot* wala icon dabao."
+  },
+  {
+   "line": 19,
+   "type": "chat",
+   "title": "Incognito chat",
+   "user": "Mummy ke birthday gift ke ideas do",
+   "skill": "Incognito",
+   "steps": [
+    "Kaala border",
+    "Label dikha"
+   ],
+   "step_dt": 0.8,
+   "cap": "Chat ke chaaron taraf *kaala border* dikhega — matlab aap incognito mein ho."
+  },
+  {
+   "line": 20,
+   "type": "checks",
+   "title": "SAVE NAHI HOTI",
+   "items": [
+    "History mein nahi",
+    "Memory mein nahi"
+   ],
+   "dt": 0.8,
+   "cap": "Ye chat aapki *history* mein save nahi hoti, aur Claude ki *memory* mein bhi nahi jaati."
+  },
+  {
+   "line": 21,
+   "type": "checks",
+   "title": "TRAINING",
+   "items": [
+    "Training mein nahi"
+   ],
+   "dt": 0.6,
+   "cap": "Aur inhe model *training* ke liye, istemaal nahi kiya jaata."
+  },
+  {
+   "line": 22,
+   "type": "recap",
+   "title": "KAB USE KARO",
+   "items": [
+    "Gift ka plan",
+    "Alag sa sawaal"
+   ],
+   "foot": "befikr hokar poochho",
+   "cap": "Kisi *gift* ka plan, ya koi alag sa sawaal — *befikr* hokar poochho."
+  },
+  {
+   "line": 23,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *INCOGNITO* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

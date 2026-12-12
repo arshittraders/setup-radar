@@ -1,0 +1,132 @@
+{
+ "slug": "claude-file-creation",
+ "keyword": "FILE",
+ "seed": 12,
+ "format": "feature",
+ "voice": "dfg/assets/dfg1214-Charon.mp3",
+ "segs": "dfg/assets/dfg1214-Charon-segs.json",
+ "accent": [
+  22,
+  163,
+  74
+ ],
+ "accent2": [
+  234,
+  88,
+  12
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "titleword": "PPT",
+ "folder": "XLSX",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Ghanton ka kaam",
+   "big": [
+    "EXCEL",
+    "PPT",
+    "PDF",
+    [
+     "FREE!",
+     "acc"
+    ]
+   ],
+   "sizes": [
+    150,
+    150,
+    150,
+    170
+   ],
+   "box": 3,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Dukaan ka hisaab, ya meeting ki slides — ghanton lagte hain? Claude ye *files*, *free* mein bana deta hai!"
+  },
+  {
+   "line": 1,
+   "type": "recap",
+   "title": "ASLI FILES",
+   "items": [
+    "Excel",
+    "Word",
+    "PowerPoint",
+    "PDF"
+   ],
+   "foot": "free account mein bhi",
+   "cap": "Free account mein bhi, Claude asli *Excel*, *Word*, *PowerPoint*, aur *PDF* file banakar deta hai."
+  },
+  {
+   "line": 2,
+   "type": "settings",
+   "step": "PEHLE YE",
+   "path": "Settings › Capabilities",
+   "active": 0,
+   "flip": 2.2,
+   "rows": [
+    [
+     "Code execution and file creation",
+     false
+    ],
+    [
+     "Web search",
+     true
+    ]
+   ],
+   "note": "Naye layout mein naam: 'Create and edit files'",
+   "cap": "Pehle ek setting: Settings mein *Capabilities* kholo, aur *Code execution and file creation*, ON karo."
+  },
+  {
+   "line": 3,
+   "type": "chat",
+   "title": "Idea 1: Excel",
+   "user": "Mahine ke kharche ka Excel bana do, total ke saath",
+   "skill": "kharcha.xlsx",
+   "steps": [
+    "Table bani",
+    "Total joda",
+    "File ready"
+   ],
+   "step_dt": 0.7,
+   "cap": "Idea ek: mahine ke kharche likho, aur bolo — iska *Excel* bana do, *total* ke saath."
+  },
+  {
+   "line": 4,
+   "type": "usecase",
+   "num": "02",
+   "icon": "title",
+   "title": "5 slide ki presentation",
+   "sub": "apne product ki",
+   "cap": "Idea do: apne product ki *5 slide* ki, *PowerPoint* presentation."
+  },
+  {
+   "line": 5,
+   "type": "usecase",
+   "num": "03",
+   "icon": "folder",
+   "title": "Grahak ke liye quotation",
+   "sub": "saaf-suthra PDF",
+   "cap": "Idea teen: grahak ke liye, saaf-suthra *quotation*, PDF mein."
+  },
+  {
+   "line": 6,
+   "type": "upload",
+   "step": "DOWNLOAD",
+   "file": "quotation.pdf",
+   "skill": "File ready",
+   "cap": "File taiyaar hote hi, *download* karo — aur seedha *bhej* do."
+  },
+  {
+   "line": 7,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *FILE* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
