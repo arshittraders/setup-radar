@@ -132,18 +132,41 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
     fs.renameSync(tmp, vid); fs.renameSync(tw, wav); dur += 2; console.log('overflow hook from', tp);
   }
   // 2.6 s end card: freeze last frame, dim it, ask for a comment + follow (this is what turns viewers into followers)
+  // ---------- channel look (owner 12 Dec: every channel its own identity) ----------
+  // fixed per channel: font, accent colours, colour grade, brand badge, frame, end-card layout. STYLE env overrides.
+  const FD = path.join(__dirname, 'fonts'), BR = String(process.env.BRAND || '').trim();
+  const STYLES = [
+    { n: 'neon', f: 'Anton-Regular.ttf', a: '0xff2d95', b: '0x2bd9ff', t: 'white', g: 'eq=contrast=1.05:saturation=1.15', vig: 0, fr: 0, pos: 'tl', end: 'box' },
+    { n: 'ocean', f: 'Poppins-Bold.ttf', a: '0x00c2ff', b: '0xffffff', t: 'white', g: 'colorbalance=bs=0.06:bm=0.03,eq=saturation=1.05', vig: 0, fr: 1, pos: 'tr', end: 'center' },
+    { n: 'sunset', f: 'ArchivoBlack-Regular.ttf', a: '0xff8a00', b: '0xffd23f', t: 'white', g: 'colorbalance=rs=0.06:bs=-0.04,eq=saturation=1.08', vig: 1, fr: 0, pos: 'tc', end: 'top' },
+    { n: 'mint', f: 'FiraSans-Black.ttf', a: '0x19e3a0', b: '0xffffff', t: '0x08221a', g: 'eq=gamma=1.04:saturation=1.06', vig: 0, fr: 1, pos: 'tl', end: 'box' },
+    { n: 'royal', f: 'ArchivoBlack-Regular.ttf', a: '0xffc531', b: '0xb98cff', t: '0x24083f', g: 'colorbalance=rs=0.03:bs=0.04,eq=contrast=1.06', vig: 1, fr: 0, pos: 'tr', end: 'center' },
+    { n: 'comic', f: 'ComicRelief-Bold.ttf', a: '0xffe600', b: '0xff3b6b', t: 'black', g: 'eq=contrast=1.08:saturation=1.2', vig: 0, fr: 1, pos: 'tc', end: 'top' },
+    { n: 'mono', f: 'Inter-Black.otf', a: '0xffffff', b: '0x8fd3ff', t: 'black', g: 'eq=saturation=0.92,colorbalance=bs=0.03', vig: 1, fr: 0, pos: 'tl', end: 'center' },
+    { n: 'fire', f: 'Anton-Regular.ttf', a: '0xff3b30', b: '0xffb400', t: 'white', g: 'eq=contrast=1.1:saturation=1.1', vig: 1, fr: 1, pos: 'tr', end: 'box' }];
+  const FIX = { 'CRAZY VISION': 0, 'SNAP FOCUS FLICK': 1, 'CHAKKAR HUB': 2, 'FRAME OF REFERENCE': 6, 'PHYSICS CRAFT GAMING': 3, 'PHYSICS ROYALE ARENA': 7, 'ZENVY BRAIN': 4, 'NINJA SLICER PRO': 5 };   // unique look per live channel
+  const SI = process.env.STYLE !== undefined && process.env.STYLE !== '' ? Number(process.env.STYLE) % STYLES.length : (FIX[BR.toUpperCase()] ?? hashStr(BR) % STYLES.length), ST = STYLES[SI];
+  const SF = path.join(FD, ST.f), esc = (x) => String(x).replace(/\\/g, '').replace(/'/g, '').replace(/:/g, '\\:').replace(/%/g, '');
+  const bx = ST.pos === 'tl' ? 40 : ST.pos === 'tr' ? 'w-tw-40' : '(w-tw)/2';
+  const badge = BR ? (() => { const tx = esc(BR.toUpperCase()), fs2 = 34, bw = Math.round(tx.length * fs2 * 0.62 + 56), x0 = ST.pos === 'tl' ? 30 : ST.pos === 'tr' ? 1050 - bw : Math.round((1080 - bw) / 2);
+    return `drawbox=x=${x0}:y=30:w=${bw}:h=62:color=${ST.a}@0.92:t=fill,drawtext=fontfile=${SF}:text='${tx}':fontsize=${fs2}:fontcolor=${ST.t}:x=${x0}+(${bw}-text_w)/2:y=30+(62-text_h)/2`; })() : '';
+  const look = [ST.g, ST.vig ? 'vignette=angle=PI/5' : '', ST.fr ? `drawbox=x=0:y=0:w=iw:h=ih:color=${ST.a}@0.85:t=10` : '', badge].filter(Boolean).join(',');
   const END = 2.6, D = dur.toFixed(2), FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
   const L = process.env.LANGX === 'hi' ? (FMT === 'country' ? ['APNA DESH COMMENT KARO', 'AGLI LADAI MEIN AAYEGA', 'FOLLOW KARO - ROZ NAYA MUKABLA'] : ['AAPKA GUESS SAHI THA?', 'COMMENT MEIN BATAO', 'FOLLOW KARO - ROZ NAYA MUKABLA']) : FMT === 'country' ? ['COMMENT YOUR COUNTRY', 'IT JOINS THE NEXT BATTLE', 'FOLLOW FOR TOMORROW'] : FMT === 'overflow' ? ['DID YOU GUESS THE NUMBER?', 'COMMENT YOUR GUESS', 'FOLLOW FOR PART 2'] : ['quizgrid', 'quiztrack', 'quizmissing', 'quizflag'].includes(FMT) ? ['DID YOU GET IT?', 'COMMENT YOUR ANSWER', 'FOLLOW FOR DAILY TESTS'] : FMT === 'wyr' ? ['WHICH ONES DID YOU PICK?', 'COMMENT YOUR A / B ANSWERS', 'FOLLOW FOR MORE'] : ['lastin', 'race', 'takeover', 'plinko'].includes(FMT) ? ['WAS IT YOUR PICK?', 'COMMENT YOUR PICK', 'FOLLOW FOR THE REMATCH'] : ['DID YOU GUESS RIGHT?', 'COMMENT YOUR PICK', 'FOLLOW FOR PART 2'];
   let ding = null; try { const LIB = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'sfx', 'library.json'), 'utf8')).filter((x) => x.cat === 'ding'); if (LIB.length) ding = path.join(__dirname, '..', LIB[SEED % LIB.length].file); } catch (e) {}
-  const dt = (t, y, size, col) => `drawtext=fontfile=${FONT}:text='${t}':fontsize=${size}:fontcolor=${col}:x=(w-text_w)/2:y=${y}:enable='gte(t,${D})'`;
-  const vf = `[0:v]tpad=stop_mode=clone:stop_duration=${END},drawbox=x=0:y=1470:w=iw:h=450:color=black@0.8:t=fill:enable='gte(t,${D})',${dt(L[0], 1510, 62, 'white')},${dt(L[1], 1595, 50, '0xffd23f')},drawbox=x=110:y=1690:w=860:h=125:color=0xff2d55@1:t=fill:enable='gte(t,${D})',${dt(L[2], 1724, 60, 'white')}[v]`;
+  const dt = (t, y, size, col) => `drawtext=fontfile=${SF}:text='${esc(t)}':fontsize=${size}:fontcolor=${col}:x=(w-text_w)/2:y=${y}:enable='gte(t,${D})'`;
+  const Y0 = ST.end === 'top' ? 260 : ST.end === 'center' ? 760 : 1470, EC = '';
+  const vf = `[0:v]${look ? look + ',' : ''}tpad=stop_mode=clone:stop_duration=${END},${EC}drawbox=x=0:y=${Y0}:w=iw:h=450:color=black@0.8:t=fill:enable='gte(t,${D})',drawbox=x=0:y=${Y0}:w=iw:h=8:color=${ST.a}@1:t=fill:enable='gte(t,${D})',${dt(L[0], Y0 + 40, 62, 'white')},${dt(L[1], Y0 + 125, 50, ST.b)},drawbox=x=110:y=${Y0 + 220}:w=860:h=125:color=${ST.a}@1:t=fill:enable='gte(t,${D})',${dt(L[2], Y0 + 254, Math.min(60, Math.floor(800 / (String(L[2]).length * 0.7))), ST.t)}[v]`;
   const af = ding ? `[1:a]apad=pad_dur=${END}[a1];[2:a]adelay=${Math.round(dur * 1000)}|${Math.round(dur * 1000)},volume=0.6[a2];[a1][a2]amix=inputs=2:duration=first:normalize=0[a]` : `[1:a]apad=pad_dur=${END}[a]`;
   const OWN_END = ['follow', 'oddone', 'glitch', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice'].includes(FMT) || process.env.ENDCARD === '0';   // ENDCARD=0: long episodes (no per-clip end card)   // these pages draw their own question/CTA ending
   try {
     if (OWN_END) throw new Error('own ending');
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', vid, '-i', wav, ...(ding ? ['-i', ding] : []), '-filter_complex', vf + ';' + af, '-map', '[v]', '-map', '[a]', '-t', (dur + END).toFixed(2), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '5500k', '-bufsize', '11M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT]);
-  } catch (e) { if (!OWN_END) console.log('end card failed, plain mux', e.message);
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', vid, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', OUT]); }
+  } catch (e) { if (!OWN_END) console.log('end card failed, styled mux', e.message);
+    try { if (!look) throw new Error('no look');
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', vid, '-i', wav, '-vf', look, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '5500k', '-bufsize', '11M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', OUT]);
+    } catch (e2) { if (look) console.log('look failed, plain mux', e2.message);
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', vid, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', OUT]); } }
   fs.unlinkSync(vid); fs.unlinkSync(wav);
-  console.log('done', OUT, 'format', FMT, 'seed', SEED, 'sec', dur.toFixed(1), 'events', events.length);
+  console.log('done', OUT, 'style', ST.n, 'format', FMT, 'seed', SEED, 'sec', dur.toFixed(1), 'events', events.length);
 })().catch((e) => { console.error(e); process.exit(1); });
