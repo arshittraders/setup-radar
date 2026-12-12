@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "a simple Rajasthani farmer with colorful turban and white kurta standing in green fields near mud houses at sunrise, desert village, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb20p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2000
+ },
+ {
+  "prompt": "an Indian priest worshipping a small idol with a brass plate of offerings, a Rajasthani farmer with colorful turban watching curiously from a doorway, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb20p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2001
+ },
+ {
+  "prompt": "an Indian priest handing a smooth round black stone to a happy Rajasthani farmer with colorful turban, village courtyard, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb20p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2002
+ },
+ {
+  "prompt": "a Rajasthani farmer with colorful turban kneeling and offering fresh rotis on a plate to a small black stone placed on a red cloth under a tree, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb20p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2003
+ },
+ {
+  "prompt": "a Rajasthani farmer with colorful turban sitting patiently hungry beside a small black stone and a plate of rotis at night, moonlight, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb20p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2004
+ },
+ {
+  "prompt": "Lord Vishnu with blue skin, yellow dhoti and golden crown sitting on the ground lovingly eating roti with a joyful Rajasthani farmer, golden divine light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb20p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2005
+ }
+]

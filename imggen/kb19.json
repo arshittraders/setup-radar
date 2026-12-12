@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "a dark grand demon palace of golden Lanka at night with chained glowing celestial figures in a gloomy hall, torches, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb19p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1900
+ },
+ {
+  "prompt": "Lord Hanuman the monkey god in red and gold flying over the ocean towards a golden island city, clouds, heroic, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb19p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1901
+ },
+ {
+  "prompt": "a dark skinned Hindu god Shani in blue robes and crown sitting chained in a stone dungeon, sad and tired, dim light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb19p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1902
+ },
+ {
+  "prompt": "Lord Hanuman the monkey god breaking iron chains and freeing a dark skinned god in blue robes, bright light bursting in a dungeon, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb19p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1903
+ },
+ {
+  "prompt": "Lord Hanuman the monkey god gently applying oil from a small brass bowl on the arm of a tired dark skinned god in blue robes, caring, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb19p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1904
+ },
+ {
+  "prompt": "a dark skinned Hindu god Shani in blue robes raising his hand in blessing to Lord Hanuman with folded hands, glowing oil lamps, temple, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb19p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1905
+ }
+]

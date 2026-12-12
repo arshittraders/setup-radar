@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "an old Indian sage with long white beard and his wife meditating with folded hands before a stone shivling in a peaceful forest ashram, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb17p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1700
+ },
+ {
+  "prompt": "a young Indian boy in saffron dhoti with sandalwood tilak worshipping a stone shivling with flowers and an oil lamp inside an ancient stone temple, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb17p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1701
+ },
+ {
+  "prompt": "the Hindu god of death Yama riding a black buffalo in a stormy dark sky holding a rope noose, dramatic clouds, ominous but not gory, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb17p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1702
+ },
+ {
+  "prompt": "a young Indian boy in saffron dhoti hugging a stone shivling tightly with closed eyes inside a temple, a glowing rope loop in the air, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb17p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1703
+ },
+ {
+  "prompt": "Lord Shiva with blue skin, matted hair, crescent moon and trident appearing in radiant white light from a shivling, protecting a small boy, divine glow, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb17p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1704
+ },
+ {
+  "prompt": "a happy young boy with his old sage father and mother at sunrise, snowy Himalaya mountains behind, blessing, peaceful joyful mood, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb17p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1705
+ }
+]

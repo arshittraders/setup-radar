@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "a poor old Indian priest with white dhoti and tilak praying before a small goddess shrine with oil lamps inside a tiny mud hut, hill village, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb18p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1800
+ },
+ {
+  "prompt": "a radiant little Indian girl in red chunri and red dress with a soft divine glow sitting among village girls on the floor for kanya puja, leaf plates, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb18p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1801
+ },
+ {
+  "prompt": "a worried poor old Indian priest in a tiny hut looking into an almost empty clay grain pot, oil lamp light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb18p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1802
+ },
+ {
+  "prompt": "many Indian villagers walking up a hill path towards a tiny hut, mountains of Jammu, morning light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb18p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1803
+ },
+ {
+  "prompt": "a glowing little Indian girl in red serving food on green leaf plates to long rows of happy villagers sitting on the ground, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb18p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1804
+ },
+ {
+  "prompt": "divine golden light shining over green mountains and a sacred mountain cave shrine at sunrise, red flags fluttering, peaceful, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb18p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 1805
+ }
+]
