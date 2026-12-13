@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "a humble 16th century South Indian poet saint in simple white dhoti and shawl with a tanpura, walking towards a traditional Kerala style temple with tiled roofs, morning light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb21p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2100
+ },
+ {
+  "prompt": "temple guards at a wooden temple gate in Udupi stopping a humble poet saint in white with a tanpura, he stands calmly with folded hands, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb21p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2101
+ },
+ {
+  "prompt": "a humble poet saint in white sitting on the ground behind a temple wall singing with a tanpura, eyes closed in devotion, evening light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb21p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2102
+ },
+ {
+  "prompt": "a glowing crack opening in an old stone temple wall forming a small window, divine golden light streaming out, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb21p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2103
+ },
+ {
+  "prompt": "a beautiful idol of child Lord Krishna holding a churning rod, seen through a small temple window, glowing, divine, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb21p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2104
+ },
+ {
+  "prompt": "a tearful happy poet saint in white looking through a small ornate temple window with folded hands, divine golden light on his face, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb21p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2105
+ }
+]

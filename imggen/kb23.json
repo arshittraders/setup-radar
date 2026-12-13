@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "a gigantic decorated wooden chariot of Lord Jagannath with red and yellow canopy on a crowded street in Puri, festival, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb23p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2300
+ },
+ {
+  "prompt": "a young 17th century Mughal-era soldier in armour lying wounded on a battlefield, his mother in a simple sari praying beside him, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb23p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2301
+ },
+ {
+  "prompt": "a young man in simple white clothes writing devotional poems on palm leaves by an oil lamp, an image of Lord Jagannath with big round eyes on the wall, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb23p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2302
+ },
+ {
+  "prompt": "a tired sick traveller in white clothes resting under a tree on a dusty road, folded hands, praying, sunset, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb23p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2303
+ },
+ {
+  "prompt": "thousands of devotees pulling thick ropes of a huge stuck wooden festival chariot in Puri, wheels not moving, dramatic, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb23p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2304
+ },
+ {
+  "prompt": "a joyful man in white clothes with folded hands before a huge Jagannath festival chariot, crowd cheering, golden divine light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb23p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2305
+ }
+]
