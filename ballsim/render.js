@@ -108,7 +108,7 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
     const toData = async (u) => { try { if (!u) return null; if (/^data:/.test(u)) return u; let buf, ct = 'image/jpeg';
       if (/^https?:/.test(u)) { const r = await fetch(u); if (!r.ok) return null; ct = r.headers.get('content-type') || ct; buf = Buffer.from(await r.arrayBuffer()); } else { buf = fs.readFileSync(u); if (/\.png$/i.test(u)) ct = 'image/png'; }
       return `data:${ct};base64,${buf.toString('base64')}`; } catch (e) { console.log('biz img', String(e).slice(0, 120)); return null; } };
-    B.logo = await toData(B.logo); B.photos = (await Promise.all((B.photos || []).slice(0, 5).map(toData))).filter(Boolean);
+    B.logo = await toData(B.logo); B.photos = (await Promise.all((B.photos || []).slice(0, 5).map(toData))).filter(Boolean); for (const sc of B.scenes || []) sc.img = await toData(sc.img);
     await pg.evaluate(async (b) => { await window.prepBiz(b); }, B);
   }
   const [D0, D1] = await pg.evaluate(() => window.DUR || [35, 55]);
@@ -158,7 +158,7 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
   const bx = ST.pos === 'tl' ? 40 : ST.pos === 'tr' ? 'w-tw-40' : '(w-tw)/2';
   const badge = BR && FMT !== 'biz' ? (() => { const tx = esc(BR.toUpperCase()), fs2 = 34, bw = Math.round(tx.length * fs2 * 0.62 + 56), x0 = ST.pos === 'tl' ? 30 : ST.pos === 'tr' ? 1050 - bw : Math.round((1080 - bw) / 2);
     return `drawbox=x=${x0}:y=30:w=${bw}:h=62:color=${ST.a}@0.92:t=fill,drawtext=fontfile=${SF}:text='${tx}':fontsize=${fs2}:fontcolor=${ST.t}:x=${x0}+(${bw}-text_w)/2:y=30+(62-text_h)/2`; })() : '';
-  const look = [ST.g, ST.vig ? 'vignette=angle=PI/5' : '', ST.fr ? `drawbox=x=0:y=0:w=iw:h=ih:color=${ST.a}@0.85:t=10` : '', badge].filter(Boolean).join(',');
+  const look = FMT === 'biz' ? '' : [ST.g, ST.vig ? 'vignette=angle=PI/5' : '', ST.fr ? `drawbox=x=0:y=0:w=iw:h=ih:color=${ST.a}@0.85:t=10` : '', badge].filter(Boolean).join(',');
   const END = 2.6, D = dur.toFixed(2), FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
   const L = process.env.LANGX === 'hi' ? (FMT === 'country' ? ['APNA DESH COMMENT KARO', 'AGLI LADAI MEIN AAYEGA', 'FOLLOW KARO - ROZ NAYA MUKABLA'] : ['AAPKA GUESS SAHI THA?', 'COMMENT MEIN BATAO', 'FOLLOW KARO - ROZ NAYA MUKABLA']) : FMT === 'country' ? ['COMMENT YOUR COUNTRY', 'IT JOINS THE NEXT BATTLE', 'FOLLOW FOR TOMORROW'] : FMT === 'overflow' ? ['DID YOU GUESS THE NUMBER?', 'COMMENT YOUR GUESS', 'FOLLOW FOR PART 2'] : ['quizgrid', 'quiztrack', 'quizmissing', 'quizflag'].includes(FMT) ? ['DID YOU GET IT?', 'COMMENT YOUR ANSWER', 'FOLLOW FOR DAILY TESTS'] : FMT === 'wyr' ? ['WHICH ONES DID YOU PICK?', 'COMMENT YOUR A / B ANSWERS', 'FOLLOW FOR MORE'] : ['lastin', 'race', 'takeover', 'plinko'].includes(FMT) ? ['WAS IT YOUR PICK?', 'COMMENT YOUR PICK', 'FOLLOW FOR THE REMATCH'] : ['DID YOU GUESS RIGHT?', 'COMMENT YOUR PICK', 'FOLLOW FOR PART 2'];
   let ding = null; try { const LIB = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'sfx', 'library.json'), 'utf8')).filter((x) => x.cat === 'ding'); if (LIB.length) ding = path.join(__dirname, '..', LIB[SEED % LIB.length].file); } catch (e) {}

@@ -1,0 +1,52 @@
+name: Biz Video Worker
+# WhatsApp business video plan (13 Dec): renders only studio_jobs kind=biz (samples first) — free SDXL images + Gemini voice + ballsim/biz.html.
+# Stays on duty ~5 h and hands over to the next shift, so a customer's sample starts within a minute.
+on:
+  workflow_dispatch:
+    inputs:
+      stay: { description: 'minutes to stay on duty', default: '300' }
+  schedule:
+    - cron: '37 */5 * * *'
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+concurrency:
+  group: biz-worker
+  cancel-in-progress: false
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\n~/.cache/pip", key: hf-sdxl-turbo-v1 }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          pip install -q pillow edge-tts
+          bash imggen/setup.sh
+          npm i --no-save playwright@1.48.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          python3 -c "from diffusers import AutoPipelineForText2Image as A; A.from_pretrained('stabilityai/sdxl-turbo')" >/dev/null 2>&1 || true
+      - name: Render business videos
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          export STAY_MIN=${{ inputs.stay || '300' }} KIND=biz
+          export OIDC_S=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=studio-worker" | jq -r .value)
+          export OIDC_V=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=setup-radar-shorts" | jq -r .value)
+          node studio/worker.js bjob
+      - name: Hand over to next shift
+        if: always() && (github.event_name == 'schedule' || inputs.stay != '0')
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run biz.yml -R ${{ github.repository }} -f stay=300 || true
+      - name: Debug copy
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ -f bjob/out.mp4 ] || exit 0
+          cp bjob/out.mp4 biz-dbg.mp4 && gh release upload studio-debug biz-dbg.mp4 --clobber || true

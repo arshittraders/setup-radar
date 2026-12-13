@@ -121,8 +121,45 @@ async function toonRender(J, plan) {
   sh('ffmpeg', ['-y', '-v', 'error', '-ss', '3', '-i', path.join(job, 'out.mp4'), '-frames:v', '1', '-q:v', '3', path.join(job, 'thumb.jpg')]);
 }
 
+// ---------- WhatsApp business video plan (13 Dec): 40–50 s voiced reel — free SDXL images + Gemini Hindi voice (edge-tts fallback) + ballsim/biz.html ----------
+async function bizRender(J, plan) {
+  const B = JSON.parse(JSON.stringify(plan.biz)), en = B.lang === 'en', fem = ['clinic', 'beauty', 'edu', 'retail'].includes(B.cat);
+  // 1) images: client photos first, the rest free SDXL-Turbo
+  const want = [];
+  B.scenes.forEach((s, i) => { const ph = (B.photos || [])[i]; if (ph) s.img = ph; else { s.img = path.join(job, 'img', `s${i}.png`); want.push({ prompt: s.img_prompt || `${B.cat} business in India, warm light, photorealistic`, out: s.img, aspect: '9:16', seed: 101 + i * 7 }); } });
+  if (want.length) { fs.writeFileSync(path.join(job, 'sd.json'), JSON.stringify(want)); try { sh('python3', [path.join(__dirname, '..', 'imggen', 'sdxl.py'), path.join(job, 'sd.json')]); } catch (e) { console.log('sdxl failed', e.message); } }
+  for (const s of B.scenes) if (!/^https?:/.test(s.img) && !fs.existsSync(s.img)) s.img = (B.photos || [])[0] || null;
+  // 2) voice: one natural voice for the whole reel
+  const voice = fem ? 'Kore' : 'Puck';
+  const style = en ? 'Speak in warm, natural Indian English like a real person from this business talking to a customer face to face — genuine, friendly, gently persuasive, natural pauses. Never robotic, never like an announcer. Say exactly:'
+    : 'Speak in natural, warm, conversational Hindi like a real person from this business talking to a customer face to face — genuine, friendly, gently persuasive, with natural pauses and real feeling. Never robotic, never like a radio announcer. Say exactly:';
+  const lines = [...B.scenes.map((s) => s.say), B.cta_say || B.cta];
+  const W = async (text, v, st) => { await pace(); return sup({ action: 'w_tts', job_id: J.id, text, voice: v, style: st }); };
+  let pre = []; if (!GM_DEAD) { try { pre = await batchTts(lines.map((t) => ({ text: t, voice, style })), W); } catch (e) { console.log('biz batch tts', String(e).slice(0, 150)); } }
+  const lens = [];
+  for (let i = 0; i < lines.length; i++) {
+    let j = pre[i]; if (!j && !GM_DEAD) for (const st of [style, '']) { j = await W(lines[i], voice, st).catch((e) => ({ error: String(e) })); if (j && j.pcm) break; if (gmDeadErr(j)) { GM_DEAD = true; break; } await new Promise((r) => setTimeout(r, 4000)); }
+    if (!j || !j.pcm) j = edgePcm(lines[i], en ? (fem ? 'en-IN-NeerjaNeural' : 'en-IN-PrabhatNeural') : (fem ? 'hi-IN-SwaraNeural' : 'hi-IN-MadhurNeural'), '+0%');
+    if (!j || !j.pcm) throw new Error('biz voice failed line ' + i);
+    fs.writeFileSync(path.join(job, `v${i}.pcm`), Buffer.from(j.pcm, 'base64'));
+    sh('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String((/rate=(\d+)/.exec(j.mime || '') || [0, 24000])[1]), '-ac', '1', '-i', path.join(job, `v${i}.pcm`), '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', '44100', path.join(job, `v${i}.wav`)]);
+    lens.push(Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(job, `v${i}.wav`)]).toString().trim()) || 2);
+  }
+  // 3) timing from the voice
+  B.intro = 1.4; let t = B.intro; const offs = [];
+  B.scenes.forEach((s, i) => { s.dur = Math.max(2.8, lens[i] + 0.5); offs.push(t + 0.2); t += s.dur; });
+  offs.push(t + 0.35); B.outro = Math.max(3.2, lens[lens.length - 1] + 1.6);
+  fs.writeFileSync(path.join(job, 'biz.json'), JSON.stringify(B)); process.env.BIZ_FILE = path.join(job, 'biz.json'); process.env.BRAND = String(B.brand || 'BUSINESS').toUpperCase(); process.env.SKIN = '0'; process.env.HMODE = ''; process.env.LANGX = '';
+  const ins = [], fl = []; lines.forEach((_, i) => { ins.push('-i', path.join(job, `v${i}.wav`)); fl.push(`[${i}:a]adelay=${Math.round(offs[i] * 1000)}|${Math.round(offs[i] * 1000)}[d${i}]`); });
+  sh('ffmpeg', ['-y', '-v', 'error', ...ins, '-filter_complex', fl.join(';') + ';' + lines.map((_, i) => `[d${i}]`).join('') + `amix=inputs=${lines.length}:normalize=0[a]`, '-map', '[a]', '-ac', '1', '-ar', '44100', path.join(job, 'voice.wav')]);
+  // 4) picture + music, then voice on top (music ducked)
+  sh('node', [path.join(__dirname, '..', 'ballsim', 'render.js'), path.join(job, 'pic.mp4'), 'biz', '7']);
+  sh('ffmpeg', ['-y', '-v', 'error', '-i', path.join(job, 'pic.mp4'), '-i', path.join(job, 'voice.wav'), '-filter_complex', '[0:a]volume=0.22[m];[1:a]volume=1.0,apad[v];[m][v]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', path.join(job, 'out.mp4')]);
+  sh('ffmpeg', ['-y', '-v', 'error', '-ss', String(B.intro + 1), '-i', path.join(job, 'out.mp4'), '-frames:v', '1', '-q:v', '3', path.join(job, 'thumb.jpg')]);
+}
+
 async function one() {
-  const c = await sup({ action: 'w_claim' });
+  const c = await sup({ action: 'w_claim', ...(process.env.KIND ? { kind: process.env.KIND } : {}) });
   if (!c.job) { console.log('no queued job'); return false; }
   const J = c.job, CH = c.channel || {}; COST = { usd: 0, steps: {} };
   console.log('job', J.id, J.title, J.kind || 'board');
@@ -130,7 +167,7 @@ async function one() {
   try {
     fs.mkdirSync(path.join(job, 'img'), { recursive: true }); fs.mkdirSync(path.join(job, 'panels'), { recursive: true });
     let plan;
-    if (J.kind === 'sim' || J.kind === 'horror' || J.kind === 'xr') { plan = J.plan || {}; if (J.kind === 'xr' && !(plan.script && (plan.voice_url || plan.free_voice))) throw new Error('xr: script/voice missing'); if (J.kind === 'horror' && !(plan.lines || []).length) throw new Error('horror script missing'); } else if (J.kind === 'toon') { plan = J.plan; if (!plan || !(plan.lines || []).length) throw new Error('toon script missing'); } else if (J.kind === 'ai') { if (!c.series) throw new Error('series missing'); plan = await aiPart(J, CH, c.series); } else {
+    if (J.kind === 'sim' || J.kind === 'horror' || J.kind === 'xr' || J.kind === 'biz') { plan = J.plan || {}; if (J.kind === 'biz' && !((plan.biz || {}).scenes || []).length) throw new Error('biz scenes missing'); if (J.kind === 'xr' && !(plan.script && (plan.voice_url || plan.free_voice))) throw new Error('xr: script/voice missing'); if (J.kind === 'horror' && !(plan.lines || []).length) throw new Error('horror script missing'); } else if (J.kind === 'toon') { plan = J.plan; if (!plan || !(plan.lines || []).length) throw new Error('toon script missing'); } else if (J.kind === 'ai') { if (!c.series) throw new Error('series missing'); plan = await aiPart(J, CH, c.series); } else {
     // 1) storyboard -> panels
     const b = await fetch(c.board_url); if (!b.ok) throw new Error('board download ' + b.status);
     fs.writeFileSync(path.join(job, 'board.png'), Buffer.from(await b.arrayBuffer()));
@@ -153,6 +190,7 @@ async function one() {
       if (!ok) execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', src, '-vf', 'scale=iw*4:ih*4:flags=lanczos,unsharp=5:5:0.8', dst]);
     }
     }
+    if (J.kind === 'biz') await bizRender(J, plan); else
     if (J.kind === 'sim') {   // Physics Royale: pure code video (free) — a fresh battle every time
       process.env.BRAND = String(CH.name || plan.brand || 'PHYSICS ROYALE ARENA').toUpperCase(); process.env.SKIN = String(plan.skin || 0); process.env.HMODE = plan.hmode != null ? String(plan.hmode) : ''; process.env.LANGX = plan.lang || ''; if (plan.biz) { fs.writeFileSync(path.join(job, 'biz.json'), JSON.stringify(plan.biz)); process.env.BIZ_FILE = path.join(job, 'biz.json'); } else delete process.env.BIZ_FILE;   // watermark = this channel's own name
       sh('node', [path.join(__dirname, '..', 'ballsim', 'render.js'), path.join(job, 'out.mp4'), plan.format || 'country']);
@@ -283,7 +321,7 @@ async function newsKick() {
   const t0 = Date.now(), STAY = Number(process.env.STAY_MIN || 0) * 60e3; let n = 0;
   for (;;) {
     if (await one()) { n++; continue; }
-    await newsKick();
+    if (!process.env.KIND) await newsKick();
     if (Date.now() - t0 > STAY) break;
     await new Promise(r => setTimeout(r, 60e3));
   }
