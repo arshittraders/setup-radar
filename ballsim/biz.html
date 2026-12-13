@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B2;src:url(../builders/tgw/baloo-2-latin-800-normal.woff2) format('woff2');font-weight:800;unicode-range:U+0000-00FF,U+2000-206F,U+20B9}
+@font-face{font-family:B2;src:url(../builders/tgw/baloo-2-devanagari-800-normal.woff2) format('woff2');font-weight:800;unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+A8E0-A8FF}
+html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="common.js"></script><script>
+// BUSINESS VIDEO (WhatsApp "30 videos" plan, 13 Dec): logo intro → 2-5 animated tip/offer cards → CTA. Any business, any language.
+// Data comes from window.BIZ (render.js reads BIZ_FILE; images are passed as data URLs so the canvas stays exportable):
+// { brand, cat, lang, logo, photos[], hook, cards:[{h,t}], cta, handle, accent }
+window.DUR = [8, 40];
+const FONT = (w, s) => `${w} ${s}px B2, Arial, sans-serif`;
+window.FONTS = (async () => { try { await document.fonts.load(FONT(800, 40)); await document.fonts.load(FONT(800, 40), 'हिंदी'); } catch (e) {} })();
+const CAT = {
+  food: { a: '#ff8a00', b: ['#3a1300', '#120400'], icon: '🍛' }, clinic: { a: '#19b5a5', b: ['#043a3a', '#021414'], icon: '🩺' },
+  realestate: { a: '#e0a526', b: ['#1d2b45', '#080d18'], icon: '🏠' }, retail: { a: '#ff3d7f', b: ['#3a0a24', '#12030b'], icon: '🛍️' },
+  beauty: { a: '#ff6fb5', b: ['#3d0f2e', '#14040f'], icon: '💇' }, edu: { a: '#3b82f6', b: ['#0d1f4a', '#040a1a'], icon: '📚' },
+  fitness: { a: '#22c55e', b: ['#0b3a1c', '#031208'], icon: '💪' }, travel: { a: '#06b6d4', b: ['#063247', '#02101a'], icon: '✈️' },
+  service: { a: '#f59e0b', b: ['#2e2208', '#0f0b02'], icon: '🔧' }, other: { a: '#8b5cf6', b: ['#221446', '#0a0618'], icon: '✨' } };
+const IMG = {}; let D = null, Cc = null;
+function loadImg(src) { return new Promise((r) => { if (!src) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }); }
+window.prepBiz = async (b) => { D = b; IMG.logo = await loadImg(b.logo); IMG.photos = (await Promise.all((b.photos || []).slice(0, 5).map(loadImg))).filter(Boolean); };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const INTRO = 2.3, OUTRO = 2.8;
+window.init = (cfg) => { rnd = mulberry(cfg.seed || 7); EV = [];
+  D = D || window.BIZ || { brand: 'Your Brand', cat: 'other', lang: 'en', hook: '3 tips for you', cards: [{ h: 'Tip one', t: 'Short helpful line' }, { h: 'Tip two', t: 'Another helpful line' }], cta: 'Follow for daily tips' };
+  Cc = CAT[D.cat] || CAT.other; if (D.accent) Cc = { ...Cc, a: D.accent };
+  const n = Math.max(1, Math.min(6, (D.cards || []).length)), card = n <= 2 ? 2.9 : 3.3;
+  S = { t: 0, f: 0, n, card, total: INTRO + n * card + OUTRO, layout: Math.floor(rnd() * 3), drift: rnd() * 6.28, done: false }; };
+function wrap(s, maxW, size, w = 800) { X.font = FONT(w, size); const words = String(s || '').split(/\s+/).filter(Boolean), lines = []; let cur = '';
+  for (const wd of words) { const tst = cur ? cur + ' ' + wd : wd; if (X.measureText(tst).width > maxW && cur) { lines.push(cur); cur = wd; } else cur = tst; } if (cur) lines.push(cur); return lines; }
+function fitText(s, maxW, maxLines, size0, minSize) { for (let s1 = size0; s1 >= minSize; s1 -= 4) { const L = wrap(s, maxW, s1); if (L.length <= maxLines) return { L, size: s1 }; } return { L: wrap(s, maxW, minSize).slice(0, maxLines), size: minSize }; }
+function drawLines(L, x, y, size, col, lh = 1.18, align = 'center') { X.font = FONT(800, size); X.textAlign = align; X.fillStyle = col; L.forEach((l, i) => X.fillText(l, x, y + i * size * lh)); }
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function background(t) {
+  const ph = IMG.photos || [];
+  if (ph.length) { const seg = S.total / ph.length, i = Math.min(ph.length - 1, Math.floor(t / seg)), im = ph[i], u = (t - i * seg) / seg;
+    const sc = Math.max(W / im.width, H / im.height) * (1.08 + 0.08 * u), w = im.width * sc, h = im.height * sc, dx = (W - w) / 2 + Math.sin(S.drift + i) * 30 * u, dy = (H - h) / 2;
+    X.drawImage(im, dx, dy, w, h); const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.45, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,.78)'); X.fillStyle = g; X.fillRect(0, 0, W, H); }
+  else { const g = X.createRadialGradient(W / 2, H * 0.42, 80, W / 2, H / 2, 1300); g.addColorStop(0, Cc.b[0]); g.addColorStop(1, Cc.b[1]); X.fillStyle = g; X.fillRect(0, 0, W, H);
+    X.save(); X.globalAlpha = 0.07; X.font = '220px "Noto Color Emoji", sans-serif'; X.textAlign = 'center';
+    for (let k = 0; k < 7; k++) { const x = ((k * 397 + t * 22) % 1300) - 110, y = 260 + ((k * 263) % 1500) + Math.sin(t * 0.8 + k) * 30; X.fillText(Cc.icon, x, y); } X.restore();
+    X.strokeStyle = Cc.a + '22'; X.lineWidth = 3; for (let r = 0; r < 4; r++) { X.beginPath(); X.arc(W / 2, H * 0.45, 380 + r * 160 + (t * 40) % 160, 0, 7); X.stroke(); } }
+}
+function logo(x, y, r, a = 1) { X.save(); X.globalAlpha = a; X.fillStyle = '#fff'; X.shadowColor = 'rgba(0,0,0,.35)'; X.shadowBlur = 30; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); X.shadowBlur = 0;
+  if (IMG.logo) { X.save(); X.beginPath(); X.arc(x, y, r * 0.9, 0, 7); X.clip(); const im = IMG.logo, s = Math.min(1.8 * r / im.width, 1.8 * r / im.height) * 0.98; X.drawImage(im, x - im.width * s / 2, y - im.height * s / 2, im.width * s, im.height * s); X.restore(); }
+  else { const ini = String(D.brand || '?').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); X.fillStyle = Cc.a; X.font = FONT(800, r * 0.8); X.textAlign = 'center'; X.fillText(ini, x, y + r * 0.28); }
+  X.strokeStyle = Cc.a; X.lineWidth = 8; X.beginPath(); X.arc(x, y, r, 0, 7); X.stroke(); X.restore(); }
+function header(a) { if (a <= 0) return; X.save(); X.globalAlpha = a; logo(130, 150, 62); const f = fitText(D.brand, 760, 1, 52, 30); X.textAlign = 'left'; drawLines(f.L, 215, 168, f.size, '#fff', 1.1, 'left'); X.restore(); }
+function cardDraw(i, u) {   // u: 0..1 inside this card's time
+  const c = D.cards[i] || {}, inK = ease(clamp(u / 0.16)), outK = clamp((u - 0.86) / 0.14), x0 = (1 - inK) * W * (S.layout === 1 ? -1 : 1) - outK * W * (S.layout === 1 ? -1 : 1) * 0.0;
+  X.save(); X.globalAlpha = 1 - outK; X.translate(x0, (S.layout === 2 ? 30 : 0) - outK * 40);
+  const cw = W - 140, cx = 70, hf = fitText(c.h, cw - 110, 2, 76, 46), tf = fitText(c.t, cw - 120, 5, 58, 36);
+  const ch = Math.max(560, 190 + hf.L.length * hf.size * 1.12 + 100 + tf.L.length * tf.size * 1.25 + 40), cy = Math.round(980 - ch / 2);
+  X.fillStyle = 'rgba(255,255,255,.96)'; X.shadowColor = 'rgba(0,0,0,.4)'; X.shadowBlur = 50; rr(cx, cy, cw, ch, 56); X.fill(); X.shadowBlur = 0;
+  X.fillStyle = Cc.a; rr(cx, cy, cw, 22, 11); X.fill();
+  const bx = W / 2, by = cy + 8; X.fillStyle = Cc.a; X.beginPath(); X.arc(bx, by, 74, 0, 7); X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 10; X.stroke();
+  X.fillStyle = '#fff'; X.font = FONT(800, 76); X.textAlign = 'center'; X.fillText(String(i + 1), bx, by + 27);
+  drawLines(hf.L, W / 2, cy + 190, hf.size, '#151515', 1.12);
+  const ty = cy + 190 + hf.L.length * hf.size * 1.12 + 30; X.fillStyle = Cc.a; rr(W / 2 - 70, ty - 18, 140, 8, 4); X.fill();
+  const tk = clamp((u - 0.12) / 0.25); X.globalAlpha *= tk; drawLines(tf.L, W / 2, ty + 70, tf.size, '#333', 1.25);
+  X.restore();
+  // progress dots
+  for (let k = 0; k < S.n; k++) { X.fillStyle = k === i ? Cc.a : 'rgba(255,255,255,.35)'; X.beginPath(); X.roundRect(W / 2 - S.n * 26 + k * 52, 1560, k === i ? 40 : 20, 14, 7); X.fill(); }
+}
+function step(t) {
+  if (Math.abs(t - 0.2) < 0.5 / FPS) EV.push({ t, k: 'pop' });
+  for (let i = 0; i < S.n; i++) { const t0 = INTRO + i * S.card; if (Math.abs(t - t0) < 0.5 / FPS) { EV.push({ t, k: 'tick', p: 1.1 }); EV.push({ t, k: 'note', n: 4 + i * 2 }); } }
+  if (Math.abs(t - (S.total - OUTRO + 0.1)) < 0.5 / FPS) EV.push({ t, k: 'win' });
+}
+function draw(t) {
+  background(t);
+  const tc = t - INTRO;
+  if (t < INTRO + 0.3) {   // intro
+    const k = clamp(t / 0.6), out = clamp((t - INTRO + 0.25) / 0.5);
+    X.save(); X.globalAlpha = 1 - out; logo(W / 2, 700, 190 * back(k)); const bf = fitText(D.brand, 940, 2, 96, 54); drawLines(bf.L, W / 2, 1010, bf.size, '#fff');
+    const hk = clamp((t - 0.7) / 0.5); X.globalAlpha = (1 - out) * hk; const hf = fitText(D.hook || '', 900, 3, 64, 40);
+    X.fillStyle = Cc.a; const hw = 940, hy = 1010 + bf.L.length * bf.size * 1.18 + 20; rr(W / 2 - hw / 2, hy, hw, hf.L.length * hf.size * 1.2 + 50, 34); X.fill();
+    drawLines(hf.L, W / 2, hy + hf.size + 12, hf.size, '#fff', 1.2); X.restore();
+  }
+  header(clamp((t - INTRO + 0.2) / 0.4) * (1 - clamp((t - (S.total - OUTRO)) / 0.3)));
+  if (tc >= 0 && tc < S.n * S.card) { const i = Math.floor(tc / S.card); cardDraw(i, (tc - i * S.card) / S.card); }
+  const to = t - (S.total - OUTRO);
+  if (to >= 0) { const k = ease(clamp(to / 0.5)); X.save(); X.globalAlpha = k;
+    logo(W / 2, 640, 170 * back(clamp(to / 0.5))); const bf = fitText(D.brand, 940, 2, 88, 50); drawLines(bf.L, W / 2, 920, bf.size, '#fff');
+    const cf = fitText(D.cta || '', 900, 3, 60, 38), cy = 920 + bf.L.length * bf.size * 1.18 + 40; X.fillStyle = Cc.a; rr(90, cy, W - 180, cf.L.length * cf.size * 1.22 + 70, 40); X.fill();
+    drawLines(cf.L, W / 2, cy + cf.size + 22, cf.size, '#fff', 1.22);
+    if (D.handle) { X.font = FONT(800, 44); X.textAlign = 'center'; X.fillStyle = 'rgba(255,255,255,.85)'; X.fillText(D.handle, W / 2, cy + cf.L.length * cf.size * 1.22 + 170); }
+    X.restore(); }
+}
+window.frame = (fast) => { S.t = S.f / FPS; const t = S.t; step(t); if (!fast) draw(t); return out(fast, t >= S.total, { ok: true }); };
+</script></body></html>

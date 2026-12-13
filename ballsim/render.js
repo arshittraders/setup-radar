@@ -5,7 +5,7 @@ const { spawn, execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const OUT = path.resolve(process.argv[2] || 'ball.mp4'), FPS = 30, SR = 44100; let SEED = Number(process.argv[4]) || 0;
 const HM = process.env.HMODE ? { mode: Number(process.env.HMODE) } : {};
-const FORMATS = ['country', 'floors', 'rings', 'breakout', 'hex', 'overflow', 'lastin', 'grow', 'takeover', 'plinko', 'race', 'quizgrid', 'quiztrack', 'quizmissing', 'quizflag', 'hypno', 'follow', 'oddone', 'wyr', 'lab', 'domino', 'spin', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice', 'glitch'];
+const FORMATS = ['country', 'floors', 'rings', 'breakout', 'hex', 'overflow', 'lastin', 'grow', 'takeover', 'plinko', 'race', 'quizgrid', 'quiztrack', 'quizmissing', 'quizflag', 'hypno', 'follow', 'oddone', 'wyr', 'lab', 'domino', 'spin', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice', 'glitch', 'biz'];
 let FMT = process.argv[3] || 'country'; if (!FORMATS.includes(FMT)) FMT = FORMATS[Math.floor(Math.random() * FORMATS.length)];
 const PAGE = FMT === 'country' ? 'sim.html' : FMT + '.html';
 
@@ -103,6 +103,14 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
   const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] }); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto('file://' + path.join(__dirname, PAGE)); await pg.evaluate(([b, k]) => { window.BRAND = b; window.SKIN = k; }, [process.env.BRAND || '', Number(process.env.SKIN || 0)]); await pg.addScriptTag({ path: path.join(__dirname, 'theme.js') }); await pg.addScriptTag({ path: path.join(__dirname, 'kintext.js') }); if (process.env.LANGX === 'hi') await pg.addScriptTag({ path: path.join(__dirname, 'hinglish.js') });
   await pg.evaluate(async () => { if (window.FONTS) await window.FONTS; await document.fonts.ready; });
+  if (FMT === 'biz') {   // business video: brand/cards/logo/photos from BIZ_FILE; images → data URLs (keeps the canvas exportable)
+    const B = JSON.parse(fs.readFileSync(process.env.BIZ_FILE, 'utf8'));
+    const toData = async (u) => { try { if (!u) return null; if (/^data:/.test(u)) return u; let buf, ct = 'image/jpeg';
+      if (/^https?:/.test(u)) { const r = await fetch(u); if (!r.ok) return null; ct = r.headers.get('content-type') || ct; buf = Buffer.from(await r.arrayBuffer()); } else { buf = fs.readFileSync(u); if (/\.png$/i.test(u)) ct = 'image/png'; }
+      return `data:${ct};base64,${buf.toString('base64')}`; } catch (e) { console.log('biz img', String(e).slice(0, 120)); return null; } };
+    B.logo = await toData(B.logo); B.photos = (await Promise.all((B.photos || []).slice(0, 5).map(toData))).filter(Boolean);
+    await pg.evaluate(async (b) => { await window.prepBiz(b); }, B);
+  }
   const [D0, D1] = await pg.evaluate(() => window.DUR || [35, 55]);
   if (!SEED) for (let k = 0; k < 40; k++) {   // pick a seed whose video lasts D0-D1 s and ends properly (dry run, no drawing)
     const sd = 1 + Math.floor(Math.random() * 1e6); await pg.evaluate((s) => window.init(s), { seed: sd, n: 7, ...HM });
@@ -148,7 +156,7 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
   const SI = process.env.STYLE !== undefined && process.env.STYLE !== '' ? Number(process.env.STYLE) % STYLES.length : (FIX[BR.toUpperCase()] ?? hashStr(BR) % STYLES.length), ST = STYLES[SI];
   const SF = path.join(FD, ST.f), esc = (x) => String(x).replace(/\\/g, '').replace(/'/g, '').replace(/:/g, '\\:').replace(/%/g, '');
   const bx = ST.pos === 'tl' ? 40 : ST.pos === 'tr' ? 'w-tw-40' : '(w-tw)/2';
-  const badge = BR ? (() => { const tx = esc(BR.toUpperCase()), fs2 = 34, bw = Math.round(tx.length * fs2 * 0.62 + 56), x0 = ST.pos === 'tl' ? 30 : ST.pos === 'tr' ? 1050 - bw : Math.round((1080 - bw) / 2);
+  const badge = BR && FMT !== 'biz' ? (() => { const tx = esc(BR.toUpperCase()), fs2 = 34, bw = Math.round(tx.length * fs2 * 0.62 + 56), x0 = ST.pos === 'tl' ? 30 : ST.pos === 'tr' ? 1050 - bw : Math.round((1080 - bw) / 2);
     return `drawbox=x=${x0}:y=30:w=${bw}:h=62:color=${ST.a}@0.92:t=fill,drawtext=fontfile=${SF}:text='${tx}':fontsize=${fs2}:fontcolor=${ST.t}:x=${x0}+(${bw}-text_w)/2:y=30+(62-text_h)/2`; })() : '';
   const look = [ST.g, ST.vig ? 'vignette=angle=PI/5' : '', ST.fr ? `drawbox=x=0:y=0:w=iw:h=ih:color=${ST.a}@0.85:t=10` : '', badge].filter(Boolean).join(',');
   const END = 2.6, D = dur.toFixed(2), FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
@@ -158,7 +166,7 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
   const Y0 = ST.end === 'top' ? 260 : ST.end === 'center' ? 760 : 1470, EC = '';
   const vf = `[0:v]${look ? look + ',' : ''}tpad=stop_mode=clone:stop_duration=${END},${EC}drawbox=x=0:y=${Y0}:w=iw:h=450:color=black@0.8:t=fill:enable='gte(t,${D})',drawbox=x=0:y=${Y0}:w=iw:h=8:color=${ST.a}@1:t=fill:enable='gte(t,${D})',${dt(L[0], Y0 + 40, 62, 'white')},${dt(L[1], Y0 + 125, 50, ST.b)},drawbox=x=110:y=${Y0 + 220}:w=860:h=125:color=${ST.a}@1:t=fill:enable='gte(t,${D})',${dt(L[2], Y0 + 254, Math.min(60, Math.floor(800 / (String(L[2]).length * 0.7))), ST.t)}[v]`;
   const af = ding ? `[1:a]apad=pad_dur=${END}[a1];[2:a]adelay=${Math.round(dur * 1000)}|${Math.round(dur * 1000)},volume=0.6[a2];[a1][a2]amix=inputs=2:duration=first:normalize=0[a]` : `[1:a]apad=pad_dur=${END}[a]`;
-  const OWN_END = ['follow', 'oddone', 'glitch', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice'].includes(FMT) || process.env.ENDCARD === '0';   // ENDCARD=0: long episodes (no per-clip end card)   // these pages draw their own question/CTA ending
+  const OWN_END = ['follow', 'oddone', 'glitch', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice', 'biz'].includes(FMT) || process.env.ENDCARD === '0';   // ENDCARD=0: long episodes (no per-clip end card)   // these pages draw their own question/CTA ending
   try {
     if (OWN_END) throw new Error('own ending');
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', vid, '-i', wav, ...(ding ? ['-i', ding] : []), '-filter_complex', vf + ';' + af, '-map', '[v]', '-map', '[a]', '-t', (dur + END).toFixed(2), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '5500k', '-bufsize', '11M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT]);
