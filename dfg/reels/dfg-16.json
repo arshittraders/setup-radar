@@ -1,0 +1,148 @@
+{
+ "slug": "claude-connectors",
+ "keyword": "CONNECT",
+ "seed": 16,
+ "format": "feature",
+ "voice": "dfg/assets/dfg1518-Charon.mp3",
+ "segs": "dfg/assets/dfg1518-Charon-segs.json",
+ "accent": [
+  37,
+  99,
+  235
+ ],
+ "accent2": [
+  234,
+  88,
+  12
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "titleword": "APPS",
+ "folder": "LINK",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 8,
+   "type": "hook",
+   "tag": "Gmail · Calendar · Drive",
+   "big": [
+    "CLAUDE",
+    "+",
+    [
+     "APPS",
+     "acc"
+    ],
+    "CONNECT"
+   ],
+   "sizes": [
+    130,
+    110,
+    190,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Claude ko apne *Gmail*, Calendar, aur Google *Drive* se jodna hai? Ye feature, free plan par bhi hai!"
+  },
+  {
+   "line": 9,
+   "type": "recap",
+   "title": "CONNECTORS",
+   "items": [
+    "Directory connectors",
+    "Sabhi users"
+   ],
+   "foot": "free plan samet",
+   "cap": "Iska naam hai, *Connectors*. Directory wale connectors, *sabhi* users ke liye hain."
+  },
+  {
+   "line": 10,
+   "type": "settings",
+   "step": "JODO",
+   "path": "Customize › Connectors › +",
+   "active": 0,
+   "flip": 2.0,
+   "rows": [
+    [
+     "Gmail",
+     false
+    ],
+    [
+     "Google Calendar",
+     false
+    ],
+    [
+     "Google Drive",
+     false
+    ]
+   ],
+   "cap": "Jodna aasan: *Customize* mein, *Connectors* kholo, aur *plus* dabao."
+  },
+  {
+   "line": 11,
+   "type": "checks",
+   "title": "CONNECT",
+   "items": [
+    "App chuno",
+    "Connect dabao",
+    "Login + ijaazat"
+   ],
+   "dt": 0.7,
+   "cap": "Apna app chuno, *Connect* dabao, aur us app mein, login karke *ijaazat* do."
+  },
+  {
+   "line": 12,
+   "type": "settings",
+   "step": "CHAT MEIN",
+   "path": "Chat › + › Connectors",
+   "active": 0,
+   "flip": 2.2,
+   "rows": [
+    [
+     "Gmail",
+     false
+    ],
+    [
+     "Web search",
+     true
+    ]
+   ],
+   "cap": "Chat mein istemaal ke liye: neeche baayin taraf *plus* dabao, aur *Connectors* mein, wo app ON karo."
+  },
+  {
+   "line": 13,
+   "type": "chat",
+   "title": "Gmail connector",
+   "user": "Mere Gmail se aaj ke zaroori mail batao",
+   "skill": "Gmail",
+   "steps": [
+    "Inbox dekha",
+    "3 zaroori mail"
+   ],
+   "step_dt": 0.8,
+   "cap": "Idea: bolo — mere *Gmail* se, aaj ke *zaroori* mail batao."
+  },
+  {
+   "line": 14,
+   "type": "checks",
+   "title": "SAFE",
+   "items": [
+    "Sirf aapki permission",
+    "Utna hi dikhta hai"
+   ],
+   "dt": 0.8,
+   "cap": "Claude ko utna hi dikhta hai, jitna aapko us app mein *dikhta* hai."
+  },
+  {
+   "line": 15,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *CONNECT* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

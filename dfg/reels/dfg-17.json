@@ -1,0 +1,126 @@
+{
+ "slug": "claude-instructions",
+ "keyword": "SETTING",
+ "seed": 17,
+ "format": "feature",
+ "voice": "dfg/assets/dfg1518-Charon.mp3",
+ "segs": "dfg/assets/dfg1518-Charon-segs.json",
+ "accent": [
+  190,
+  24,
+  93
+ ],
+ "accent2": [
+  14,
+  165,
+  233
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "titleword": "NIYAM",
+ "folder": "RULES",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 16,
+   "type": "hook",
+   "tag": "Ek baar likho",
+   "big": [
+    "CLAUDE",
+    "KO",
+    [
+     "APNE",
+     "acc"
+    ],
+    "NIYAM"
+   ],
+   "sizes": [
+    130,
+    110,
+    190,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "1 baar setup"
+   ],
+   "cap": "Har chat mein, baar-baar bolte ho — *chhota* jawab do, Hindi mein do? Ek baar likho, *hamesha* ke liye!"
+  },
+  {
+   "line": 17,
+   "type": "usecase",
+   "kicker": "CLAUDE SETTING",
+   "num": "1",
+   "icon": "title",
+   "title": "Instructions for Claude",
+   "sub": "har chat par laagu",
+   "cap": "Is setting ka naam hai, *Instructions for Claude*."
+  },
+  {
+   "line": 18,
+   "type": "settings",
+   "step": "KAHAN MILEGI",
+   "path": "Naam › Settings › Your Claude",
+   "active": -1,
+   "rows": [
+    [
+     "Instructions",
+     true
+    ]
+   ],
+   "cap": "Kahan milegi: neeche baayin taraf, apne *naam* par dabao, phir *Settings*, aur *Your Claude*."
+  },
+  {
+   "line": 19,
+   "type": "chat",
+   "title": "Instructions box",
+   "user": "Jawab chhote rakho, aasaan Hindi mein",
+   "skill": "Instructions",
+   "steps": [
+    "Save"
+   ],
+   "step_dt": 0.8,
+   "cap": "Wahan *Instructions* wale box mein, apni baatein likh do."
+  },
+  {
+   "line": 20,
+   "type": "checks",
+   "title": "KYA LIKHEIN",
+   "items": [
+    "Aapka kaam",
+    "Aapke shabd",
+    "Jawab kaisa ho"
+   ],
+   "dt": 0.7,
+   "cap": "Kya likhein? Aap kya *kaam* karte ho, kaun se shabd istemaal karte ho, aur jawab *kaisa* chahiye."
+  },
+  {
+   "line": 21,
+   "type": "usecase",
+   "num": "01",
+   "icon": "reel",
+   "title": "Main ek YouTuber hoon",
+   "sub": "chhote jawab, aasaan Hindi",
+   "cap": "Jaise: main ek *YouTuber* hoon — jawab chhote rakho, aur aasaan *Hindi* mein do."
+  },
+  {
+   "line": 22,
+   "type": "recap",
+   "title": "HAR CHAT",
+   "items": [
+    "Automatic laagu"
+   ],
+   "foot": "baar-baar bolna band",
+   "cap": "Ye instructions, aapki *har* chat par, laagu hote hain."
+  },
+  {
+   "line": 23,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *SETTING* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

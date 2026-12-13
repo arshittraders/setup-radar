@@ -1,0 +1,125 @@
+{
+ "slug": "claude-slides",
+ "keyword": "SLIDES",
+ "seed": 18,
+ "format": "feature",
+ "voice": "dfg/assets/dfg1518-Charon.mp3",
+ "segs": "dfg/assets/dfg1518-Charon-segs.json",
+ "accent": [
+  234,
+  88,
+  12
+ ],
+ "accent2": [
+  79,
+  70,
+  229
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "titleword": "PPT",
+ "folder": "DECK",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 24,
+   "type": "hook",
+   "tag": "Meeting ya class ke liye",
+   "big": [
+    "CLAUDE",
+    "SE",
+    [
+     "SLIDES",
+     "acc"
+    ],
+    "BANAO"
+   ],
+   "sizes": [
+    130,
+    110,
+    180,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Meeting ya class ke liye, *presentation* banani hai? Claude ab *slides* bhi banata hai — free plan par bhi!"
+  },
+  {
+   "line": 25,
+   "type": "recap",
+   "title": "FREE PLAN MEIN",
+   "items": [
+    "Slides",
+    "Docs",
+    "Design"
+   ],
+   "foot": "claude.com/pricing",
+   "cap": "Free plan mein ab, Claude *Slides*, *Docs*, aur *Design*, teeno milte hain."
+  },
+  {
+   "line": 26,
+   "type": "chat",
+   "title": "Nayi chat",
+   "user": "Mere liye ek presentation banao",
+   "skill": "Slides",
+   "steps": [
+    "Slides ban rahi",
+    "Deck ready"
+   ],
+   "step_dt": 0.8,
+   "cap": "Tarika aasan: nayi chat mein, saaf likho — mere liye ek *presentation* banao."
+  },
+  {
+   "line": 27,
+   "type": "usecase",
+   "num": "01",
+   "icon": "rocket",
+   "title": "Business pitch",
+   "sub": "5 slides",
+   "cap": "Idea ek: apne *business* ki, paanch slide ki *pitch*."
+  },
+  {
+   "line": 28,
+   "type": "usecase",
+   "num": "02",
+   "icon": "title",
+   "title": "School project",
+   "sub": "saur mandal",
+   "cap": "Idea do: *school* project — saur mandal par, slides."
+  },
+  {
+   "line": 29,
+   "type": "chat",
+   "title": "Badlaav",
+   "user": "Slide 4 mein chart badal do",
+   "skill": "Slides",
+   "steps": [
+    "Slide 4 update"
+   ],
+   "step_dt": 0.8,
+   "cap": "Koi slide badalni hai? Us par click karke *edit* karo, ya chat mein bolo — slide chaar mein, *chart* badal do."
+  },
+  {
+   "line": 30,
+   "type": "checks",
+   "title": "EXPORT",
+   "items": [
+    "PowerPoint",
+    "PDF"
+   ],
+   "dt": 0.7,
+   "cap": "Taiyaar hone par, *PowerPoint* ya *PDF* mein, export kar lo."
+  },
+  {
+   "line": 31,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *SLIDES* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

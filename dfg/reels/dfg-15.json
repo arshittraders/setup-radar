@@ -1,0 +1,128 @@
+{
+ "slug": "claude-memory",
+ "keyword": "MEMORY",
+ "seed": 15,
+ "format": "feature",
+ "voice": "dfg/assets/dfg1518-Charon.mp3",
+ "segs": "dfg/assets/dfg1518-Charon-segs.json",
+ "accent": [
+  5,
+  150,
+  105
+ ],
+ "accent2": [
+  249,
+  115,
+  22
+ ],
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "titleword": "YAAD",
+ "folder": "BRAIN",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Baar-baar samjhana band",
+   "big": [
+    "CLAUDE",
+    "SAB",
+    [
+     "YAAD",
+     "acc"
+    ],
+    "RAKHTA"
+   ],
+   "sizes": [
+    130,
+    110,
+    190,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Har baar Claude ko, apne baare mein, phir se samjhaate ho? Ab zaroorat nahi — Claude *yaad* rakhta hai!"
+  },
+  {
+   "line": 1,
+   "type": "recap",
+   "title": "MEMORY",
+   "items": [
+    "Free plan par bhi",
+    "Default ON"
+   ],
+   "foot": "web, desktop, mobile",
+   "cap": "Is feature ka naam hai, *Memory*. Aur ye free plan par bhi, *default* roop se ON rehta hai."
+  },
+  {
+   "line": 2,
+   "type": "settings",
+   "step": "CHECK KARO",
+   "path": "Settings › Your Claude",
+   "active": 0,
+   "flip": 2.0,
+   "rows": [
+    [
+     "Generate memory from chats",
+     false
+    ]
+   ],
+   "cap": "Check karna aasan: Settings mein *Your Claude* kholo, aur *Generate memory from chats* ON rakho."
+  },
+  {
+   "line": 3,
+   "type": "chat",
+   "title": "Yaad rakhwao",
+   "user": "Remember this: mujhe jawab Hindi mein chahiye",
+   "skill": "Memory",
+   "steps": [
+    "Yaad kar liya"
+   ],
+   "step_dt": 0.8,
+   "cap": "Kuch khaas yaad rakhwana hai? Chat mein bas bolo — *remember this*, yaani ye yaad rakho."
+  },
+  {
+   "line": 4,
+   "type": "usecase",
+   "num": "01",
+   "icon": "folder",
+   "title": "Meri dukaan kapdon ki hai",
+   "sub": "jawab Hindi mein",
+   "cap": "Jaise: meri *dukaan* kapdon ki hai, aur mujhe jawab, *Hindi* mein chahiye."
+  },
+  {
+   "line": 5,
+   "type": "checks",
+   "title": "YOUR MEMORY › MANAGE",
+   "items": [
+    "Padho",
+    "Badlo",
+    "Delete karo"
+   ],
+   "dt": 0.7,
+   "cap": "Claude ne kya yaad rakha, ye dekhna hai? *Your memory* ke paas, *Manage* dabao — padho, badlo, ya delete karo."
+  },
+  {
+   "line": 6,
+   "type": "checks",
+   "title": "INCOGNITO",
+   "items": [
+    "Memory mein save nahi"
+   ],
+   "dt": 0.6,
+   "cap": "Aur *incognito* chat, memory mein, save nahi hoti."
+  },
+  {
+   "line": 7,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *MEMORY* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

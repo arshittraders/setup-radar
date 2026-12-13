@@ -1,20 +1,221 @@
 [
- {"keyword": "SKILL", "reel": "dfg-01", "used_on": "2026-12-07", "name": "Anthropic official skills", "repo": "https://github.com/anthropics/skills", "license": "Apache-2.0 (most skill folders; check each folder's LICENSE.txt)", "stars_at_check": 204894, "hi": "Anthropic की ऑफिशियल स्किल्स — PDF, PowerPoint, Excel, डिज़ाइन, skill-creator जैसी 15+ रेडी स्किल्स।"},
- {"keyword": "SKILL", "reel": "dfg-01", "used_on": "2026-12-07", "name": "Superpowers", "repo": "https://github.com/obra/superpowers", "license": "MIT", "stars_at_check": 333482, "hi": "कोडिंग का पूरा तरीका — पहले प्लान, फिर टेस्ट, फिर कोड; सिस्टमैटिक डीबगिंग स्किल भी।"},
- {"keyword": "SKILL", "reel": "dfg-01", "used_on": "2026-12-07", "name": "Marketing Skills", "repo": "https://github.com/coreyhaines31/marketingskills", "license": "MIT", "stars_at_check": 64624, "hi": "50+ मार्केटिंग स्किल्स — कॉपीराइटिंग, SEO, ऐड्स, ईमेल, लॉन्च।"},
- {"keyword": "SKILL", "reel": "dfg-01", "used_on": "2026-12-07", "name": "Hallmark", "repo": "https://github.com/Nutlope/hallmark", "license": "MIT", "stars_at_check": 67484, "hi": "वेबसाइट डिज़ाइन स्किल जो AI-जैसी नहीं दिखती — 50 थीम्स, redesign और audit।"},
- {"keyword": "SKILL", "reel": "dfg-01", "used_on": "2026-12-07", "name": "Archify", "repo": "https://github.com/tt-a1i/archify", "license": "Apache-2.0 / MIT (dual)", "stars_at_check": 104038, "hi": "कोई भी आइडिया, प्लान या कोडबेस बताओ — इंटरैक्टिव डायग्राम/HTML बन जाता है।"},
- {"keyword": "FILM", "reel": "dfg-02", "used_on": "2026-12-07", "name": "make-the-film", "repo": "https://github.com/JamesDimachkie/make-the-film", "license": "Apache-2.0", "stars_at_check": 607, "hi": "एक लाइन से शॉर्ट फिल्म — कोड से पिक्चर और उसी टाइमिंग पर साउंड; खुद फ्रेम/कट/साउंड चेक करती है।"},
- {"keyword": "TRICK", "reel": "dfg-03", "used_on": "2026-12-08", "name": "skill-creator (+ free-plan upload steps)", "repo": "https://github.com/anthropics/skills/tree/main/skills/skill-creator", "license": "Apache-2.0", "stars_at_check": 204894, "hi": "Claude से खुद नई स्किल बनवाओ। Free plan पर: Settings › Capabilities में 'Code execution and file creation' ON → Customize › Skills › + › Upload a skill (ZIP)।", "help": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"},
- {"keyword": "PROMPT", "reel": "dfg-04", "used_on": "2026-12-08", "name": "Prompt Master", "repo": "https://github.com/nidhinjs/prompt-master", "license": "MIT", "stars_at_check": 16649, "hi": "किसी भी ए आई टूल के लिए सटीक प्रॉम्प्ट — टूल पहचानती है, max 3 सवाल, फालतू शब्द हटाती है; ख़राब प्रॉम्प्ट सुधारती है। claude.ai: ZIP → Customize › Skills › Upload."},
- {"keyword": "HUMAN", "reel": "dfg-05", "used_on": "2026-12-09", "name": "Humanizer", "repo": "https://github.com/blader/humanizer", "license": "MIT", "stars_at_check": 77728, "hi": "ए आई-लिखे टेक्स्ट के 26 पैटर्न हटाकर इंसान जैसी भाषा; writing sample से आपकी स्टाइल। README: AI detectors को bypass करने का दावा नहीं। claude.ai: ZIP upload in Settings."},
- {"keyword": "MARKETING", "reel": "dfg-06", "used_on": "2026-12-09", "name": "Marketing Skills (deep-dive)", "repo": "https://github.com/coreyhaines31/marketingskills", "license": "MIT", "stars_at_check": 64624, "hi": "डीप-डाइव: कॉपीराइटिंग, SEO, ऐड्स, ईमेल, प्रोडक्ट लॉन्च — मार्केटिंग स्किल्स (dfg-01 लिस्ट में भी थी)."},
- {"keyword": "BROWSER", "reel": "dfg-07", "used_on": "2026-12-10", "name": "Playwright Skill", "repo": "https://github.com/lackeyjb/playwright-skill", "license": "MIT", "stars_at_check": 3355, "hi": "क्लॉड खुद प्लेराइट कोड लिखकर ब्राउज़र चलाता है — वेबसाइट टेस्ट, लॉगिन फ्लो, मोबाइल/डेस्कटॉप स्क्रीनशॉट, लिंक चेक। Claude Code plugin / npx skills add."},
- {"keyword": "N8N", "reel": "dfg-08", "used_on": "2026-12-10", "name": "n8n Skills", "repo": "https://github.com/czlonkowski/n8n-skills", "license": "MIT", "stars_at_check": 6775, "hi": "14 स्किल्स — n8n एक्सप्रेशन, नोड कॉन्फ़िग, कोड, वैलिडेशन एरर, 5 वर्कफ़्लो पैटर्न, सेल्फ-होस्टिंग। n8n-mcp सर्वर के साथ; Claude Code plugin install."},
- {"keyword": "PROJECT", "reel": "dfg-09", "used_on": "2026-12-11", "name": "Claude Projects (free feature)", "repo": "https://support.claude.com/en/articles/9517075-what-are-projects", "license": "-", "hi": "फ्री अकाउंट में 5 प्रोजेक्ट तक — फाइलें + instructions हर चैट में।"},
- {"keyword": "APP", "reel": "dfg-10", "used_on": "2026-12-11", "name": "Claude Artifacts (free feature)", "repo": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them", "license": "-", "hi": "बिना कोड छोटे टूल, क्विज़, एक पेज की वेबसाइट — Free plan पर भी।"},
- {"keyword": "SEARCH", "reel": "dfg-11", "used_on": "2026-12-12", "name": "Claude Web search (free feature)", "repo": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search", "license": "-", "hi": "फ्री प्लान पर भी इंटरनेट से ताज़ा जानकारी, हर जवाब के साथ सोर्स लिंक। + › Web search."},
- {"keyword": "FILE", "reel": "dfg-12", "used_on": "2026-12-12", "name": "Claude file creation (free feature)", "repo": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude", "license": "-", "hi": "Excel, Word, PowerPoint, PDF फाइलें — Settings › Capabilities › Code execution and file creation ON."},
- {"keyword": "VOICE", "reel": "dfg-13", "used_on": "2026-12-13", "name": "Claude Voice mode (free feature)", "repo": "https://support.claude.com/en/articles/11101966-use-voice-mode", "license": "-", "hi": "सभी प्लान पर — मोबाइल, डेस्कटॉप, वेब; साउंड वेव बटन; Voice settings में आवाज़ चुनो।"},
- {"keyword": "INCOGNITO", "reel": "dfg-14", "used_on": "2026-12-13", "name": "Claude Incognito chat (free feature)", "repo": "https://support.claude.com/en/articles/12260368-use-incognito-chats", "license": "-", "hi": "घोस्ट आइकन — चैट हिस्ट्री/मेमोरी में सेव नहीं, ट्रेनिंग में इस्तेमाल नहीं।"}
+ {
+  "keyword": "SKILL",
+  "reel": "dfg-01",
+  "used_on": "2026-12-07",
+  "name": "Anthropic official skills",
+  "repo": "https://github.com/anthropics/skills",
+  "license": "Apache-2.0 (most skill folders; check each folder's LICENSE.txt)",
+  "stars_at_check": 204894,
+  "hi": "Anthropic की ऑफिशियल स्किल्स — PDF, PowerPoint, Excel, डिज़ाइन, skill-creator जैसी 15+ रेडी स्किल्स।"
+ },
+ {
+  "keyword": "SKILL",
+  "reel": "dfg-01",
+  "used_on": "2026-12-07",
+  "name": "Superpowers",
+  "repo": "https://github.com/obra/superpowers",
+  "license": "MIT",
+  "stars_at_check": 333482,
+  "hi": "कोडिंग का पूरा तरीका — पहले प्लान, फिर टेस्ट, फिर कोड; सिस्टमैटिक डीबगिंग स्किल भी।"
+ },
+ {
+  "keyword": "SKILL",
+  "reel": "dfg-01",
+  "used_on": "2026-12-07",
+  "name": "Marketing Skills",
+  "repo": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "stars_at_check": 64624,
+  "hi": "50+ मार्केटिंग स्किल्स — कॉपीराइटिंग, SEO, ऐड्स, ईमेल, लॉन्च।"
+ },
+ {
+  "keyword": "SKILL",
+  "reel": "dfg-01",
+  "used_on": "2026-12-07",
+  "name": "Hallmark",
+  "repo": "https://github.com/Nutlope/hallmark",
+  "license": "MIT",
+  "stars_at_check": 67484,
+  "hi": "वेबसाइट डिज़ाइन स्किल जो AI-जैसी नहीं दिखती — 50 थीम्स, redesign और audit।"
+ },
+ {
+  "keyword": "SKILL",
+  "reel": "dfg-01",
+  "used_on": "2026-12-07",
+  "name": "Archify",
+  "repo": "https://github.com/tt-a1i/archify",
+  "license": "Apache-2.0 / MIT (dual)",
+  "stars_at_check": 104038,
+  "hi": "कोई भी आइडिया, प्लान या कोडबेस बताओ — इंटरैक्टिव डायग्राम/HTML बन जाता है।"
+ },
+ {
+  "keyword": "FILM",
+  "reel": "dfg-02",
+  "used_on": "2026-12-07",
+  "name": "make-the-film",
+  "repo": "https://github.com/JamesDimachkie/make-the-film",
+  "license": "Apache-2.0",
+  "stars_at_check": 607,
+  "hi": "एक लाइन से शॉर्ट फिल्म — कोड से पिक्चर और उसी टाइमिंग पर साउंड; खुद फ्रेम/कट/साउंड चेक करती है।"
+ },
+ {
+  "keyword": "TRICK",
+  "reel": "dfg-03",
+  "used_on": "2026-12-08",
+  "name": "skill-creator (+ free-plan upload steps)",
+  "repo": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+  "license": "Apache-2.0",
+  "stars_at_check": 204894,
+  "hi": "Claude से खुद नई स्किल बनवाओ। Free plan पर: Settings › Capabilities में 'Code execution and file creation' ON → Customize › Skills › + › Upload a skill (ZIP)।",
+  "help": "https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+ },
+ {
+  "keyword": "PROMPT",
+  "reel": "dfg-04",
+  "used_on": "2026-12-08",
+  "name": "Prompt Master",
+  "repo": "https://github.com/nidhinjs/prompt-master",
+  "license": "MIT",
+  "stars_at_check": 16649,
+  "hi": "किसी भी ए आई टूल के लिए सटीक प्रॉम्प्ट — टूल पहचानती है, max 3 सवाल, फालतू शब्द हटाती है; ख़राब प्रॉम्प्ट सुधारती है। claude.ai: ZIP → Customize › Skills › Upload."
+ },
+ {
+  "keyword": "HUMAN",
+  "reel": "dfg-05",
+  "used_on": "2026-12-09",
+  "name": "Humanizer",
+  "repo": "https://github.com/blader/humanizer",
+  "license": "MIT",
+  "stars_at_check": 77728,
+  "hi": "ए आई-लिखे टेक्स्ट के 26 पैटर्न हटाकर इंसान जैसी भाषा; writing sample से आपकी स्टाइल। README: AI detectors को bypass करने का दावा नहीं। claude.ai: ZIP upload in Settings."
+ },
+ {
+  "keyword": "MARKETING",
+  "reel": "dfg-06",
+  "used_on": "2026-12-09",
+  "name": "Marketing Skills (deep-dive)",
+  "repo": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "stars_at_check": 64624,
+  "hi": "डीप-डाइव: कॉपीराइटिंग, SEO, ऐड्स, ईमेल, प्रोडक्ट लॉन्च — मार्केटिंग स्किल्स (dfg-01 लिस्ट में भी थी)."
+ },
+ {
+  "keyword": "BROWSER",
+  "reel": "dfg-07",
+  "used_on": "2026-12-10",
+  "name": "Playwright Skill",
+  "repo": "https://github.com/lackeyjb/playwright-skill",
+  "license": "MIT",
+  "stars_at_check": 3355,
+  "hi": "क्लॉड खुद प्लेराइट कोड लिखकर ब्राउज़र चलाता है — वेबसाइट टेस्ट, लॉगिन फ्लो, मोबाइल/डेस्कटॉप स्क्रीनशॉट, लिंक चेक। Claude Code plugin / npx skills add."
+ },
+ {
+  "keyword": "N8N",
+  "reel": "dfg-08",
+  "used_on": "2026-12-10",
+  "name": "n8n Skills",
+  "repo": "https://github.com/czlonkowski/n8n-skills",
+  "license": "MIT",
+  "stars_at_check": 6775,
+  "hi": "14 स्किल्स — n8n एक्सप्रेशन, नोड कॉन्फ़िग, कोड, वैलिडेशन एरर, 5 वर्कफ़्लो पैटर्न, सेल्फ-होस्टिंग। n8n-mcp सर्वर के साथ; Claude Code plugin install."
+ },
+ {
+  "keyword": "PROJECT",
+  "reel": "dfg-09",
+  "used_on": "2026-12-11",
+  "name": "Claude Projects (free feature)",
+  "repo": "https://support.claude.com/en/articles/9517075-what-are-projects",
+  "license": "-",
+  "hi": "फ्री अकाउंट में 5 प्रोजेक्ट तक — फाइलें + instructions हर चैट में।"
+ },
+ {
+  "keyword": "APP",
+  "reel": "dfg-10",
+  "used_on": "2026-12-11",
+  "name": "Claude Artifacts (free feature)",
+  "repo": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+  "license": "-",
+  "hi": "बिना कोड छोटे टूल, क्विज़, एक पेज की वेबसाइट — Free plan पर भी।"
+ },
+ {
+  "keyword": "SEARCH",
+  "reel": "dfg-11",
+  "used_on": "2026-12-12",
+  "name": "Claude Web search (free feature)",
+  "repo": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
+  "license": "-",
+  "hi": "फ्री प्लान पर भी इंटरनेट से ताज़ा जानकारी, हर जवाब के साथ सोर्स लिंक। + › Web search."
+ },
+ {
+  "keyword": "FILE",
+  "reel": "dfg-12",
+  "used_on": "2026-12-12",
+  "name": "Claude file creation (free feature)",
+  "repo": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+  "license": "-",
+  "hi": "Excel, Word, PowerPoint, PDF फाइलें — Settings › Capabilities › Code execution and file creation ON."
+ },
+ {
+  "keyword": "VOICE",
+  "reel": "dfg-13",
+  "used_on": "2026-12-13",
+  "name": "Claude Voice mode (free feature)",
+  "repo": "https://support.claude.com/en/articles/11101966-use-voice-mode",
+  "license": "-",
+  "hi": "सभी प्लान पर — मोबाइल, डेस्कटॉप, वेब; साउंड वेव बटन; Voice settings में आवाज़ चुनो।"
+ },
+ {
+  "keyword": "INCOGNITO",
+  "reel": "dfg-14",
+  "used_on": "2026-12-13",
+  "name": "Claude Incognito chat (free feature)",
+  "repo": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+  "license": "-",
+  "hi": "घोस्ट आइकन — चैट हिस्ट्री/मेमोरी में सेव नहीं, ट्रेनिंग में इस्तेमाल नहीं।"
+ },
+ {
+  "keyword": "MEMORY",
+  "reel": "dfg-15",
+  "used_on": "2026-12-14",
+  "name": "Claude Memory (free feature)",
+  "repo": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+ },
+ {
+  "keyword": "CONNECT",
+  "reel": "dfg-16",
+  "used_on": "2026-12-14",
+  "name": "Claude Connectors (free feature)",
+  "repo": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+ },
+ {
+  "keyword": "SETTING",
+  "reel": "dfg-17",
+  "used_on": "2026-12-15",
+  "name": "Instructions for Claude (setting)",
+  "repo": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
+ },
+ {
+  "keyword": "SLIDES",
+  "reel": "dfg-18",
+  "used_on": "2026-12-15",
+  "name": "Claude Slides (free plan, claude.com/pricing)",
+  "repo": "https://claude.com/pricing",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://claude.com/pricing"
+ }
 ]
