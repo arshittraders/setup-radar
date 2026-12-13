@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+        with: { sparse-checkout: "ballsim\nstudio\nimggen\ncbtts\nsfx\nbuilders/tgw\ntoon\nstory\nhorror2\nxr\npackage.json" }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - uses: actions/setup-python@v5
