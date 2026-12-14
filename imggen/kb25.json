@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "a humble cobbler saint in 15th century Varanasi sitting on the ground stitching leather sandals outside a tiny shop, river ghats and temples behind, peaceful face, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb25p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2500
+ },
+ {
+  "prompt": "a humble cobbler saint handing a small betel nut to a brahmin with tilak, dhoti and a brass water pot, morning light in an old Varanasi lane, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb25p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2501
+ },
+ {
+  "prompt": "a brahmin standing on the stone steps of a river ghat holding out a betel nut over the holy river, a graceful glowing hand rising from the water, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb25p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2502
+ },
+ {
+  "prompt": "a graceful divine feminine hand rising from the holy river holding a shining golden bangle, golden light and ripples, mist, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb25p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2503
+ },
+ {
+  "prompt": "a brahmin giving a shining golden bangle to a humble cobbler saint sitting at his work, both surprised and joyful, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb25p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2504
+ },
+ {
+  "prompt": "a humble cobbler saint with folded hands smiling beside a small wooden tub of water that glows softly reflecting the sky, peaceful evening, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb25p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2505
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "an elderly blind poet saint with closed eyes in simple white dhoti and shawl holding a one-string ektara, walking slowly through a village lane of Braj with cows and mud houses, serene smile, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb24p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2400
+ },
+ {
+  "prompt": "an elderly blind saint in white sitting at the bottom of a dry old stone well, folded hands, looking upward, soft beam of light from the opening above, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb24p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2401
+ },
+ {
+  "prompt": "a small divine blue-skinned child with a peacock feather in his hair kneeling at the edge of an old stone well, reaching his hand down, golden glow around him, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb24p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2402
+ },
+ {
+  "prompt": "a small blue-skinned child with a peacock feather pulling an elderly blind saint in white out of a stone well by the hand, divine light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb24p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2403
+ },
+ {
+  "prompt": "a small blue-skinned child with a peacock feather running away laughing through yellow mustard fields, an elderly blind saint in white smiling with outstretched hand, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb24p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2404
+ },
+ {
+  "prompt": "an elderly blind saint in white sitting under a big tree singing with an ektara, eyes closed in bliss, golden sunset, peaceful village, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb24p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2405
+ }
+]
