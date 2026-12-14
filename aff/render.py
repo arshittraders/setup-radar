@@ -111,7 +111,7 @@ def frame(n):
         pill(d, W / 2, 1040, 'COMMENT KARO', F('ArchivoBlack-Regular.ttf', 62), INK, WHITE, h=110)
         k = back((lt - 0.3) * 2); f = F('ArchivoBlack-Regular.ttf', int(150 * max(0.05, k)))
         pulse = 1 + 0.04 * np.sin(lt * 7)
-        bw = int(560 * pulse); d.rounded_rectangle((W / 2 - bw / 2, 1170, W / 2 + bw / 2, 1360), 40, fill=ACC)
+        bw = int(max(560, d.textlength(SPEC['keyword'], font=F('ArchivoBlack-Regular.ttf', 150)) + 90) * pulse); d.rounded_rectangle((W / 2 - bw / 2, 1170, W / 2 + bw / 2, 1360), 40, fill=ACC)
         d.text((W / 2, 1265), SPEC['keyword'], font=f, fill=WHITE, anchor='mm')
         d.text((W / 2, 1400), 'Link DM mein aayega 📩'.replace(' 📩', ''), font=F('Poppins-Bold.ttf', 52), fill=INK, anchor='mm')
         return np.asarray(base)

@@ -1,0 +1,169 @@
+{
+ "voice": "aff/assets/aff02-Charon.mp3",
+ "segs": "aff/assets/aff02-Charon-segs.json",
+ "keyword": "COFFEE",
+ "title": "MILK FROTHER · ₹230",
+ "seed": 2,
+ "accent": [
+  150,
+  86,
+  40
+ ],
+ "images": {
+  "hero": [
+   "aff/img/a02-hkcuu.jpg",
+   [
+    0,
+    0,
+    1024,
+    1024
+   ]
+  ],
+  "drinks": [
+   "aff/img/a02-wxkhp.jpg",
+   [
+    0,
+    0,
+    1024,
+    1024
+   ]
+  ],
+  "mom": [
+   "aff/img/a02-o7krq.jpg",
+   [
+    0,
+    0,
+    1024,
+    1024
+   ]
+  ],
+  "detail": [
+   "aff/img/a02-ocy7y.jpg",
+   [
+    0,
+    0,
+    1024,
+    440
+   ]
+  ],
+  "charge": [
+   "aff/img/a02-ocy7y.jpg",
+   [
+    512,
+    440,
+    1024,
+    1102
+   ]
+  ],
+  "grip": [
+   "aff/img/a02-ocy7y.jpg",
+   [
+    0,
+    440,
+    512,
+    1102
+   ]
+  ],
+  "full": [
+   "aff/img/a02-ocy7y.jpg",
+   [
+    0,
+    0,
+    1024,
+    1102
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "img": "hero",
+   "zoom": [
+    1.25,
+    1.05
+   ],
+   "focus": [
+    0.55,
+    0.6
+   ],
+   "punch": "SIRF ₹230",
+   "cap": "Ghar par *cafe* jaisi jhaagdaar coffee — woh bhi sirf *₹230* mein!"
+  },
+  {
+   "line": 1,
+   "img": "hero",
+   "zoom": [
+    1.5,
+    1.8
+   ],
+   "focus": [
+    0.62,
+    0.55
+   ],
+   "punch": "SECONDS MEIN JHAAG",
+   "cap": "Ye hai rechargeable *milk frother* — doodh mein daalo, button dabao, *jhaag* hi jhaag."
+  },
+  {
+   "line": 2,
+   "img": "drinks",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    0.45,
+    0.3
+   ],
+   "punch": "6 DRINKS EK GADGET",
+   "cap": "Cappuccino, latte, cold coffee, hot chocolate, protein shake — *sab* banega."
+  },
+  {
+   "line": 3,
+   "img": "full",
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "punch": "3 SPEED · TYPE-C",
+   "cap": "3 speed, double whisk, aur *Type-C* charging — cell badalne ka *jhanjhat* khatam."
+  },
+  {
+   "line": 4,
+   "img": "detail",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "punch": "CLEAN KARNA EASY",
+   "cap": "Whisk nikalo, dhoo, wapas lagao — saaf karna *ekdum* aasaan."
+  },
+  {
+   "line": 5,
+   "img": "mom",
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "focus": [
+    0.5,
+    0.75
+   ],
+   "punch": "COD + 7 DIN RETURN",
+   "cap": "*Cash on delivery* bhi hai, aur 7 din ka *return* bhi."
+  },
+  {
+   "line": 6,
+   "type": "end",
+   "img": "hero",
+   "cap": "Follow karo, aur comment mein *COFFEE* likho — link DM mein!"
+  }
+ ]
+}
