@@ -1,0 +1,163 @@
+{
+ "voice": "aff/assets/aff01-Charon.mp3",
+ "segs": "aff/assets/aff01-Charon-segs.json",
+ "keyword": "CHAIN",
+ "title": "VIRAL SNAKE CHAIN",
+ "seed": 3,
+ "accent": [
+  214,
+  92,
+  38
+ ],
+ "images": {
+  "orange": [
+   "aff/img/a01-orange.png",
+   [
+    0,
+    417,
+    1080,
+    1857
+   ]
+  ],
+  "green": [
+   "aff/img/a01-green.png",
+   [
+    0,
+    417,
+    1080,
+    1857
+   ]
+  ],
+  "brown": [
+   "aff/img/a01-brown.png",
+   [
+    0,
+    597,
+    1080,
+    1677
+   ]
+  ],
+  "material": [
+   "aff/img/a01-info.png",
+   [
+    167,
+    581,
+    427,
+    838
+   ]
+  ],
+  "clasp": [
+   "aff/img/a01-info.png",
+   [
+    712,
+    581,
+    972,
+    838
+   ]
+  ],
+  "plating": [
+   "aff/img/a01-info.png",
+   [
+    162,
+    1216,
+    422,
+    1473
+   ]
+  ],
+  "length": [
+   "aff/img/a01-info.png",
+   [
+    712,
+    1216,
+    972,
+    1473
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "img": "brown",
+   "zoom": [
+    1.25,
+    1.0
+   ],
+   "punch": "YE SAANP NAHI HAI!",
+   "cap": "Ruko! Ye saanp nahi hai... ye hai is saal ki sabse *viral* snake chain!"
+  },
+  {
+   "line": 1,
+   "img": "brown",
+   "zoom": [
+    1.6,
+    2.0
+   ],
+   "focus": [
+    0.2,
+    0.62
+   ],
+   "punch": "REAL SNAKE-SKIN LOOK",
+   "cap": "Iska pattern dekho — bilkul asli *snake* skin jaisa, upar se *gold* finish."
+  },
+  {
+   "line": 2,
+   "imgs": [
+    "orange",
+    "green"
+   ],
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    0.6,
+    0.55
+   ],
+   "punch": "HAR OUTFIT PE HIT",
+   "cap": "Simple T-shirt ho ya shirt — gale mein daalo, poora *look* badal jaata hai."
+  },
+  {
+   "line": 3,
+   "img": "material",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "punch": "COPPER-IRON ALLOY",
+   "cap": "Copper-iron alloy se bani hai, *mazboot* hai — roz pehen sakte ho."
+  },
+  {
+   "line": 4,
+   "imgs": [
+    "clasp",
+    "length"
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "punch": "44.5 CM · COLLARBONE FIT",
+   "cap": "Lobster clasp hai, toh pehenna *aasaan*. Lambai lagbhag 44.5 cm — collarbone par *ekdum* fit."
+  },
+  {
+   "line": 5,
+   "img": "green",
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "focus": [
+    0.45,
+    0.6
+   ],
+   "punch": "TIP: PAANI SE DOOR",
+   "cap": "Bas ek tip — *paani* se door rakhna, chamak lambi chalegi."
+  },
+  {
+   "line": 6,
+   "type": "end",
+   "img": "brown",
+   "cap": "Follow karo, aur comment mein *CHAIN* likho — link DM mein!"
+  }
+ ]
+}
