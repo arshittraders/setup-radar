@@ -1,0 +1,128 @@
+{
+ "slug": "claude-photo-upload",
+ "keyword": "PHOTO",
+ "seed": 19,
+ "accent": [
+  13,
+  148,
+  136
+ ],
+ "accent2": [
+  217,
+  70,
+  239
+ ],
+ "titleword": "PHOTO",
+ "folder": "SCAN",
+ "format": "feature",
+ "voice": "dfg/assets/dfg1920-Charon.mp3",
+ "segs": "dfg/assets/dfg1920-Charon-segs.json",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Bill · Notes · Screenshot",
+   "big": [
+    "TYPE",
+    "MAT KARO,",
+    [
+     "PHOTO",
+     "acc"
+    ],
+    "DIKHAO!"
+   ],
+   "sizes": [
+    130,
+    110,
+    190,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free account"
+   ],
+   "cap": "Bill, notes, ya screenshot… type karne ki zaroorat nahi — bas Claude ko *photo* dikhao!"
+  },
+  {
+   "line": 1,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Chat box › + (neeche baayein)",
+   "active": 0,
+   "flip": 2.0,
+   "rows": [
+    [
+     "Add files or photos",
+     false
+    ]
+   ],
+   "cap": "Chat box mein, neeche baayein, *plus* dabao, aur *Add files or photos* chuno."
+  },
+  {
+   "line": 2,
+   "type": "upload",
+   "step": "PHONE PAR",
+   "file": "camera-photo.jpg",
+   "skill": "Camera",
+   "cap": "Phone par, plus dabakar, seedha *camera* se photo kheench lo."
+  },
+  {
+   "line": 3,
+   "type": "chat",
+   "title": "Idea 1",
+   "user": "Is notes ki photo ko saaf type kar do",
+   "skill": "Photo",
+   "steps": [
+    "Photo padhi",
+    "Text ready"
+   ],
+   "step_dt": 0.8,
+   "cap": "Idea ek: haath se likhe *notes* ki photo — bolo, ise saaf *type* kar do."
+  },
+  {
+   "line": 4,
+   "type": "usecase",
+   "num": "02",
+   "icon": "folder",
+   "title": "Dukaan ke bills",
+   "sub": "total nikaalo, ek baar jaancho",
+   "cap": "Idea do: dukaan ke *bills* ki photo — bolo, sabka *total* nikaal do. Bas ek baar, khud bhi jaanch lena."
+  },
+  {
+   "line": 5,
+   "type": "chat",
+   "title": "Idea 3",
+   "user": "Ye error kaise theek hoga?",
+   "skill": "Screenshot",
+   "steps": [
+    "Error samjha",
+    "3 steps"
+   ],
+   "step_dt": 0.8,
+   "cap": "Idea teen: kisi *error* ka screenshot — poochho, ye theek kaise hoga?"
+  },
+  {
+   "line": 6,
+   "type": "checks",
+   "title": "LIMIT",
+   "items": [
+    "20 files / chat",
+    "JPG · PNG · GIF · WebP"
+   ],
+   "dt": 0.7,
+   "cap": "Ek chat mein, *20 files* tak daal sakte ho. JPG, PNG, sab chalta hai."
+  },
+  {
+   "line": 7,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *PHOTO* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

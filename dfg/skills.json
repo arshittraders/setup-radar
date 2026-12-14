@@ -217,5 +217,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://claude.com/pricing"
+ },
+ {
+  "keyword": "PHOTO",
+  "reel": "dfg-19",
+  "used_on": "2026-12-16",
+  "name": "Claude photo/file upload (free feature)",
+  "repo": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+ },
+ {
+  "keyword": "SHARE",
+  "reel": "dfg-20",
+  "used_on": "2026-12-16",
+  "name": "Share a Claude chat link (snapshot)",
+  "repo": "https://support.claude.com/en/articles/10593882-share-and-unshare-chats",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/10593882-share-and-unshare-chats"
  }
 ]

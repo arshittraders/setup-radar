@@ -1,0 +1,131 @@
+{
+ "slug": "claude-share-chat",
+ "keyword": "SHARE",
+ "seed": 20,
+ "accent": [
+  220,
+  38,
+  38
+ ],
+ "accent2": [
+  37,
+  99,
+  235
+ ],
+ "titleword": "LINK",
+ "folder": "SHARE",
+ "format": "feature",
+ "voice": "dfg/assets/dfg20b-Charon.mp3",
+ "segs": "dfg/assets/dfg20b-Charon-segs.json",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Screenshot mat lo",
+   "big": [
+    "POORI",
+    "CHAT KA",
+    [
+     "LINK",
+     "acc"
+    ],
+    "BHEJO"
+   ],
+   "sizes": [
+    130,
+    110,
+    200,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "1 click"
+   ],
+   "cap": "Claude ka jawab, dost ko bhejna hai? *Screenshot* mat lo — poori chat ka *link* bhejo!"
+  },
+  {
+   "line": 1,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Chat › upar daayein › Share",
+   "active": 0,
+   "flip": 2.0,
+   "rows": [
+    [
+     "Share",
+     false
+    ],
+    [
+     "Copy link",
+     false
+    ]
+   ],
+   "cap": "Chat ke upar, daayin taraf, *Share* dabao… aur *Copy link*."
+  },
+  {
+   "line": 2,
+   "type": "checks",
+   "title": "LINK MEIN",
+   "items": [
+    "Poori chat (us waqt tak)",
+    "Artifacts bhi"
+   ],
+   "dt": 0.7,
+   "cap": "Link kholne wala, us samay tak ki, *poori chat* dekhega — banaye hue *artifacts* ke saath."
+  },
+  {
+   "line": 3,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Plan ya recipe",
+   "sub": "family group mein",
+   "cap": "Idea ek: banaya hua *plan*, ya *recipe*, family group mein bhejo."
+  },
+  {
+   "line": 4,
+   "type": "usecase",
+   "num": "02",
+   "icon": "rocket",
+   "title": "Team ko idea",
+   "sub": "ek hi link mein",
+   "cap": "Idea do: *team* ko, poora idea, ek hi *link* mein samjhao."
+  },
+  {
+   "line": 5,
+   "type": "chat",
+   "title": "Baad mein aur baat?",
+   "user": "Share › Update shared chat",
+   "skill": "Share",
+   "steps": [
+    "Link update"
+   ],
+   "step_dt": 0.8,
+   "cap": "Baad mein aur baat ki? Share kholkar, *Update shared chat* dabao."
+  },
+  {
+   "line": 6,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Link se koi bhi dekhe",
+    "Uploaded files share nahi",
+    "Band: Private karo"
+   ],
+   "dt": 0.7,
+   "cap": "Dhyaan rakho: link wala koi bhi, chat dekh sakta hai. Upload ki hui *files*, share nahi hotin. Band karna ho, to *Private* kar do."
+  },
+  {
+   "line": 7,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *SHARE* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
