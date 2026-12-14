@@ -316,12 +316,28 @@ async function newsKick() {
     console.log('news-daily kicked', d.status);
   } catch (e) { console.error('newsKick', e); }
 }
+// Aarav Jaiswal Trader watchdog (14 Dec): ajt-daily.yml schedules fire hours late (13 Dec 19:00 missed) → if a mkt job
+// is queued and no ajt-daily run started in the last 40 min, dispatch it (concurrency group + claim make extras no-ops).
+let mktChk = 0;
+async function mktKick() {
+  const tk = process.env.GH_TOKEN, repo = process.env.GITHUB_REPOSITORY; if (!tk || !repo) return;
+  if (Date.now() - mktChk < 10 * 60e3) return; mktChk = Date.now();
+  const H = { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' };
+  try {
+    const p = await sup({ action: 'w_peek', kind: 'mkt' }); if (!p.queued) return;
+    const since = new Date(Date.now() - 40 * 60e3).toISOString();
+    const r = await (await fetch(`https://api.github.com/repos/${repo}/actions/workflows/ajt-daily.yml/runs?per_page=5&created=%3E${since}`, { headers: H })).json();
+    if ((r.workflow_runs || []).length) return;
+    const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/ajt-daily.yml/dispatches`, { method: 'POST', headers: H, body: JSON.stringify({ ref: 'main' }) });
+    console.log('ajt-daily kicked', d.status);
+  } catch (e) { console.error('mktKick', e); }
+}
 (async () => {
   // stay on duty (GitHub cron is slow): pick up new jobs within ~1 min for up to STAY minutes
   const t0 = Date.now(), STAY = Number(process.env.STAY_MIN || 0) * 60e3; let n = 0;
   for (;;) {
     if (await one()) { n++; continue; }
-    if (!process.env.KIND) await newsKick();
+    if (!process.env.KIND) { await newsKick(); await mktKick(); }
     if (Date.now() - t0 > STAY) break;
     await new Promise(r => setTimeout(r, 60e3));
   }
