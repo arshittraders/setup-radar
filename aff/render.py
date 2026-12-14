@@ -73,9 +73,9 @@ def pill(d, cx, y, txt, font, fill, fg, pad=34, h=None):
 
 def punch(base, txt, t, y=1160, size=78):
     if not txt: return
-    a = back(t * 2.2); d = ImageDraw.Draw(base); f = F('ArchivoBlack-Regular.ttf', size)
+    a = back(t * 2.2); d = ImageDraw.Draw(base); FN = 'Poppins-Bold.ttf' if '₹' in txt else 'ArchivoBlack-Regular.ttf'; f = F(FN, size)
     tw = d.textlength(txt, font=f)
-    while tw > 960: size -= 4; f = F('ArchivoBlack-Regular.ttf', size); tw = d.textlength(txt, font=f)
+    while tw > 960: size -= 4; f = F(FN, size); tw = d.textlength(txt, font=f)
     lay = Image.new('RGBA', (W, 220), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     ld.rounded_rectangle((W / 2 - tw / 2 - 36, 30, W / 2 + tw / 2 + 36, 30 + size + 50), 30, fill=ACC + (255,))
     ld.text((W / 2, 30 + (size + 50) / 2), txt, font=f, fill=WHITE, anchor='mm')
