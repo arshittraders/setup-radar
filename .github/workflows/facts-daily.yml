@@ -1,0 +1,71 @@
+name: Fact Sutra daily
+# Studio books kind "fact" jobs (pg_cron fact-book → public.fact_book: 08:45 + 18:45 IST). This claims one, takes facts/bank.json[plan.fact_idx],
+# makes 5 free SDXL images (no faces), Gemini TTS (edge fallback) → Chatterbox VC in Bunty's voice, renders facts/render.py, hands to Studio (ready → auto-post).
+on:
+  schedule:
+    - cron: '30 0 * * *'    # 06:00 IST (08:45 slot)
+    - cron: '15 2 * * *'    # 07:45 IST backup
+    - cron: '30 10 * * *'   # 16:00 IST (18:45 slot)
+    - cron: '15 12 * * *'   # 17:45 IST backup
+  workflow_dispatch:
+    inputs:
+      sample: { description: "bank index → no Studio job, video to release studio-debug", default: '' }
+permissions: { contents: write, id-token: write }
+concurrency: { group: facts-daily, cancel-in-progress: false }
+jobs:
+  fact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "facts\ncbtts\nimggen\nlong\ndfg/fonts\nstudio/voices" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\n~/.cache/pip", key: hf-sdxl-turbo-v1 }
+      - name: Claim
+        id: c
+        run: |
+          if [ -n "${{ inputs.sample }}" ]; then echo '{"id":"","plan":{"fact_idx":${{ inputs.sample }}}}' > job.json
+          else node facts/io.js claim > job.json; fi
+          if [ "$(jq -r '.plan.fact_idx // "null"' job.json)" = "null" ]; then echo "no job"; echo "go=0" >> $GITHUB_OUTPUT; exit 0; fi
+          echo "go=1" >> $GITHUB_OUTPUT; jq -c '{id, plan}' job.json
+          python3 facts/build.py $(jq -r .plan.fact_idx job.json) w
+      - name: Images (free SDXL)
+        if: steps.c.outputs.go == '1'
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null) &
+          bash imggen/setup.sh && python imggen/sdxl.py w/img.json; wait; ls -la w
+      - name: Voice (Bunty VC)
+        if: steps.c.outputs.go == '1'
+        run: |
+          pip install -q edge-tts && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts
+          mkdir -p src
+          node cbtts/gm_src.js w/lines.json Charon "Speak in natural Hindi as an excited, fun Indian facts creator on YouTube Shorts with a slightly deep voice — full of emotion: mysterious curious hook, amazed surprise on the big reveal, playful laugh in the voice on funny parts, energetic and warm. Quick lively pace, punch on key words. Not robotic, not a news reader. Say exactly:" \
+            || { rm -f src/*; python3 cbtts/edge_src.py w/lines.json "hi-IN-MadhurNeural@+10%" "src/Charon-{i}.wav"; }
+          ffmpeg -v error -y -i studio/voices/bunty.wav -ac 1 -ar 24000 -af "silenceremove=start_periods=1:start_threshold=-40dB,afftdn" -t 20 ref.wav
+          python3 cbtts/vc.py ref.wav Charon $(jq length w/lines.json) fsd
+          cp fsd-Charon.mp3 w/vo.mp3 && cp fsd-Charon-segs.json w/vo-segs.json
+      - name: Render
+        if: steps.c.outputs.go == '1'
+        run: |
+          pip install -q numpy pillow
+          python3 facts/render.py w/spec.json w/out.mp4
+          mkdir -p out && cp w/out.mp4 out/out.mp4 && ffmpeg -v error -y -ss 1.2 -i out/out.mp4 -frames:v 1 out/thumb.jpg && : > out/chapters.txt
+          python3 -c "import json,subprocess as s;d=float(s.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','out/out.mp4']));json.dump({'duration':round(d,1)},open('out/meta.json','w'))"
+      - name: Sample → release
+        if: steps.c.outputs.go == '1' && inputs.sample != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: cp out/out.mp4 fact-sample-${{ inputs.sample }}.mp4 && gh release upload studio-debug fact-sample-${{ inputs.sample }}.mp4 --clobber -R ${{ github.repository }}
+      - name: Hand to Studio
+        if: steps.c.outputs.go == '1' && inputs.sample == ''
+        run: |
+          J=$(jq -r .id job.json)
+          jq -s '.[0].plan + .[1] + {kind: "own", format: "reel"}' job.json w/meta.json > plan.json
+          node facts/io.js plan "$J" plan.json
+          node long/studio_io.js done "$J" out
+      - name: Fail job
+        if: failure() && inputs.sample == ''
+        run: '[ -f job.json ] && J=$(jq -r ".id // empty" job.json) && [ -n "$J" ] && node long/studio_io.js fail "$J" "fact build failed (run ${{ github.run_id }})" || true'
