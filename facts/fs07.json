@@ -1,6 +1,6 @@
 {
- "voice": "facts/assets/fsb1-Charon.mp3",
- "segs": "facts/assets/fsb1-Charon-segs.json",
+ "voice": "facts/assets/fsb3-Charon.mp3",
+ "segs": "facts/assets/fsb3-Charon-segs.json",
  "brand": "FACT SUTRA",
  "seed": 13,
  "end": {

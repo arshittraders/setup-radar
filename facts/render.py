@@ -54,44 +54,57 @@ def kb(name, u, zoom, focus):
     big = im.resize((int(im.width * z), int(im.height * z)), Image.BILINEAR)
     cx = int(max(0, min(big.width - W, fx * big.width - W / 2))); cy = int(max(0, min(big.height - H, fy * big.height - H / 2)))
     return big.crop((cx, cy, cx + W, cy + H))
+BGL = Image.new('RGB', (W, H)); _d = ImageDraw.Draw(BGL)
+for y in range(H): t = y / H; _d.line([(0, y), (W, y)], fill=(int(255 - 6 * t), int(248 - 20 * t), int(226 - 40 * t)))
+for k in range(0, W + H, 90): _d.line([(k, 0), (k - H, H)], fill=(250, 238, 205), width=18)
+LOGO = None
+def card(base, im, box, u, zoom, focus, r=40):
+    x0, y0, x1, y1 = box; bw, bh = x1 - x0, y1 - y0; z = zoom[0] + (zoom[1] - zoom[0]) * u
+    sc = max(bw / im.width, bh / im.height) * z; iw, ih = int(im.width * sc), int(im.height * sc)
+    cx = int(max(0, min(iw - bw, focus[0] * iw - bw / 2))); cy = int(max(0, min(ih - bh, focus[1] * ih - bh / 2)))
+    ph = im.resize((iw, ih), Image.BILINEAR).crop((cx, cy, cx + bw, cy + bh))
+    sh = Image.new('L', (W, H), 0); ImageDraw.Draw(sh).rounded_rectangle((x0 + 6, y0 + 20, x1 + 6, y1 + 20), r, fill=110)
+    base.paste((90, 60, 20), (0, 0), sh.filter(ImageFilter.GaussianBlur(24)))
+    m = Image.new('L', (bw, bh), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, bw - 1, bh - 1), r, fill=255); base.paste(ph, (x0, y0), m)
+    ImageDraw.Draw(base).rounded_rectangle((x0, y0, x1, y1), r, outline=(255, 255, 255), width=10)
 def frame(n):
     tt = n / FPS; i = max([k for k in range(len(SC)) if starts[k] <= tt] or [0]); s = SC[i]; lt = tt - starts[i]; u = lt / durs[i]
-    base = kb(s['img'], u, s.get('zoom', [1.04, 1.16]), s.get('focus', [0.5, 0.5]))
-    if lt < 0.25 and i > 0:  # quick flash cut
-        base = Image.blend(base, Image.new('RGB', (W, H), WHITE), (0.25 - lt) / 0.25 * 0.5)
-    base.paste(BLACK, (0, 0), GRAD); d = ImageDraw.Draw(base)
-    # brand pill
-    fb = F('ArchivoBlack-Regular.ttf', 40); bt = SPEC.get('brand', 'FACT SUTRA'); tw = d.textlength(bt, font=fb)
-    d.rounded_rectangle((W / 2 - tw / 2 - 40, 236, W / 2 + tw / 2 + 40, 306), 35, fill=YEL); d.text((W / 2, 271), bt, font=fb, fill=INK, anchor='mm')
+    base = BGL.copy(); d = ImageDraw.Draw(base)
+    fb = F('ArchivoBlack-Regular.ttf', 38); bt = SPEC.get('brand', 'FACT SUTRA'); tw = d.textlength(bt, font=fb)
+    d.rounded_rectangle((W / 2 - tw / 2 - 40, 226, W / 2 + tw / 2 + 40, 294), 34, fill=INK); d.text((W / 2, 260), bt, font=fb, fill=YEL, anchor='mm')
+    nsc = len(SC); dx = 34
+    for k in range(nsc):
+        x = W / 2 - (nsc - 1) * dx / 2 + k * dx; d.ellipse((x - 9, 318, x + 9, 336), fill=ACC if k <= i else (225, 210, 180))
     if s.get('type') == 'end':
-        k = back((lt - 0.1) * 2.2); f = F('ArchivoBlack-Regular.ttf', int(110 * max(0.05, k)))
-        d.text((W / 2, 820), SPEC['end']['a'], font=f, fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=INK)
-        f2 = F('ArchivoBlack-Regular.ttf', int(96 * max(0.05, back((lt - 0.4) * 2.2))))
-        bw = d.textlength(SPEC['end']['b'], font=F('ArchivoBlack-Regular.ttf', 96)) + 80; pul = 1 + 0.04 * np.sin(lt * 7)
-        d.rounded_rectangle((W / 2 - bw / 2 * pul, 900, W / 2 + bw / 2 * pul, 1040), 40, fill=ACC); d.text((W / 2, 970), SPEC['end']['b'], font=f2, fill=WHITE, anchor='mm')
-    else:
-        # headline punch
-        a = back((lt - 0.05) * 2.4); txt = s.get('head', ''); size = 92; f = F('ArchivoBlack-Regular.ttf', size)
-        while d.textlength(txt, font=f) > 960: size -= 4; f = F('ArchivoBlack-Regular.ttf', size)
-        lay = Image.new('RGBA', (W, 200), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-        ld.text((W / 2, 100), txt, font=f, fill=YEL, anchor='mm', stroke_width=9, stroke_fill=INK)
-        sc = max(0.01, a); lay = lay.resize((int(W * sc), int(200 * sc)))
-        base.paste(lay, (int(W / 2 - lay.width / 2), int(390 - 100 * sc + 100)), lay); d = ImageDraw.Draw(base)
-    # captions (word highlight)
+        card(base, img(s['img']), (240, 440, 840, 1040), u, (1.0, 1.08), (0.5, 0.5), r=300); d = ImageDraw.Draw(base)
+        k = back((lt - 0.1) * 2.2); f = F('ArchivoBlack-Regular.ttf', int(104 * max(0.05, k)))
+        d.text((W / 2, 1110), SPEC['end']['a'], font=f, fill=INK, anchor='mm')
+        bw = d.textlength(SPEC['end']['b'], font=F('ArchivoBlack-Regular.ttf', 84)) + 90; pul = 1 + 0.04 * np.sin(lt * 7)
+        f2 = F('ArchivoBlack-Regular.ttf', int(84 * max(0.05, back((lt - 0.4) * 2.2))))
+        d.rounded_rectangle((W / 2 - bw / 2 * pul, 1180, W / 2 + bw / 2 * pul, 1310), 40, fill=ACC); d.text((W / 2, 1245), SPEC['end']['b'], font=f2, fill=WHITE, anchor='mm')
+        return np.asarray(base)
+    a = back((lt - 0.02) * 2.6); txt = s.get('head', ''); size = 84; f = F('ArchivoBlack-Regular.ttf', size)
+    while d.textlength(txt, font=f) > 940: size -= 4; f = F('ArchivoBlack-Regular.ttf', size)
+    lay = Image.new('RGBA', (W, 170), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay); tw = ld.textlength(txt, font=f)
+    ld.rounded_rectangle((W / 2 - tw / 2 - 34, 25, W / 2 + tw / 2 + 34, 25 + size + 44), 26, fill=YEL)
+    ld.text((W / 2, 25 + (size + 44) / 2), txt, font=f, fill=INK, anchor='mm')
+    sc = max(0.01, a); lay = lay.resize((int(W * sc), int(170 * sc))).rotate(-1.5, expand=False)
+    base.paste(lay, (int(W / 2 - lay.width / 2), int(360 + 85 * (1 - sc))), lay)
+    off = int((1 - ease(lt * 3)) * 120)
+    card(base, img(s['img']), (110, 560 + off, 970, 1200 + off), u, s.get('zoom', [1.0, 1.1]), s.get('focus', [0.5, 0.5])); d = ImageDraw.Draw(base)
     ws = CAPS[i]; lines, cur = [], []
     for w in ws:
-        if cur and sum(len(x[0]) + 1 for x in cur) + len(w[0]) > 18: lines.append(cur); cur = []
+        if cur and sum(len(x[0]) + 1 for x in cur) + len(w[0]) > 20: lines.append(cur); cur = []
         cur.append(w)
     if cur: lines.append(cur)
     act = [l for l in lines if l[0][1] <= tt + 0.05] or [lines[0]]; ln = act[-1]
-    fc = F('Poppins-Bold.ttf', 72); txt = [w[0].replace('*', '') for w in ln]
-    tw = sum(d.textlength(x + ' ', font=fc) for x in txt); x = W / 2 - tw / 2; y = 1250 if s.get('type') != 'end' else 1150
+    fc = F('Poppins-Bold.ttf', 60); txt = [w[0].replace('*', '') for w in ln]
+    tw = sum(d.textlength(x + ' ', font=fc) for x in txt); x = W / 2 - tw / 2; y = 1262
+    d.rounded_rectangle((x - 34, y - 16, x + tw + 20, y + 92), 30, fill=WHITE, outline=(235, 215, 170), width=4)
     for (w, a0, b0), st in zip(ln, txt):
-        on = a0 <= tt; col = YEL if (w.startswith('*') and on) else (WHITE if on else (200, 200, 200))
-        if on and tt < b0: col = YEL
-        d.text((x, y), st, font=fc, fill=col, stroke_width=7, stroke_fill=INK); x += d.textlength(st + ' ', font=fc)
-    # progress bar
-    d.rectangle((0, H - 10, int(W * tt / TOT), H), fill=YEL)
+        on = a0 <= tt; col = ACC if w.startswith('*') else (INK if on else (175, 165, 150))
+        d.text((x, y), st, font=fc, fill=col); x += d.textlength(st + ' ', font=fc)
+    d.rectangle((0, H - 10, int(W * tt / TOT), H), fill=ACC)
     return np.asarray(base)
 if STILL:
     for t in STILL: Image.fromarray(frame(min(NF - 1, int(t * FPS)))).save(f'{OUT}-{t:g}.png')
