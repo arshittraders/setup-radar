@@ -1,0 +1,62 @@
+{
+ "voice": "facts/assets/fs01-Charon.mp3",
+ "segs": "facts/assets/fs01-Charon-segs.json",
+ "brand": "FACT SUTRA",
+ "seed": 5,
+ "end": {
+  "a": "PATA THA?",
+  "b": "FOLLOW KARO"
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "img": "facts/img/fs01-1.png",
+   "head": "3 DIL WALA JEEV?!",
+   "cap": "Kya aap jaante ho... duniya mein ek jeev aisa bhi hai, jiske *teen dil* hote hain!"
+  },
+  {
+   "line": 1,
+   "img": "facts/img/fs01-2.png",
+   "head": "OCTOPUS = 3 HEARTS",
+   "cap": "Ji haan! *Octopus* ke paas poore teen dil hote hain.",
+   "zoom": [
+    1.5,
+    1.62
+   ],
+   "focus": [
+    0.5,
+    0.18
+   ]
+  },
+  {
+   "line": 2,
+   "img": "facts/img/fs01-3.png",
+   "head": "2 + 1 = 3",
+   "cap": "Do dil galphadon tak khoon pahunchate hain... aur teesra, *poore sharir* tak."
+  },
+  {
+   "line": 3,
+   "img": "facts/img/fs01-4.png",
+   "head": "KHOON NEELA!",
+   "cap": "Aur maze ki baat — iska khoon laal nahi, *neela* hota hai!"
+  },
+  {
+   "line": 4,
+   "img": "facts/img/fs01-5.png",
+   "head": "HEMOCYANIN",
+   "cap": "Kyunki iske khoon mein *copper* wala protein hota hai — *hemocyanin*."
+  },
+  {
+   "line": 5,
+   "img": "facts/img/fs01-6.png",
+   "head": "TAIRNA = DIL BAND",
+   "cap": "Tairte waqt iska main dil *dhadakna band* kar deta hai... isliye ye *rengna* pasand karta hai!"
+  },
+  {
+   "line": 6,
+   "type": "end",
+   "img": "facts/img/fs01-1.png",
+   "cap": "Aise hi mazedaar facts ke liye *Fact Sutra* ko follow karo!"
+  }
+ ]
+}
