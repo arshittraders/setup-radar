@@ -1,6 +1,6 @@
 {
- "voice": "facts/assets/fsb1-Charon.mp3",
- "segs": "facts/assets/fsb1-Charon-segs.json",
+ "voice": "facts/assets/fsb2-Charon.mp3",
+ "segs": "facts/assets/fsb2-Charon-segs.json",
  "brand": "FACT SUTRA",
  "seed": 10,
  "end": {
@@ -9,37 +9,37 @@
  },
  "scenes": [
   {
-   "line": 12,
+   "line": 6,
    "img": "facts/img/fs04-1.png",
    "head": "KELA = BERRY?!",
    "cap": "Kya aap jaante ho... *kela* ek berry hai, par *strawberry* berry nahi!"
   },
   {
-   "line": 13,
+   "line": 7,
    "img": "facts/img/fs04-2.png",
    "head": "SCIENCE KA SACH",
    "cap": "Ajeeb laga na? Par *science* ki bhasha mein, yahi sach hai!"
   },
   {
-   "line": 14,
+   "line": 8,
    "img": "facts/img/fs04-3.png",
    "head": "BEEJ ANDAR",
    "cap": "Botany mein *berry* wo phal hai, jiske *beej andar* hote hain."
   },
   {
-   "line": 15,
+   "line": 9,
    "img": "facts/img/fs04-4.png",
    "head": "BEEJ BAAHAR",
    "cap": "Strawberry ke beej *baahar* hote hain — isliye woh berry *nahi!*"
   },
   {
-   "line": 16,
+   "line": 10,
    "img": "facts/img/fs04-5.png",
    "head": "TAMATAR BHI!",
    "cap": "Isi hisaab se — *tamatar, angoor* aur *baingan* bhi berry hain!"
   },
   {
-   "line": 17,
+   "line": 11,
    "type": "end",
    "img": "facts/img/fs04-1.png",
    "cap": "Aise hi mazedaar facts ke liye *Fact Sutra* ko follow karo!"

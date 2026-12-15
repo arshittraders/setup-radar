@@ -1,6 +1,6 @@
 {
- "voice": "facts/assets/fsb1-Charon.mp3",
- "segs": "facts/assets/fsb1-Charon-segs.json",
+ "voice": "facts/assets/fsb2-Charon.mp3",
+ "segs": "facts/assets/fsb2-Charon-segs.json",
  "brand": "FACT SUTRA",
  "seed": 9,
  "end": {
@@ -9,37 +9,37 @@
  },
  "scenes": [
   {
-   "line": 6,
+   "line": 0,
    "img": "facts/img/fs03-1.png",
    "head": "DINOSAUR NAHI!",
    "cap": "Kya aap jaante ho... ab tak ka *sabse bada* jaanwar, dinosaur nahi hai!"
   },
   {
-   "line": 7,
+   "line": 1,
    "img": "facts/img/fs03-2.png",
    "head": "BLUE WHALE",
    "cap": "Woh hai — *blue whale!* Lambai lagbhag *30 meter* tak."
   },
   {
-   "line": 8,
+   "line": 2,
    "img": "facts/img/fs03-3.png",
    "head": "DIL = 180 KG",
    "cap": "Iska *dil* akele hi lagbhag *180 kilo* ka hota hai!"
   },
   {
-   "line": 9,
+   "line": 3,
    "img": "facts/img/fs03-4.png",
    "head": "JEEBH = HAATHI",
    "cap": "Aur iski *jeebh* ka wazan... ek *haathi* jitna ho sakta hai!"
   },
   {
-   "line": 10,
+   "line": 4,
    "img": "facts/img/fs03-5.png",
    "head": "KHAANA: KRILL",
    "cap": "Itna bada hokar bhi, ye khaata hai chhote-chhote *krill* jheenge!"
   },
   {
-   "line": 11,
+   "line": 5,
    "type": "end",
    "img": "facts/img/fs03-1.png",
    "cap": "Aise hi mazedaar facts ke liye *Fact Sutra* ko follow karo!"
