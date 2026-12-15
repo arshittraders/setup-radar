@@ -41,12 +41,12 @@ jobs:
       - name: Voice (Bunty VC)
         if: steps.c.outputs.go == '1'
         run: |
-          pip install -q edge-tts && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts
+          python -m venv /tmp/vc && /tmp/vc/bin/pip install -q edge-tts && /tmp/vc/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && /tmp/vc/bin/pip install -q chatterbox-tts   # own venv: SDXL's newer transformers breaks chatterbox
           mkdir -p src
           node cbtts/gm_src.js w/lines.json Charon "Speak in natural Hindi as an excited, fun Indian facts creator on YouTube Shorts with a slightly deep voice — full of emotion: mysterious curious hook, amazed surprise on the big reveal, playful laugh in the voice on funny parts, energetic and warm. Quick lively pace, punch on key words. Not robotic, not a news reader. Say exactly:" \
-            || { rm -f src/*; python3 cbtts/edge_src.py w/lines.json "hi-IN-MadhurNeural@+10%" "src/Charon-{i}.wav"; }
+            || { rm -f src/*; /tmp/vc/bin/python cbtts/edge_src.py w/lines.json "hi-IN-MadhurNeural@+10%" "src/Charon-{i}.wav"; }
           ffmpeg -v error -y -i studio/voices/bunty.wav -ac 1 -ar 24000 -af "silenceremove=start_periods=1:start_threshold=-40dB,afftdn" -t 20 ref.wav
-          python3 cbtts/vc.py ref.wav Charon $(jq length w/lines.json) fsd
+          /tmp/vc/bin/python cbtts/vc.py ref.wav Charon $(jq length w/lines.json) fsd
           cp fsd-Charon.mp3 w/vo.mp3 && cp fsd-Charon-segs.json w/vo-segs.json
       - name: Render
         if: steps.c.outputs.go == '1'
