@@ -1,0 +1,11 @@
+{"name":"Tarunjeet","day":1,"days":100,"goal":100000,"jama":0,"kamai":0,"donation":0,"handle":"@tarunjeet_bike_challenge","qr":"challenge/img/tj-qr.png",
+ "voice":"challenge/assets/tj01-Charon.mp3","segs":"challenge/assets/tj01-Charon-segs.json",
+ "lines":[
+  {"head":"Sat Sri Akal dosto!","sub":"Main Tarunjeet, 28 saal","mood":"happy","pose":"wave","cap":"Sat Sri Akal dosto! Mera naam *Tarunjeet* hai... umar 28 saal."},
+  {"head":"Meri purani bike","sub":"Saath deti hai, par thak gayi hai","mood":"sad","pose":"point","bike":1,"cap":"Ye hai meri *purani bike*... roz saath deti hai, par ab ye bhi thak chuki hai."},
+  {"head":"100 DIN CHALLENGE","sub":"Nayi bike ka sapna","mood":"hope","pose":"thumbs","cap":"Isiliye aaj se *challenge* shuru — 100 din mein, *nayi bike* ke liye paise jodne ka."},
+  {"head":"Poora hisaab","sub":"Har video mein, imaandari se","mood":"happy","pose":"join","cap":"Roz ki mehnat ki kamai, aur aapka pyaar — sabka *poora hisaab* har video mein."},
+  {"head":"Day 1: Gullak khaali","sub":"Par dil mein poori ummeed","mood":"hope","pose":"idle","cap":"Aaj pehla din hai... gullak abhi *khaali* hai. Par dil mein, poori *ummeed* hai."},
+  {"head":"Scanner bagal mein","sub":"₹10 bhi bahut badi baat","mood":"happy","pose":"point","cap":"Saath dena chaho, toh *scanner* bagal mein hai. *₹10* bhi mere liye badi baat hai."},
+  {"head":"Like · Subscribe · Share","sub":"Yahi meri asli taakat","mood":"thanks","pose":"heart","cap":"Paise na bhi de sako — koi baat nahi! Bas *like, subscribe* aur *share* kar do."},
+  {"head":"Kal milte hain — Day 2","sub":"Rab Raakha","mood":"thanks","pose":"wave","cap":"Kal milte hain, *Day 2* par. Rab Raakha!"}]}
