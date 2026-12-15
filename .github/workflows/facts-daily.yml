@@ -43,7 +43,7 @@ jobs:
         run: |
           python -m venv /tmp/vc && /tmp/vc/bin/pip install -q edge-tts && /tmp/vc/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && /tmp/vc/bin/pip install -q chatterbox-tts   # own venv: SDXL's newer transformers breaks chatterbox
           mkdir -p src
-          node cbtts/gm_src.js w/lines.json Charon "Speak in natural Hindi as an excited, fun Indian facts creator on YouTube Shorts with a slightly deep voice — full of emotion: mysterious curious hook, amazed surprise on the big reveal, playful laugh in the voice on funny parts, energetic and warm. Quick lively pace, punch on key words. Not robotic, not a news reader. Say exactly:" \
+          node cbtts/gm_src.js w/lines.json Charon "Speak in natural Hindi as a joyful, excited young Indian man — a fun facts creator on YouTube Shorts with a warm male voice — full of emotion: curious hook, amazed surprise on the big reveal, happy laugh in the voice on funny parts, energetic and cheerful. Quick lively pace, punch on key words. Not robotic, not a news reader. Say exactly:" \
             || { rm -f src/*; /tmp/vc/bin/python cbtts/edge_src.py w/lines.json "hi-IN-MadhurNeural@+10%" "src/Charon-{i}.wav"; }
           python3 -c "
           import json,subprocess as s,os
@@ -53,7 +53,7 @@ jobs:
               if d < len(l)/22: print('short line',i,d); os.path.exists(f) and os.remove(f)
           "
           /tmp/vc/bin/python cbtts/edge_src.py w/lines.json "hi-IN-MadhurNeural@+10%" "src/Charon-{i}.wav"   # fills only missing/short lines
-          ffmpeg -v error -y -i studio/voices/bunty.wav -ac 1 -ar 24000 -af "silenceremove=start_periods=1:start_threshold=-40dB,afftdn" -t 20 ref.wav
+          ffmpeg -v error -y -i studio/voices/bunty-el.wav -ac 1 -ar 24000 -af "silenceremove=start_periods=1:start_threshold=-40dB,afftdn" -t 20 ref.wav
           /tmp/vc/bin/python cbtts/vc.py ref.wav Charon $(jq length w/lines.json) fsd
           cp fsd-Charon.mp3 w/vo.mp3 && cp fsd-Charon-segs.json w/vo-segs.json
       - name: Render
