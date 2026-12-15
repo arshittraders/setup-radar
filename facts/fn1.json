@@ -1,0 +1,60 @@
+{
+ "voice": "facts/assets/fsn1-Charon.mp3",
+ "segs": "facts/assets/fsn1-Charon-segs.json",
+ "brand": "FACT SUTRA",
+ "seed": 21,
+ "end": {
+  "a": "PATA THA?",
+  "b": "FOLLOW KARO"
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "img": "facts/img/fn1-1.png",
+   "head": "CLEOPATRA vs MOON?!",
+   "cap": "Cleopatra — *moon landing* ke kareeb thi... ya *pyramid* ke? Jawab aakhir mein!"
+  },
+  {
+   "line": 1,
+   "img": "facts/img/fn1-1.png",
+   "head": "PYRAMID: ~4500 SAAL",
+   "cap": "Giza ka *pyramid* — lagbhag *4500 saal* pehle bana."
+  },
+  {
+   "line": 2,
+   "img": "facts/img/fn1-2.png",
+   "head": "+2500 SAAL BAAD",
+   "cap": "Aur *Cleopatra?* Uske *2500 saal* baad paida hui!"
+  },
+  {
+   "line": 3,
+   "img": "facts/img/fn1-3.png",
+   "head": "PYRAMID = KHANDHAR",
+   "cap": "Cleopatra ke liye bhi pyramid *purane khandhar* the!"
+  },
+  {
+   "line": 4,
+   "img": "facts/img/fn1-4.png",
+   "head": "1969: CHAAND",
+   "cap": "Chaand par insaan *1969* mein — Cleopatra ke *2000 saal* baad."
+  },
+  {
+   "line": 5,
+   "img": "facts/img/fn1-2.png",
+   "head": "MOON KE KAREEB!",
+   "cap": "Jawab — Cleopatra *moon landing* ke zyada kareeb thi! *Hairaan* hue na?"
+  },
+  {
+   "line": 6,
+   "img": "facts/img/fn1-5.png",
+   "head": "MAMMOTH ZINDA THE!",
+   "cap": "Ek aur jhatka — pyramid bante waqt *mammoth* abhi bhi *zinda* the!"
+  },
+  {
+   "line": 7,
+   "type": "end",
+   "img": "facts/img/fn1-1.png",
+   "cap": "Comment karo — kaunsa fact *shocking* tha? Follow *Fact Sutra!*"
+  }
+ ]
+}

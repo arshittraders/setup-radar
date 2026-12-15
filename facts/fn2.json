@@ -1,0 +1,60 @@
+{
+ "voice": "facts/assets/fsn1-Charon.mp3",
+ "segs": "facts/assets/fsn1-Charon-segs.json",
+ "brand": "FACT SUTRA",
+ "seed": 22,
+ "end": {
+  "a": "PATA THA?",
+  "b": "FOLLOW KARO"
+ },
+ "scenes": [
+  {
+   "line": 8,
+   "img": "facts/img/fn2-1.png",
+   "head": "CHAUKOR POTTY?!",
+   "cap": "Ek jaanwar *dice* jaisi *chaukor* potty karta hai! Wajah sun ke *hasoge!*"
+  },
+  {
+   "line": 9,
+   "img": "facts/img/fn2-2.png",
+   "head": "WOMBAT",
+   "cap": "Ye hai Australia ka — *wombat!* Chhota sa mota bhaalu."
+  },
+  {
+   "line": 10,
+   "img": "facts/img/fn2-3.png",
+   "head": "80-100 CUBES / DIN",
+   "cap": "Ye roz lagbhag *80 se 100* chaukor tukde banata hai!"
+  },
+  {
+   "line": 11,
+   "img": "facts/img/fn2-4.png",
+   "head": "SCIENTISTS HAIRAAN",
+   "cap": "Scientists *saalon* tak hairaan — chaukor *bane kaise?*"
+  },
+  {
+   "line": 12,
+   "img": "facts/img/fn2-3.png",
+   "head": "AANTON KA RAAZ",
+   "cap": "Raaz — *aanton* ki deewar kahin *sakht*, kahin *naram!*"
+  },
+  {
+   "line": 13,
+   "img": "facts/img/fn2-2.png",
+   "head": "POTTY = MESSAGE!",
+   "cap": "Ye inhe *pattharon* par rakhta hai — *ye ilaaka mera hai!*"
+  },
+  {
+   "line": 14,
+   "img": "facts/img/fn2-5.png",
+   "head": "IG NOBEL AWARD",
+   "cap": "Iski potty = *visiting card!* Is khoj ko *Ig Nobel* award mila!"
+  },
+  {
+   "line": 15,
+   "type": "end",
+   "img": "facts/img/fn2-1.png",
+   "cap": "Comment karo — *pata tha?* Follow karo *Fact Sutra!*"
+  }
+ ]
+}
