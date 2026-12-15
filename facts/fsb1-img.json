@@ -1,0 +1,152 @@
+[
+ {
+  "out": "cmp-fs02-1.png",
+  "aspect": "9:16",
+  "prompt": "a glass jar of golden honey glowing in warm sunlight on a wooden table, honey dipper, cozy kitchen, no people"
+ },
+ {
+  "out": "cmp-fs02-2.png",
+  "aspect": "9:16",
+  "prompt": "thick golden honey dripping slowly from a honeycomb, macro photo, warm light, no people"
+ },
+ {
+  "out": "cmp-fs02-3.png",
+  "aspect": "9:16",
+  "prompt": "ancient Egyptian pyramids at golden sunset in the desert, dramatic sky, no people"
+ },
+ {
+  "out": "cmp-fs02-4.png",
+  "aspect": "9:16",
+  "prompt": "ancient clay pots and jars inside a dim Egyptian tomb with hieroglyphs on the walls, torch light, no people"
+ },
+ {
+  "out": "cmp-fs02-5.png",
+  "aspect": "9:16",
+  "prompt": "honey bees working on a golden honeycomb close-up, macro nature photo, no people"
+ },
+ {
+  "out": "cmp-fs03-1.png",
+  "aspect": "9:16",
+  "prompt": "a giant blue whale swimming in deep blue ocean, sun rays from the surface, majestic, nature documentary, no people"
+ },
+ {
+  "out": "cmp-fs03-2.png",
+  "aspect": "9:16",
+  "prompt": "huge blue whale tail fluke rising out of the ocean at sunset, dramatic, no people"
+ },
+ {
+  "out": "cmp-fs03-3.png",
+  "aspect": "9:16",
+  "prompt": "a huge glowing anatomical heart floating in deep blue ocean water, scientific 3D illustration, no people, no text"
+ },
+ {
+  "out": "cmp-fs03-4.png",
+  "aspect": "9:16",
+  "prompt": "an elephant standing on a beach next to the ocean at sunset, wide shot, no people"
+ },
+ {
+  "out": "cmp-fs03-5.png",
+  "aspect": "9:16",
+  "prompt": "swarm of tiny glowing pink krill shrimp in dark blue ocean water, macro, bioluminescent, no people"
+ },
+ {
+  "out": "cmp-fs04-1.png",
+  "aspect": "9:16",
+  "prompt": "a bunch of ripe yellow bananas on a bright clean background, studio food photo, no people"
+ },
+ {
+  "out": "cmp-fs04-2.png",
+  "aspect": "9:16",
+  "prompt": "fresh red strawberries in a bowl, splashing water drops, bright food photo, no people"
+ },
+ {
+  "out": "cmp-fs04-3.png",
+  "aspect": "9:16",
+  "prompt": "a banana sliced in half showing tiny black seeds inside, macro food photo, no people"
+ },
+ {
+  "out": "cmp-fs04-4.png",
+  "aspect": "9:16",
+  "prompt": "extreme close-up of a strawberry surface showing seeds on the outside, macro photo, no people"
+ },
+ {
+  "out": "cmp-fs04-5.png",
+  "aspect": "9:16",
+  "prompt": "tomatoes, grapes and purple eggplant arranged on a wooden kitchen table, colorful food photo, no people"
+ },
+ {
+  "out": "cmp-fs05-1.png",
+  "aspect": "9:16",
+  "prompt": "the Eiffel Tower in Paris under a bright blue summer sky, wide shot, no people"
+ },
+ {
+  "out": "cmp-fs05-2.png",
+  "aspect": "9:16",
+  "prompt": "the Eiffel Tower with a blazing hot sun and heat haze, golden hour, no people"
+ },
+ {
+  "out": "cmp-fs05-3.png",
+  "aspect": "9:16",
+  "prompt": "close-up of the iron lattice structure of the Eiffel Tower, rivets and beams, dramatic angle, no people"
+ },
+ {
+  "out": "cmp-fs05-4.png",
+  "aspect": "9:16",
+  "prompt": "the Eiffel Tower in winter covered in light snow, cold blue evening, Paris, no people"
+ },
+ {
+  "out": "cmp-fs05-5.png",
+  "aspect": "9:16",
+  "prompt": "railway tracks stretching into the distance at sunset, showing expansion gap between rails, no people"
+ },
+ {
+  "out": "cmp-fs06-1.png",
+  "aspect": "9:16",
+  "prompt": "planet Venus glowing yellow-orange in deep space, stars background, realistic space art, no people"
+ },
+ {
+  "out": "cmp-fs06-2.png",
+  "aspect": "9:16",
+  "prompt": "the solar system with planets orbiting the bright sun, space art, no people, no text"
+ },
+ {
+  "out": "cmp-fs06-3.png",
+  "aspect": "9:16",
+  "prompt": "a slowly rotating planet Venus with thick swirling clouds, close-up, space art, no people"
+ },
+ {
+  "out": "cmp-fs06-4.png",
+  "aspect": "9:16",
+  "prompt": "Venus orbiting around the blazing sun, orbit path line, space illustration, no people, no text"
+ },
+ {
+  "out": "cmp-fs06-5.png",
+  "aspect": "9:16",
+  "prompt": "alien sunrise on a rocky orange planet surface with thick yellow clouds, sci-fi landscape, no people"
+ },
+ {
+  "out": "cmp-fs07-1.png",
+  "aspect": "9:16",
+  "prompt": "a cheetah running at full speed across the African savanna grass, motion blur, golden light, wildlife photo"
+ },
+ {
+  "out": "cmp-fs07-2.png",
+  "aspect": "9:16",
+  "prompt": "a cheetah sprinting with dust flying, dynamic low angle, wildlife action photo"
+ },
+ {
+  "out": "cmp-fs07-3.png",
+  "aspect": "9:16",
+  "prompt": "a cheetah sitting calmly in tall golden grass at sunset, peaceful wildlife photo"
+ },
+ {
+  "out": "cmp-fs07-4.png",
+  "aspect": "9:16",
+  "prompt": "close-up of a cheetah's long spotted tail in motion, wildlife photo"
+ },
+ {
+  "out": "cmp-fs07-5.png",
+  "aspect": "9:16",
+  "prompt": "a cheetah resting under an acacia tree in the African savanna, hot afternoon, wildlife photo"
+ }
+]

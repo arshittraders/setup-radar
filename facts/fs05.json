@@ -1,0 +1,48 @@
+{
+ "voice": "facts/assets/fsb1-Charon.mp3",
+ "segs": "facts/assets/fsb1-Charon-segs.json",
+ "brand": "FACT SUTRA",
+ "seed": 11,
+ "end": {
+  "a": "PATA THA?",
+  "b": "FOLLOW KARO"
+ },
+ "scenes": [
+  {
+   "line": 18,
+   "img": "facts/img/fs05-1.png",
+   "head": "TOWER LAMBA?!",
+   "cap": "Kya aap jaante ho... *Eiffel Tower* garmiyon mein *lamba* ho jaata hai!"
+  },
+  {
+   "line": 19,
+   "img": "facts/img/fs05-2.png",
+   "head": "+15 CM",
+   "cap": "Ji haan! Garmi mein ye lagbhag *15 cm* tak badh sakta hai."
+  },
+  {
+   "line": 20,
+   "img": "facts/img/fs05-3.png",
+   "head": "LOHA FAILTA HAI",
+   "cap": "Kyunki ye *lohe* ka bana hai — aur garmi mein loha *failta* hai."
+  },
+  {
+   "line": 21,
+   "img": "facts/img/fs05-4.png",
+   "head": "SARDI = CHHOTA",
+   "cap": "Aur *sardiyon* mein, thand se ye wapas *chhota* ho jaata hai!"
+  },
+  {
+   "line": 22,
+   "img": "facts/img/fs05-5.png",
+   "head": "GAP KA RAAZ",
+   "cap": "Isiliye *pulon* aur *railway patriyon* mein bhi thodi jagah chhodi jaati hai!"
+  },
+  {
+   "line": 23,
+   "type": "end",
+   "img": "facts/img/fs05-1.png",
+   "cap": "Aise hi mazedaar facts ke liye *Fact Sutra* ko follow karo!"
+  }
+ ]
+}

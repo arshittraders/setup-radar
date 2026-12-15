@@ -1,0 +1,48 @@
+{
+ "voice": "facts/assets/fsb1-Charon.mp3",
+ "segs": "facts/assets/fsb1-Charon-segs.json",
+ "brand": "FACT SUTRA",
+ "seed": 8,
+ "end": {
+  "a": "PATA THA?",
+  "b": "FOLLOW KARO"
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "img": "facts/img/fs02-1.png",
+   "head": "KABHI KHARAB NAHI!",
+   "cap": "Kya aap jaante ho... ek khaane ki cheez aisi hai, jo *kabhi kharab* nahi hoti!"
+  },
+  {
+   "line": 1,
+   "img": "facts/img/fs02-2.png",
+   "head": "SHAHAD = HONEY",
+   "cap": "Woh hai — *shahad!* Asli shahad saalon-saal waisa hi rehta hai."
+  },
+  {
+   "line": 2,
+   "img": "facts/img/fs02-3.png",
+   "head": "1000s SAAL PURANA",
+   "cap": "Misr ke maqbaron mein *hazaaron saal* purana shahad mila... aur woh aaj bhi theek tha!"
+  },
+  {
+   "line": 3,
+   "img": "facts/img/fs02-4.png",
+   "head": "BACTERIA FAIL",
+   "cap": "Shahad mein *paani kam* hota hai, aur ye thoda acidic hai — *bacteria* jee hi nahi paate."
+  },
+  {
+   "line": 4,
+   "img": "facts/img/fs02-5.png",
+   "head": "MEHNAT KA MEETHA",
+   "cap": "Ek chammach shahad mein *bahut saari* madhumakkhiyon ki mehnat lagti hai!"
+  },
+  {
+   "line": 5,
+   "type": "end",
+   "img": "facts/img/fs02-1.png",
+   "cap": "Aise hi mazedaar facts ke liye *Fact Sutra* ko follow karo!"
+  }
+ ]
+}

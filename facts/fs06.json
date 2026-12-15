@@ -1,0 +1,48 @@
+{
+ "voice": "facts/assets/fsb1-Charon.mp3",
+ "segs": "facts/assets/fsb1-Charon-segs.json",
+ "brand": "FACT SUTRA",
+ "seed": 12,
+ "end": {
+  "a": "PATA THA?",
+  "b": "FOLLOW KARO"
+ },
+ "scenes": [
+  {
+   "line": 24,
+   "img": "facts/img/fs06-1.png",
+   "head": "DIN > SAAL?!",
+   "cap": "Ek graha aisa hai, jahan *ek din*, ek *saal* se bhi lamba hota hai!"
+  },
+  {
+   "line": 25,
+   "img": "facts/img/fs06-2.png",
+   "head": "SHUKRA = VENUS",
+   "cap": "Woh hai — *Shukra graha*, yaani *Venus!*"
+  },
+  {
+   "line": 26,
+   "img": "facts/img/fs06-3.png",
+   "head": "1 DIN = 243 DIN",
+   "cap": "Venus apni dhuri par ek chakkar mein lagbhag *243 din* leta hai!"
+  },
+  {
+   "line": 27,
+   "img": "facts/img/fs06-4.png",
+   "head": "1 SAAL = 225 DIN",
+   "cap": "Jabki *Sooraj* ka chakkar, sirf *225 din* mein!"
+  },
+  {
+   "line": 28,
+   "img": "facts/img/fs06-5.png",
+   "head": "PASHCHIM SE SURAJ",
+   "cap": "Aur wahan sooraj *paschim* se ugta hai — kyunki Venus *ulta* ghoomta hai!"
+  },
+  {
+   "line": 29,
+   "type": "end",
+   "img": "facts/img/fs06-1.png",
+   "cap": "Aise hi mazedaar facts ke liye *Fact Sutra* ko follow karo!"
+  }
+ ]
+}

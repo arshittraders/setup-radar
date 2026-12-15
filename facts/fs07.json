@@ -1,0 +1,48 @@
+{
+ "voice": "facts/assets/fsb1-Charon.mp3",
+ "segs": "facts/assets/fsb1-Charon-segs.json",
+ "brand": "FACT SUTRA",
+ "seed": 13,
+ "end": {
+  "a": "PATA THA?",
+  "b": "FOLLOW KARO"
+ },
+ "scenes": [
+  {
+   "line": 30,
+   "img": "facts/img/fs07-1.png",
+   "head": "DAHAAD NAHI!",
+   "cap": "Dharti ka *sabse tez* jaanwar, *dahaad* hi nahi sakta!"
+  },
+  {
+   "line": 31,
+   "img": "facts/img/fs07-2.png",
+   "head": "0 SE 100 FAST",
+   "cap": "Woh hai — *cheeta!* Kuch hi second mein *100 km/h* ki raftaar!"
+  },
+  {
+   "line": 32,
+   "img": "facts/img/fs07-3.png",
+   "head": "MEOW KARTA HAI",
+   "cap": "Cheeta *dahaadta* nahi... balki billi ki tarah *meow* karta hai!"
+  },
+  {
+   "line": 33,
+   "img": "facts/img/fs07-4.png",
+   "head": "POONCH = BALANCE",
+   "cap": "Iski lambi *poonch*, tez mod par *balance* banati hai."
+  },
+  {
+   "line": 34,
+   "img": "facts/img/fs07-5.png",
+   "head": "JALDI THAKAAN",
+   "cap": "Par ye tez daud *der tak* nahi chala paata — jaldi *thak* jaata hai!"
+  },
+  {
+   "line": 35,
+   "type": "end",
+   "img": "facts/img/fs07-1.png",
+   "cap": "Aise hi mazedaar facts ke liye *Fact Sutra* ko follow karo!"
+  }
+ ]
+}
