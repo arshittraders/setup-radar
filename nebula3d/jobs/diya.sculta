@@ -1,0 +1,7 @@
+units("cm")
+diya = revolve([(0,0),(3.2,0),(4.2,0.6),(5.6,2.2),(6.0,3.0),(5.4,3.1),(4.8,2.3),(0,1.4)],segs=64) | smooth() | mat("clay",color=(0.78,0.36,0.16),roughness=0.7)
+spout = cone(1.6,0.6,3.2,segs=32,rot=(0,90,0),at=(5.8,0,2.6)) | mat("clay2",color=(0.78,0.36,0.16),roughness=0.7)
+oil = cyl(4.9,0.25,segs=64,at=(0,0,2.5)) | mat("oil",color=(0.95,0.7,0.15),roughness=0.2)
+wick = cyl(0.18,1.2,at=(6.8,0,3.4)) | mat("wick",color=(0.95,0.92,0.85))
+flame = sphere(0.55,segs=32,at=(6.9,0,4.6)) | scale(1,1,2.0) | mat("flame",color=(1,0.75,0.2),emissive=(4,2.2,0.4))
+base = cyl(7.5,0.6,segs=64,at=(0,0,-0.3)) | mat("brass",color=(0.85,0.65,0.25),metallic=1,roughness=0.25)

@@ -1,0 +1,15 @@
+<html><body style="margin:0;background:#f4efe6"><script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from './jsm/loaders/GLTFLoader.js';
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(720,720);document.body.appendChild(R.domElement);
+R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();S.background=new THREE.Color(0xf4efe6);
+const C=new THREE.PerspectiveCamera(35,1,.1,100);
+S.add(new THREE.HemisphereLight(0xffffff,0xd8c8b0,1.6));const L=new THREE.DirectionalLight(0xffffff,2.2);L.position.set(3,5,4);L.castShadow=true;S.add(L);
+const g=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.25}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;S.add(g);
+new GLTFLoader().load('walk.glb',gl=>{const m=gl.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.material=new THREE.MeshStandardMaterial({color:0xe07a3c,roughness:.5})}});S.add(m);
+ const b=new THREE.Box3().setFromObject(m),c=b.getCenter(new THREE.Vector3()),h=b.getSize(new THREE.Vector3()).length();
+ const mix=new THREE.AnimationMixer(m);gl.animations.forEach(a=>mix.clipAction(a).play());
+ const tl=m.getObjectByName('tail_1');window.render=t=>{mix.setTime(t);['tail_1','tail_2'].forEach(n=>{m.traverse(o=>{if(o.name===n){o.scale.setScalar(0.001);o.position.set(0,0,0)}})});C.position.set(c.x+h*1.3*Math.cos(.6+t*.3),c.y+h*.45,c.z+h*1.3*Math.sin(.6+t*.3));C.lookAt(c);R.render(S,C);return R.domElement.toDataURL('image/jpeg',.9)};
+ window.ready=gl.animations.length;},undefined,e=>{window.ready=-1;console.log(e)});
+</script></body></html>
