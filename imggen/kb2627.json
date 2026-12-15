@@ -1,0 +1,98 @@
+[
+ {
+  "prompt": "a humble young Maharashtrian woman servant in a simple green nauvari sari sweeping the courtyard of a village house at dawn, singing with a gentle smile, 13th century Pandharpur, tulsi plant, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb26p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2600
+ },
+ {
+  "prompt": "a humble woman in a simple green sari carrying brass water pots on her head along a river bank, temple spires in the distance, devotional mood, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb26p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2601
+ },
+ {
+  "prompt": "a tired woman in a simple green sari sitting at a stone hand-mill grinding grain at night by an oil lamp, sweat on brow, small hut interior, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb26p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2602
+ },
+ {
+  "prompt": "a radiant gentle woman in simple clothes with a soft divine golden glow sitting down beside a tired servant woman at a stone hand-mill at night, oil lamp, warm smile, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb26p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2603
+ },
+ {
+  "prompt": "two women happily turning a stone hand-mill together at night singing, flour piling up, oil lamp, divine golden glow around one of them, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb26p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2604
+ },
+ {
+  "prompt": "a joyful woman in a green sari with folded hands and tears of joy before a dark-skinned Vitthal deity standing on a brick with hands on hips in a temple, marigold garlands, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb26p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2605
+ },
+ {
+  "prompt": "a royal palace courtyard in medieval India at sunrise, a king seated on a carved throne, an empty barber's stool beside him, guards, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb27p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2700
+ },
+ {
+  "prompt": "a humble middle-aged barber with a small brass toolbox and razor kit walking toward a palace gate, saffron tilak on forehead, devotional smile, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb27p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2701
+ },
+ {
+  "prompt": "a humble barber sitting cross-legged with eyes closed singing bhajan with cymbals among devotees in a small village temple at sunrise, completely absorbed, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb27p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2702
+ },
+ {
+  "prompt": "a glowing serene man looking exactly like a humble barber with a brass toolbox entering a royal chamber, soft divine golden aura, palace interior, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb27p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2703
+ },
+ {
+  "prompt": "a peaceful king with closed eyes and a blissful smile being gently served by a glowing barber with soft divine light, royal chamber, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb27p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2704
+ },
+ {
+  "prompt": "a humble barber kneeling with folded hands and tears of joy before a smiling king in a palace hall, golden divine light from the window, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb27p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2705
+ }
+]
