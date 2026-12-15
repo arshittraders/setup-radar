@@ -1,0 +1,138 @@
+{
+ "slug": "claude-chat-cleanup",
+ "keyword": "CLEAN",
+ "seed": 22,
+ "accent": [
+  79,
+  70,
+  229
+ ],
+ "accent2": [
+  234,
+  179,
+  8
+ ],
+ "titleword": "CLEAN",
+ "folder": "CHATS",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg2122-Charon.mp3",
+ "segs": "dfg/assets/dfg2122-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 8,
+   "type": "hook",
+   "tag": "Chat list bhari hai?",
+   "big": [
+    "2 MINUTE",
+    "MEIN",
+    [
+     "SAFAI",
+     "acc"
+    ],
+    "KARO"
+   ],
+   "sizes": [
+    130,
+    110,
+    200,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Web + Phone"
+   ],
+   "cap": "Claude mein, *saikdon* purani chats? Dhoondhna mushkil? Do minute mein, *safai* karo!"
+  },
+  {
+   "line": 9,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Sidebar › Chat › •••",
+   "active": 0,
+   "flip": 2.0,
+   "rows": [
+    [
+     "Rename",
+     false
+    ],
+    [
+     "Delete",
+     false
+    ]
+   ],
+   "cap": "Chat ka naam badalna hai? Sidebar mein, chat ke aage, *teen dot* dabao, aur *Rename* chuno."
+  },
+  {
+   "line": 10,
+   "type": "usecase",
+   "num": "01",
+   "icon": "reel",
+   "title": "Phone par",
+   "sub": "chat ko daba ke rakho",
+   "cap": "Phone par, chat ko *daba ke rakho*… Rename, ya Delete."
+  },
+  {
+   "line": 11,
+   "type": "settings",
+   "step": "STEP 2",
+   "path": "claude.ai/recents › Chats",
+   "active": 1,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Artifacts",
+     false
+    ],
+    [
+     "Chats",
+     true
+    ]
+   ],
+   "cap": "Ek saath bahut saari delete karni hain? *Recents* page kholo, aur *Chats* tab chuno."
+  },
+  {
+   "line": 12,
+   "type": "checks",
+   "title": "SELECT KARO",
+   "items": [
+    "••• › Select",
+    "Dabbe tick karo",
+    "Ya Select all"
+   ],
+   "dt": 0.7,
+   "cap": "Kisi chat par teen dot, phir *Select*… ab dabbe tick karo, ya *Select all*."
+  },
+  {
+   "line": 13,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Delete dabao + confirm",
+    "Wapas nahi aati"
+   ],
+   "dt": 0.8,
+   "cap": "Phir *Delete* dabao, aur pakka karo. Dhyaan rakho, delete ki hui chat, *wapas* nahi aati."
+  },
+  {
+   "line": 14,
+   "type": "usecase",
+   "num": "02",
+   "icon": "title",
+   "title": "Naam kaam se",
+   "sub": "Bill • Recipe • Project",
+   "cap": "Idea: har chat ka *naam*, kaam ke hisaab se rakho — jaise, Bill, Recipe, ya Project."
+  },
+  {
+   "line": 15,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *CLEAN* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

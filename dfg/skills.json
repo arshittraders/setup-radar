@@ -239,5 +239,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/10593882-share-and-unshare-chats"
+ },
+ {
+  "keyword": "IMPORT",
+  "reel": "dfg-21",
+  "used_on": "2026-12-17",
+  "name": "Import memory from other AI into Claude (free)",
+  "repo": "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude"
+ },
+ {
+  "keyword": "CLEAN",
+  "reel": "dfg-22",
+  "used_on": "2026-12-17",
+  "name": "Rename / bulk delete Claude chats",
+  "repo": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation"
  }
 ]
