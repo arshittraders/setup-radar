@@ -2,11 +2,11 @@
 import json, sys, os
 B = json.load(open('facts/bank.json')); i = int(sys.argv[1]) % len(B); D = sys.argv[2]; os.makedirs(D, exist_ok=True)
 f = B[i]; t = f['t']
-OUTRO = ("ऐसे ही मज़ेदार फैक्ट्स के लिए, फैक्ट सूत्र को फॉलो करो... और कमेंट में बताओ — क्या आपको ये पता था?", "Aise hi mazedaar facts ke liye *Fact Sutra* ko follow karo!")
+OUTRO = ("कमेंट में बताओ — क्या आपको ये पता था? और ऐसे ही दिमाग़ हिला देने वाले फैक्ट्स के लिए, फैक्ट सूत्र को फॉलो करो!", "Comment karo — *pata tha?* Follow karo *Fact Sutra!*")
 lines, imgs, sc = [], [], []
 for k, (hi, head, cap, prompt) in enumerate(f['L']):
     lines.append(hi); out = f'{D}/img-{k + 1}.png'
-    imgs.append({'out': out, 'aspect': '9:16', 'prompt': prompt + ', highly detailed, vivid colors, no text, no watermark, no human faces'})
+    imgs.append({'out': out, 'aspect': '1:1', 'prompt': prompt + ', highly detailed, vivid colors, no text, no watermark, no human faces'})
     sc.append({'line': k, 'img': os.path.abspath(out), 'head': head, 'cap': cap})
 lines.append(OUTRO[0]); sc.append({'line': len(lines) - 1, 'type': 'end', 'img': os.path.abspath(f'{D}/img-1.png'), 'cap': OUTRO[1]})
 json.dump(lines, open(f'{D}/lines.json', 'w'), ensure_ascii=False)
