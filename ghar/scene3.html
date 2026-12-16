@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(fnt/baloo-2-devanagari-800-normal.woff2)}
+@font-face{font-family:B;src:url(fnt/baloo-2-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+20B9}
+@font-face{font-family:P;src:url(fnt/poppins-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:P;src:url(fnt/poppins-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#fdf3df;font-family:B,P,sans-serif;color:#3a2a1a;position:relative}
+#bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fdf3df 0 60px,#fbeccd 60px 120px)}
+.c{position:absolute;left:60px;width:840px;text-align:center}
+#day{top:120px;font:900 116px P;color:#ffc531;-webkit-text-stroke:7px #4a2d12;paint-order:stroke}
+#bar{position:absolute;left:80px;width:800px;top:262px;height:42px;border:5px solid #4a2d12;border-radius:30px;background:#fff;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#ff8a00,#ffd84d)}
+#nums{top:310px;font:700 32px P;display:flex;justify-content:space-between;padding:0 24px}
+#pct{background:#2fb35a;color:#fff;border-radius:14px;padding:0 16px}
+#card{position:absolute;left:60px;width:840px;top:370px;height:118px;background:#fffaf0;border:5px solid #c9a46a;border-radius:26px;text-align:center;padding-top:8px}
+#h1{font:800 50px B;color:#b8460b;line-height:1.12}
+#h2{font:800 29px B;color:#6b5236}
+#scene{position:absolute;left:60px;top:505px;width:840px;height:620px;border:6px solid #4a2d12;border-radius:30px;overflow:hidden;background:linear-gradient(#bfe6ff,#eaf7ff 66%)}
+#fx{position:absolute;inset:0;pointer-events:none}
+.st{position:absolute;transform-origin:center;text-align:center;white-space:nowrap}
+.st .e{font-size:86px;line-height:1}
+.st .t{font:800 40px B;color:#fff;-webkit-text-stroke:8px #4a2d12;paint-order:stroke}
+#cap{top:1140px;font:800 48px B;color:#fff;-webkit-text-stroke:9px #3a2310;paint-order:stroke;line-height:1.22;min-height:118px}
+#cap b{color:#ffd23f;display:inline-block}
+#stats{position:absolute;left:60px;width:840px;top:1280px;height:270px;background:#fff;border:5px solid #4a2d12;border-radius:26px;display:flex;padding:18px 16px 12px;gap:14px}
+.col{flex:1;border-radius:18px;padding:6px 14px}
+.ct{font:800 30px B;color:#b8460b;text-align:center;margin-bottom:2px}
+.row{display:flex;justify-content:space-between;font:800 27px B;line-height:1.5}
+.row i{font:700 26px P;font-style:normal}
+#hz{background:#fff8e6}#sl{background:#fff1f1}
+#big{position:absolute;left:14px;width:340px;top:40px;height:110px;display:flex;align-items:center;justify-content:center;background:#fff;border:5px solid #4a2d12;border-radius:24px;font:900 58px P;color:#ffd23f;-webkit-text-stroke:8px #4a2d12;paint-order:stroke;opacity:0}
+</style></head><body><div id="bg"></div>
+<div id="day" class="c"></div>
+<div id="bar"><div id="fill"></div></div>
+<div id="nums" class="c"><span id="amt"></span><span id="pct"></span></div>
+<div id="card"><div id="h1"></div><div id="h2"></div></div>
+<div id="scene"><svg id="sv" viewBox="0 0 840 620" width="840" height="620"></svg><div id="fx"></div><div id="big"></div></div>
+<div id="cap" class="c"></div>
+<div id="stats"><div class="col" id="hz"></div><div class="col" id="sl"></div></div>
+<script src="data.js"></script><script>
+const D=window.DATA,$=id=>document.getElementById(id);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const SK='#f5c9a4',SKD='#e2a77f';
+$('sv').innerHTML=`
+<g id="cl1"><ellipse cx="0" cy="70" rx="56" ry="22" fill="#fff"/><ellipse cx="34" cy="56" rx="38" ry="28" fill="#fff"/></g>
+<g id="cl2"><ellipse cx="0" cy="40" rx="48" ry="18" fill="#fff"/><ellipse cx="28" cy="30" rx="30" ry="22" fill="#fff"/></g>
+<circle cx="770" cy="70" r="36" fill="#ffd23f" stroke="#e6a800" stroke-width="5"/>
+<path d="M0 330 L140 220 L270 320 L420 200 L580 330 L720 230 L840 320 L840 620 L0 620Z" fill="#b9cbd9"/>
+<rect y="360" width="840" height="260" fill="#9fd17a"/><rect y="500" width="840" height="120" fill="#d9b68a"/>
+<g id="house" transform="translate(22,250)"><rect x="16" y="96" width="196" height="160" fill="#e9d6c0" stroke="#4a2d12" stroke-width="5"/>
+<path d="M0 104 L114 20 L228 104Z" fill="#c25b3a" stroke="#4a2d12" stroke-width="5"/>
+<rect x="88" y="170" width="50" height="86" fill="#8a5a33" stroke="#4a2d12" stroke-width="4"/>
+<rect x="32" y="128" width="42" height="36" fill="#cfe9ff" stroke="#4a2d12" stroke-width="4"/><rect x="152" y="128" width="42" height="36" fill="#cfe9ff" stroke="#4a2d12" stroke-width="4"/>
+<rect x="44" y="52" width="140" height="40" rx="8" fill="#fff" stroke="#4a2d12" stroke-width="4"/>
+<text x="114" y="82" text-anchor="middle" font-family="B" font-size="27" fill="#e03a3a">किराए का घर</text></g>
+<g id="dream" opacity="0"><ellipse cx="610" cy="125" rx="128" ry="92" fill="#fff" stroke="#4a2d12" stroke-width="4"/>
+<circle cx="500" cy="215" r="13" fill="#fff" stroke="#4a2d12" stroke-width="3"/><circle cx="478" cy="240" r="7" fill="#fff" stroke="#4a2d12" stroke-width="3"/>
+<rect x="556" y="108" width="108" height="74" fill="#ffe08a" stroke="#4a2d12" stroke-width="4"/><path d="M542 112 L610 62 L678 112Z" fill="#2fb35a" stroke="#4a2d12" stroke-width="4"/>
+<rect x="598" y="138" width="26" height="44" fill="#8a5a33"/><text x="610" y="206" text-anchor="middle" font-family="B" font-size="26" fill="#b8460b">अपना घर</text></g>
+<g id="qr" transform="translate(640,262)"><rect x="66" y="236" width="16" height="110" fill="#8a5a33"/>
+<rect x="0" y="0" width="150" height="246" rx="14" fill="#fff4d6" stroke="#4a2d12" stroke-width="5"/>
+<image href="qr.png" x="12" y="12" width="126" height="126"/>
+<text x="75" y="178" text-anchor="middle" font-family="P" font-weight="900" font-size="25" fill="#3a2a1a">SCAN KARO</text>
+<text x="75" y="214" text-anchor="middle" font-family="P" font-weight="700" font-size="21" fill="#b8460b">₹1 se shuru</text>
+<text x="75" y="88" text-anchor="middle" font-family="P" font-weight="900" font-size="38" fill="#e03a3a" opacity=".85" transform="rotate(-20 75 80)">DEMO</text></g>
+<!-- woman: 36, married, saree -->
+<g id="wom"><g id="wb">
+ <path d="M-60 6 Q-64 -42 0 -44 Q64 -42 60 6 Q82 120 68 230 Q0 250 -68 230 Q-82 120 -60 6Z" fill="#2a1712"/>
+ <!-- saree body -->
+ <path d="M-58 150 Q0 132 58 150 L84 452 L-84 452Z" fill="#1f8a8a" stroke="#155e5e" stroke-width="4"/>
+ <path d="M-84 452 L84 452 L80 430 L-80 430Z" fill="#e8b23a"/>
+ <path d="M-64 156 L-40 150 L78 452 L50 452Z" fill="#c2185b" stroke="#8e1243" stroke-width="3"/>
+ <path d="M-40 150 L-30 148 L72 430 L60 430Z" fill="#e8b23a"/>
+ <!-- blouse -->
+ <path d="M-56 150 Q0 128 56 150 L52 205 Q0 214 -52 205Z" fill="#c2185b"/>
+ <rect x="-12" y="96" width="24" height="40" fill="${SKD}"/>
+ <path d="M-30 140 Q0 182 30 140" stroke="#1a1a1a" stroke-width="3" fill="none"/><circle cx="0" cy="166" r="6" fill="#e8b23a"/>
+ <g id="armR"><path d="M50 154 Q70 150 74 176 L80 268" stroke="#c2185b" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M79 230 L82 300" stroke="${SK}" stroke-width="20" stroke-linecap="round"/><rect x="70" y="262" width="22" height="7" rx="3" fill="#e03a3a"/><rect x="70" y="271" width="22" height="5" rx="2" fill="#e8b23a"/><circle cx="82" cy="308" r="13" fill="${SK}"/></g>
+ <g id="armL"><path d="M-50 154 Q-70 150 -74 176 L-80 268" stroke="#c2185b" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M-79 230 L-82 300" stroke="${SK}" stroke-width="20" stroke-linecap="round"/><rect x="-92" y="262" width="22" height="7" rx="3" fill="#e03a3a"/><rect x="-92" y="271" width="22" height="5" rx="2" fill="#e8b23a"/><circle cx="-82" cy="308" r="13" fill="${SK}"/></g>
+ <g id="head">
+  <ellipse cx="0" cy="46" rx="50" ry="60" fill="${SK}" stroke="#4a2d12" stroke-width="3.5"/>
+  <circle cx="-50" cy="56" r="9" fill="${SK}" stroke="#4a2d12" stroke-width="3"/><circle cx="50" cy="56" r="9" fill="${SK}" stroke="#4a2d12" stroke-width="3"/>
+  <path d="M-50 70 l0 14" stroke="#e8b23a" stroke-width="3"/><circle cx="-50" cy="90" r="7" fill="#e8b23a"/><path d="M50 70 l0 14" stroke="#e8b23a" stroke-width="3"/><circle cx="50" cy="90" r="7" fill="#e8b23a"/>
+  <path d="M-54 40 Q-60 -22 0 -24 Q60 -22 54 40 Q50 6 22 -2 Q6 -6 0 -4 Q-6 -6 -22 -2 Q-50 6 -54 40Z" fill="#2a1712"/>
+  <path d="M0 -24 L0 -3" stroke="#d81b1b" stroke-width="4"/>
+  <circle cx="0" cy="14" r="4.5" fill="#c62828"/>
+  <path d="M-34 26 Q-22 19 -10 25" stroke="#2a1712" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M34 26 Q22 19 10 25" stroke="#2a1712" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g id="eyes"><g><path d="M-33 40 Q-21 31 -9 40 Q-21 47 -33 40Z" fill="#fff" stroke="#2a1712" stroke-width="2.5"/><circle cx="-21" cy="39.5" r="5.5" fill="#3b2212"/><circle cx="-19.5" cy="38" r="1.6" fill="#fff"/><path d="M-34 39 l-5 -4" stroke="#2a1712" stroke-width="2.5"/></g>
+  <g><path d="M33 40 Q21 31 9 40 Q21 47 33 40Z" fill="#fff" stroke="#2a1712" stroke-width="2.5"/><circle cx="21" cy="39.5" r="5.5" fill="#3b2212"/><circle cx="22.5" cy="38" r="1.6" fill="#fff"/><path d="M34 39 l5 -4" stroke="#2a1712" stroke-width="2.5"/></g></g>
+  <path d="M0 46 Q-4 58 2 60" stroke="${SKD}" stroke-width="3" fill="none"/><circle cx="-5" cy="57" r="2" fill="#e8b23a"/>
+  <ellipse cx="-30" cy="62" rx="9" ry="5" fill="#f19aa0" opacity=".55"/><ellipse cx="30" cy="62" rx="9" ry="5" fill="#f19aa0" opacity=".55"/>
+  <path id="lipU" d="M-13 76 Q-6 71 0 74 Q6 71 13 76 Q0 78 -13 76Z" fill="#c2414b"/>
+  <ellipse id="mouth" cx="0" cy="78" rx="9" ry="2" fill="#7a1f27"/>
+  <path id="lipD" d="M-13 77 Q0 86 13 77" stroke="#c2414b" stroke-width="4" fill="none"/>
+  <path d="M-54 40 Q-66 120 -58 170 Q-48 120 -46 60Z" fill="#2a1712"/><path d="M54 40 Q66 120 58 170 Q48 120 46 60Z" fill="#2a1712"/>
+ </g></g></g>`;
+const tot=D.before+D.kamai+D.donation,pct=tot/D.goal*100;
+$('day').textContent=`DAY ${D.day}/365`;
+$('hz').innerHTML=`<div class="ct">आज का हिसाब</div>
+<div class="row"><span>मेहनत की कमाई</span><i style="color:#2fb35a">+${inr(D.kamai)}</i></div>
+<div class="row"><span>डोनेशन</span><i style="color:#2fb35a">+${inr(D.donation)}</i></div>
+<div class="row"><span>कुल जमा</span><i style="color:#e08a00">${inr(tot)}</i></div>
+<div class="row"><span>बाकी</span><i style="color:#e03a3a">${inr(D.goal-tot)}</i></div>`;
+$('sl').innerHTML=`<div class="ct">🎖️ सैल्यूट बोर्ड</div>`+(D.leaders.length?D.leaders.slice(0,3).map((l,i)=>`<div class="row"><span>${['🥇','🥈','🥉'][i]} ${l[0]}</span><i>${inr(l[1])}</i></div>`).join('')+(D.yesterday.length?`<div class="row" style="font-size:22px;color:#8a6a4a"><span>कल: ${D.yesterday.slice(0,3).join(', ')}</span></div>`:''):'<div class="row"><span>🥇 पहले साथी बनिए!</span></div><div class="row" style="color:#a98a64"><span>आपका नाम यहाँ आएगा</span></div><div class="row"><span>🥈 ?</span></div><div class="row"><span>🥉 ?</span></div>');
+// timing: lines + word times (proportional to chars, commas pause)
+const L=D.lines;let acc=0.4;
+const KW=[['नमस्ते','🙏','नमस्ते!',0],['पैंसठ','📅','365 दिन',1],['किराए','😔','किराया',0],['घर।','🏡','अपना घर',0],
+['पच्चीस','💰','₹25,00,000',1],['मेहनत','💪','मेहनत',0],['हिसाब','📒','पूरा हिसाब',1],['स्कैन','👉','SCAN',2],['रुपये','🪙','सिर्फ ₹1',0],
+['नाम','📝','आपका नाम',1],['सैल्यूट','🎖️','सैल्यूट!',0],['लाइक','❤️','Like',3],['शेयर','📤','Share',1],['फॉलो','➕','Follow',0],['ताकत','💛','ताकत',0]];
+const EV=[];
+L.forEach(l=>{l.t0=acc;acc+=l.dur+0.3;const w=l.cap.split(' ').filter(Boolean);l.w=w;
+ const wt=w.map(x=>x.replace(/[,।!]/g,'').length+2+(/[,।]/.test(x)?6:0));const S=wt.reduce((a,b)=>a+b,0)||1;
+ let c=0.15;l.ws=w.map((x,i)=>{const s=l.t0+c;c+=wt[i]/S*(l.dur-0.3);return s;});
+ w.forEach((x,i)=>KW.forEach(k=>{if(x.includes(k[0].replace('।',''))&&(k[0].indexOf('।')<0||x.includes('।'))&&!EV.find(e=>e.k==k[0]&&Math.abs(e.t-l.ws[i])<3))EV.push({k:k[0],t:l.ws[i],em:k[1],tx:k[2],pos:k[3]})}));});
+window.TOTAL=acc+1.0;
+const POS=[[30,40],[520,40],[505,150],[60,40]];
+EV.forEach((e,i)=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<div class="e">${e.em}</div><div class="t">${e.tx}</div>`;
+ const p=POS[e.pos];d.style.left=p[0]+'px';d.style.top=p[1]+'px';d.style.opacity=0;$('fx').appendChild(d);e.el=d;
+ if(e.em=='❤️'){e.hearts=[...Array(9)].map((_,j)=>{const h=document.createElement('div');h.className='st';h.innerHTML='<div class="e" style="font-size:54px">❤️</div>';h.style.opacity=0;$('fx').appendChild(h);return [h,80+j*80,Math.random()];});}});
+const back=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+window.render=t=>{
+ const k=Math.min(1,t/2.2),e=1-Math.pow(1-k,3);
+ $('fill').style.width=(Math.max(pct,0.8)*e)+'%';$('amt').textContent=`${inr(tot*e)} / ${inr(D.goal)}`;$('pct').textContent=(pct*e).toFixed(2)+'%';
+ let cur=L[0];for(const l of L) if(t>=l.t0) cur=l;
+ $('h1').textContent=cur.h1;$('h2').textContent=cur.h2;
+ const ci=cur.ws.filter(s=>s<=t).length;
+ $('cap').innerHTML=cur.w.map((w,i)=>i<ci?(i==ci-1?`<b style="transform:scale(${1+0.25*Math.max(0,1-(t-cur.ws[i])*5)})">${w}</b>`:w):'').join(' ');
+ // character
+ const a=(D.env[Math.floor(t*30)]||0);$('mouth').setAttribute('ry',2+a*9);$('lipD').setAttribute('transform',`translate(0,${a*8})`);
+ const sw=Math.sin(t*1.6)*2.2;$('wom').setAttribute('transform',`translate(420,${108+Math.sin(t*3.2)*2.5}) scale(1.06)`);$('wb').setAttribute('transform',`rotate(${sw*0.4} 0 450)`);
+ $('head').setAttribute('transform',`rotate(${Math.sin(t*2.3)*3+a*2} 0 100)`);
+ const bl=(t%3.6)<0.12?0.1:1;$('eyes').setAttribute('transform',`translate(0,${39*(1-bl)}) scale(1,${bl})`);
+ let near=EV.find(ev=>t-ev.t>-0.1&&t-ev.t<1.2);const ges=cur.wave||near;
+ $('armR').setAttribute('transform',`rotate(${ges?-(cur.wave?110+Math.sin(t*10)*15:65+Math.sin(t*5)*8):Math.sin(t*1.3)*3} 52 156)`);
+ $('armL').setAttribute('transform',`rotate(${near&&near.pos==2?40:Math.sin(t*1.1)*3} -52 156)`);
+ $('dream').setAttribute('opacity',cur.dream?Math.min(1,(t-cur.t0)*3):0);
+ $('cl1').setAttribute('transform',`translate(${(t*14)%960-60},0)`);$('cl2').setAttribute('transform',`translate(${(t*9+400)%960-60},40)`);
+ // house shake on kiraya, qr pulse on scan
+ const ek=EV.find(v=>v.k=='किराए'),es=EV.find(v=>v.k=='स्कैन'),er=EV.find(v=>v.k=='रुपये');
+ const ds=ek?t-ek.t:9;$('house').setAttribute('transform',`translate(${22+(ds>0&&ds<0.8?Math.sin(ds*50)*6:0)},250)`);
+ const q1=es?t-es.t:9,q2=er?t-er.t:9;const qs=1+((q1>0&&q1<2.2)?0.22*Math.abs(Math.sin(q1*5)):0)+((q2>0&&q2<1.4)?0.12*Math.abs(Math.sin(q2*6)):0);
+ $('qr').setAttribute('transform',`translate(${640-75*(qs-1)},${262-123*(qs-1)}) scale(${qs})`);
+ EV.forEach(ev=>{const s=t-ev.t,el=ev.el;if(s<0||s>1.7){el.style.opacity=0;}else{const sc=back(Math.min(1,s/0.35));el.style.opacity=s>1.4?(1.7-s)/0.3:1;el.style.transform=`translateY(${-s*18}px) scale(${sc}) rotate(${Math.sin(s*8)*4}deg)`;}
+  if(ev.hearts)ev.hearts.forEach(([h,x,r])=>{const s2=s-r*0.5;if(s2<0||s2>1.8){h.style.opacity=0;return;}h.style.opacity=1-s2/1.8;h.style.left=x+Math.sin(s2*4+r*6)*20+'px';h.style.top=(560-s2*300)+'px';});});
+ const eb=EV.find(v=>v.k=='पच्चीस');const bs=eb?t-eb.t:9;
+ $('big').style.opacity=(bs>0&&bs<1.6)?Math.min(1,bs*5)*(bs>1.3?(1.6-bs)/0.3:1):0;$('big').textContent=inr(2500000*Math.min(1,Math.max(0,bs)/0.7));$('big').style.transform=`scale(${0.7+0.3*back(Math.min(1,Math.max(0,bs)/0.4))})`;
+ if(bs>0&&bs<1.6){EV.find(v=>v.k=='पच्चीस').el.style.opacity=0;}
+};
+window.ready=1;
+</script></body></html>
