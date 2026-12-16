@@ -1,0 +1,98 @@
+[
+ {
+  "prompt": "a humble South Indian farmer devotee in a simple white dhoti working in green paddy fields at sunrise, chanting with folded hands, palm trees, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb28p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2800
+ },
+ {
+  "prompt": "an ancient South Indian stone Shiva temple with a gopuram tower, a humble devotee standing outside the gate with folded hands, longing eyes, evening, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb28p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2801
+ },
+ {
+  "prompt": "a huge carved black stone Nandi bull statue in a temple mandapa blocking the view of the inner sanctum, oil lamps, view from the entrance, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb28p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2802
+ },
+ {
+  "prompt": "a large black stone Nandi bull statue gently shifted to one side, soft divine golden light, revealing a Shiva lingam with flowers and lamps in the sanctum behind, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb28p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2803
+ },
+ {
+  "prompt": "a humble South Indian devotee with tears of joy and folded hands looking into a glowing temple sanctum with a Shiva lingam, divine golden aura, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb28p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2804
+ },
+ {
+  "prompt": "a serene South Indian temple courtyard at dusk with oil lamps, a stone Nandi slightly off-centre, devotees bowing, peaceful atmosphere, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb28p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2805
+ },
+ {
+  "prompt": "an old saint poet in white dhoti with tulsi mala grinding sandalwood paste on a stone slab at a river ghat at dawn, Chitrakoot hills, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb29p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2900
+ },
+ {
+  "prompt": "a peaceful river Mandakini with stone ghats, sadhus and devotees, green Chitrakoot hills, morning mist, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb29p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2901
+ },
+ {
+  "prompt": "two radiant young princes in royal clothes riding horses past a river ghat, an old saint not noticing them, golden light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb29p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2902
+ },
+ {
+  "prompt": "a radiant divine small boy with a gentle smile and dark skin and peacock-blue glow asking an old saint for sandalwood tilak at a river ghat, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb29p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2903
+ },
+ {
+  "prompt": "a green parrot sitting on a branch above a river ghat singing, an old saint looking up surprised, divine light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb29p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2904
+ },
+ {
+  "prompt": "an old saint poet bowing at the feet of a radiant divine boy applying sandalwood tilak, tears of joy, golden divine aura, river ghat, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb29p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 2905
+ }
+]
