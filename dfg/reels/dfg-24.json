@@ -1,0 +1,143 @@
+{
+ "slug": "claude-learning-skill",
+ "keyword": "LEARN",
+ "seed": 24,
+ "accent": [
+  37,
+  99,
+  235
+ ],
+ "accent2": [
+  245,
+  158,
+  11
+ ],
+ "titleword": "LEARN",
+ "folder": "SKILLS",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg2324-Charon.mp3",
+ "segs": "dfg/assets/dfg2324-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "Teacher jaisa Claude",
+   "big": [
+    "SEEDHA JAWAB",
+    "NAHI,",
+    [
+     "SAMJHO",
+     "acc"
+    ],
+    "AUR SEEKHO"
+   ],
+   "sizes": [
+    110,
+    110,
+    190,
+    110
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free skill"
+   ],
+   "cap": "Claude se, seedha jawab nahi… *teacher* ki tarah, samajhkar *seekhna* hai? Ye free *skill* lagao!"
+  },
+  {
+   "line": 10,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Styles → Skills",
+   "sub": "Learning ab ek skill hai",
+   "cap": "Claude mein, *Styles* ab, *Skills* ban rahe hain… aur *Learning* style, ab ek skill hai."
+  },
+  {
+   "line": 11,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Customize › Skills › +",
+   "active": 0,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Skills",
+     true
+    ],
+    [
+     "+",
+     false
+    ]
+   ],
+   "cap": "Lagana aasaan hai: *Customize* mein jao, phir *Skills*, aur *plus* button dabao."
+  },
+  {
+   "line": 12,
+   "type": "settings",
+   "step": "STEP 2",
+   "path": "Browse skills › \"Learning\"",
+   "active": 1,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Search: Learning",
+     true
+    ],
+    [
+     "Install",
+     true
+    ]
+   ],
+   "cap": "*Browse skills* chuno, *Learning* search karo… aur *Install* daba do."
+  },
+  {
+   "line": 13,
+   "type": "settings",
+   "step": "ZAROORI",
+   "path": "Settings › Capabilities",
+   "active": 0,
+   "flip": 2.0,
+   "rows": [
+    [
+     "Create and edit files",
+     true
+    ]
+   ],
+   "cap": "Dhyaan rakho, Settings mein, *Create and edit files*, chaalu hona chahiye."
+  },
+  {
+   "line": 14,
+   "type": "chat",
+   "title": "Ab poochho",
+   "user": "Mujhe percentage step by step sikhao",
+   "skill": "Learning",
+   "steps": [
+    "Step 1 samjho",
+    "Step 2 khud try karo"
+   ],
+   "step_dt": 0.8,
+   "cap": "Ab poochho, jaise, mujhe *percentage*, step by step sikhao… aur Claude, *ek-ek kadam*, samjhakar sikhayega."
+  },
+  {
+   "line": 15,
+   "type": "usecase",
+   "num": "02",
+   "icon": "folder",
+   "title": "Apna purana style",
+   "sub": "skill bankar aa gaya — ON karo",
+   "cap": "Purana koi apna *style* tha? Wo bhi, *skill* bankar, apne aap aa gaya… bas, use *chaalu* karo."
+  },
+  {
+   "line": 16,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *LEARN* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

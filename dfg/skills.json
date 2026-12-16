@@ -261,5 +261,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation"
+ },
+ {
+  "keyword": "INVITE",
+  "reel": "dfg-23",
+  "used_on": "2026-12-18",
+  "name": "Share a Claude chat with specific people (free, web)",
+  "repo": "https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people"
+ },
+ {
+  "keyword": "LEARN",
+  "reel": "dfg-24",
+  "used_on": "2026-12-18",
+  "name": "Learning skill (styles → skills)",
+  "repo": "https://support.claude.com/en/articles/10181068-configure-and-use-styles",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/10181068-configure-and-use-styles"
  }
 ]

@@ -1,0 +1,157 @@
+{
+ "slug": "claude-share-with-people",
+ "keyword": "INVITE",
+ "seed": 23,
+ "accent": [
+  13,
+  148,
+  136
+ ],
+ "accent2": [
+  219,
+  39,
+  119
+ ],
+ "titleword": "INVITE",
+ "folder": "SHARE",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg2324-Charon.mp3",
+ "segs": "dfg/assets/dfg2324-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Sirf chune hue log",
+   "big": [
+    "CHAT",
+    "SIRF",
+    [
+     "UNHE",
+     "acc"
+    ],
+    "DIKHAO"
+   ],
+   "sizes": [
+    150,
+    120,
+    200,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Claude ki chat, poori duniya ko nahi… sirf *chune hue* logon ko dikhani hai? Ye *free* trick dekho!"
+  },
+  {
+   "line": 1,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Chat › Share (upar daayein)",
+   "active": 0,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Share",
+     true
+    ],
+    [
+     "••• › Share chat",
+     false
+    ]
+   ],
+   "cap": "Chat kholo, aur upar daayin taraf, *Share* button dabao."
+  },
+  {
+   "line": 2,
+   "type": "settings",
+   "step": "STEP 2",
+   "path": "Share › People with access",
+   "active": 1,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Email daalo",
+     true
+    ],
+    [
+     "Send",
+     true
+    ]
+   ],
+   "cap": "*People with access* mein, jise dikhana hai, uski *email* daalo… aur *Send* dabao."
+  },
+  {
+   "line": 3,
+   "type": "usecase",
+   "num": "01",
+   "icon": "folder",
+   "title": "Sirf usi email par",
+   "sub": "link kisi aur ke liye nahi khulega",
+   "cap": "Use email mein ek link milega… jo *sirf usi email* par khulega, kisi aur ke liye nahi."
+  },
+  {
+   "line": 4,
+   "type": "checks",
+   "title": "WO KYA KAR SAKTA HAI",
+   "items": [
+    "Chat + artifacts dekhe",
+    "Badal nahi sakta",
+    "Aage nahi badha sakta"
+   ],
+   "dt": 0.7,
+   "cap": "Wo chat dekh sakta hai, *artifacts* ke saath… par *badal* nahi sakta, aage nahi badha sakta."
+  },
+  {
+   "line": 5,
+   "type": "usecase",
+   "num": "02",
+   "icon": "reel",
+   "title": "Update shared chat",
+   "sub": "naye messages dikhane ke liye",
+   "cap": "Baad mein naye message bheje? To *Update shared chat* dabao… warna use, purana hissa hi dikhega."
+  },
+  {
+   "line": 6,
+   "type": "settings",
+   "step": "STEP 3",
+   "path": "Share › Remove / Turn off",
+   "active": 1,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Naam hatao",
+     false
+    ],
+    [
+     "Turn off",
+     true
+    ]
+   ],
+   "cap": "Hatana hai? Share mein jaakar, uska *naam* hatao… ya *Turn off* dabao, link turant band."
+  },
+  {
+   "line": 7,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Web: claude.ai",
+    "Mobile app mein abhi nahi"
+   ],
+   "dt": 0.8,
+   "cap": "Dhyaan rakho: ye abhi, *web* par, claude.ai mein chalta hai, *mobile app* mein nahi."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *INVITE* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
