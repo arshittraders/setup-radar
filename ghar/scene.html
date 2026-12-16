@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(fnt/baloo-2-devanagari-800-normal.woff2)}
+@font-face{font-family:B;src:url(fnt/baloo-2-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+20B9}
+@font-face{font-family:P;src:url(fnt/poppins-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:P;src:url(fnt/poppins-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#fdf3df;font-family:B,P,sans-serif;color:#3a2a1a}
+#bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fdf3df 0 60px,#fbeccd 60px 120px)}
+.c{position:absolute;left:0;right:0;text-align:center}
+#day{top:46px;font:900 128px P;color:#ffc531;-webkit-text-stroke:7px #4a2d12;paint-order:stroke;letter-spacing:2px}
+#bar{position:absolute;left:90px;right:90px;top:222px;height:46px;border:5px solid #4a2d12;border-radius:30px;background:#fff;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#ffb11a,#ffd84d)}
+#nums{top:280px;font:700 34px P;display:flex;justify-content:space-between;padding:0 96px}
+#pct{background:#2fb35a;color:#fff;border-radius:14px;padding:0 16px}
+#handle{top:330px;font:700 26px P;color:#a98a64}
+#card{position:absolute;left:110px;right:110px;top:380px;height:150px;background:#fffaf0;border:5px solid #c9a46a;border-radius:26px;text-align:center;padding-top:14px}
+#h1{font:800 54px B;color:#b8460b;line-height:1.15}
+#h2{font:800 32px B;color:#6b5236;margin-top:4px}
+#scene{position:absolute;left:40px;right:40px;top:560px;height:640px;border:6px solid #4a2d12;border-radius:30px;overflow:hidden;background:linear-gradient(#bfe6ff,#e9f7ff 70%)}
+#cap{top:1222px;font:800 50px B;color:#fff;-webkit-text-stroke:9px #3a2310;paint-order:stroke;padding:0 50px;line-height:1.25;min-height:130px}
+#cap b{color:#ffd23f}
+.box{position:absolute;left:70px;right:70px;background:#fff;border:5px solid #4a2d12;border-radius:26px}
+#hisab{top:1370px;height:270px;padding:40px 40px 0}
+.tag{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:#ffb11a;color:#fff;border:4px solid #4a2d12;border-radius:20px;padding:2px 30px;font:800 32px B;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;font:800 36px B;height:54px}
+.pill{border-radius:16px;padding:0 20px;font:700 32px P;color:#fff;min-width:170px;text-align:center}
+.g{background:#2fb35a}.o{background:#f0a400}.r{background:#e03a3a}
+#sal{top:1675px;height:205px;padding:38px 26px 0;display:flex;gap:18px}
+#sal .col{flex:1;border-radius:18px;padding:6px 14px;font:800 27px B;line-height:1.22}
+#yest{background:#fff6e0}#lead{background:#fff0f0}
+.ct{font:800 30px B;color:#b8460b}
+.ld{display:flex;justify-content:space-between}
+#salute{position:absolute;left:0;right:0;top:640px;height:520px;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(255,248,225,.96);z-index:5}
+#salute .big{font:900 92px P;color:#ffc531;-webkit-text-stroke:6px #4a2d12;paint-order:stroke}
+#salute .nm{font:800 64px B;color:#b8460b;margin-top:10px}
+</style></head><body><div id="bg"></div>
+<div id="day" class="c">DAY 1/365</div>
+<div id="bar"><div id="fill"></div></div>
+<div id="nums" class="c"><span id="amt">₹0 / ₹25,00,000</span><span id="pct">0.00%</span></div>
+<div id="handle" class="c">@apnaghar_365 · Apna Ghar Challenge</div>
+<div id="card"><div id="h1"></div><div id="h2"></div></div>
+<div id="scene"><svg id="sv" viewBox="0 0 1000 628" width="1000" height="628"></svg></div>
+<div id="cap" class="c"></div>
+<div id="hisab" class="box"><div class="tag">आज का हिसाब</div>
+ <div class="row"><span>मेहनत की कमाई</span><span class="pill g" id="k1"></span></div>
+ <div class="row"><span>डोनेशन मिला</span><span class="pill g" id="k2"></span></div>
+ <div class="row"><span>कुल जमा</span><span class="pill o" id="k3"></span></div>
+ <div class="row"><span>बाकी रकम</span><span class="pill r" id="k4"></span></div></div>
+<div id="sal" class="box"><div class="tag">🎖️ सैल्यूट बोर्ड</div>
+ <div class="col" id="yest"></div><div class="col" id="lead"></div></div>
+<div id="salute"><div class="big">GRAND SALUTE</div><div class="nm" id="gs"></div></div>
+<script src="data.js"></script><script>
+const D=window.DATA;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const sv=document.getElementById('sv');
+sv.innerHTML=`
+<defs><clipPath id="m"><rect width="1000" height="628"/></clipPath></defs>
+<g id="clouds"><g id="cl1"><ellipse cx="120" cy="80" rx="60" ry="26" fill="#fff"/><ellipse cx="160" cy="66" rx="42" ry="30" fill="#fff"/></g>
+<g id="cl2"><ellipse cx="560" cy="60" rx="54" ry="22" fill="#fff"/><ellipse cx="596" cy="48" rx="36" ry="26" fill="#fff"/></g></g>
+<circle cx="900" cy="80" r="40" fill="#ffd23f" stroke="#e6a800" stroke-width="5"/>
+<path d="M0 360 L160 230 L300 340 L460 210 L640 350 L800 240 L1000 360 L1000 628 L0 628Z" fill="#b9cbd9"/>
+<rect y="380" width="1000" height="248" fill="#9fd17a"/><rect y="500" width="1000" height="128" fill="#d9b68a"/>
+<!-- rented house -->
+<g transform="translate(40,190)"><rect x="20" y="110" width="250" height="200" fill="#e9d6c0" stroke="#4a2d12" stroke-width="5"/>
+<path d="M0 120 L145 20 L290 120Z" fill="#c25b3a" stroke="#4a2d12" stroke-width="5"/>
+<rect x="115" y="200" width="60" height="110" fill="#8a5a33" stroke="#4a2d12" stroke-width="4"/>
+<rect x="45" y="150" width="50" height="45" fill="#cfe9ff" stroke="#4a2d12" stroke-width="4"/><rect x="195" y="150" width="50" height="45" fill="#cfe9ff" stroke="#4a2d12" stroke-width="4"/>
+<rect x="70" y="58" width="150" height="44" rx="8" fill="#fff" stroke="#4a2d12" stroke-width="4"/>
+<text x="145" y="91" text-anchor="middle" font-family="B" font-size="30" fill="#e03a3a">किराए का घर</text></g>
+<!-- dream house bubble -->
+<g id="dream" opacity="0"><ellipse cx="560" cy="150" rx="150" ry="105" fill="#fff" stroke="#4a2d12" stroke-width="4"/>
+<circle cx="470" cy="270" r="14" fill="#fff" stroke="#4a2d12" stroke-width="3"/><circle cx="450" cy="300" r="8" fill="#fff" stroke="#4a2d12" stroke-width="3"/>
+<rect x="500" y="130" width="120" height="85" fill="#ffe08a" stroke="#4a2d12" stroke-width="4"/><path d="M485 135 L560 78 L635 135Z" fill="#2fb35a" stroke="#4a2d12" stroke-width="4"/>
+<rect x="545" y="165" width="30" height="50" fill="#8a5a33"/><text x="560" y="250" text-anchor="middle" font-family="B" font-size="28" fill="#b8460b">अपना घर</text></g>
+<!-- man -->
+<g id="man" transform="translate(470,290)">
+<rect x="22" y="200" width="22" height="80" rx="8" fill="#2d3e66"/><rect x="56" y="200" width="22" height="80" rx="8" fill="#2d3e66"/>
+<rect x="10" y="95" width="80" height="115" rx="26" fill="#3d7fd6" stroke="#2b4a7a" stroke-width="4"/>
+<g id="marm"><rect x="-6" y="105" width="22" height="80" rx="10" fill="#3d7fd6" stroke="#2b4a7a" stroke-width="3"/></g>
+<rect x="84" y="105" width="22" height="80" rx="10" fill="#3d7fd6" stroke="#2b4a7a" stroke-width="3"/>
+<rect x="40" y="80" width="20" height="20" fill="#e8b58a"/>
+<circle cx="50" cy="52" r="40" fill="#f0c49a" stroke="#4a2d12" stroke-width="4"/>
+<path d="M12 44 Q20 6 50 8 Q84 8 90 44 Q72 26 50 26 Q30 26 12 44Z" fill="#2a1a10"/>
+<g class="eyes"><ellipse cx="36" cy="54" rx="5" ry="7" fill="#2a1a10"/><ellipse cx="64" cy="54" rx="5" ry="7" fill="#2a1a10"/></g>
+<path d="M36 72 Q50 82 64 72" stroke="#7a3a1a" stroke-width="4" fill="none"/></g>
+<!-- woman (narrator) -->
+<g id="wom" transform="translate(600,284)">
+<path d="M5 110 Q50 90 95 110 L118 285 L-18 285Z" fill="#e8508a" stroke="#a52a5c" stroke-width="4"/>
+<path d="M-6 118 Q50 170 104 112" stroke="#ffd23f" stroke-width="12" fill="none"/>
+<rect x="22" y="280" width="20" height="14" rx="6" fill="#d99a6a"/><rect x="58" y="280" width="20" height="14" rx="6" fill="#d99a6a"/>
+<g id="warm"><rect x="88" y="112" width="20" height="86" rx="10" fill="#e8508a" stroke="#a52a5c" stroke-width="3"/><circle cx="98" cy="200" r="11" fill="#f0c49a"/></g>
+<rect x="-6" y="112" width="20" height="86" rx="10" fill="#e8508a" stroke="#a52a5c" stroke-width="3"/>
+<rect x="40" y="82" width="20" height="18" fill="#e8b58a"/>
+<path d="M14 40 Q14 0 50 0 Q86 0 86 40 L92 120 Q80 132 70 110 L30 110 Q20 132 8 120Z" fill="#2a1a10"/>
+<circle cx="50" cy="50" r="38" fill="#f6cfa6" stroke="#4a2d12" stroke-width="4"/>
+<path d="M14 42 Q22 8 50 10 Q80 10 86 42 Q66 22 50 30 Q32 22 14 42Z" fill="#2a1a10"/>
+<circle cx="50" cy="30" r="4" fill="#e03a3a"/>
+<g class="eyes"><ellipse cx="37" cy="52" rx="5" ry="7" fill="#2a1a10"/><ellipse cx="63" cy="52" rx="5" ry="7" fill="#2a1a10"/></g>
+<circle cx="28" cy="64" r="6" fill="#f7a3a3" opacity=".7"/><circle cx="72" cy="64" r="6" fill="#f7a3a3" opacity=".7"/>
+<ellipse id="mouth" cx="50" cy="70" rx="8" ry="3" fill="#8a2a2a"/></g>
+<!-- QR board -->
+<g transform="translate(790,250)"><rect x="70" y="250" width="16" height="120" fill="#8a5a33"/>
+<rect x="0" y="0" width="160" height="260" rx="14" fill="#fff4d6" stroke="#4a2d12" stroke-width="5"/>
+<image href="qr.png" x="12" y="14" width="136" height="136"/>
+<text x="80" y="190" text-anchor="middle" font-family="P" font-weight="900" font-size="26" fill="#3a2a1a">SCAN KARO</text>
+<text x="80" y="226" text-anchor="middle" font-family="P" font-weight="700" font-size="22" fill="#b8460b">₹1 se shuru</text>
+<text x="80" y="95" text-anchor="middle" font-family="P" font-weight="900" font-size="40" fill="#e03a3a" opacity=".85" transform="rotate(-20 80 85)">DEMO</text></g>`;
+const $=id=>document.getElementById(id);
+const tot=D.before+D.kamai+D.donation, pct=tot/D.goal*100;
+$('day').textContent=`DAY ${D.day}/365`;
+$('k1').textContent='+'+inr(D.kamai);$('k2').textContent='+'+inr(D.donation);$('k3').textContent=inr(tot);$('k4').textContent=inr(D.goal-tot);
+$('yest').innerHTML='<div class="ct">कल के साथी 🎖️</div>'+(D.yesterday.length?D.yesterday.slice(0,4).map(n=>`<div>${n}</div>`).join(''):'<div>पहले साथी बनिए!</div><div style="color:#a98a64">आपका नाम यहाँ</div>');
+$('lead').innerHTML='<div class="ct">लीडरबोर्ड 🏆</div>'+(D.leaders.length?D.leaders.slice(0,3).map((l,i)=>`<div class="ld"><span>${['🥇','🥈','🥉'][i]} ${l[0]}</span><span>${inr(l[1])}</span></div>`).join(''):'<div>🥇 ?</div><div>🥈 ?</div><div>🥉 ?</div>');
+const L=D.lines; let acc=0; L.forEach(l=>{l.t0=acc;acc+=l.dur+0.25;});
+window.TOTAL=acc+0.6;
+window.render=t=>{
+ const k=Math.min(1,t/2.5), e=1-Math.pow(1-k,3);
+ $('fill').style.width=(Math.max(pct,0.6)*e)+'%';
+ $('amt').textContent=`${inr(tot*e)} / ${inr(D.goal)}`;$('pct').textContent=(pct*e).toFixed(2)+'%';
+ let cur=L[0];for(const l of L) if(t>=l.t0) cur=l;
+ $('h1').textContent=cur.h1;$('h2').textContent=cur.h2;
+ const lt=t-cur.t0, words=cur.cap.split(' '), n=Math.min(words.length,Math.floor(lt/cur.dur*words.length)+1);
+ $('cap').innerHTML=words.map((w,i)=>i<n?(i==n-1?`<b>${w}</b>`:w):'').join(' ');
+ const a=(D.env[Math.floor(t*30)]||0); $('mouth').setAttribute('ry',3+a*11);
+ const bob=Math.sin(t*3)*3; $('wom').setAttribute('transform',`translate(600,${284+bob})`);
+ $('man').setAttribute('transform',`translate(470,${290+Math.sin(t*2.6+1)*2})`);
+ const bl=(t%3.3)<0.12?0.15:1; document.querySelectorAll('.eyes').forEach(g=>g.setAttribute('transform',`translate(0,${52*(1-bl)}) scale(1,${bl})`));
+ $('warm').setAttribute('transform',`rotate(${cur.wave?Math.sin(t*9)*18-30:0} 98 116)`);
+ $('marm').setAttribute('transform',`rotate(${cur.wave?Math.sin(t*9+1)*14+25:0} 5 110)`);
+ const dr=(cur.dream?1:0); $('dream').setAttribute('opacity',dr);
+ $('cl1').setAttribute('transform',`translate(${(t*12)%1100-100},0)`);$('cl2').setAttribute('transform',`translate(${(t*8)%900-300},0)`);
+ $('salute').style.display=cur.gs?'flex':'none'; if(cur.gs) $('gs').textContent=cur.gs;
+};
+window.ready=1;
+</script></body></html>
