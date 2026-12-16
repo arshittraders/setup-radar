@@ -1,0 +1,1 @@
+Apna Ghar 3D version. Engine: git clone https://github.com/doorlessai/explainer-video (MIT), npm i, copy this folder to projects/ghar (+fnt, qr.png), then: node core/render/render-video.mjs projects/ghar/index.html --aspect 9:16 --out x.mp4 --audio mix.wav (~9 min CPU for 39s)

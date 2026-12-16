@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><title>Apna Ghar Day 1</title>
+<style>
+@font-face{font-family:Baloo2;src:url(fnt/baloo-2-devanagari-800-normal.woff2);font-weight:800}
+@font-face{font-family:Baloo2;src:url(fnt/baloo-2-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF,U+20B9}
+@font-face{font-family:Pop;src:url(fnt/poppins-latin-900-normal.woff2);font-weight:900}
+</style></head><body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { smoothstep, clamp } from "/core/runtime/motion.js";
+import { THREE, createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
+import { LINES } from "./lines.js";
+await Promise.all([document.fonts.load('800 40px Baloo2'),document.fonts.load('800 40px Baloo2','अ'),document.fonts.load('900 40px Pop')]);
+
+// ---- timing (voice lines, 0.4 lead, 0.3 gaps) ----
+let acc=0.4; LINES.forEach(l=>{l.t0=acc;acc+=l.dur+0.3;const w=l.cap.split(' ').filter(Boolean);l.w=w;
+ const wt=w.map(x=>x.replace(/[,।!]/g,'').length+2+(/[,।]/.test(x)?6:0));const S=wt.reduce((a,b)=>a+b,0)||1;let c=0.15;
+ l.ws=w.map((x,i)=>{const s=l.t0+c;c+=wt[i]/S*(l.dur-0.3);return s;});});
+const DUR=acc+0.7;
+const wordT=(li,frag)=>{const l=LINES[li];const i=l.w.findIndex(x=>x.includes(frag));return i<0?l.t0:l.ws[i];};
+const T_GHAR=wordT(0,'घर।'), T_RUPAYA=wordT(2,'रुपया'), T_SALUTE=wordT(3,'सैल्यूट'), T_UMMEED=wordT(4,'उम्मीद'), T_SUB=wordT(5,'सब्सक्राइब'), T_ROZ=wordT(1,'रोज़');
+const A=LINES.map(l=>l.t0); // act starts
+
+const st=new ExplainerStage({id:"apna-ghar-day1",title:"Apna Ghar Day 1",bg:"#F6EFE4",duration:DUR,chapters:[],captions:[],events:[]});
+st.meta.bgm="bento_warm";
+Object.defineProperties(st,{width:{get:()=>st.W},height:{get:()=>st.H}});
+const world=createPhysicalWorld("sunlit-concrete",{shadowSpan:14,exposure:1.12});
+const {scene,camera}=world;
+const M=(c,r=0.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+function part(g,mat,x,y,z,p=scene){const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function texText(txt,w,h,{bg="#fff",fg="#b8460b",font="800 90px Baloo2",border=null}={}){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ if(bg){g.fillStyle=bg;g.fillRect(0,0,w,h);} if(border){g.strokeStyle=border;g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);}
+ g.fillStyle=fg;g.font=font;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,h/2+6);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+
+// ---- Station A: neighbourhood of rented houses (x=0) ----
+const PAST=["#F4C7A1","#C9DDF2","#F6E3A1","#D7EBC8","#EBC9D9","#E9D9C4"];
+const houses=[];
+for(let r=0;r<5;r++)for(let c=0;c<5;c++){const g=new THREE.Group();g.position.set((c-2)*2.4,0,(r-2)*2.6);scene.add(g);
+ part(new THREE.BoxGeometry(1.5,1.15,1.3),M(PAST[Math.floor(rnd()*6)]),0,0.575,0,g);
+ const roof=part(new THREE.ConeGeometry(1.2,0.75,4),M("#B5523A",0.6),0,1.52,0,g);roof.rotation.y=Math.PI/4;
+ part(new THREE.BoxGeometry(0.34,0.55,0.04),M("#7A4B2A"),0,0.28,0.66,g);
+ if((r+c)%2==0){const sg=part(new THREE.PlaneGeometry(0.9,0.32),new THREE.MeshStandardMaterial({map:texText('किराया',360,128,{fg:'#d32f2f',border:'#d32f2f'})}),0,0.92,0.661,g);sg.castShadow=false;}
+ houses.push(g);}
+const hero=houses[12];
+const heroGlow=new THREE.PointLight(0xffc86b,0,8);heroGlow.position.set(0,2.6,1.2);hero.add(heroGlow);
+
+// ---- Station B: 365-tile wall (x=40) ----
+const B=new THREE.Group();B.position.set(40,0,0);scene.add(B);
+const COLS=15,ROWS=25,P=0.36;
+const wood=M("#C9955E",0.75);
+const inst=new THREE.InstancedMesh(new THREE.BoxGeometry(0.31,0.31,0.08),wood,364);inst.castShadow=inst.receiveShadow=true;
+const dm=new THREE.Object3D();let k=0;
+for(let i=1;i<365;i++){const r=Math.floor(i/COLS),c=i%COLS;dm.position.set((c-(COLS-1)/2)*P,0.7+(ROWS-1-r)*P,0);dm.updateMatrix();inst.setMatrixAt(k++,dm.matrix);}
+B.add(inst);
+part(new THREE.BoxGeometry(COLS*P+0.3,ROWS*P+0.3,0.1),M("#6B4428",0.8),0,0.7+(ROWS-1)*P/2,-0.09,B);
+const t1=new THREE.Group();t1.position.set(-(COLS-1)/2*P,0.7+(ROWS-1)*P,0.02);B.add(t1);
+const t1f=part(new THREE.BoxGeometry(0.31,0.31,0.08),M("#C9955E"),0,0,0,t1);
+const t1g=part(new THREE.PlaneGeometry(0.31,0.31),new THREE.MeshStandardMaterial({map:texText('1',128,128,{bg:'#E3B341',fg:'#5a3a10',font:'900 90px Pop'}),metalness:0.6,roughness:0.3}),0,0,-0.041,t1);t1g.rotation.y=Math.PI;
+
+// ---- Station C: glass column ₹25 lakh + coin (x=80) ----
+const C=new THREE.Group();C.position.set(80,0,0);scene.add(C);
+part(new THREE.CylinderGeometry(1.25,1.35,0.35,48),M("#3b2a1a",0.5),0,0.175,0,C);
+const glass=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,6.4,48,1,true),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:0.9,roughness:0.05,thickness:0.2,transparent:true,opacity:0.35,side:THREE.DoubleSide}));glass.position.y=3.55;C.add(glass);
+part(new THREE.CylinderGeometry(1.12,1.12,0.12,48),M("#3b2a1a",0.5),0,6.8,0,C);
+const lab=part(new THREE.PlaneGeometry(2.6,0.75),new THREE.MeshStandardMaterial({map:texText('₹25,00,000',640,180,{bg:'#fffaf0',fg:'#b8460b',font:'900 110px Pop',border:'#4a2d12'})}),0,7.4,0,C);lab.castShadow=false;
+const goldM=PhysicalMaterials.brushedMetal("#D9A93E",0.9,0.28);
+const coin=part(new THREE.CylinderGeometry(0.42,0.42,0.09,48),goldM,0,9,0,C);
+const coinFace=new THREE.Mesh(new THREE.CircleGeometry(0.36,48),new THREE.MeshStandardMaterial({map:texText('₹1',256,256,{bg:'#E3B341',fg:'#6b4a10',font:'900 130px Pop'}),metalness:0.5,roughness:0.35}));coinFace.position.y=0.047;coinFace.rotation.x=-Math.PI/2;coin.add(coinFace);
+
+// ---- Station D: salute podium (x=120) ----
+const Dg=new THREE.Group();Dg.position.set(120,0,0);scene.add(Dg);
+const pod=[[0,1.5,'1',"#E3B341"],[-1.7,1.05,'2',"#C7CCD3"],[1.7,0.75,'3',"#C98A4B"]];
+const medals=[];
+pod.forEach(([x,h,n,col])=>{part(new THREE.BoxGeometry(1.6,h,1.4),M("#8E2B3A",0.55),x,h/2,0,Dg);
+ const f=part(new THREE.PlaneGeometry(1.0,0.8),new THREE.MeshStandardMaterial({map:texText(n,200,160,{bg:null,fg:col,font:'900 140px Pop'}),transparent:true}),x,h*0.55,0.701,Dg);f.castShadow=false;
+ const md=new THREE.Group();md.position.set(x,h+1.0,0);Dg.add(md);
+ part(new THREE.CylinderGeometry(0.42,0.42,0.08,40),PhysicalMaterials.brushedMetal(col,0.9,0.25),0,0,0,md).rotation.x=Math.PI/2;
+ part(new THREE.TorusGeometry(0.42,0.05,12,40),PhysicalMaterials.brushedMetal(col,0.9,0.2),0,0,0,md);
+ const nm=part(new THREE.PlaneGeometry(1.5,0.42),new THREE.MeshStandardMaterial({map:texText('आपका नाम?',380,110,{bg:'#ffffff',fg:'#8a6a4a',font:'800 66px Baloo2'})}),x,h+0.25,0.72,Dg);nm.castShadow=false;
+ medals.push(md);});
+const spot=new THREE.SpotLight(0xfff1c4,0,18,0.5,0.6);spot.position.set(120,8,4);spot.target.position.set(120,1,0);scene.add(spot,spot.target);
+
+// ---- Station E: diya of hope (x=160) ----
+const E=new THREE.Group();E.position.set(160,0,0);scene.add(E);
+part(new THREE.CylinderGeometry(1.4,1.6,0.9,40),M("#7a5236",0.8),0,0.45,0,E);
+const bowl=part(new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(0.5,0.02),new THREE.Vector2(0.75,0.2),new THREE.Vector2(0.82,0.32),new THREE.Vector2(0.7,0.3)],40),M("#B5582E",0.75),0,0.9,0,E);
+const flame=part(new THREE.ConeGeometry(0.11,0.42,24),new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xff8c1a,emissiveIntensity:6}),0.6,1.5,0,E);flame.castShadow=false;
+const fl=new THREE.PointLight(0xffa34d,0,7,1.6);fl.position.set(0.55,1.7,0.3);E.add(fl);
+
+// ---- Station F: dream house + QR (x=200) ----
+const F=new THREE.Group();F.position.set(200,0,0);scene.add(F);
+part(new THREE.BoxGeometry(3.6,2.4,2.8),M("#FFF6E6",0.7),0,1.2,0,F);
+const rf=part(new THREE.ConeGeometry(2.9,1.6,4),M("#C0392B",0.55),0,3.2,0,F);rf.rotation.y=Math.PI/4;
+part(new THREE.BoxGeometry(0.8,1.4,0.06),M("#8B5A2B"),0,0.7,1.41,F);
+const winM=new THREE.MeshStandardMaterial({color:0xffe7a3,emissive:0xffc45a,emissiveIntensity:0.0});
+part(new THREE.BoxGeometry(0.7,0.6,0.05),winM,-1.1,1.4,1.41,F);part(new THREE.BoxGeometry(0.7,0.6,0.05),winM,1.1,1.4,1.41,F);
+const nameP=part(new THREE.PlaneGeometry(1.7,0.45),new THREE.MeshStandardMaterial({map:texText('अपना घर',420,110,{bg:'#fffaf0',fg:'#b8460b',font:'800 74px Baloo2',border:'#4a2d12'})}),0,2.15,1.42,F);nameP.castShadow=false;
+part(new THREE.BoxGeometry(0.12,1.6,0.12),M("#6B4428"),2.9,0.8,1.2,F);
+const qrTex=new THREE.TextureLoader().load('qr.png');qrTex.colorSpace=THREE.SRGBColorSpace;
+part(new THREE.BoxGeometry(1.3,1.55,0.08),M("#FFF4D6"),2.9,2.0,1.2,F);
+const qrp=part(new THREE.PlaneGeometry(1.05,1.05),new THREE.MeshStandardMaterial({map:qrTex}),2.9,2.12,1.245,F);qrp.castShadow=false;
+const qrl=part(new THREE.PlaneGeometry(1.2,0.3),new THREE.MeshStandardMaterial({map:texText('SCAN · ₹1 से',300,76,{bg:'#FFF4D6',fg:'#3a2a1a',font:'900 46px Pop'})}),2.9,1.42,1.245,F);qrl.castShadow=false;
+for(let i=0;i<5;i++){part(new THREE.SphereGeometry(0.35,16,12),M("#5FAE4E",0.9),-2.4+i*0.3,0.3,1.8+((i%2)*0.2),F);}
+
+// ---- camera plan per act ----
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const SHOT=[
+ [V(6,9,15),V(0,0.5,0), V(3,6,10),V(0,1.2,0)],            // A city
+ [V(40,5.2,9),V(40,4.6,0), V(40,5,14.5),V(40,4.9,0)],      // B wall (close->wide)
+ [V(82.5,5.4,8.5),V(80,4.6,0), V(81.5,4.6,7.5),V(80,4.3,0)],  // C column
+ [V(121.5,3.6,8.5),V(120,1.8,0), V(120.5,3.2,7),V(120,1.9,0)], // D podium
+ [V(161.6,2.3,3.4),V(160.3,1.3,0), V(161.1,2,2.7),V(160.4,1.35,0)], // E diya
+ [V(205,3.4,9.5),V(200.6,1.6,0), V(203,2.9,8),V(200.8,1.7,0)], // F house
+ [V(203,2.9,8),V(200.8,1.7,0), V(201,4.5,10.5),V(200.5,2,0)]];
+const ZM=[1.5,1.25,1.75,1.45,1.8,1.9,1.9];
+const HEAD=[["करोड़ों का सपना","अपना घर"],["DAY 1 / 365","रोज़ एक वीडियो, रोज़ मेहनत"],["लक्ष्य ₹25 लाख","आपका ₹1 भी बहुत है"],["कोई ज़बरदस्ती नहीं","साथियों को Grand Salute 🎖️"],["उम्मीद","किसी को हौसला मिले"],["बस Subscribe करके साथ रहिए","मैं डटी रहूँगी"],["कल फिर मिलते हैं 👋","Day 2"]];
+const lerp=(a,b,u)=>a+(b-a)*u, ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+
+st.start(t=>{
+ let ai=0;for(let i=0;i<LINES.length;i++) if(t>=A[i]-0.15) ai=i;
+ const a0=Math.max(0,A[ai]-0.15), a1=ai+1<LINES.length?A[ai+1]-0.15:DUR, u=clamp((t-a0)/(a1-a0),0,1);
+ const sh=SHOT[ai]; const pos=sh[0].clone().lerp(sh[2],ease(u)), look=sh[1].clone().lerp(sh[3],ease(u));
+ // whip from previous shot
+ const tr=clamp((t-a0)/0.55,0,1); if(ai>0&&tr<1){const p=SHOT[ai-1];const pp=p[2],pl=p[3];const e=ease(tr);pos.lerpVectors(pp,pos,e);look.lerpVectors(pl,look,e);}
+ camera.fov=50;pos.sub(look).multiplyScalar(ZM[ai]).add(look);camera.position.copy(pos);camera.lookAt(look);camera.updateProjectionMatrix();
+ // A: hero house rises
+ const hg=smoothstep(T_GHAR-0.2,T_GHAR+0.6,t);hero.position.y=hg*0.6;hero.scale.setScalar(1+hg*0.45);hero.rotation.y=hg*Math.PI*2*0.12;heroGlow.intensity=hg*6;
+ houses.forEach((h,i)=>{if(h!==hero){const d=smoothstep(0,1.2,t-0.1*((i*7)%10)*0.3);h.scale.y=0.2+0.8*d;}});
+ // B: tile 1 flips to gold
+ const fp=smoothstep(T_ROZ-0.2,T_ROZ+0.5,t);t1.rotation.y=Math.PI*fp;t1.position.z=0.02+Math.sin(fp*Math.PI)*0.25;
+ // C: coin drop
+ const cd=clamp((t-T_RUPAYA+0.25)/0.9,0,1);const b=cd<1?1-cd*cd:0;coin.position.y=0.45+b*8.5+(cd>=1?Math.abs(Math.sin((t-T_RUPAYA-0.65)*9))*0.25*Math.exp(-(t-T_RUPAYA-0.65)*4):0);coin.rotation.y=t*3;coin.rotation.z=cd<1?cd*6:0;
+ // D: medals spin, spotlight on salute
+ medals.forEach((m,i)=>{m.rotation.y=t*1.6+i;m.position.y=pod[i][1]+1.0+Math.sin(t*2+i)*0.08;});spot.intensity=ai==3?60*smoothstep(T_SALUTE-0.3,T_SALUTE+0.3,t)+8:0;
+ // E: diya flicker
+ const fk=0.85+0.15*Math.sin(t*23)*Math.sin(t*7.3);flame.scale.set(1,fk,1);fl.intensity=ai>=4?14*fk*smoothstep(A[4]-0.1,T_UMMEED+0.3,t):0;
+ // F: windows warm
+ winM.emissiveIntensity=ai>=5?1.4:0;
+ world.renderToStage(st);
+ const ctx=st.ctx, W=st.W;
+ // ---- 2D overlay (Insta safe: x 70..900, y 170..1520) ----
+ ctx.save();
+ // top header pill
+ ctx.fillStyle='rgba(255,250,240,0.92)';ctx.strokeStyle='#4a2d12';ctx.lineWidth=5;
+ ctx.beginPath();ctx.roundRect(70,150,830,96,30);ctx.fill();ctx.stroke();
+ ctx.font='900 52px Pop';ctx.fillStyle='#ffb11a';ctx.textBaseline='middle';ctx.lineWidth=8;ctx.strokeStyle='#4a2d12';ctx.strokeText('DAY 1/365',100,200);ctx.fillText('DAY 1/365',100,200);
+ ctx.font='900 30px Pop';ctx.fillStyle='#3a2a1a';ctx.textAlign='right';ctx.fillText('₹0 / ₹25,00,000',875,184);
+ ctx.fillStyle='#e9dfcc';ctx.beginPath();ctx.roundRect(520,212,355,16,8);ctx.fill();ctx.fillStyle='#2fb35a';ctx.beginPath();ctx.roundRect(520,212,8,16,8);ctx.fill();
+ ctx.textAlign='center';
+ // act headline with pop-in
+ const hu=clamp((t-A[ai])/0.35,0,1),sc=1+0.25*(1-hu)*Math.sin(hu*Math.PI);
+ ctx.globalAlpha=hu;ctx.translate(485,330);ctx.scale(sc,sc);
+ ctx.font='800 78px Baloo2';ctx.lineWidth=14;ctx.strokeStyle='#3a2310';ctx.strokeText(HEAD[ai][0],0,0);ctx.fillStyle='#ffd23f';ctx.fillText(HEAD[ai][0],0,0);
+ ctx.font='800 44px Baloo2';ctx.lineWidth=10;ctx.strokeText(HEAD[ai][1],0,74);ctx.fillStyle='#fff';ctx.fillText(HEAD[ai][1],0,74);
+ ctx.restore();ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+ // C: counter overlay
+ if(ai==2){const k=smoothstep(A[2],A[2]+1.6,t);ctx.font='900 92px Pop';ctx.lineWidth=12;ctx.strokeStyle='#4a2d12';ctx.strokeText(inr(2500000*k),485,1210);ctx.fillStyle='#ffd23f';ctx.fillText(inr(2500000*k),485,1210);}
+ // F: subscribe button + bell
+ if(ai>=5){const sp=smoothstep(T_SUB-0.15,T_SUB+0.25,t),press=Math.max(0,Math.sin(clamp((t-T_SUB-0.3)/0.3,0,1)*Math.PI));
+  ctx.globalAlpha=sp;ctx.translate(485,1210);ctx.scale(sp*(1-press*0.08),sp*(1-press*0.08));
+  const subd=t>T_SUB+0.45;ctx.fillStyle=subd?'#9e9e9e':'#e53935';ctx.beginPath();ctx.roundRect(-230,-58,460,116,58);ctx.fill();
+  ctx.font='900 50px Pop';ctx.fillStyle='#fff';ctx.fillText(subd?'SUBSCRIBED ✓':'SUBSCRIBE',30,4);
+  ctx.save();ctx.translate(-175,0);ctx.rotate(subd?Math.sin(t*18)*0.35*Math.exp(-(t-T_SUB-0.45)*1.5):0);ctx.font='54px sans-serif';ctx.fillText('🔔',0,0);ctx.restore();
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;}
+ // karaoke caption
+ const L=LINES[ai];const n=L.ws.filter(x=>x<=t).length;
+ if(L.w.length&&n){ctx.font='800 50px Baloo2';const words=L.w.slice(0,n);let lines=[[]];for(const w of words){const test=[...lines[lines.length-1],w].join(' ');if(ctx.measureText(test).width>780&&lines[lines.length-1].length)lines.push([w]);else lines[lines.length-1].push(w);}
+  lines=lines.slice(-2);lines.forEach((ln,j)=>{const y=1340+j*66-(lines.length-1)*33;const txt=ln.join(' ');ctx.lineWidth=12;ctx.strokeStyle='#2a1a0e';ctx.strokeText(txt,485,y);ctx.fillStyle='#fff';ctx.fillText(txt,485,y);
+   if(j==lines.length-1){const last=ln[ln.length-1];const wl=ctx.measureText(last).width,tw=ctx.measureText(txt).width;const lx=485+tw/2-wl/2;const pop=1+0.22*Math.max(0,1-(t-L.ws[n-1])*5);ctx.save();ctx.translate(lx,y);ctx.scale(pop,pop);ctx.strokeText(last,0,0);ctx.fillStyle='#ffd23f';ctx.fillText(last,0,0);ctx.restore();}});}
+ if(ai==4){const v=new THREE.Vector3();flame.getWorldPosition(v);v.project(camera);const x=(v.x+1)/2*st.W,y=(1-v.y)/2*st.H;const r=170*fk;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,210,120,0.85)');g.addColorStop(0.35,'rgba(255,160,60,0.35)');g.addColorStop(1,'rgba(255,140,40,0)');ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.globalCompositeOperation='source-over';}
+ ctx.restore();
+});
+</script></body></html>
