@@ -43,8 +43,8 @@ jobs:
         run: |
           python -m venv /tmp/vc && /tmp/vc/bin/pip install -q edge-tts && /tmp/vc/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && /tmp/vc/bin/pip install -q chatterbox-tts   # own venv: SDXL's newer transformers breaks chatterbox
           mkdir -p src
-          node cbtts/gm_src.js w/lines.json Charon "Speak in natural Hindi as a joyful, excited young Indian man — a fun facts creator on YouTube Shorts with a warm male voice — full of emotion: curious hook, amazed surprise on the big reveal, happy laugh in the voice on funny parts, energetic and cheerful. Quick lively pace, punch on key words. Not robotic, not a news reader. Say exactly:" \
-            || { rm -f src/*; /tmp/vc/bin/python cbtts/edge_src.py w/lines.json "hi-IN-MadhurNeural@+10%" "src/Charon-{i}.wav"; }
+          # 16 Dec: free source voice (edge Madhur) → VC makes it the male Bunty voice; Gemini TTS costs money
+          true
           python3 -c "
           import json,subprocess as s,os
           for i,l in enumerate(json.load(open('w/lines.json'))):
