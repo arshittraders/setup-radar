@@ -1,0 +1,153 @@
+{
+ "slug": "claude-new-look",
+ "keyword": "LOOK",
+ "seed": 26,
+ "accent": [
+  234,
+  88,
+  12
+ ],
+ "accent2": [
+  2,
+  132,
+  199
+ ],
+ "titleword": "LOOK",
+ "folder": "NEW LOOK",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg2526-Charon.mp3",
+ "segs": "dfg/assets/dfg2526-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "Claude ka naya look",
+   "big": [
+    "CLAUDE",
+    "KA",
+    [
+     "NAYA LOOK",
+     "acc"
+    ],
+    "AA GAYA"
+   ],
+   "sizes": [
+    150,
+    120,
+    180,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Beta"
+   ],
+   "cap": "Claude ka *naya look* aa gaya hai! Aapke account par, chaalu hai ya nahi? Aise *check* karo."
+  },
+  {
+   "line": 10,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Neeche baayein › Aapka naam",
+   "active": 0,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Try the new look",
+     true
+    ]
+   ],
+   "cap": "Neeche baayin taraf, apne *naam* par click karo… *Try the new look* dikhe, to daba do."
+  },
+  {
+   "line": 11,
+   "type": "checks",
+   "title": "ABHI BETA MEIN",
+   "items": [
+    "Free plan par bhi",
+    "Dheere-dheere aa raha",
+    "Chats + projects safe"
+   ],
+   "dt": 0.7,
+   "cap": "Ye abhi *beta* mein hai, *free plan* par bhi, dheere-dheere aa raha hai… aur aapki chats, projects, sab *waise hi* rahenge."
+  },
+  {
+   "line": 12,
+   "type": "settings",
+   "step": "STEP 2",
+   "path": "Chat › ••• › Pin",
+   "active": 1,
+   "flip": 1.6,
+   "rows": [
+    [
+     "•••",
+     false
+    ],
+    [
+     "Pin",
+     true
+    ]
+   ],
+   "cap": "Roz wali chat, sabse upar rakhni hai? Chat par, *teen dot* dabao… aur *Pin* karo."
+  },
+  {
+   "line": 13,
+   "type": "usecase",
+   "num": "01",
+   "icon": "folder",
+   "title": "Your library",
+   "sub": "purani chats + artifacts yahan",
+   "cap": "Purani chats aur *artifacts*, ab milenge, *Your library* mein."
+  },
+  {
+   "line": 14,
+   "type": "usecase",
+   "num": "02",
+   "icon": "rocket",
+   "title": "Explore",
+   "sub": "plugins, connectors, skills",
+   "cap": "*Plugins*, *connectors* aur *skills*, ab *Explore* mein… saath mein, doosron ke banaye artifacts bhi."
+  },
+  {
+   "line": 15,
+   "type": "settings",
+   "step": "SHORTCUT",
+   "path": "Ctrl + K  /  Mac: Cmd + K",
+   "active": 0,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Search",
+     true
+    ]
+   ],
+   "cap": "Kuch bhi dhoondhna hai? *Ctrl K*, ya Mac par *Cmd K*, dabao… *search* turant khulega."
+  },
+  {
+   "line": 16,
+   "type": "settings",
+   "step": "WAPAS",
+   "path": "Account menu",
+   "active": 0,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Back to the old look",
+     true
+    ]
+   ],
+   "cap": "Pasand nahi aaya? Account menu mein, *Back to the old look*… kabhi bhi *wapas*."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *LOOK* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

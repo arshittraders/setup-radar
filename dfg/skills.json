@@ -283,5 +283,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/10181068-configure-and-use-styles"
+ },
+ {
+  "keyword": "RECAP",
+  "reel": "dfg-25",
+  "used_on": "2026-12-19",
+  "name": "Claude Monthly Recap (free, Settings › Wellbeing › Reflect)",
+  "repo": "https://support.claude.com/en/articles/15672559-see-your-monthly-recap",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/15672559-see-your-monthly-recap"
+ },
+ {
+  "keyword": "LOOK",
+  "reel": "dfg-26",
+  "used_on": "2026-12-19",
+  "name": "Claude new look (beta): Pin, Your library, Explore, Ctrl/Cmd+K",
+  "repo": "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
  }
 ]

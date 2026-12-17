@@ -1,0 +1,160 @@
+{
+ "slug": "claude-monthly-recap",
+ "keyword": "RECAP",
+ "seed": 25,
+ "accent": [
+  124,
+  58,
+  237
+ ],
+ "accent2": [
+  16,
+  185,
+  129
+ ],
+ "titleword": "RECAP",
+ "folder": "RECAP",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg2526-Charon.mp3",
+ "segs": "dfg/assets/dfg2526-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Aapka Claude report card",
+   "big": [
+    "AAPKI",
+    "CLAUDE",
+    [
+     "RECAP",
+     "acc"
+    ],
+    "DEKHI?"
+   ],
+   "sizes": [
+    130,
+    130,
+    200,
+    130
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Claude ko pata hai, aap usse sabse zyada, *kya poochhte* ho… aur kis *time* par! Apni *monthly recap* dekhi?"
+  },
+  {
+   "line": 1,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Monthly Recap",
+   "sub": "Free plan par bhi milti hai",
+   "cap": "Ye hai Claude ki, *monthly recap*… aur ye, *free plan* par bhi milti hai."
+  },
+  {
+   "line": 2,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Settings › Wellbeing",
+   "active": 1,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Wellbeing",
+     true
+    ],
+    [
+     "Reflect › View",
+     true
+    ]
+   ],
+   "cap": "Web ya desktop par, *Settings* mein jao, *Wellbeing* kholo… aur *Reflect* ke neeche, *View* dabao."
+  },
+  {
+   "line": 3,
+   "type": "settings",
+   "step": "MOBILE",
+   "path": "Menu › Photo/Naam › Wellbeing",
+   "active": 1,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Wellbeing",
+     true
+    ],
+    [
+     "Reflect",
+     true
+    ]
+   ],
+   "cap": "Mobile par? Menu kholo, apni *photo* ya naam par tap karo… phir *Wellbeing*, aur *Reflect*."
+  },
+  {
+   "line": 4,
+   "type": "checks",
+   "title": "ISMEIN DIKHEGA",
+   "items": [
+    "Sabse busy din",
+    "Peak time",
+    "Kul chats"
+   ],
+   "dt": 0.7,
+   "cap": "Ismein dikhega, aapka sabse *busy din*, *peak time*… aur kul, kitni *chats* keen."
+  },
+  {
+   "line": 5,
+   "type": "usecase",
+   "num": "02",
+   "icon": "rocket",
+   "title": "Topics + sujhaav",
+   "sub": "aage kya naya try karein",
+   "cap": "Saath mein, aapne kin *topics* par, sabse zyada baat ki… aur aage, kya naya try kar sakte ho, uske *sujhaav*."
+  },
+  {
+   "line": 6,
+   "type": "settings",
+   "step": "BONUS",
+   "path": "Recap › Dropdown",
+   "active": 2,
+   "flip": 1.6,
+   "rows": [
+    [
+     "3 mahine",
+     false
+    ],
+    [
+     "6 mahine",
+     false
+    ],
+    [
+     "Poora saal",
+     true
+    ]
+   ],
+   "cap": "Upar *dropdown* se, teen mahine, chhah mahine, ya *poore saal* ki, recap bhi dekh sakte ho."
+  },
+  {
+   "line": 7,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Memory ON honi chahiye"
+   ],
+   "dt": 0.8,
+   "cap": "Dhyaan rakho: recap tabhi dikhegi, jab *Memory* chaalu ho."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *RECAP* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
