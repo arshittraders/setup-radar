@@ -1,0 +1,38 @@
+[
+ {
+  "out": "cmp-m3-hook.png",
+  "aspect": "9:16",
+  "seed": 21,
+  "prompt": "young Indian man in office shirt sitting on bed at night looking worried at almost empty brown leather wallet, salary slip on bed, cinematic photo, warm natural light, shallow depth of field, realistic, high detail, no text, no logo"
+ },
+ {
+  "out": "cmp-m3-r1.png",
+  "aspect": "9:16",
+  "seed": 22,
+  "prompt": "Indian couple at shopping mall carrying many shopping bags, credit card in hand, worried expression, cinematic photo, warm natural light, shallow depth of field, realistic, high detail, no text, no logo"
+ },
+ {
+  "out": "cmp-m3-r2.png",
+  "aspect": "9:16",
+  "seed": 23,
+  "prompt": "shiny new red sports car and latest smartphone in luxury showroom, young Indian man taking selfie, cinematic photo, warm natural light, shallow depth of field, realistic, high detail, no text, no logo"
+ },
+ {
+  "out": "cmp-m3-bank.png",
+  "aspect": "9:16",
+  "seed": 24,
+  "prompt": "close up of hands holding a passbook with growing savings, piggy bank and stacked coins on wooden table, cinematic photo, warm natural light, shallow depth of field, realistic, high detail, no text, no logo"
+ },
+ {
+  "out": "cmp-m3-r3.png",
+  "aspect": "9:16",
+  "seed": 25,
+  "prompt": "young Indian woman learning on laptop at home desk at night, glowing screen with charts, notebook, coffee, focused and hopeful, cinematic photo, warm natural light, shallow depth of field, realistic, high detail, no text, no logo"
+ },
+ {
+  "out": "cmp-m3-cta.png",
+  "aspect": "9:16",
+  "seed": 26,
+  "prompt": "confident smiling young Indian man giving thumbs up, sunrise city skyline behind, cinematic photo, warm natural light, shallow depth of field, realistic, high detail, no text, no logo"
+ }
+]
