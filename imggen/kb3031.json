@@ -1,0 +1,98 @@
+[
+ {
+  "prompt": "an ancient Indian city of Kanyakubja on the Ganga with temples and ghats at sunrise, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb30p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3000
+ },
+ {
+  "prompt": "a young Indian brahmin scholar in white dhoti reading palm-leaf scriptures under a banyan tree, serene, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb30p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3001
+ },
+ {
+  "prompt": "an old Indian man on a simple bed in a village hut at dusk, frightened eyes, dark storm clouds outside the window, oil lamp flickering, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb30p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3002
+ },
+ {
+  "prompt": "an old Indian father lovingly holding the hand of his small son in a village courtyard, warm smiles, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb30p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3003
+ },
+ {
+  "prompt": "four radiant divine messengers of Lord Vishnu in golden armour with blue skin and lotus garlands descending in a beam of golden light into a village hut, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb30p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3004
+ },
+ {
+  "prompt": "an old sage in saffron cloth meditating peacefully on the Ganga ghat at Haridwar at dawn, temple bells, divine glow, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb30p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3005
+ },
+ {
+  "prompt": "a radiant golden copper vessel glowing with divine light in a forest hermitage, rice and vegetables around it, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb31p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3100
+ },
+ {
+  "prompt": "five Pandava brothers and a queen in simple forest clothes at a hermitage hut in a lush forest, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb31p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3101
+ },
+ {
+  "prompt": "a stern old sage with long white beard and many young disciples in saffron walking through a forest toward a hermitage, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb31p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3102
+ },
+ {
+  "prompt": "many sages bathing in a calm forest river at morning, mist, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb31p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3103
+ },
+ {
+  "prompt": "a worried Indian queen in a simple sari holding an empty copper vessel with folded hands, praying, forest hut, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb31p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3104
+ },
+ {
+  "prompt": "Lord Krishna with blue skin, peacock feather crown and yellow dhoti smiling gently, eating a tiny green leaf from a copper vessel, divine glow, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb31p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3105
+ }
+]
