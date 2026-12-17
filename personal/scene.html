@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(fnt/baloo-2-devanagari-800-normal.woff2)}
+@font-face{font-family:B;src:url(fnt/baloo-2-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+20B9}
+@font-face{font-family:P;src:url(fnt/poppins-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:P;src:url(fnt/poppins-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:B,P,sans-serif;position:relative;background:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:transform}
+#shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 82%)}
+#top{position:absolute;left:60px;width:840px;top:150px;text-align:center}
+#chip{display:inline-block;background:#fff;border-radius:40px;padding:8px 30px;font:800 44px B;color:#1d1b4b;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#badge{position:absolute;left:60px;width:840px;top:250px;text-align:center;font:800 92px B;color:#ffd23f;-webkit-text-stroke:12px #1d1b4b;paint-order:stroke;transform-origin:center;opacity:0}
+#cap{position:absolute;left:60px;width:840px;top:1240px;text-align:center;font:800 64px B;color:#fff;-webkit-text-stroke:10px #120f2e;paint-order:stroke;line-height:1.22}
+#cap b{color:#ffd23f;display:inline-block}
+#cap i{font-style:normal;color:#7CFFB2}
+.st{position:absolute;transform-origin:center;text-align:center;white-space:nowrap;opacity:0}
+.st .e{font-size:120px;line-height:1}.st .t{font:800 52px B;color:#fff;-webkit-text-stroke:10px #1d1b4b;paint-order:stroke}
+/* E mode */
+#E{position:absolute;inset:0;display:none;background:radial-gradient(circle at 30% 20%,#fff6e8,#ffe9f3 45%,#e9efff 100%)}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 18px 50px rgba(60,40,140,.14);border:3px solid #ece8ff}
+.lbl{font:800 46px B;color:#1d1b4b}.num{font:900 84px P;color:#1d1b4b}
+.bar{position:absolute;bottom:0;border-radius:22px 22px 8px 8px}
+.g{background:linear-gradient(#5ce39a,#1db36b)}.r{background:linear-gradient(#ff8a8a,#e53935)}.b{background:linear-gradient(#7aa2ff,#4f5dff)}.o{background:linear-gradient(#ffd166,#ff9f1c)}
+.icon{position:absolute;font-size:150px;text-align:center;width:220px}
+.x{position:absolute;font:900 190px P;color:#e53935;opacity:0}
+.pill{position:absolute;border-radius:28px;padding:16px 26px;font:800 46px B;color:#fff;text-align:center}
+</style></head><body><div id="stage"></div>
+<div id="E"></div>
+<div id="shade"></div>
+<div id="top"><span id="chip">💰 पैसों के 3 नियम</span></div>
+<div id="badge"></div>
+<div id="fx"></div>
+<div id="cap"></div>
+<script src="data.js"></script><script>
+const D=window.DATA, M=D.mode, $=id=>document.getElementById(id);
+const L=D.lines; let acc=D.lead; L.forEach((l,i)=>{if(l.at!=null){l.t0=l.at;acc=l.at+l.dur+D.gap;}else{l.t0=acc;acc+=l.dur+D.gap;}const w=l.text.split(' ').filter(Boolean);l.w=w;
+ const wt=w.map(x=>x.replace(/[,।!?…—]/g,'').length+2+(/[,।!?…]/.test(x)?5:0));const S=wt.reduce((a,b)=>a+b,0)||1;let c=0.1;l.ws=w.map((x,k)=>{const s=l.t0+c;c+=wt[k]/S*(l.dur-0.2);return s;});});
+window.TOTAL=acc+D.tail;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=u=>1-Math.pow(1-cl(u),3), back=u=>{u=cl(u);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const wt=(li,frag)=>{const l=L[li];const k=l.w.findIndex(x=>x.includes(frag));return k<0?l.t0:l.ws[k]};
+const BADGE=[null,'नियम 1','नियम 2',null,'नियम 3',null];
+const HI=/सैलरी|ख़र्च|ख़र्चे|दौलत|अमीर|ग़रीब|बैंक|बैलेंस|AI|ऑटोमेशन|बैकअप|इनकम|नियम|तीन|दोगुनी|दोगुना|ख़ाली/;
+// stickers (keyword pops)
+const KW=[[0,'ख़ाली','👛','ख़ाली जेब'],[0,'रुकिए','✋',''],[1,'दोगुनी','📈','कमाई x2'],[1,'दोगुना','📉','ख़र्च x2'],[2,'गाड़ी','🚗',''],[2,'आईफ़ोन','⌚',''],[2,'कपड़े','👕',''],[3,'बैंक','🏦','बचत = अमीरी'],[4,'AI','🤖','AI स्किल'],[4,'बैकअप','💼','बैकअप इनकम'],[5,'कमेंट','💬','कमेंट करें'],[5,'फ़ॉलो','➕','Follow']];
+const EV=KW.map(([li,f,e,t],i)=>({t:wt(li,f),e,tx:t,li,pos:i%2}));
+EV.forEach(ev=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<div class="e">${ev.e}</div>`+(ev.tx?`<div class="t">${ev.tx}</div>`:'');$('fx').appendChild(d);ev.el=d;});
+window.SFX=[];L.forEach((l,i)=>{if(i>0)SFX.push(['whoosh',l.t0-0.25]);if(BADGE[i])SFX.push(['ding',l.t0+0.05]);});EV.forEach(e=>SFX.push([/🏦|💼|📈/.test(e.e)?'coin':'pop',e.t]));SFX.push(['impact',0.05]);
+// ---------- mode C: photos ----------
+if(M==='C'){D.imgs.forEach((src,i)=>{const d=document.createElement('div');d.className='img';d.style.backgroundImage=`url(${src})`;d.id='im'+i;$('stage').appendChild(d);});}
+// ---------- mode E: infographic ----------
+if(M==='E'){$('E').style.display='block';$('shade').style.display='none';
+ $('E').innerHTML=`
+ <div id="e0" class="card" style="left:90px;top:430px;width:780px;height:640px">
+   <div class="lbl" style="position:absolute;left:0;right:0;top:34px;text-align:center">आपकी सैलरी</div>
+   <div class="num" id="sal" style="position:absolute;left:0;right:0;top:100px;text-align:center">₹50,000</div>
+   <div style="position:absolute;left:120px;right:120px;bottom:60px;height:330px"><div id="salbar" class="bar b" style="left:60px;width:180px;height:40%"></div><div id="walbar" class="bar r" style="right:60px;width:180px;height:4%"></div></div>
+   <div class="lbl" style="position:absolute;left:150px;bottom:12px;font-size:34px">सैलरी</div><div class="lbl" style="position:absolute;right:120px;bottom:12px;font-size:34px">बचत</div>
+   <div id="wallet" style="position:absolute;right:70px;top:170px;font-size:120px;opacity:0">👛</div></div>
+ <div id="e1" class="card" style="left:90px;top:430px;width:780px;height:640px;opacity:0">
+   <div class="lbl" style="position:absolute;left:0;right:0;top:30px;text-align:center">कमाई ↑ ख़र्च ↑ = दौलत ➖</div>
+   <div style="position:absolute;left:80px;right:80px;bottom:90px;height:420px">
+     <div id="inc" class="bar g" style="left:20px;width:170px;height:30%"></div><div id="exp" class="bar r" style="left:230px;width:170px;height:28%"></div><div id="wea" class="bar o" style="left:440px;width:170px;height:6%"></div></div>
+   <div class="lbl" style="position:absolute;left:105px;bottom:26px;font-size:36px">कमाई</div><div class="lbl" style="position:absolute;left:330px;bottom:26px;font-size:36px">ख़र्च</div><div class="lbl" style="position:absolute;left:540px;bottom:26px;font-size:36px">दौलत</div></div>
+ <div id="e2" class="card" style="left:90px;top:430px;width:780px;height:640px;opacity:0">
+   <div class="lbl" style="position:absolute;left:0;right:0;top:30px;text-align:center">दिखावा ≠ अमीरी</div>
+   <div id="show" style="position:absolute;left:0;right:0;top:200px;text-align:center;font:800 70px B;color:#1d1b4b">अमीर दिखना 😎<br><span style="font-size:50px;color:#e53935">या अमीर बनना? 💰</span></div><div class="icon" id="i0" style="left:40px;top:190px">🚗</div><div class="icon" id="i1" style="left:280px;top:190px">⌚</div><div class="icon" id="i2" style="left:520px;top:190px">👕</div>
+   <div class="x" id="x0" style="left:85px;top:150px">✕</div><div class="x" id="x1" style="left:325px;top:150px">✕</div><div class="x" id="x2" style="left:565px;top:150px">✕</div>
+   <div id="bankbox" style="position:absolute;left:60px;right:60px;bottom:40px;height:200px;opacity:0">
+     <svg width="660" height="200"><polyline id="gr" fill="none" stroke="#1db36b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" points=""/></svg>
+     <div class="lbl" style="position:absolute;right:0;top:-10px;font-size:40px">🏦 बचत ✅</div></div></div>
+ <div id="e3" class="card" style="left:90px;top:430px;width:780px;height:640px;opacity:0">
+   <div class="lbl" style="position:absolute;left:0;right:0;top:30px;text-align:center">इनकम के खंभे</div>
+   <div style="position:absolute;left:40px;right:40px;bottom:50px;height:470px">
+     <div class="bar b" id="p0" style="left:10px;width:160px;height:0"></div><div class="bar g" id="p1" style="left:190px;width:160px;height:0"></div><div class="bar o" id="p2" style="left:370px;width:160px;height:0"></div><div class="bar r" id="p3" style="left:550px;width:150px;height:0"></div></div>
+   <div id="pl" style="position:absolute;left:40px;right:40px;bottom:12px;display:flex;justify-content:space-around;font:800 30px B;color:#1d1b4b"><span>सैलरी</span><span>AI</span><span>ऑटोमेशन</span><span>बैकअप</span></div></div>
+ <div id="e4" style="position:absolute;left:90px;top:420px;width:780px;height:680px;opacity:0">
+   <div class="pill b" id="c0" style="left:0;right:0;top:0;background:linear-gradient(90deg,#4f5dff,#8b5cf6)">1. सैलरी बढ़े, ख़र्च नहीं</div>
+   <div class="pill" id="c1" style="left:0;right:0;top:130px;background:linear-gradient(90deg,#ff6b6b,#ff9f1c)">2. दिखावा नहीं, बचत</div>
+   <div class="pill" id="c2" style="left:0;right:0;top:260px;background:linear-gradient(90deg,#1db36b,#22c1c3)">3. बैकअप इनकम बनाओ</div>
+   <div id="cm" class="card" style="left:120px;right:120px;top:420px;height:200px;text-align:center;padding-top:30px"><div class="lbl">💬 आप कौन सा शुरू करेंगे?</div><div style="margin-top:16px;display:inline-block;background:#e53935;color:#fff;font:900 44px P;border-radius:40px;padding:8px 40px" id="fol">FOLLOW</div></div></div>`;
+ $('chip').style.background='linear-gradient(90deg,#4f5dff,#b13dff)';$('chip').style.color='#fff';}
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+window.render=t=>{
+ let ci=0;for(let i=0;i<L.length;i++)if(t>=L[i].t0-0.25)ci=i;
+ const cur=L[ci],lt=t-cur.t0;
+ // captions
+ const n=cur.ws.filter(s=>s<=t).length;
+ const shown=cur.w.slice(Math.max(0,n-7),n);
+ $('cap').innerHTML=shown.map((w,k)=>{const idx=Math.max(0,n-7)+k;const last=idx===n-1;const pop=last?1+0.22*cl(1-(t-cur.ws[idx])*5):1;
+   return last?`<b style="transform:scale(${pop})">${w}</b>`:(HI.test(w)?`<i>${w}</i>`:w)}).join(' ');
+ // badge
+ const bd=BADGE[ci];$('badge').style.opacity=bd?cl(lt*4)*cl((cur.dur-lt)*2):0;if(bd){$('badge').textContent=bd;$('badge').style.transform=`scale(${back(lt/0.4)}) rotate(${Math.sin(lt*6)*2}deg)`;}
+ // stickers
+ EV.forEach(ev=>{const s=t-ev.t,el=ev.el;if(s<0||s>1.6){el.style.opacity=0;return;}
+   el.style.opacity=s>1.3?(1.6-s)/0.3:1;const y=M==='C'?(ev.pos?520:760):(ev.pos?920:950),x=M==='C'?(ev.pos?620:120):(ev.pos?700:20);
+   el.style.left=x+'px';el.style.top=(y-s*20)+'px';el.style.transform=`scale(${back(s/0.3)*(M==='E'?0.8:1)}) rotate(${Math.sin(s*7)*5}deg)`;});
+ if(M==='C'){const map=[0,1,2,3,4,5];
+   D.imgs.forEach((_,i)=>{const el=$('im'+i);const li=map.indexOf(i);if(li<0)return;const s=L[li].t0-0.3,e=(L[li+1]?L[li+1].t0:TOTAL)-0.3;const a=t<s||t>e+0.35?0:Math.min(cl((t-s)/0.35),cl((e+0.35-t)/0.35));el.style.opacity=a;
+     const p=cl((t-s)/(e-s+0.4));const z=i%2?1.18-0.12*p:1.06+0.12*p;const dx=(i%3-1)*30*p;el.style.transform=`translate(${dx}px,${-20*p}px) scale(${z})`;});
+   const sh=Math.max(0,1-(t-0.0)*3);$('stage').style.transform=`translate(${Math.sin(t*60)*12*sh}px,0)`;}
+ if(M==='E'){
+   const sec=[0,1,2,2,3,4][ci];for(let k=0;k<5;k++){const el=$('e'+k);el.style.opacity=k===sec?cl((t-L[[0,1,2,2,4,5][k]].t0+0.3)/0.35):0;el.style.transform=k===sec?`scale(${0.92+0.08*back((t-L[[0,1,2,2,4,5][k]].t0+0.3)/0.45)})`:'';}
+   // e0 salary rising, wallet empty
+   const u=ease((t-0.3)/2.2);$('sal').textContent=inr(50000+50000*u);$('salbar').style.height=(40+55*u)+'%';
+   const wv=t>wt(0,'ख़ाली')-0.1;$('wallet').style.opacity=wv?1:0;$('wallet').style.transform=wv?`rotate(${Math.sin(t*25)*12*cl(1-(t-wt(0,'ख़ाली'))*1.5)}deg)`:'';$('walbar').style.height=(4-2*u)+'%';
+   // e1
+   const a1=ease((t-wt(1,'दोगुनी'))/0.8),a2=ease((t-wt(1,'दोगुना'))/0.8);$('inc').style.height=(30+60*a1)+'%';$('exp').style.height=(28+60*a2)+'%';$('wea').style.height=(6+2*Math.sin(t*3))+'%';
+   // e2 icons crossed, bank graph
+   ['गाड़ी','आईफ़ोन','कपड़े'].forEach((f,k)=>{const s=t-wt(2,f);$('i'+k).style.transform=`scale(${s>0?back(s/0.3):0.001})`;const sx=t-(L[2].t0+L[2].dur-0.6+k*0.12);$('x'+k).style.opacity=sx>0?1:0;$('x'+k).style.transform=`scale(${sx>0?back(sx/0.25):0})`;});
+   $('show').style.opacity=cl(1-(t-wt(2,'गाड़ी')+0.2)*4);const g=cl((t-L[3].t0)/1.6);$('bankbox').style.opacity=ci>=3?1:0;const pts=[];for(let k=0;k<=20*g;k++){const x=k/20*620+10,y=170-(Math.pow(k/20,1.7)*150)-Math.sin(k*1.3)*6;pts.push(x.toFixed(0)+','+y.toFixed(0));}$('gr').setAttribute('points',pts.join(' '));
+   ['i0','i1','i2'].forEach(id=>{if(ci>=3){$(id).style.opacity=0.25;}else $(id).style.opacity=1;});
+   // e3 pillars
+   [[4,'सैलरी',L[4].t0+0.2],[4,'AI'],[4,'ऑटोमेशन'],[4,'बैकअप']].forEach(([li,f,tt],k)=>{const s=t-(tt||wt(li,f));$('p'+k).style.height=(s>0?ease(s/0.6)*[45,70,85,100][k]:0)+'%';});
+   // e4 recap
+   [0,1,2].forEach(k=>{const s=t-L[5].t0-0.3-k*0.35;$('c'+k).style.opacity=cl(s/0.3);$('c'+k).style.transform=`translateX(${(1-ease(s/0.4))*-200}px)`;});
+   const fs=t-wt(5,'फ़ॉलो');$('fol').style.transform=`scale(${fs>0?1+0.15*Math.abs(Math.sin(fs*6))*cl(1-fs/2):1})`;$('fol').textContent=fs>0.5?'FOLLOWING ✓':'FOLLOW';
+ }
+};
+window.ready=1;
+</script></body></html>
