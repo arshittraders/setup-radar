@@ -1,0 +1,114 @@
+[
+ {
+  "prompt": "a tiny five year old Indian boy prince in simple dhoti walking alone into a deep dark forest, rays of golden light ahead, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb32p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3200
+ },
+ {
+  "prompt": "an ancient Indian king on a golden throne in a grand palace hall with a small prince standing before him, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb32p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3201
+ },
+ {
+  "prompt": "an Indian queen in a simple sari hugging and consoling her little son in a palace room, gentle light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb32p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3202
+ },
+ {
+  "prompt": "the sage Narada with a veena, long hair tied in a topknot, blessing a small boy on a forest path, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb32p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3203
+ },
+ {
+  "prompt": "a small Indian boy sitting cross-legged in deep meditation on a river bank in a forest, eyes closed, divine glow, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb32p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3204
+ },
+ {
+  "prompt": "Lord Vishnu with blue skin, golden crown and four arms appearing in brilliant golden light above a forest river, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb32p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3205
+ },
+ {
+  "prompt": "one brilliant shining star in a deep blue night sky above the Himalayas and a calm river, divine glow, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb32p7.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3206
+ },
+ {
+  "prompt": "a small Indian boy in white dhoti offering a bowl of milk with both hands to a black stone idol in a temple, oil lamps, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb33p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3300
+ },
+ {
+  "prompt": "an ancient temple town of Pandharpur on the bank of a river with a tall temple tower at sunrise, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb33p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3301
+ },
+ {
+  "prompt": "an Indian father in a turban talking lovingly to his small son at the door of a village house, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb33p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3302
+ },
+ {
+  "prompt": "a small Indian boy carrying a brass bowl of milk walking up temple steps in the morning, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb33p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3303
+ },
+ {
+  "prompt": "a small Indian boy crying with folded hands sitting on a temple floor, oil lamps glowing, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb33p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3304
+ },
+ {
+  "prompt": "a black stone idol of Lord Vithoba standing with hands on hips, golden crown, tulsi garland, divine golden glow in a temple, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb33p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3305
+ },
+ {
+  "prompt": "an Indian saint with white turban singing with cymbals among happy devotees near a temple, saffron flags, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb33p7.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3306
+ }
+]
