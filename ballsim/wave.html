@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}#gl{position:absolute;left:-5000px}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><canvas id="gl" width="1080" height="1920"></canvas>
+<script src="common.js"></script>
+<script type="module">
+// WAVE 3D (18 Dec, particlesflow-style "satisfying physics"): hundreds/thousands of glossy balls, each bouncing with its own period
+// (pendulum-wave maths: ball k has period CYCLE/(K+k)) → travelling waves, spirals, chaos… and at the end ALL of them land together ("RE-ALIGN").
+// mode % 6 → layout: 0 plate grid · 1 sphere · 2 cube · 3 pendulum line · 4 rings · 5 helix. Seed → count, palette, K, cycle, camera, floor.
+import * as THREE from 'three';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+window.DUR = [32, 52];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const GL = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas: GL, antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1920, false); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(34, 1080 / 1920, 0.1, 600);
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 80 }); sun.shadow.bias = -0.0004; scene.add(sun, sun.target);
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x101020, 0.7));
+// floor: dark plane + neon grid
+const floorMat = new THREE.MeshStandardMaterial({ color: '#0d1430', roughness: 0.85 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+let grid = null;
+const PALS = [['#ff2d2d', '#ffd400'], ['#00e5ff', '#7c4dff'], ['#ff4fd8', '#ffb347'], ['#39ff88', '#00a2ff'], ['#ff6a00', '#ff0080'], ['#b388ff', '#00ffd5'], ['#ffe600', '#00c853'], ['#ff1744', '#651fff'], ['#18ffff', '#ffffff'], ['#ff9100', '#ffea00']];
+const FLOORS = [['#0d1430', '#2a5cff'], ['#14081f', '#b14dff'], ['#05161a', '#00d4c8'], ['#1a0b08', '#ff7a2a'], ['#0b0b0b', '#5a5a5a'], ['#0a1a10', '#2aff8a']];
+const NAMES = ['PLATE WAVE', 'SPHERE WAVE', 'CUBE WAVE', 'PENDULUM WAVE', 'RING WAVE', 'HELIX WAVE'];
+let mesh = null, P = null, T = null; const M4 = new THREE.Matrix4(), V = new THREE.Vector3(), Q = new THREE.Quaternion(), Sc = new THREE.Vector3(), C1 = new THREE.Color(), C2 = new THREE.Color(), Ct = new THREE.Color();
+window.init = (cfg) => { rnd = mulberry(cfg.seed || 7); EV = [];
+  const mode = ((cfg.mode != null ? cfg.mode : Math.floor(rnd() * 6)) % 6 + 6) % 6;
+  const pal = PALS[Math.floor(rnd() * PALS.length)], fl = FLOORS[Math.floor(rnd() * FLOORS.length)];
+  const CYCLE = 30 + Math.floor(rnd() * 14), K = 12 + Math.floor(rnd() * 14), A = 0.9 + rnd() * 0.8;
+  floorMat.color.set(fl[0]); scene.background = new THREE.Color(fl[0]).lerp(new THREE.Color(fl[1]), 0.25); scene.fog = new THREE.Fog(scene.background, 60, 220); if (grid) scene.remove(grid); grid = new THREE.GridHelper(400, 200, fl[1], fl[1]); grid.material.opacity = 0.35; grid.material.transparent = true; grid.position.y = 0.002; scene.add(grid);
+  // ---- layout: base position + outward direction + "order" index (0..1) that sets each ball's period ----
+  P = []; const r = rnd() * 1e6 | 0; let rad;
+  if (mode === 0) { const n = 26 + Math.floor(rnd() * 22); rad = 0.16; const sp = 0.36; const ord = Math.floor(rnd() * 3);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = (i - (n - 1) / 2) * sp, z = (j - (n - 1) / 2) * sp; const d = Math.hypot(x, z) / (n * sp * 0.71);
+      P.push({ b: [x, rad, z], dir: [0, 1, 0], o: ord === 0 ? d : ord === 1 ? (i + j) / (2 * n - 2) : (Math.atan2(z, x) / 6.2832 + 0.5) * 0.6 + d * 0.4 }); } }
+  if (mode === 1) { const n = 1500 + Math.floor(rnd() * 2500), R = 5.2; rad = 0.11 + 0.08 * (1500 / n); const ord = Math.floor(rnd() * 2);
+    for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), a = i * 2.39996; const d = [Math.cos(a) * rr, y, Math.sin(a) * rr];
+      P.push({ b: [d[0] * R, d[1] * R + R + 1.6, d[2] * R], dir: d, o: ord ? (y + 1) / 2 : (Math.atan2(d[2], d[0]) / 6.2832 + 0.5) }); } }
+  if (mode === 2) { const n = 16 + Math.floor(rnd() * 8), Sd = 6.4, sp = Sd / (n - 1); rad = sp * 0.42;
+    const faces = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 1, 0], [1, 0, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [1, 0, 0], [0, 1, 0]]];
+    faces.forEach(([nn, u, v], fi) => { for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const a = (i - (n - 1) / 2) * sp, c = (j - (n - 1) / 2) * sp;
+      const p = [nn[0] * Sd / 2 + u[0] * a + v[0] * c, nn[1] * Sd / 2 + u[1] * a + v[1] * c + Sd / 2 + 0.4, nn[2] * Sd / 2 + u[2] * a + v[2] * c];
+      P.push({ b: p, dir: nn, o: Math.hypot(a, c) / (Sd * 0.71) * 0.8 + fi * 0.04 }); } }); }
+  if (mode === 3) { const n = 24 + Math.floor(rnd() * 20); rad = 0.32; const L = 14;
+    for (let i = 0; i < n; i++) P.push({ b: [(i / (n - 1) - .5) * L, rad, 0], dir: [0, 1, 0], o: i / (n - 1) }); }
+  if (mode === 4) { const rings = 10 + Math.floor(rnd() * 8); rad = 0.17;
+    for (let k = 1; k <= rings; k++) { const R = k * 0.55, m = Math.max(6, Math.round(2 * Math.PI * R / 0.42)); for (let i = 0; i < m; i++) { const a = i / m * 6.2832;
+      P.push({ b: [Math.cos(a) * R, rad, Math.sin(a) * R], dir: [0, 1, 0], o: (k / rings) * 0.7 + (i / m) * 0.3 }); } } }
+  if (mode === 5) { const n = 500 + Math.floor(rnd() * 500), turns = 5 + rnd() * 4, H = 11, R = 3.2; rad = 0.17;
+    for (let i = 0; i < n; i++) { const f = i / (n - 1), a = f * turns * 6.2832; const d = [Math.cos(a), 0, Math.sin(a)]; P.push({ b: [d[0] * R, 0.6 + f * H, d[2] * R], dir: d, o: f }); } }
+  const N = P.length; const per = P.map((p) => CYCLE / (K + Math.round(p.o * (mode === 3 ? (N - 1) : 36))));   // integer cycles per CYCLE → perfect re-align
+  if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); }
+  mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, mode === 1 && N > 2500 ? 12 : 20, mode === 1 && N > 2500 ? 9 : 14), new THREE.MeshPhysicalMaterial({ roughness: 0.18, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.1 }), N);
+  mesh.castShadow = true; mesh.receiveShadow = false; C1.set(pal[0]); C2.set(pal[1]);
+  P.forEach((p, i) => { Ct.copy(C1).lerp(C2, clamp(p.o)); mesh.setColorAt(i, Ct); }); mesh.instanceColor.needsUpdate = true; scene.add(mesh);
+  // camera distance from the layout's horizontal size (9:16 frame → narrow horizontal FOV ≈ 19°)
+  let ext = 0; P.forEach((p) => { ext = Math.max(ext, Math.hypot(p.b[0], p.b[2])); }); ext += (mode === 1 || mode === 2 || mode === 5 ? 1.2 : 0.3) + rad;
+  const hy = Math.max(...P.map((p) => p.b[1])) + 1.5;
+  const camR = mode === 3 ? ext * 3.3 : mode === 0 || mode === 4 ? ext * 4.7 : Math.max(ext * 5.8, hy * 2.5), camH = mode === 3 ? camR * 0.42 : mode === 0 || mode === 4 ? camR * 0.62 : camR * 0.32;
+  T = { mode, N, per, rad, CYCLE, A: mode === 1 || mode === 2 ? A * 0.7 : mode === 5 ? A * 0.8 : A * (mode === 3 ? 2.2 : 1.3), TOTAL: CYCLE + 3.2, camR, camH, a0: mode === 3 ? 0.55 + rnd() * 0.25 : rnd() * 6.28, spin: (rnd() < .5 ? -1 : 1) * (mode === 3 ? 0.012 : 0.06 + rnd() * 0.06), pal, look: (mode === 1 || mode === 2 || mode === 5 ? hy * 0.5 : 0.4) + ext * 0.18 };
+  sun.position.set(6, 22, 10); sun.target.position.set(0, 0, 0);
+  S = { t: 0, f: 0, lastSync: -1 }; window.T = T; };
+function place(t) { const { per, A, rad, mode } = T; let near = 0;
+  for (let i = 0; i < T.N; i++) { const p = P[i], ph = (t / per[i]) % 1, h = Math.sin(ph * Math.PI) * A; if (h < 0.06) near++;
+    const s = rad * (h < 0.04 ? 1 + (0.04 - h) * 4 : 1);   // tiny squash on landing
+    V.set(p.b[0] + p.dir[0] * h, p.b[1] + p.dir[1] * h, p.b[2] + p.dir[2] * h); Sc.set(s, s * (mode === 0 || mode === 3 || mode === 4 ? (h < 0.04 ? 0.85 : 1) : 1), s); M4.compose(V, Q, Sc); mesh.setMatrixAt(i, M4); }
+  mesh.instanceMatrix.needsUpdate = true; return near / T.N; }
+const fmt = (n) => n.toLocaleString('en-US');
+window.frame = (fast) => { S.t = S.f / FPS; const t = S.t, tt = Math.min(t, T.CYCLE); const done = t >= T.TOTAL;
+  const sync = place(tt);
+  if (!fast) {
+    if (Math.floor(t * 3) !== S.lastSync && sync > 0.25 && t < T.CYCLE) { S.lastSync = Math.floor(t * 3); EV.push({ k: 'pop', v: sync }); }
+    if (t >= T.CYCLE && !S.big) { S.big = 1; EV.push({ k: 'win' }); }
+    const a = T.a0 + t * T.spin, k = 1 - 0.12 * ease(t / T.TOTAL); cam.position.set(Math.cos(a) * T.camR * k, T.camH * k + 2, Math.sin(a) * T.camR * k); cam.lookAt(0, T.look, 0);
+    renderer.render(scene, cam);
+    X.drawImage(GL, 0, 0, W, H);
+    // HUD
+    const left = Math.max(0, T.CYCLE - t); X.textAlign = 'center';
+    X.font = '700 64px "Courier New", monospace'; X.fillStyle = '#fff'; X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 12;
+    X.fillText(left > 0 ? `RE-ALIGN IN ${left.toFixed(1)}S` : 'RE-ALIGNED!', W / 2, 300); X.shadowBlur = 0;
+    X.strokeStyle = '#fff'; X.lineWidth = 6; X.strokeRect(W / 2 - 270, 340, 540, 60); X.fillStyle = T.pal[0]; X.fillRect(W / 2 - 262, 348, 524 * clamp(t / T.CYCLE), 44);
+    X.font = '900 44px Arial'; X.fillStyle = 'rgba(255,255,255,.92)'; X.fillText(`${fmt(T.N)} BALLS · ${NAMES[T.mode]}`, W / 2, 200);
+    if (t >= T.CYCLE) { const kk = clamp((t - T.CYCLE) / 0.5); X.save(); X.globalAlpha = kk; X.translate(W / 2, 1500); X.scale(back(kk), back(kk));
+      X.font = '900 86px Arial'; X.lineWidth = 10; X.strokeStyle = '#000'; X.strokeText('PERFECT SYNC 🤯', 0, 0); X.fillStyle = T.pal[1]; X.fillText('PERFECT SYNC 🤯', 0, 0); X.restore(); }
+    const bn = String(window.BRAND || '').trim(); if (bn) { X.font = '700 28px Arial'; X.fillStyle = 'rgba(255,255,255,.35)'; X.fillText('@' + bn.toLowerCase().replace(/[^a-z0-9]/g, ''), W / 2, 1860); }
+  }
+  return out(!!fast, done, { ok: true }); };
+window.READY = true;
+</script></body></html>

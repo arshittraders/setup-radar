@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}#gl{position:absolute;left:-5000px}</style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
-<canvas id="c" width="1080" height="1920"></canvas><canvas id="gl" width="810" height="1440"></canvas>
+<canvas id="c" width="1080" height="1920"></canvas><canvas id="gl" width="1080" height="1920"></canvas>
 <script src="common.js"></script>
 <script type="module">
 // NINJA SLICER — 3D: every round a new everyday object (fruit, veg, cup, cake, keyboard, monitor…) drops on a board and gets
@@ -8,8 +8,9 @@
 // Seed → object line-up, cut counts, board/background. hmode → theme (0 mix, 1 fruits & veg, 2 gadgets & things).
 import * as THREE from 'three';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-window.DUR = [36, 62];
+window.DUR = [22, 40];
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const h32 = (str) => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
 // ---------------- object catalogue ----------------
 // kind 'lathe': prof [[r,y]...], sx/sz squash · kind 'box': w,h,d. pat: 0 rings 1 fruit 2 melon 3 layers 4 tech 5 solid 6 citrus 7 tomato
 const L = (pts) => pts;
@@ -34,11 +35,60 @@ const OBJS = [
   { id: 'mouse', name: 'COMPUTER MOUSE', g: 'g', kind: 'lathe', sx: .62, sz: 1.0, prof: L([[0, 0], [.85, 0], [1, .12], [.98, .3], [.8, .55], [.45, .72], [0, .76]]), skin: ['#e9ecf1', '#ffffff', 'plain'], pat: 4, c: ['#d7dbe2', '#1f7a3f', '#d9a441', '#f5f6f8'], cubes: [['#e9ecf1', .55], ['#9aa1ab', .2], ['#1f7a3f', .15], ['#d9a441', .1]] },
   { id: 'monitor', name: 'MONITOR', g: 'g', kind: 'box', w: 2.3, h: 1.45, d: .2, skin: ['#15161a', '#26282e', 'plain'], front: 'screen', pat: 4, c: ['#1b1c21', '#1f7a3f', '#d9a441', '#2c2f36'], cubes: [['#1b1c21', .55], ['#3d6fff', .15], ['#1f7a3f', .18], ['#d9a441', .12]] },
   { id: 'phone', name: 'SMARTPHONE', g: 'g', kind: 'box', w: .95, h: 1.9, d: .14, skin: ['#2a2d33', '#4b4f58', 'plain'], front: 'phone', pat: 4, c: ['#202227', '#1f7a3f', '#d9a441', '#9aa1ab'], cubes: [['#202227', .5], ['#5a8cff', .2], ['#1f7a3f', .18], ['#d9a441', .12]] },
+
+  // ---- 18 Dec: +48 objects so every video cuts NEW things (2 per video, fixed no-repeat order) ----
+  { id: 'gapple', name: 'GREEN APPLE', g: 'f', kind: 'lathe', prof: L([[0, .05], [.45, 0], [.85, .2], [1, .6], [.98, 1.0], [.85, 1.35], [.55, 1.5], [.25, 1.42], [0, 1.3]]), skin: ['#4f9a24', '#9bd14a', 'speck'], pat: 1, c: ['#f6f2c8', '#6fb23a', '#6b3a1a', '#5ea52b'], cubes: [['#f6f2c8', .72], ['#fffbe0', .18], ['#6fb23a', .1]], stem: 1 },
+  { id: 'pear', name: 'PEAR', g: 'f', kind: 'lathe', prof: L([[0, 0], [.5, .05], [.85, .35], [.9, .7], [.6, 1.1], [.42, 1.45], [.3, 1.75], [0, 1.85]]), skin: ['#b8c43a', '#e2e870', 'speck'], pat: 1, c: ['#fbf6d8', '#c8d050', '#6b3a1a', '#b8c43a'], cubes: [['#fbf6d8', .75], ['#f2edc4', .17], ['#c8d050', .08]], stem: 3 },
+  { id: 'peach', name: 'PEACH', g: 'f', kind: 'lathe', prof: L([[0, .03], [.5, 0], [.88, .25], [1, .65], [.92, 1.05], [.55, 1.3], [0, 1.28]]), skin: ['#f08a4b', '#ffc07a', 'blush'], pat: 1, c: ['#ffb066', '#f07a3a', '#8a3a1a', '#e06a2a'], cubes: [['#ffb066', .7], ['#ffc98a', .2], ['#f07a3a', .1]] },
+  { id: 'kiwi', name: 'KIWI', g: 'f', kind: 'lathe', sz: .85, prof: L([[0, 0], [.5, .05], [.8, .35], [.85, .8], [.78, 1.2], [.5, 1.5], [0, 1.58]]), skin: ['#6b4a2a', '#8a6a40', 'speck'], pat: 1, c: ['#8cc63f', '#f4f7d4', '#1a1a1a', '#6b4a2a'], cubes: [['#8cc63f', .7], ['#b5dc6a', .2], ['#f4f7d4', .1]] },
+  { id: 'pome', name: 'POMEGRANATE', g: 'f', kind: 'lathe', prof: L([[0, 0], [.5, .04], [.88, .3], [1, .75], [.92, 1.2], [.5, 1.45], [.22, 1.5], [.25, 1.68], [0, 1.68]]), skin: ['#9c1426', '#d23a4a', 'gloss'], pat: 2, c: ['#c8102e', '#f6e3c4', '#ff4a5e', '#9c1426'], cubes: [['#c8102e', .55], ['#ff4a5e', .3], ['#f6e3c4', .15]] },
+  { id: 'coconut', name: 'COCONUT', g: 'f', kind: 'lathe', prof: L([[0, 0], [.55, .05], [.9, .35], [1, .8], [.92, 1.25], [.55, 1.55], [0, 1.6]]), skin: ['#5a3a20', '#7a5232', 'streak'], pat: 0, c: ['#fbf8f0', '#f4efe4', '#7a5232', '#3e2614'], cubes: [['#fbf8f0', .75], ['#f0e8d8', .15], ['#5a3a20', .1]] },
+  { id: 'pumpkin', name: 'PUMPKIN', g: 'f', kind: 'lathe', sx: 1.25, sz: 1.25, prof: L([[0, 0], [.6, .03], [.95, .25], [1, .6], [.9, .95], [.5, 1.1], [0, 1.05]]), skin: ['#e0700f', '#ff9b33', 'streak'], pat: 1, c: ['#ff9b33', '#e0700f', '#f3e3a0', '#c85a0a'], cubes: [['#ff9b33', .72], ['#ffb85a', .2], ['#f3e3a0', .08]], stem: 2 },
+  { id: 'cabbage', name: 'CABBAGE', g: 'f', kind: 'lathe', prof: L([[0, 0], [.55, .04], [.9, .3], [1, .75], [.92, 1.2], [.55, 1.5], [0, 1.55]]), skin: ['#7fbf4a', '#b8e08a', 'streak'], pat: 0, c: ['#e8f5c8', '#c9e79a', '#8fc75a', '#6fae3a'], cubes: [['#e8f5c8', .6], ['#c9e79a', .3], ['#8fc75a', .1]] },
+  { id: 'beet', name: 'BEETROOT', g: 'f', kind: 'lathe', prof: L([[0, 0], [.15, .1], [.6, .35], [.85, .7], [.85, 1.0], [.6, 1.25], [0, 1.3]]), skin: ['#5a0a2a', '#8a1a44', 'streak'], pat: 0, c: ['#9a0f4a', '#c8306a', '#e85a90', '#5a0a2a'], cubes: [['#9a0f4a', .6], ['#c8306a', .3], ['#e85a90', .1]], stem: 4 },
+  { id: 'carrot', name: 'CARROT', g: 'f', kind: 'lathe', sx: .45, sz: .45, prof: L([[0, 0], [.15, .1], [.5, .6], [.75, 1.4], [.85, 2.0], [.8, 2.3], [0, 2.32]]), skin: ['#e86a10', '#ff8f2e', 'streak'], pat: 0, c: ['#ff8f2e', '#ffa94d', '#ffc27a', '#e86a10'], cubes: [['#ff8f2e', .7], ['#ffa94d', .2], ['#ffc27a', .1]], stem: 4 },
+  { id: 'cucumber', name: 'CUCUMBER', g: 'f', kind: 'lathe', sx: .5, sz: .5, prof: L([[0, 0], [.5, .06], [.85, .3], [.95, 1], [.95, 1.8], [.85, 2.3], [.5, 2.5], [0, 2.55]]), skin: ['#2e6b2a', '#4f9a3a', 'speck'], pat: 2, c: ['#dff2c0', '#f4f7e4', '#cfe6a0', '#2e6b2a'], cubes: [['#dff2c0', .7], ['#f4f7e4', .2], ['#2e6b2a', .1]] },
+  { id: 'papaya', name: 'PAPAYA', g: 'f', kind: 'lathe', sx: .8, sz: .8, prof: L([[0, 0], [.5, .06], [.9, .4], [1, 1.0], [.92, 1.6], [.6, 2.0], [0, 2.1]]), skin: ['#e9a10c', '#9ac43a', 'blush'], pat: 1, c: ['#ff8a3d', '#f2a54a', '#1a1a1a', '#e9a10c'], cubes: [['#ff8a3d', .72], ['#ffa863', .2], ['#1a1a1a', .08]] },
+  { id: 'avocado', name: 'AVOCADO', g: 'f', kind: 'lathe', prof: L([[0, 0], [.5, .05], [.85, .35], [.9, .75], [.65, 1.15], [.45, 1.45], [0, 1.55]]), skin: ['#2f3f1a', '#4a5a2a', 'speck'], pat: 1, c: ['#d9e88a', '#b8d060', '#7a4a22', '#2f3f1a'], cubes: [['#d9e88a', .7], ['#b8d060', .2], ['#7a4a22', .1]] },
+  { id: 'plum', name: 'PLUM', g: 'f', kind: 'lathe', prof: L([[0, .03], [.5, 0], [.88, .25], [1, .65], [.92, 1.05], [.55, 1.3], [0, 1.28]]), skin: ['#4a1a4a', '#7a2a6a', 'gloss'], pat: 1, c: ['#f2c84a', '#c83a4a', '#7a3a1a', '#4a1a4a'], cubes: [['#f2c84a', .65], ['#c83a4a', .25], ['#4a1a4a', .1]], stem: 3 },
+  { id: 'guava', name: 'GUAVA', g: 'f', kind: 'lathe', prof: L([[0, 0], [.5, .05], [.88, .32], [1, .75], [.9, 1.2], [.5, 1.45], [0, 1.48]]), skin: ['#9bd14a', '#c8e88a', 'speck'], pat: 2, c: ['#ff8fa0', '#fff0e0', '#f6e3c4', '#9bd14a'], cubes: [['#ff8fa0', .65], ['#ffb8c4', .25], ['#9bd14a', .1]] },
+  { id: 'dragon', name: 'DRAGON FRUIT', g: 'f', kind: 'lathe', sz: .9, prof: L([[0, 0], [.45, .06], [.82, .4], [.9, .9], [.8, 1.4], [.45, 1.8], [0, 1.9]]), skin: ['#e0207a', '#ff5aa8', 'gloss'], pat: 2, c: ['#ffffff', '#f7f7f7', '#111111', '#e0207a'], cubes: [['#ffffff', .7], ['#f2f2f2', .18], ['#111111', .12]] },
+  { id: 'redcap', name: 'RED CAPSICUM', g: 'f', kind: 'lathe', prof: L([[0, .05], [.55, 0], [.92, .2], [1, .6], [.95, 1.0], [.7, 1.25], [0, 1.22]]), skin: ['#b8100a', '#ff3b2a', 'gloss'], pat: 5, c: ['#f05a3a', '#c8160f', '#000', '#000'], cubes: [['#f05a3a', .7], ['#c8160f', .2], ['#fff0d2', .1]], stem: 2 },
+  { id: 'yelcap', name: 'YELLOW CAPSICUM', g: 'f', kind: 'lathe', prof: L([[0, .05], [.55, 0], [.92, .2], [1, .6], [.95, 1.0], [.7, 1.25], [0, 1.22]]), skin: ['#e9b800', '#ffe347', 'gloss'], pat: 5, c: ['#ffd84a', '#e9b800', '#000', '#000'], cubes: [['#ffd84a', .7], ['#e9b800', .2], ['#fff6d0', .1]], stem: 2 },
+  { id: 'straw', name: 'STRAWBERRY', g: 'f', kind: 'lathe', prof: L([[0, 0], [.2, .1], [.55, .45], [.8, .9], [.85, 1.2], [.6, 1.4], [0, 1.42]]), skin: ['#c8102e', '#ff3b4a', 'speck'], pat: 1, c: ['#ff6b7d', '#c8102e', '#fff0e0', '#c8102e'], cubes: [['#ff6b7d', .6], ['#ffd0d6', .25], ['#c8102e', .15]], stem: 1 },
+  { id: 'mosambi', name: 'SWEET LIME', g: 'f', kind: 'lathe', prof: L([[0, 0], [.5, .04], [.88, .3], [1, .75], [.92, 1.2], [.6, 1.46], [0, 1.52]]), skin: ['#9ac43a', '#d8e870', 'dimple'], pat: 6, c: ['#f6eea0', '#fffbe6', '#fff7c4', '#9ac43a'], cubes: [['#f6eea0', .7], ['#fffbe6', .2], ['#9ac43a', .1]] },
+  { id: 'grapefruit', name: 'GRAPEFRUIT', g: 'f', kind: 'lathe', prof: L([[0, 0], [.5, .04], [.88, .3], [1, .75], [.92, 1.2], [.6, 1.46], [0, 1.52]]), skin: ['#f2a04a', '#ffc87a', 'dimple'], pat: 6, c: ['#ff6a6a', '#fff0e6', '#ffb0a0', '#f2a04a'], cubes: [['#ff6a6a', .7], ['#ff9a8a', .2], ['#fff0e6', .1]] },
+  { id: 'garlic', name: 'GARLIC', g: 'f', kind: 'lathe', prof: L([[0, 0], [.55, .03], [.9, .3], [.95, .6], [.7, 1.0], [.3, 1.25], [.08, 1.45], [0, 1.5]]), skin: ['#efe7da', '#ffffff', 'streak'], pat: 0, c: ['#fbf8ee', '#f2ead6', '#d8cfb8', '#e8dfcc'], cubes: [['#fbf8ee', .7], ['#f2ead6', .25], ['#d8cfb8', .05]] },
+  { id: 'radish', name: 'RADISH', g: 'f', kind: 'lathe', sx: .5, sz: .5, prof: L([[0, 0], [.2, .2], [.6, .9], [.85, 1.6], [.9, 2.1], [.7, 2.35], [0, 2.4]]), skin: ['#f4f1ea', '#ffffff', 'speck'], pat: 5, c: ['#fbfbf6', '#e8e8e0', '#000', '#000'], cubes: [['#fbfbf6', .8], ['#efefe6', .2]], stem: 4 },
+  { id: 'ladoo', name: 'MOTICHOOR LADOO', g: 'f', kind: 'lathe', prof: L([[0, 0], [.5, .05], [.88, .3], [1, .7], [.88, 1.1], [.5, 1.35], [0, 1.4]]), skin: ['#f29a1a', '#ffb84a', 'speck'], pat: 2, c: ['#ffb84a', '#f29a1a', '#e8820a', '#f29a1a'], cubes: [['#ffb84a', .6], ['#f29a1a', .3], ['#ffd27a', .1]] },
+  { id: 'jamun', name: 'GULAB JAMUN', g: 'f', kind: 'lathe', sx: 1.1, sz: .85, prof: L([[0, 0], [.5, .05], [.88, .3], [1, .7], [.88, 1.1], [.5, 1.35], [0, 1.4]]), skin: ['#4a1a0a', '#7a3418', 'gloss'], pat: 1, c: ['#f0d8a8', '#7a3418', '#d8b070', '#4a1a0a'], cubes: [['#f0d8a8', .6], ['#7a3418', .3], ['#d8b070', .1]] },
+  { id: 'candle', name: 'CANDLE', g: 't', kind: 'lathe', sx: .6, sz: .6, prof: L([[0, 0], [.8, 0], [.82, .1], [.82, 2.0], [.75, 2.08], [0, 2.08]]), skin: ['#f6e9d0', '#fff8ea', 'plain'], pat: 5, c: ['#fff6e0', '#f0e2c4', '#000', '#000'], cubes: [['#fff6e0', .85], ['#f0e2c4', .15]] },
+  { id: 'gift', name: 'GIFT BOX', g: 't', kind: 'box', w: 1.4, h: 1.15, d: 1.4, skin: ['#d81e5b', '#ff4a85', 'book'], pat: 3, c: ['#f7d6e0', '#d81e5b', '#ffd23f', '#d81e5b'], cubes: [['#f7d6e0', .5], ['#d81e5b', .35], ['#ffd23f', .15]], lay: 3 },
+  { id: 'choc', name: 'CHOCOLATE BAR', g: 't', kind: 'box', w: 2.2, h: .38, d: 1.0, skin: ['#4a2415', '#6e3a22', 'plain'], pat: 3, c: ['#5c2d17', '#7a3f22', '#3a180b', '#3a180b'], cubes: [['#5c2d17', .7], ['#7a3f22', .2], ['#3a180b', .1]], lay: 2 },
+  { id: 'cheese', name: 'CHEESE BLOCK', g: 't', kind: 'box', w: 1.6, h: .9, d: 1.2, skin: ['#f2c230', '#ffd84a', 'speck'], pat: 2, c: ['#ffd84a', '#f2c230', '#f8e8a0', '#e8b020'], cubes: [['#ffd84a', .75], ['#f2c230', .2], ['#f8e8a0', .05]] },
+  { id: 'sponge', name: 'KITCHEN SPONGE', g: 't', kind: 'box', w: 1.6, h: .8, d: 1.0, skin: ['#f2d230', '#ffe25a', 'speck'], pat: 3, c: ['#ffe25a', '#2f9a3a', '#2f9a3a', '#f2d230'], cubes: [['#ffe25a', .65], ['#2f9a3a', .35]], lay: 2 },
+  { id: 'ksand', name: 'KINETIC SAND', g: 't', kind: 'box', w: 1.4, h: 1.0, d: 1.4, skin: ['#ff6b9a', '#ffa0c0', 'plain'], pat: 3, c: ['#ff6b9a', '#5ac8fa', '#ffd84a', '#8a5aff'], cubes: [['#ff6b9a', .35], ['#5ac8fa', .35], ['#ffd84a', .3]], lay: 6 },
+  { id: 'jelly', name: 'JELLY CUBE', g: 't', kind: 'box', w: 1.25, h: 1.25, d: 1.25, skin: ['#e02a6a', '#ff6a9a', 'gloss'], pat: 5, c: ['#ff4a85', '#e02a6a', '#000', '#000'], cubes: [['#ff4a85', .7], ['#ff8ab0', .3]] },
+  { id: 'ice', name: 'ICE BLOCK', g: 't', kind: 'box', w: 1.3, h: 1.3, d: 1.3, skin: ['#9fd8ff', '#e8f7ff', 'gloss'], pat: 5, c: ['#dff3ff', '#bfe6ff', '#000', '#000'], cubes: [['#dff3ff', .7], ['#bfe6ff', .3]] },
+  { id: 'burger', name: 'BURGER', g: 't', kind: 'lathe', prof: L([[0, 0], [1, 0], [1.05, .2], [1.05, .9], [1, 1.2], [.7, 1.45], [0, 1.5]]), skin: ['#c8802a', '#e0a050', 'speck'], pat: 3, c: ['#e8b060', '#5a2a14', '#3fa03a', '#d82a1a'], cubes: [['#e8b060', .45], ['#5a2a14', .3], ['#3fa03a', .15], ['#d82a1a', .1]], lay: 6 },
+  { id: 'cupcake', name: 'CUPCAKE', g: 't', kind: 'lathe', prof: L([[0, 0], [.6, 0], [.75, .7], [.85, .75], [.9, 1.0], [.7, 1.3], [.35, 1.5], [0, 1.55]]), skin: ['#f29ac0', '#ffc2dc', 'frost'], pat: 3, c: ['#f6d8a8', '#ff9ac0', '#ffffff', '#f6d8a8'], cubes: [['#f6d8a8', .55], ['#ff9ac0', .35], ['#ffffff', .1]], lay: 2 },
+  { id: 'tennis', name: 'TENNIS BALL', g: 't', kind: 'lathe', prof: L([[0, 0], [.5, .05], [.88, .3], [1, .7], [.88, 1.1], [.5, 1.35], [0, 1.4]]), skin: ['#c8e02a', '#e8f54a', 'speck'], pat: 0, c: ['#f4f4e0', '#d8d8c0', '#c8e02a', '#c8e02a'], cubes: [['#f4f4e0', .6], ['#c8e02a', .4]] },
+  { id: 'cricket', name: 'CRICKET BALL', g: 't', kind: 'lathe', prof: L([[0, 0], [.5, .05], [.88, .3], [1, .7], [.88, 1.1], [.5, 1.35], [0, 1.4]]), skin: ['#8a0e14', '#c8141e', 'gloss'], pat: 0, c: ['#e8d8b8', '#c8b088', '#a8141e', '#a8141e'], cubes: [['#e8d8b8', .65], ['#a8141e', .35]] },
+  { id: 'basket', name: 'BASKETBALL', g: 't', kind: 'lathe', prof: L([[0, 0], [.5, .05], [.88, .3], [1, .7], [.88, 1.1], [.5, 1.35], [0, 1.4]]), skin: ['#d8600a', '#ff8a2a', 'dimple'], pat: 5, c: ['#f2e6d0', '#e8701a', '#000', '#000'], cubes: [['#f2e6d0', .6], ['#e8701a', .4]] },
+  { id: 'wood', name: 'WOODEN BLOCK', g: 't', kind: 'box', w: 1.8, h: .9, d: 1.1, skin: ['#a8743a', '#c8945a', 'leather'], pat: 0, c: ['#e8c48a', '#d8b070', '#a8743a', '#8a5a2a'], cubes: [['#e8c48a', .7], ['#c8945a', .3]] },
+  { id: 'remote', name: 'TV REMOTE', g: 'g', kind: 'box', w: .6, h: .22, d: 2.0, skin: ['#1d1f24', '#2b2e35', 'plain'], top: 'keys', pat: 4, c: ['#23252b', '#1f7a3f', '#d9a441', '#3a3d45'], cubes: [['#23252b', .6], ['#3a3d45', .2], ['#1f7a3f', .12], ['#d9a441', .08]] },
+  { id: 'calc', name: 'CALCULATOR', g: 'g', kind: 'box', w: 1.1, h: .22, d: 1.7, skin: ['#2a2d33', '#4b4f58', 'plain'], top: 'keys', pat: 4, c: ['#2a2d33', '#1f7a3f', '#d9a441', '#9aa1ab'], cubes: [['#2a2d33', .55], ['#9aa1ab', .2], ['#1f7a3f', .15], ['#d9a441', .1]] },
+  { id: 'laptop', name: 'LAPTOP', g: 'g', kind: 'box', w: 2.5, h: .2, d: 1.7, skin: ['#9aa1ab', '#c8ccd4', 'plain'], top: 'keys', pat: 4, c: ['#b8bec8', '#1f7a3f', '#d9a441', '#6a7280'], cubes: [['#b8bec8', .55], ['#6a7280', .2], ['#1f7a3f', .15], ['#d9a441', .1]] },
+  { id: 'tablet', name: 'TABLET', g: 'g', kind: 'box', w: 1.5, h: 2.0, d: .12, skin: ['#2a2d33', '#4b4f58', 'plain'], front: 'screen', pat: 4, c: ['#202227', '#1f7a3f', '#d9a441', '#9aa1ab'], cubes: [['#202227', .5], ['#7a5cff', .2], ['#1f7a3f', .18], ['#d9a441', .12]] },
+  { id: 'powerbank', name: 'POWER BANK', g: 'g', kind: 'box', w: .85, h: .32, d: 1.6, skin: ['#e9ecf1', '#ffffff', 'plain'], pat: 4, c: ['#d7dbe2', '#1f7a3f', '#d9a441', '#9aa1ab'], cubes: [['#e9ecf1', .5], ['#5aa0ff', .2], ['#1f7a3f', .18], ['#d9a441', .12]] },
+  { id: 'butter', name: 'BUTTER BLOCK', g: 't', kind: 'box', w: 1.8, h: .7, d: .9, skin: ['#f6e27a', '#fff2a8', 'plain'], pat: 5, c: ['#fff0a0', '#f6e27a', '#000', '#000'], cubes: [['#fff0a0', .8], ['#f6e27a', .2]] },
+  { id: 'paneer', name: 'PANEER BLOCK', g: 't', kind: 'box', w: 1.7, h: .8, d: 1.2, skin: ['#f8f4e8', '#ffffff', 'speck'], pat: 5, c: ['#fffdf4', '#f2ecd8', '#000', '#000'], cubes: [['#fffdf4', .8], ['#f2ecd8', .2]] },
+  { id: 'crayon', name: 'GIANT CRAYON', g: 't', kind: 'lathe', sx: .45, sz: .45, prof: L([[0, 0], [.85, 0], [.85, 1.9], [.5, 2.3], [.15, 2.45], [0, 2.45]]), skin: ['#2a6ad8', '#4a8aff', 'label'], pat: 5, c: ['#3a7af0', '#2a6ad8', '#000', '#000'], cubes: [['#3a7af0', .8], ['#6a9aff', .2]] },
 ];
 // ---------------- renderer / scene ----------------
 const GL = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas: GL, antialias: false, alpha: true, preserveDrawingBuffer: true });
-renderer.setSize(810, 1440, false); renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0);
+const renderer = new THREE.WebGLRenderer({ canvas: GL, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(1080, 1920, false); renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.localClippingEnabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
@@ -157,20 +207,21 @@ function placeKnife(obj, ax, c, ph) { const S0 = OB.S, H = S0.by; const q = new 
   else if (ax === 'z') obj.position.set(-0.25, H + 0.45 - (H + 0.47) * dn, c);
   else obj.position.set(-S0.bx - 0.9 + (2 * S0.bx + 1.05) * dn, c, 0.15); }
 // ---------------- cubes ----------------
-const MAXI = 5000; const cubes = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.5, color: '#ffffff' }), MAXI); cubes.castShadow = false; cubes.receiveShadow = false; scene.add(cubes); cubes.count = 0;
+const MAXI = 7000; const cubes = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.5, color: '#ffffff' }), MAXI); cubes.castShadow = false; cubes.receiveShadow = false; scene.add(cubes); cubes.count = 0;
 const tmpC = new THREE.Color();
 // ---------------- timeline ----------------
 const ENTER = 0.9, HOLD = 0.8, ENDT = 3.4;
-const NCH = [[10, 12, 15], [40, 50, 60], [100, 150, 200], [300, 400, 500], [1000, 1200, 1500, 2000]], TCUT = [2.4, 3.2, 4.0, 5.0, 6.6], TCOL = [1.7, 2.1, 2.5, 3.0, 4.0];
+// 18 Dec: 2 objects per video — #1 up to ~600 cuts, #2 1500-3000 cuts (fine, clear pieces). Objects follow a fixed shuffled order by video number (cfg.mode) → no repeat for ~34 videos.
+const NCH = [[300, 400, 500, 600], [1500, 2000, 2500, 3000]], TCUT = [6.0, 8.5], TCOL = [3.0, 4.2];
 let T = null, CUR = null;
 window.init = (cfg) => { rnd = mulberry(cfg.seed || 7); EV = [];
-  const theme = cfg.mode != null ? cfg.mode % 3 : 0; let pool = OBJS.filter((o) => theme === 0 || (theme === 1 ? o.g === 'f' : o.g !== 'f')); pool = pool.slice().sort(() => rnd() - 0.5);
-  if (theme === 0) { const f = pool.filter((o) => o.g === 'f'), g = pool.filter((o) => o.g !== 'f'); pool = []; for (let i = 0; i < 5; i++) pool.push((i % 2 ? g : f)[Math.floor(i / 2)]); if (rnd() < .5) pool.reverse(); }
+  const ORD = OBJS.slice().sort((a, b) => (h32(a.id) % 1000) - (h32(b.id) % 1000)); const vn = cfg.mode != null ? cfg.mode : Math.floor(rnd() * 999);
+  const pool = [ORD[(2 * vn) % ORD.length], ORD[(2 * vn + 1) % ORD.length]];
   const rounds = []; let t = 0;
-  for (let i = 0; i < 5; i++) { const o = pool[i % pool.length], N = NCH[i][Math.floor(rnd() * NCH[i].length)], Tc = TCUT[i] * (0.9 + rnd() * 0.2), Tcol = TCOL[i];
+  for (let i = 0; i < 2; i++) { const o = pool[i % pool.length], N = NCH[i][Math.floor(rnd() * NCH[i].length)], Tc = TCUT[i] * (0.9 + rnd() * 0.2), Tcol = TCOL[i];
     const S0 = shapeOf(o), ex = [2 * S0.bx, S0.by, 2 * S0.bz], sum = ex[0] + ex[1] + ex[2]; let nx = Math.max(1, Math.round(N * ex[0] / sum)), ny = Math.max(1, Math.round(N * ex[1] / sum)); const nz = Math.max(1, N - nx - ny);
     let inside = 0, tot = 0; const rr = rngT(5 + i); for (let k = 0; k < 4000; k++) { const p = [(rr() * 2 - 1) * S0.bx, rr() * S0.by, (rr() * 2 - 1) * S0.bz]; tot++; if (Math.abs(p[0]) < S0.hw(p[1], p[2])) inside++; }
-    const r = { i, o, N, Tc, Tcol, nx, ny, nz, t0: t, fill: inside / tot, last: i === 4 }; r.tEnter = t; r.tCut = t + ENTER; r.tCol = r.tCut + Tc; r.tHold = r.tCol + Tcol; r.t1 = r.tHold + (r.last ? ENDT : HOLD);
+    const r = { i, o, N, Tc, Tcol, nx, ny, nz, t0: t, fill: inside / tot, last: i === 1 }; r.tEnter = t; r.tCut = t + ENTER; r.tCol = r.tCut + Tc; r.tHold = r.tCol + Tcol; r.t1 = r.tHold + (r.last ? ENDT : HOLD);
     r.real = Math.round((nx + 1) * (ny + 1) * (nz + 1) * r.fill); rounds.push(r); t = r.t1; }
   T = { rounds, TOTAL: t, bg: Math.floor(rnd() * 4), seed: cfg.seed || 7 }; boardMat.map = woodTex(BOARDS[T.bg]); boardMat.needsUpdate = true;
   S = { t: 0, f: 0, lastCut: 0, lastR: -1, done: false, endT: 0 }; CUR = null; OB = null; window.T = T; };
@@ -183,7 +234,7 @@ function prepRound(r) { build(r.o); const S0 = OB.S; const rn = rngT(7 + r.i * 1
   if (r.real <= MAXI) { for (let i = 0; i <= r.nx; i++) for (let j = 0; j <= r.ny; j++) for (let k = 0; k <= r.nz; k++) { const p = [-S0.bx + (i + .5) * spx, (j + .5) * spy, -S0.bz + (k + .5) * spz]; if (ins(p)) P.push(p); } }
   let guard = 0; if (r.real > MAXI || !P.length) while (P.length < Math.min(MAXI, Math.max(40, r.real)) && guard++ < 400000) { const p = [(rn() * 2 - 1) * S0.bx, rn() * S0.by, (rn() * 2 - 1) * S0.bz]; if (ins(p)) P.push(p); }
   P.sort((a, b) => b[2] - a[2]);
-  const n = P.length, vol = 8 * S0.bx * S0.by * S0.bz / 2 * r.fill; const size = r.real <= MAXI ? Math.min(spx, spy, spz) * 0.9 : Math.cbrt(vol * 1.1 / n);
+  const n = P.length, vol = 8 * S0.bx * S0.by * S0.bz / 2 * r.fill; const size = r.real <= MAXI ? Math.min(spx, spy, spz) * 0.86 : Math.cbrt(vol * 0.95 / n);   // a little gap → every piece reads clearly
   const Rp = 1.2 + 0.4 * Math.min(1, n / 4000), Hp = 0.4 + 0.7 * Math.min(1, n / 6000); const Tg = [];
   for (let i = 0; i < n; i++) { const rr = Rp * Math.sqrt(rn()), a = rn() * 6.283, hm = Math.max(0, Hp * (1 - rr / Rp)); Tg.push([Math.cos(a) * rr, size / 2 + hm * Math.pow(rn(), 0.6), 0.55 + Math.sin(a) * rr * 0.85]); }
   Tg.sort((a, b) => a[1] - b[1]);
