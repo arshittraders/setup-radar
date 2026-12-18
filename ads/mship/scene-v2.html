@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(baloo-2-devanagari-800-normal.woff2)}
+@font-face{font-family:B;src:url(baloo-2-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+20B9,U+2013-2014}
+@font-face{font-family:P;src:url(file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf);font-weight:800}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:P,B,sans-serif;background:linear-gradient(160deg,#f4f0ff 0%,#fff 45%,#fff0f7 100%);position:relative;color:#1d1b4b}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+#title{position:absolute;left:70px;right:70px;top:150px;font:800 92px/1.05 B;letter-spacing:-1px}
+#title .a{background:linear-gradient(90deg,#7b3cff,#ff3d9a);-webkit-background-clip:text;color:transparent}
+#cap{position:absolute;left:50px;right:50px;top:1440px;text-align:center;font:800 64px/1.3 B;color:#1d1b4b;background:rgba(255,255,255,.92);border-radius:36px;padding:22px 26px;box-shadow:0 14px 40px rgba(80,50,180,.12)}
+#cap span{opacity:.3}#cap span.on{opacity:1}#cap span.k{color:#7b3cff}
+.sc{position:absolute;inset:0;opacity:0}
+.card{position:absolute;background:#fff;border-radius:34px;box-shadow:0 20px 60px rgba(80,50,180,.16);border:3px solid #eee8ff}
+.tag{position:absolute;left:24px;top:22px;padding:6px 18px;border-radius:20px;font:800 26px P;color:#fff}
+.price{font:800 72px P}
+.pill{display:inline-block;padding:14px 28px;border-radius:24px;font:800 40px B;color:#fff}
+.foot{position:absolute;left:0;right:0;bottom:70px;text-align:center;font:600 24px P;color:#9a97b8}
+.chk{color:#1db36b}
+</style></head><body>
+<div class="blob" style="left:-120px;top:-80px;width:520px;height:520px;background:#c9b6ff"></div>
+<div class="blob" style="right:-160px;top:900px;width:560px;height:560px;background:#ffc2e0"></div>
+<div id="title"></div>
+<div id="scenes"></div>
+<div id="cap"></div>
+<div class="foot">Illustrative example · बचत हर प्रोडक्ट पर अलग हो सकती है</div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),E=u=>1-Math.pow(1-cl(u),3),BK=u=>{u=cl(u);const c=1.7;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const JEANS=()=>`<img src="prod.jpg" style="width:100%;height:100%;object-fit:contain;display:block">`;
+const L=DATA.lines,SEG=DATA.segs,LEAD=DATA.lead;
+L.forEach((l,i)=>{l.t0=SEG[i][0]+LEAD;l.t1=SEG[i][1]+LEAD;l.w=l.text.split(' ');const wt=l.w.map(x=>x.length+2);const S=wt.reduce((a,b)=>a+b,0);let c=0;l.ws=l.w.map((x,k)=>{const s=l.t0+c/S*(l.t1-l.t0);c+=wt[k];return s})});
+window.TOTAL=L[L.length-1].t1+2.2;
+const T=['','<span class="a">₹95</span> vs ₹66<br><span style="font-size:58px">एक ही प्रोडक्ट</span>','ग्राहक किसे<br><span class="a">चुनेगा?</span>','राज़ है<br><span class="a">फ़ोटो में</span>','हाथ से करो तो<br><span class="a">घंटों लगें</span> 😩','<span class="a">KIWTECH</span><br>MEESHO TOOL','प्रोडक्ट<br><span class="a">साफ़ दिखे ✓</span>','<span class="a">AI</span> लिस्टिंग<br><span style="font-size:58px">सब अपने आप</span>','<span class="a">₹9</span> ट्रायल','अभी<br><span class="a">WhatsApp</span> करो'];
+const sc=[];for(let i=0;i<10;i++){const d=document.createElement('div');d.className='sc';d.id='s'+i;$('scenes').appendChild(d);sc.push(d)}
+// S0 hook
+sc[0].innerHTML=`<div style="position:absolute;left:0;right:0;top:330px;text-align:center"><div id="h29" style="font:800 420px P;background:linear-gradient(90deg,#7b3cff,#ff3d9a);-webkit-background-clip:text;color:transparent">₹9</div>
+<div style="font:800 84px B;margin-top:-20px">में अपनी Meesho</div><div style="font:800 84px B">शिपिंग <span style="color:#e53935">कम</span> करो!</div><div id="truck" style="font-size:150px;margin-top:20px">🚚</div></div>`;
+// S1 cards
+const cardH=(id,x,lab,col,pr,prc)=>`<div class="card" id="${id}" style="left:${x}px;top:470px;width:430px;height:620px"><div class="tag" style="background:${col}">${lab}</div><div style="position:absolute;left:20px;top:70px;width:390px;height:350px;background:#fff;border-radius:24px;padding:4px">${JEANS()}</div><div style="position:absolute;left:30px;top:430px;font:800 30px P">Men Denim Jeans</div><div style="position:absolute;left:30px;top:478px;font:600 26px P;color:#888">Selling price ₹400 · same</div><div style="position:absolute;left:30px;top:525px;font:700 30px P">Shipping <span class="price" id="${id}p" style="color:${prc};font-size:56px;margin-left:12px">${pr}</span></div></div>`;
+sc[1].innerHTML=cardH('cA',70,'YOUR LISTING','#7b3cff','₹95','#e53935')+cardH('cB',580,'COMPETITOR','#1d1b4b','₹66','#1db36b')+`<div id="m29" style="position:absolute;left:440px;top:1140px;width:200px;height:110px;border-radius:55px;background:#ffb703;font:800 60px P;text-align:center;line-height:110px;color:#1d1b4b">−₹29</div>`;
+// S2 phones
+const ph=(id,x,lab,pr)=>`<div class="card" id="${id}" style="left:${x}px;top:470px;width:400px;height:760px;border-radius:50px;border:10px solid #1d1b4b"><div style="position:absolute;left:30px;top:30px;font:700 26px P;color:#666">${lab}</div><div style="position:absolute;left:30px;top:75px;width:320px;height:320px;background:#fff;border-radius:24px;padding:2px">${JEANS()}</div><div style="position:absolute;left:30px;top:410px;font:800 30px P">Denim Jeans</div><div style="position:absolute;left:30px;top:460px;font:700 28px P">₹400 + ship <span style="color:${pr[1]}">${pr[0]}</span></div><div style="position:absolute;left:30px;top:520px;font:800 38px P">Total ${pr[2]}</div><div class="btn" id="${id}b" style="position:absolute;left:30px;right:30px;bottom:40px;height:90px;border-radius:24px;background:#7b3cff;color:#fff;font:800 34px P;text-align:center;line-height:90px">Add to cart</div></div>`;
+sc[2].innerHTML=ph('pA',90,'आपकी लिस्टिंग',['₹95','#e53935','₹495'])+ph('pB',590,'Competitor',['₹66','#1db36b','₹466'])+`<div id="tap" style="position:absolute;font-size:110px;left:800px;top:1180px">👆</div>`;
+// S3 editor
+sc[3].innerHTML=`<div class="card" style="left:70px;top:460px;width:940px;height:760px"><div style="position:absolute;left:30px;top:24px;font:700 28px P;color:#888">● ● ●  Image editor</div><div id="frame" style="position:absolute;left:50px;top:100px;width:520px;height:600px;border-radius:20px;background:#fff;border:0 solid #f1ecff;box-shadow:inset 0 0 0 3px #7b3cff"><div id="fi" style="position:absolute;inset:40px">${JEANS()}</div></div>
+<div style="position:absolute;left:610px;top:100px;font:800 30px P;color:#888">Shipping quote</div>${['₹95','₹84','₹66'].map((p,k)=>`<div id="q${k}" style="position:absolute;left:610px;top:${160+k*150}px;width:290px;height:120px;border-radius:24px;background:${k==2?'#e9fff2':'#fff5f5'};border:3px solid ${k==2?'#1db36b':'#ffd0d0'};font:800 64px P;line-height:114px;text-align:center;color:${k==2?'#1db36b':'#e53935'}">${p}</div>`).join('')}
+<div style="position:absolute;left:50px;bottom:22px;font:700 26px P;color:#1db36b">Product same · sirf framing badla</div></div>`;
+// S4 manual
+sc[4].innerHTML=`<div style="position:absolute;left:70px;right:70px;top:480px">${['1 Upload','2 Check','3 Repeat'].map((s,k)=>`<div id="m${k}" class="card" style="position:relative;display:block;margin-bottom:34px;height:150px;padding:0 40px;font:800 58px P;line-height:150px">${s}</div>`).join('')}</div>
+<div id="rep" style="position:absolute;left:0;right:0;top:1040px;text-align:center;font:800 120px P;color:#e53935">×1</div><div id="clk" style="position:absolute;left:860px;top:1230px;font-size:120px">⏰</div>`;
+// S5 tool grid
+let g='';for(let k=0;k<12;k++){const x=110+(k%4)*220,y=500+Math.floor(k/4)*260;g+=`<div class="card gv" id="g${k}" style="left:${x}px;top:${y}px;width:200px;height:240px;border-radius:24px"><div style="position:absolute;left:30px;top:16px;width:140px;height:150px">${JEANS()}</div><div class="gp" style="position:absolute;left:0;right:0;bottom:14px;text-align:center;font:800 40px P">…</div></div>`}
+sc[5].innerHTML=g+`<div id="best" style="position:absolute;left:0;right:0;top:1300px;text-align:center"><span class="pill" style="background:#1db36b;font-size:50px">✓ सबसे कम: ₹66 · पक्का</span></div>`;
+// S6 before/after
+sc[6].innerHTML=[['Original',90,0],['Optimized',580,1]].map(([l,x,o])=>`<div class="card" style="left:${x}px;top:470px;width:410px;height:640px"><div style="position:absolute;left:0;right:0;top:24px;text-align:center;font:800 34px P;color:${o?'#1db36b':'#888'}">${l}</div><div style="position:absolute;left:${o?36:50}px;top:${o?86:100}px;right:${o?36:50}px;height:${o?468:440}px;border-radius:20px;background:#fff;${o?'border:14px solid #f6f2ea;':''}padding:20px">${JEANS()}</div><div style="position:absolute;left:0;right:0;bottom:24px;text-align:center;font:800 46px P;color:${o?'#1db36b':'#e53935'}">${o?'₹66':'₹95'}</div></div>`).join('')+`<div id="ok6" style="position:absolute;left:0;right:0;top:1180px;text-align:center"><span class="pill" style="background:#7b3cff">कोई emoji-भरमार नहीं ✓</span></div>`;
+// S7 form
+const TT="Men Slim Fit Stretchable Denim Jeans | Mid Rise | Blue";
+sc[7].innerHTML=`<div class="card" style="left:70px;top:450px;width:940px;height:860px"><div style="position:absolute;left:40px;top:30px;font:800 30px P;color:#888">Meesho · Add catalog</div>
+<div style="position:absolute;left:40px;top:100px;font:700 28px P">Product Name</div><div style="position:absolute;left:40px;top:145px;right:40px;height:110px;border:3px solid #d9d2ff;border-radius:18px;padding:14px 20px;font:700 32px/1.3 P" id="tt"></div>
+<div style="position:absolute;left:40px;top:290px;font:700 28px P">Description</div>${[0,1,2].map(k=>`<div class="dl" style="position:absolute;left:40px;top:${340+k*44}px;height:24px;border-radius:12px;background:#ece8ff;width:0"></div>`).join('')}
+<div style="position:absolute;left:40px;top:500px;font:700 28px P">Attributes</div>${['Fabric: Denim','Fit: Slim','Rise: Mid','Pattern: Solid','Closure: Button','Occasion: Casual'].map((a,k)=>`<div class="at" style="position:absolute;left:${40+(k%2)*440}px;top:${550+Math.floor(k/2)*80}px;padding:10px 22px;border-radius:18px;background:#f3f0ff;font:700 30px P;opacity:0">${a} <span class="chk">✓</span></div>`).join('')}
+<div style="position:absolute;left:40px;bottom:30px;font:700 28px P;color:#e53935">Price · Stock → आप भरो, Submit आप दबाओ</div></div>`;
+// S8 offer
+sc[8].innerHTML=`<div style="position:absolute;left:70px;right:70px;top:470px;text-align:center"><div class="card" id="o1" style="position:relative;padding:50px 20px"><div style="font:800 180px P;background:linear-gradient(90deg,#7b3cff,#ff3d9a);-webkit-background-clip:text;color:transparent">₹9</div><div style="font:800 76px B">= 2 दिन ट्रायल</div></div>
+<div class="card" id="o2" style="position:relative;margin-top:40px;padding:40px 20px"><div style="font:800 64px B">फिर <span style="color:#7b3cff">₹399</span> / पूरा महीना</div><div style="font:800 56px B;color:#1db36b">अनलिमिटेड लिस्टिंग*</div><div style="font:600 26px P;color:#999;margin-top:8px">*fair use · कभी भी cancel</div></div></div>`;
+// S9 CTA
+sc[9].innerHTML=`<div style="position:absolute;left:0;right:0;top:560px;text-align:center"><div style="font:800 64px B;margin-bottom:40px">Meesho Shipping Optimizer<br>+ AI Listing</div><div id="wa" style="display:inline-block;padding:40px 70px;border-radius:70px;background:linear-gradient(90deg,#25d366,#128c7e);color:#fff;font:800 76px B;box-shadow:0 20px 50px rgba(18,140,126,.35)">💬 WhatsApp करो</div><div id="arr" style="font-size:150px;margin-top:40px">👇</div><div style="font:800 44px P;color:#7b3cff;margin-top:20px">kiwtech.in</div></div>`;
+window.SFX=[];
+L.forEach((l,i)=>{if(i)SFX.push(['whoosh',l.t0-0.2])});
+SFX.push(['impact',L[0].t0+0.05],['pop',L[1].t0+1.2],['coin',L[1].t0+1.9],['click',L[2].t0+(L[2].t1-L[2].t0)*0.6],['coin',L[3].t0+1.4],['coin',L[3].t0+2.4],['ding',L[3].t0+3.4],['ding',L[5].t1-0.8],['pop',L[6].t0+0.4],['type',L[7].t0+0.6],['impact',L[8].t0+0.1],['coin',L[8].t0+0.3],['pop',L[9].t0+0.3]);
+for(let k=0;k<8;k++)SFX.push(['tick',L[4].t0+0.4+k*0.5]);
+for(let k=0;k<6;k++)SFX.push(['tick',L[5].t0+1.2+k*0.35]);
+window.render=t=>{
+ let cur=0;for(let i=0;i<L.length;i++)if(t>=L[i].t0-0.25)cur=i;
+ const l=L[cur],u=t-l.t0,d=l.t1-l.t0;
+ sc.forEach((s,i)=>{const a=i===cur?E((t-L[i].t0+0.25)/0.3):0;s.style.opacity=a;s.style.transform=`translateY(${(1-a)*60}px) scale(${1+0.025*cl((t-L[i].t0)/Math.max(1,(L[i].t1-L[i].t0)))})`});
+ $('title').innerHTML=T[cur];$('title').style.opacity=E((t-l.t0+0.25)/0.3);
+ $('cap').innerHTML=l.w.map((w,k)=>`<span class="${t>=l.ws[k]?'on':''} ${/₹|मीशो|शिपिंग|किवटेक|नौ|दो|एआई|व्हाट्सऐप|पंचानवे|छियासठ|निन्यानवे/.test(w)?'k':''}">${w}</span>`).join(' ');
+ if(cur===0){$('h29').style.transform=`scale(${BK(u/0.5)})`;$('truck').style.transform=`translateX(${(1-E(u/0.8))*-700}px)`}
+ if(cur===1){$('cA').style.transform=`scale(${BK(u/0.4)})`;$('cB').style.transform=`scale(${BK((u-0.3)/0.4)})`;$('m29').style.transform=`scale(${BK((u-1.2)/0.4)})`}
+ if(cur===2){const p=cl((u-d*0.55)/0.4);$('pA').style.filter=`grayscale(${p}) opacity(${1-p*0.45})`;$('pBb').style.background=p>0.5?'#1db36b':'#7b3cff';$('pBb').textContent=p>0.5?'Added ✓':'Add to cart';$('tap').style.transform=`translate(${(1-E(u/(d*0.55)))*120}px,${(1-E(u/(d*0.55)))*200}px) scale(${p>0&&p<0.4?0.85:1})`}
+ if(cur===3){[0,1,2].forEach(k=>{$('q'+k).style.opacity=cl((u-1-k*1)/0.3);$('q'+k).style.transform=`scale(${BK((u-1-k*1)/0.35)})`});$('frame').style.borderWidth=(Math.round(6+6*Math.sin(u*3)))+'px';$('fi').style.transform=`scale(${0.97+0.03*Math.cos(u*2.2)})`}
+ if(cur===4){[0,1,2].forEach(k=>{const on=Math.floor(u/0.5)%3===k;$('m'+k).style.background=on?'#7b3cff':'#fff';$('m'+k).style.color=on?'#fff':'#1d1b4b'});$('rep').textContent='Repeat ×'+Math.min(12,1+Math.floor(u/0.45));$('clk').style.transform=`rotate(${Math.sin(u*12)*15}deg)`}
+ if(cur===5){const P=[95,84,101,78,92,66,88,104,73,99,81,90];document.querySelectorAll('.gv').forEach((e,k)=>{const a=cl((u-0.3-k*0.06)/0.25);e.style.opacity=a;const done=u>1.2+k*0.35;const gp=e.querySelector('.gp');gp.textContent=done?'₹'+P[k]:'…';gp.style.color=P[k]===66?'#1db36b':'#e53935';const win=P[k]===66&&u>d-1.2;e.style.borderColor=win?'#1db36b':'#eee8ff';e.style.transform=win?`scale(${1+0.08*BK((u-d+1.2)/0.4)})`:'none';e.style.zIndex=win?5:1});$('best').style.opacity=cl((u-d+1)/0.3)}
+ if(cur===6){$('ok6').style.transform=`scale(${BK((u-0.4)/0.4)})`}
+ if(cur===7){const n=Math.floor(cl((u-0.5)/2)*TT.length);$('tt').textContent=TT.slice(0,n)+(n<TT.length&&Math.floor(t*3)%2?'|':'');document.querySelectorAll('.dl').forEach((e,k)=>e.style.width=(E((u-2.4-k*0.3)/0.5)*[840,800,560][k])+'px');document.querySelectorAll('.at').forEach((e,k)=>e.style.opacity=cl((u-3.2-k*0.25)/0.2))}
+ if(cur===8){$('o1').style.transform=`scale(${BK(u/0.45)})`;$('o2').style.opacity=cl((u-d*0.4)/0.3);$('o2').style.transform=`translateY(${(1-E((u-d*0.4)/0.4))*60}px)`}
+ if(cur===9){$('wa').style.transform=`scale(${1+0.05*Math.sin(u*6)})`;$('arr').style.transform=`translateY(${Math.abs(Math.sin(u*5))*30}px)`}
+};
+window.ready=1;
+</script></body></html>
