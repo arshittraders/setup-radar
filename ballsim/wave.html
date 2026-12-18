@@ -13,7 +13,7 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const GL = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas: GL, antialias: true, alpha: false, preserveDrawingBuffer: true });
 renderer.setSize(1080, 1920, false); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 const cam = new THREE.PerspectiveCamera(34, 1080 / 1920, 0.1, 600);
 const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 80 }); sun.shadow.bias = -0.0004; scene.add(sun, sun.target);
@@ -36,7 +36,7 @@ window.init = (cfg) => { rnd = mulberry(cfg.seed || 7); EV = [];
   if (mode === 0) { const n = 26 + Math.floor(rnd() * 22); rad = 0.16; const sp = 0.36; const ord = Math.floor(rnd() * 3);
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = (i - (n - 1) / 2) * sp, z = (j - (n - 1) / 2) * sp; const d = Math.hypot(x, z) / (n * sp * 0.71);
       P.push({ b: [x, rad, z], dir: [0, 1, 0], o: ord === 0 ? d : ord === 1 ? (i + j) / (2 * n - 2) : (Math.atan2(z, x) / 6.2832 + 0.5) * 0.6 + d * 0.4 }); } }
-  if (mode === 1) { const n = 1500 + Math.floor(rnd() * 2500), R = 5.2; rad = 0.11 + 0.08 * (1500 / n); const ord = Math.floor(rnd() * 2);
+  if (mode === 1) { const n = 1100 + Math.floor(rnd() * 900), R = 5.2; rad = 0.13 + 0.07 * (1100 / n); const ord = Math.floor(rnd() * 2);
     for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), a = i * 2.39996; const d = [Math.cos(a) * rr, y, Math.sin(a) * rr];
       P.push({ b: [d[0] * R, d[1] * R + R + 1.6, d[2] * R], dir: d, o: ord ? (y + 1) / 2 : (Math.atan2(d[2], d[0]) / 6.2832 + 0.5) }); } }
   if (mode === 2) { const n = 16 + Math.floor(rnd() * 8), Sd = 6.4, sp = Sd / (n - 1); rad = sp * 0.42;
@@ -49,11 +49,11 @@ window.init = (cfg) => { rnd = mulberry(cfg.seed || 7); EV = [];
   if (mode === 4) { const rings = 10 + Math.floor(rnd() * 8); rad = 0.17;
     for (let k = 1; k <= rings; k++) { const R = k * 0.55, m = Math.max(6, Math.round(2 * Math.PI * R / 0.42)); for (let i = 0; i < m; i++) { const a = i / m * 6.2832;
       P.push({ b: [Math.cos(a) * R, rad, Math.sin(a) * R], dir: [0, 1, 0], o: (k / rings) * 0.7 + (i / m) * 0.3 }); } } }
-  if (mode === 5) { const n = 500 + Math.floor(rnd() * 500), turns = 5 + rnd() * 4, H = 11, R = 3.2; rad = 0.17;
+  if (mode === 5) { const n = 420 + Math.floor(rnd() * 380), turns = 5 + rnd() * 4, H = 11, R = 3.2; rad = 0.17;
     for (let i = 0; i < n; i++) { const f = i / (n - 1), a = f * turns * 6.2832; const d = [Math.cos(a), 0, Math.sin(a)]; P.push({ b: [d[0] * R, 0.6 + f * H, d[2] * R], dir: d, o: f }); } }
   const N = P.length; const per = P.map((p) => CYCLE / (K + Math.round(p.o * (mode === 3 ? (N - 1) : 36))));   // integer cycles per CYCLE → perfect re-align
   if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); }
-  mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, mode === 1 && N > 2500 ? 12 : 20, mode === 1 && N > 2500 ? 9 : 14), new THREE.MeshPhysicalMaterial({ roughness: 0.18, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.1 }), N);
+  mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, N > 900 ? 12 : 16, N > 900 ? 9 : 12), new THREE.MeshStandardMaterial({ roughness: 0.22, metalness: 0.15 }), N);
   mesh.castShadow = true; mesh.receiveShadow = false; C1.set(pal[0]); C2.set(pal[1]);
   P.forEach((p, i) => { Ct.copy(C1).lerp(C2, clamp(p.o)); mesh.setColorAt(i, Ct); }); mesh.instanceColor.needsUpdate = true; scene.add(mesh);
   // camera distance from the layout's horizontal size (9:16 frame → narrow horizontal FOV ≈ 19°)
