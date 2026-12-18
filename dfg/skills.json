@@ -305,5 +305,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
+ },
+ {
+  "keyword": "VISUAL",
+  "reel": "dfg-27",
+  "used_on": "2026-12-20",
+  "name": "Claude Custom Visuals (free, web/desktop)",
+  "repo": "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat-and-cowork",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat-and-cowork"
+ },
+ {
+  "keyword": "BACKUP",
+  "reel": "dfg-28",
+  "used_on": "2026-12-20",
+  "name": "Claude Export data (free, Settings › Privacy)",
+  "repo": "https://support.claude.com/en/articles/9450526-export-your-claude-data",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/9450526-export-your-claude-data"
  }
 ]

@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with: { sparse-checkout: "imggen" }   # repo is 6 GB
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface\n~/.cache/pip", key: hf-sdxl-turbo-v1 }
       - run: bash imggen/setup.sh

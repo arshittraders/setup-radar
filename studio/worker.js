@@ -332,12 +332,27 @@ async function mktKick() {
     console.log('ajt-daily kicked', d.status);
   } catch (e) { console.error('mktKick', e); }
 }
+// Fact Sutra watchdog (18 Dec): facts-daily.yml schedules fire 2-6 h late → same trick for queued "fact" jobs
+// (concurrency group + claim make extra runs no-ops; never kicks while a run is queued/in progress).
+let factChk = 0;
+async function factKick() {
+  const tk = process.env.GH_TOKEN, repo = process.env.GITHUB_REPOSITORY; if (!tk || !repo) return;
+  if (Date.now() - factChk < 10 * 60e3) return; factChk = Date.now();
+  const H = { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' };
+  try {
+    const p = await sup({ action: 'w_peek', kind: 'fact' }); if (!p.queued) return;
+    const r = await (await fetch(`https://api.github.com/repos/${repo}/actions/workflows/facts-daily.yml/runs?per_page=5`, { headers: H })).json();
+    if ((r.workflow_runs || []).some((x) => x.status !== 'completed' || Date.now() - new Date(x.created_at) < 40 * 60e3)) return;
+    const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/facts-daily.yml/dispatches`, { method: 'POST', headers: H, body: JSON.stringify({ ref: 'main' }) });
+    console.log('facts-daily kicked', d.status);
+  } catch (e) { console.error('factKick', e); }
+}
 (async () => {
   // stay on duty (GitHub cron is slow): pick up new jobs within ~1 min for up to STAY minutes
   const t0 = Date.now(), STAY = Number(process.env.STAY_MIN || 0) * 60e3; let n = 0;
   for (;;) {
     if (await one()) { n++; continue; }
-    if (!process.env.KIND) { await newsKick(); await mktKick(); }
+    if (!process.env.KIND) { await newsKick(); await mktKick(); await factKick(); }
     if (Date.now() - t0 > STAY) break;
     await new Promise(r => setTimeout(r, 60e3));
   }

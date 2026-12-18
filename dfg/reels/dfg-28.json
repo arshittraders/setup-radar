@@ -1,0 +1,156 @@
+{
+ "slug": "claude-export-data",
+ "keyword": "BACKUP",
+ "seed": 28,
+ "accent": [
+  5,
+  150,
+  105
+ ],
+ "accent2": [
+  124,
+  58,
+  237
+ ],
+ "titleword": "BACKUP",
+ "folder": "chats.zip",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg2728-Charon.mp3",
+ "segs": "dfg/assets/dfg2728-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "1 button ka kaam",
+   "big": [
+    "CLAUDE",
+    "CHATS KA",
+    [
+     "BACKUP",
+     "acc"
+    ],
+    "HAI?"
+   ],
+   "sizes": [
+    130,
+    130,
+    200,
+    140
+   ],
+   "box": 2,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Aapki saari Claude chats ka, *backup* hai aapke paas? Nahi? To bas, *ek button* dabana hai!"
+  },
+  {
+   "line": 10,
+   "type": "settings",
+   "step": "STEP 1",
+   "path": "Settings › Privacy",
+   "active": 1,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Privacy",
+     true
+    ],
+    [
+     "Export data",
+     false
+    ]
+   ],
+   "cap": "Claude kholo, *Settings* mein jao… phir *Privacy*, aur wahan, *Export data* dabao."
+  },
+  {
+   "line": 11,
+   "type": "usecase",
+   "num": "02",
+   "kicker": "STEP",
+   "icon": "rocket",
+   "title": "Email par link aayega",
+   "sub": "thodi der lag sakti hai",
+   "cap": "Thodi der mein, aapke *email* par, download link aa jayega."
+  },
+  {
+   "line": 12,
+   "type": "checks",
+   "title": "JALDI KARO",
+   "items": [
+    "Link sirf 24 ghante",
+    "Shayad 1 hi baar",
+    "Turant download"
+   ],
+   "dt": 0.8,
+   "cap": "Par dhyaan se… wo link, sirf *24 ghante* chalta hai, aur shayad, *ek hi baar*! To turant download kar lo."
+  },
+  {
+   "line": 13,
+   "type": "checks",
+   "title": "ISMEIN MILEGA",
+   "items": [
+    "Saari baatcheet",
+    "Profile ki jaankari",
+    "Artifacts ke links"
+   ],
+   "dt": 0.7,
+   "cap": "Ismein milega, aapki saari *baatcheet*, profile ki jaankari… aur aapke *artifacts* ke links."
+  },
+  {
+   "line": 14,
+   "type": "usecase",
+   "num": "!",
+   "kicker": "DHYAAN DO",
+   "icon": "folder",
+   "title": "Upload ki files nahi aati",
+   "sub": "unhe alag se sambhalo",
+   "cap": "Par jo *files*, aapne upload ki thi, wo ismein *nahi* aati… unhe, alag se sambhaalkar rakho."
+  },
+  {
+   "line": 15,
+   "type": "settings",
+   "step": "KAHAN SE?",
+   "path": "Free plan par bhi",
+   "active": 0,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Web / Desktop",
+     true
+    ],
+    [
+     "Mobile app",
+     false
+    ]
+   ],
+   "cap": "*Free plan* par bhi, ye chalta hai… lekin *web ya desktop* se, mobile app se nahi."
+  },
+  {
+   "line": 16,
+   "type": "settings",
+   "step": "LINK EXPIRE?",
+   "path": "Settings › Privacy",
+   "active": 0,
+   "flip": 1.2,
+   "rows": [
+    [
+     "Export data (dobara)",
+     false
+    ]
+   ],
+   "cap": "Link nikal gaya? Koi baat nahi… wahi button *dobara* dabao, *naya link* aa jayega."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *BACKUP* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
