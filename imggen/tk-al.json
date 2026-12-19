@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with long straight brown hair in red hoodie looking at a big old wooden wardrobe in an attic, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt holding a flashlight, excited curious face, close-up, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long straight brown hair in red hoodie with arms crossed, doubtful face, cobwebs around, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt reaching for the handle of an old wooden wardrobe, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old wardrobe door flying open, papers and dust blowing, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with long straight brown hair in red hoodie scared and surprised, close-up, dark, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a soft shadow coming out of an old wardrobe, mysterious light, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a smiling shadow silhouette standing inside an old wardrobe, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with long straight brown hair in red hoodie stepping back in fear in an attic, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long straight brown hair in red hoodie brave face, holding a flashlight tightly, close-up, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt shining a flashlight forward in a dark attic, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old wardrobe with a glowing magical book inside, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old magical book with golden patterns on the cover, glowing, close-up, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with long straight brown hair in red hoodie looking at a glowing book, amazed faces, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with long straight brown hair in red hoodie laughing together in a warm attic, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old wardrobe with a softly glowing book inside, cozy attic, no people, old dusty attic, dim warm bulb",
+  "out": "cmp-tk-al2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4500
+ }
+]

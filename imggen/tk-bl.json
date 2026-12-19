@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt and Indian teen girl with long brown braid in pink hoodie amazed by a magical glowing ball in the mist, misty village playground at night",
+  "out": "cmp-tk-bl1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt kicking a glowing ball on a playground, Indian teen girl with long brown braid in pink hoodie cheering, misty village playground at night",
+  "out": "cmp-tk-bl1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt and Indian teen girl with long brown braid in pink hoodie running after a rolling glowing ball, misty village playground at night",
+  "out": "cmp-tk-bl1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a glowing ball rolling towards a dark forest path, no people, misty village playground at night",
+  "out": "cmp-tk-bl1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt determined face, close-up, foggy night, misty village playground at night",
+  "out": "cmp-tk-bl1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt and Indian teen girl with long brown braid in pink hoodie running towards a dark jungle, seen from behind, misty village playground at night",
+  "out": "cmp-tk-bl1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a glowing ball disappearing into thick fog between trees, no people, misty village playground at night",
+  "out": "cmp-tk-bl1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt and Indian teen girl with long brown braid in pink hoodie confused, standing in mist, misty village playground at night",
+  "out": "cmp-tk-bl1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt and Indian teen girl with long brown braid in pink hoodie walking to a huge old mystical tree, misty village playground at night",
+  "out": "cmp-tk-bl2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old ghost with long white beard in white robe, pale glow appearing in front of an old tree, misty village playground at night",
+  "out": "cmp-tk-bl2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt and Indian teen girl with long brown braid in pink hoodie shocked, wide eyes, open mouths, misty village playground at night",
+  "out": "cmp-tk-bl2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old ghost with long white beard in white robe, pale glow holding a glowing ball, emotional face, misty village playground at night",
+  "out": "cmp-tk-bl2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt and Indian teen girl with long brown braid in pink hoodie nodding to each other, determined, misty village playground at night",
+  "out": "cmp-tk-bl2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue t-shirt and Indian teen girl with long brown braid in pink hoodie holding a glowing ball together, misty village playground at night",
+  "out": "cmp-tk-bl2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old ghost with long white beard in white robe, pale glow smiling gratefully, warm light, misty village playground at night",
+  "out": "cmp-tk-bl2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old ghost with long white beard in white robe, pale glow fading away into mist, Indian teen boy with short black hair in blue t-shirt and Indian teen girl with long brown braid in pink hoodie watching from behind, misty village playground at night",
+  "out": "cmp-tk-bl2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4300
+ }
+]

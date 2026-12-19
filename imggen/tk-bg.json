@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with long braid in yellow hoodie in front of an old locked iron garden gate, old misty garden under moonlight",
+  "out": "cmp-tk-bg1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a hand opening an old rusty lock with a soft glow, close-up, old misty garden under moonlight",
+  "out": "cmp-tk-bg1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long braid in yellow hoodie shining a flashlight into a foggy garden, excited, old misty garden under moonlight",
+  "out": "cmp-tk-bg1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a giant ancient tree covered with vines in a misty garden, no people, old misty garden under moonlight",
+  "out": "cmp-tk-bg1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with long braid in yellow hoodie walking carefully near a giant tree, old misty garden under moonlight",
+  "out": "cmp-tk-bg1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, pale ghost with grey beard in white robes, glowing eyes coming out of a giant old tree, mystical light, old misty garden under moonlight",
+  "out": "cmp-tk-bg1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, pale ghost with grey beard in white robes, glowing eyes talking to Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with long braid in yellow hoodie, old misty garden under moonlight",
+  "out": "cmp-tk-bg1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with long braid in yellow hoodie stunned, looking at each other in mist, old misty garden under moonlight",
+  "out": "cmp-tk-bg1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket whispering to Indian teen girl with long braid in yellow hoodie, determined face, old misty garden under moonlight",
+  "out": "cmp-tk-bg2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long braid in yellow hoodie shining a flashlight on a hidden stone path, old misty garden under moonlight",
+  "out": "cmp-tk-bg2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with long braid in yellow hoodie walking deep into a misty garden, moonlight, old misty garden under moonlight",
+  "out": "cmp-tk-bg2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket finding a glowing old book under tree roots, old misty garden under moonlight",
+  "out": "cmp-tk-bg2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long braid in yellow hoodie reading an old glowing book with a flashlight, old misty garden under moonlight",
+  "out": "cmp-tk-bg2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with long braid in yellow hoodie talking with excited gestures in a garden, old misty garden under moonlight",
+  "out": "cmp-tk-bg2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with long braid in yellow hoodie making a plan, serious faces, close-up, old misty garden under moonlight",
+  "out": "cmp-tk-bg2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, pale ghost with grey beard in white robes, glowing eyes standing behind Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with long braid in yellow hoodie in fog, old misty garden under moonlight",
+  "out": "cmp-tk-bg2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4400
+ }
+]

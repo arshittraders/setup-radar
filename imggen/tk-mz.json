@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie and Indian teen girl with brown ponytail in red jacket in an old junkyard looking at a pair of glowing striped socks on the ground, moonlit night near dark woods",
+  "out": "cmp-tk-mz1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie holding glowing striped socks, excited face, close-up, moonlit night near dark woods",
+  "out": "cmp-tk-mz1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie wearing glowing socks looks startled, Indian teen girl with brown ponytail in red jacket looks worried, moonlit night near dark woods",
+  "out": "cmp-tk-mz1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in red jacket pointing towards a dark forest, Indian teen boy with curly black hair in green hoodie beside her, moonlit night near dark woods",
+  "out": "cmp-tk-mz1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie and Indian teen girl with brown ponytail in red jacket walking into a dark forest, long shadows, moonlit night near dark woods",
+  "out": "cmp-tk-mz1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a mysterious dark shadow between tall trees in fog, no people, moonlit night near dark woods",
+  "out": "cmp-tk-mz1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie and Indian teen girl with brown ponytail in red jacket whispering to each other, determined faces, moonlit night near dark woods",
+  "out": "cmp-tk-mz1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a dark hooded silhouette vanishing into a foggy forest, moonlit night near dark woods",
+  "out": "cmp-tk-mz1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie and Indian teen girl with brown ponytail in red jacket standing at the entrance of a big dark cave, moonlit night near dark woods",
+  "out": "cmp-tk-mz2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, old gold coins scattered on a cave floor, glowing light, moonlit night near dark woods",
+  "out": "cmp-tk-mz2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie and Indian teen girl with brown ponytail in red jacket kneeling, looking at gold coins in a cave, happy, moonlit night near dark woods",
+  "out": "cmp-tk-mz2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in red jacket smiling at Indian teen boy with curly black hair in green hoodie inside a cave, warm light, moonlit night near dark woods",
+  "out": "cmp-tk-mz2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie and Indian teen girl with brown ponytail in red jacket standing together in a cave, cheerful and confident, moonlit night near dark woods",
+  "out": "cmp-tk-mz2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie confused, looking into his open empty backpack, moonlit night near dark woods",
+  "out": "cmp-tk-mz2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green hoodie and Indian teen girl with brown ponytail in red jacket laughing, walking out of a cave at night, moonlit night near dark woods",
+  "out": "cmp-tk-mz2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an empty cave with soft magical glow, no people, moonlit night near dark woods",
+  "out": "cmp-tk-mz2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 4200
+ }
+]
