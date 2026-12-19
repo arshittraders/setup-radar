@@ -1,0 +1,16 @@
+{ "seed": 3, "brand": "Paisa Gyaan", "voice": "mg/voice/mg-money3-Charon.mp3", "segs": "mg/voice/mg-money3-Charon-segs.json",
+  "scenes": [
+    { "type": "title", "head": "Paise Ke *3 Rules*", "cap": "Paison ke *3 rules*… jo 90% log roz *todte* hain!", "big": ["3", "MONEY RULES"], "emoji": "💰" },
+    { "type": "rule", "n": 1, "chip": "RULE 1/3", "head": "Salary Badhe, *Kharcha Nahi*", "cap": "Rule 1 — salary badhe, toh *kharcha mat badhao*", "sub": "Salary ⬆️  ≠  Kharcha ⬆️", "emoji": "📈" },
+    { "type": "bars", "head": "Salary *Double* Hui…", "cap": "Salary 50 hazaar se *1 lakh*… kharcha bhi double? Toh bachat *ZERO*!",
+      "cols": [ { "name": "PEHLE", "v": [["Salary", 50000, "#22C55E"], ["Kharcha", 50000, "#F97316"], ["Bachat", 0, "#3B82F6"]] },
+                { "name": "AB", "v": [["Salary", 100000, "#22C55E"], ["Kharcha", 100000, "#F97316"], ["Bachat", 0, "#3B82F6"]] } ], "stamp": "BACHAT = ₹0" },
+    { "type": "rule", "n": 2, "chip": "RULE 2/3", "head": "Ameer *Dikhna* ≠ Ameer", "cap": "Rule 2 — ameer dikhne ke chakkar mein *gareeb mat bano*", "sub": "Dikhawa 🙅  Bachat ✅", "emoji": "🎭" },
+    { "type": "items", "head": "Ye Sab *EMI* Pe Hai", "cap": "Mehngi gaadi, naya iPhone, branded kapde… sab *EMI* pe? Ye ameeri *nahi*!",
+      "items": [ { "e": "🚗", "t": "Nayi Car", "p": "₹18,000 / month" }, { "e": "📱", "t": "Latest iPhone", "p": "₹6,500 / month" }, { "e": "👕", "t": "Branded Kapde", "p": "Credit card bill" } ], "verdict": "YE AMEERI NAHI ❌" },
+    { "type": "bank", "head": "Asli Value = *Bachat*", "cap": "Aapki asli value? Aapke bank ki *bachat*!", "to": 245000 },
+    { "type": "rule", "n": 3, "chip": "RULE 3/3", "head": "*Ek Income* Pe Mat Tiko", "cap": "Rule 3 — sirf *ek income* pe mat tiko", "sub": "1 Income = 1 Risk ⚠️", "emoji": "🧱" },
+    { "type": "pillars", "head": "Banao *Backup Income*", "cap": "Ek salary ruki, toh sab ruk jayega. *AI* aur *automation* seekho, aur *backup income* banao!",
+      "one": "SALARY", "many": ["SALARY", "AI SKILL", "AUTOMATION", "SIDE INCOME"] },
+    { "type": "cta", "head": "Comment *Karo* 👇", "cap": "Aap kaunsa rule *todte* ho? Comment karo, aur *follow* karo!", "comments": ["Rule 1 😅", "Rule 2 todta hoon 🙈"] }
+  ] }
