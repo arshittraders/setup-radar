@@ -1,0 +1,146 @@
+{
+ "slug": "claude-sheets",
+ "keyword": "SHEET",
+ "seed": 29,
+ "accent": [
+  22,
+  130,
+  80
+ ],
+ "accent2": [
+  234,
+  88,
+  12
+ ],
+ "titleword": "SHEET",
+ "folder": "SHEET",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg2930-Charon.mp3",
+ "segs": "dfg/assets/dfg2930-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Formula yaad nahi?",
+   "big": [
+    "EXCEL KI",
+    [
+     "TENSION",
+     "acc"
+    ],
+    "KHATAM!"
+   ],
+   "sizes": [
+    140,
+    180,
+    150
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Excel ke *formule*, yaad nahi rehte? Chhodo! Claude se bolo… aur *poori sheet*, bani-banayi milegi!"
+  },
+  {
+   "line": 1,
+   "type": "checks",
+   "title": "CLAUDE SHEETS",
+   "items": [
+    "Free plan par bhi",
+    "Web, desktop, mobile",
+    "Dheere-dheere aa raha"
+   ],
+   "dt": 0.8,
+   "cap": "Iska naam hai, *Claude Sheets*… free plan par bhi hai. Abhi *dheere-dheere* aa raha hai, to na dikhe, to thoda ruko."
+  },
+  {
+   "line": 2,
+   "type": "chat",
+   "title": "Claude chat",
+   "user": "Mere mahine ke kharche ki sheet banao",
+   "steps": [
+    "Columns banaye",
+    "Total lagaya",
+    "Sheet ready"
+   ],
+   "step_dt": 0.6,
+   "cap": "Chat mein likho… *mere mahine ke kharche* ki, sheet banao. Bas, *itna hi*!"
+  },
+  {
+   "line": 3,
+   "type": "chat",
+   "title": "Formula",
+   "user": "Is mahine ka total jodo",
+   "steps": [
+    "Matlab samjha",
+    "Formula likha"
+   ],
+   "step_dt": 0.8,
+   "cap": "*Formula* chahiye? Apni bhasha mein batao, kya jodna hai… formula, *Claude likh dega*."
+  },
+  {
+   "line": 4,
+   "type": "checks",
+   "title": "SAB EK SHEET MEIN",
+   "items": [
+    "Dropdown",
+    "Checkbox",
+    "Charts"
+   ],
+   "dt": 0.6,
+   "cap": "Dropdown, checkbox, aur *charts*… sab, *ek hi sheet* mein."
+  },
+  {
+   "line": 5,
+   "type": "checks",
+   "title": "IMPORT KARO",
+   "items": [
+    "CSV",
+    "Excel",
+    "Google Sheets"
+   ],
+   "dt": 0.6,
+   "cap": "*Purani sheet* hai? CSV, Excel, ya Google Sheets se, *import* kar lo."
+  },
+  {
+   "line": 6,
+   "type": "usecase",
+   "num": "01",
+   "icon": "folder",
+   "title": "Excel ya CSV mein download",
+   "sub": ".xlsx + .csv",
+   "cap": "Aur kaam ho jaye, to *Excel file*, ya CSV mein, *download* karo."
+  },
+  {
+   "line": 7,
+   "type": "settings",
+   "step": "DHYAAN RAKHO",
+   "path": "Kya nahi chalega?",
+   "active": 0,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Formulas + charts",
+     true
+    ],
+    [
+     "Excel macros (nahi)",
+     false
+    ]
+   ],
+   "cap": "Bas dhyaan rahe… Excel ke *macros*, ismein *nahi* chalte."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *SHEET* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

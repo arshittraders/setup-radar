@@ -1,0 +1,146 @@
+{
+ "slug": "claude-whiteboard",
+ "keyword": "BOARD",
+ "seed": 30,
+ "accent": [
+  109,
+  60,
+  220
+ ],
+ "accent2": [
+  14,
+  145,
+  160
+ ],
+ "titleword": "BOARD",
+ "folder": "BOARD",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg2930-Charon.mp3",
+ "segs": "dfg/assets/dfg2930-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "100 ideas, sab uljhe?",
+   "big": [
+    "IDEAS KO",
+    [
+     "BOARD",
+     "acc"
+    ],
+    "PAR SAJAO"
+   ],
+   "sizes": [
+    140,
+    210,
+    140
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Dimaag mein *sau ideas*, par sab uljhe hue? Claude se bolo… wo, *board par saja dega*!"
+  },
+  {
+   "line": 10,
+   "type": "checks",
+   "title": "CLAUDE WHITEBOARD",
+   "items": [
+    "Free plan par bhi",
+    "Web, desktop, mobile",
+    "Dheere-dheere sabko"
+   ],
+   "dt": 0.7,
+   "cap": "Ye hai, *Claude Whiteboard*… free plan par bhi, *dheere-dheere*, sabko mil raha hai."
+  },
+  {
+   "line": 11,
+   "type": "chat",
+   "title": "Claude chat",
+   "user": "Mere YouTube channel ka plan whiteboard par banao",
+   "steps": [
+    "Ideas likhe",
+    "Groups banaye",
+    "Board ready"
+   ],
+   "step_dt": 0.6,
+   "cap": "Chat mein likho… mere *YouTube channel* ka plan, *whiteboard* par banao."
+  },
+  {
+   "line": 12,
+   "type": "checks",
+   "title": "BOARD PAR MILEGA",
+   "items": [
+    "Shapes",
+    "Arrows",
+    "Sections"
+   ],
+   "dt": 0.6,
+   "cap": "Claude, *shapes, teer* aur sections banakar… aapke ideas, aapas mein *jod dega*."
+  },
+  {
+   "line": 13,
+   "type": "chat",
+   "title": "Board",
+   "user": "Inhe theme ke hisaab se baanto",
+   "steps": [
+    "Theme groups",
+    "Timeline"
+   ],
+   "step_dt": 0.9,
+   "cap": "Phir bolo… inhe *theme* ke hisaab se baanto, ya iski, *timeline* bana do."
+  },
+  {
+   "line": 14,
+   "type": "checks",
+   "title": "3 TAREEKE",
+   "items": [
+    "Type karo",
+    "Khud draw karo",
+    "Mic se bolo"
+   ],
+   "dt": 0.7,
+   "cap": "Chaho to, *type* karo, khud *draw* karo… ya *mic* se, bolkar likhwao."
+  },
+  {
+   "line": 15,
+   "type": "usecase",
+   "num": "02",
+   "icon": "folder",
+   "title": "Share, Export, PNG",
+   "sub": "photo ban gayi",
+   "cap": "Poora ho gaya? *Share* mein jao, *Export* dabao… aur *PNG*, save kar lo."
+  },
+  {
+   "line": 16,
+   "type": "settings",
+   "step": "DHYAAN RAKHO",
+   "path": "Free plan par",
+   "active": 0,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Board private rehta hai",
+     true
+    ],
+    [
+     "Doosron ko share",
+     false
+    ]
+   ],
+   "cap": "Dhyaan rakho… free plan par, board *private* rehta hai, kisi ko *share nahi* kar sakte."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *BOARD* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

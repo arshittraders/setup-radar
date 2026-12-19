@@ -327,5 +327,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/9450526-export-your-claude-data"
+ },
+ {
+  "keyword": "SHEET",
+  "reel": "dfg-29",
+  "used_on": "2026-12-21",
+  "name": "Claude Sheets (free, rolling out)",
+  "repo": "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
+ },
+ {
+  "keyword": "BOARD",
+  "reel": "dfg-30",
+  "used_on": "2026-12-21",
+  "name": "Claude Whiteboards (free, rolling out)",
+  "repo": "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
  }
 ]
