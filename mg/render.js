@@ -9,11 +9,11 @@ spec.total = segs[segs.length - 1][1] + LEAD + 1.6;
 (async () => {
   const br = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto('file://' + path.join(__dirname, 'page.html')); await pg.evaluate(() => document.fonts.ready);
-  await pg.evaluate(async () => { for (const f of ['76px P', '76px A', '76px C']) await document.fonts.load(f); });
+  await pg.evaluate(async () => { for (const f of ['76px P', '76px A', '76px C', '76px I']) await document.fonts.load(f); });
   await pg.evaluate((s) => window.setup(s), spec);
-  if (STILLS) { for (const t of STILLS.split(',').map(Number)) { await pg.evaluate((s) => window.setup(s), spec);
-      for (let f = 0; f <= t * FPS; f += 1) { const r = await pg.evaluate((tt) => { const r = window.draw(tt); return tt === -1 ? r : null; }, f / FPS); }
-      const r = await pg.evaluate((tt) => window.draw(tt), t); fs.writeFileSync(`${OUT}-${t}.jpg`, Buffer.from(r.img.split(',')[1], 'base64')); }
+  if (STILLS) { const TS = STILLS.split(',').map(Number).sort((a, b) => a - b); let k = 0;
+    for (let f = 0; k < TS.length; f += 2) { const t = f / FPS; const r = await pg.evaluate((tt) => window.draw(tt), t);
+      if (t + 1e-6 >= TS[k]) { fs.writeFileSync(`${OUT}-${TS[k]}.jpg`, Buffer.from(r.img.split(',')[1], 'base64')); k++; } }
     await br.close(); console.log('stills ok'); return; }
   const vid = OUT + '.v.mp4'; const enc = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', vid], { stdio: ['pipe', 'inherit', 'inherit'] });
   const NF = Math.ceil(spec.total * FPS), ev = [];
