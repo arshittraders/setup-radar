@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="common.js"></script><script>
+// MANDALA BOUNCE — glowing balls bounce inside a ring; their dotted trails draw star polygons that pile up into a neon mandala (≈30 s).
+// Variety per seed/mode: symmetry (5–16 fold), launch pattern, palette / colour cycling, ring style, speed, background. Channel name on top.
+window.DUR = [28, 33];
+window.FONTS = (async () => { try { const f = new FontFace('Anton', 'url(../clip/anton.woff2)'); await f.load(); document.fonts.add(f); } catch (e) {} })();
+const TF = '"Anton", Impact, Arial';
+const CX = W / 2, CY = 980, R = 470;
+const TR = document.createElement('canvas'); TR.width = W; TR.height = H; const TX = TR.getContext('2d');
+const SPR = {}; function sprite(col) { if (SPR[col]) return SPR[col]; const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d');
+  const g = x.createRadialGradient(20, 20, 0, 20, 20, 20); g.addColorStop(0, '#fff'); g.addColorStop(0.18, col); g.addColorStop(0.45, col + '66'); g.addColorStop(1, col + '00'); x.fillStyle = g; x.fillRect(0, 0, 40, 40); return SPR[col] = c; }
+const hsl = (h, s = 90, l = 62) => { h = ((h % 360) + 360) % 360; const a = s / 100 * Math.min(l / 100, 1 - l / 100), f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+const LOOKS = [   // palette = hue list; cyc = hue drift per second
+  { name: 'neon', hues: [140, 200, 290, 330, 50], cyc: 9, bg: '#000000' },
+  { name: 'ice', hues: [185, 200, 220, 260], cyc: 6, bg: '#02040a' },
+  { name: 'sunset', hues: [10, 30, 330, 290], cyc: 7, bg: '#060205' },
+  { name: 'aurora', hues: [120, 160, 190, 280], cyc: 8, bg: '#010605' },
+  { name: 'candy', hues: [300, 330, 190, 60], cyc: 11, bg: '#050008' },
+  { name: 'gold', hues: [42, 50, 30, 15], cyc: 4, bg: '#050300' },
+];
+const HOOKS = ['WAIT FOR THE END 🤯', 'WATCH IT BLOOM 🌸', 'SO SATISFYING 😮‍💨', 'IT KEEPS GROWING…', 'PERFECT PATTERN INCOMING', 'DON\'T BLINK 👀'];
+window.init = (cfg) => { rnd = mulberry(cfg.seed || 7); EV = []; TX.globalCompositeOperation = 'source-over'; TX.fillStyle = '#000'; TX.fillRect(0, 0, W, H);
+  const m = cfg.mode != null ? cfg.mode : Math.floor(rnd() * 999);
+  const L = LOOKS[m % LOOKS.length], SYM = [6, 8, 10, 12, 5, 16, 7, 9][Math.floor(m / LOOKS.length) % 8];
+  const pat = ['burst', 'spiral', 'rim', 'twin'][Math.floor(m / 3) % 4];
+  S = { t: 0, f: 0, L, SYM, pat, balls: [], next: 0.6, wave: 0, len: 29 + rnd() * 3, speed: 820 + rnd() * 380, fade: 0.018 + rnd() * 0.012, ring: rnd() < 0.5 ? 'thin' : 'double',
+    hook: HOOKS[(m + Math.floor(rnd() * 3)) % HOOKS.length], brand: String(window.BRAND || '').trim(), rot: (rnd() - 0.5) * 0.08, dir: rnd() < 0.5 ? 1 : -1, noteN: 0, lastNote: -1, hue0: L.hues[0] };
+};
+function spawnWave() { const k = S.wave++, sym = S.SYM, sp = S.speed * (0.92 + 0.16 * rnd());
+  // a ball moving tangentially at distance ρ keeps touching the circle of radius ρ → star-polygon ring with a hole of radius ρ
+  const seq = S.pat === 'rim' ? 0.82 - 0.07 * k : S.pat === 'spiral' ? 0.12 + 0.065 * k : S.pat === 'twin' ? [0.25, 0.6, 0.4, 0.75, 0.15, 0.5, 0.33, 0.68, 0.2, 0.55][k % 10] : 0.2 + 0.6 * ((k * 0.618034) % 1);
+  const rho = R * Math.max(0.08, Math.min(0.9, seq)), hue = S.L.hues[k % S.L.hues.length], base = rnd() * 6.283, cw = S.pat === 'twin' ? (k % 2 ? 1 : -1) : S.dir;
+  const n = k === 0 ? 1 : k === 1 ? Math.max(2, Math.floor(sym / 2)) : sym;
+  for (let i = 0; i < n; i++) { const th = base + i * 6.283 / n, dir = th + cw * Math.PI / 2;
+    S.balls.push({ x: CX + Math.cos(th) * rho, y: CY + Math.sin(th) * rho, vx: Math.cos(dir) * sp, vy: Math.sin(dir) * sp, hue, ph: rnd() * 6 }); }
+  EV.push({ t: S.t, k: 'pop' });
+}
+function step(fast) { const t = S.t, dt = 1 / FPS;
+  if (t >= S.next && S.wave < 13 && t < S.len - 6) { spawnWave(); S.next = t + (S.wave < 3 ? 1.6 : 1.4 + 0.6 * rnd()); }
+  const SUB = 3; let bounced = 0;
+  for (let s = 0; s < SUB; s++) for (const b of S.balls) { b.x += b.vx * dt / SUB; b.y += b.vy * dt / SUB;
+    const dx = b.x - CX, dy = b.y - CY, d = Math.hypot(dx, dy), lim = R - 6;
+    if (d > lim) { const nx = dx / d, ny = dy / d, dot = b.vx * nx + b.vy * ny; b.vx -= 2 * dot * nx; b.vy -= 2 * dot * ny; b.x = CX + nx * lim; b.y = CY + ny * lim; bounced++; }
+    if (!fast) { const col = hsl(b.hue + t * S.L.cyc + Math.sin(b.ph + t) * 10); TX.globalCompositeOperation = 'lighter'; TX.globalAlpha = 0.55; TX.drawImage(sprite(col), b.x - 9, b.y - 9, 18, 18); } }
+  if (bounced && t - S.lastNote > 0.12 && t < S.len - 1) { EV.push({ t, k: 'note', n: S.noteN++ % 15 }); S.lastNote = t; }
+  if (!fast) { TX.globalCompositeOperation = 'source-over'; TX.globalAlpha = 1; TX.fillStyle = `rgba(0,0,0,${S.fade})`; TX.fillRect(0, 0, W, H); }
+}
+function draw() { const t = S.t, L = S.L;
+  X.fillStyle = L.bg; X.fillRect(0, 0, W, H);
+  X.save(); X.beginPath(); X.arc(CX, CY, R + 4, 0, 7); X.clip(); X.translate(CX, CY); X.rotate(t * S.rot); X.translate(-CX, -CY); X.drawImage(TR, 0, 0); X.restore();
+  // balls on top (bright heads)
+  X.globalCompositeOperation = 'lighter'; for (const b of S.balls) X.drawImage(sprite(hsl(b.hue + t * L.cyc, 80, 75)), b.x - 14, b.y - 14, 28, 28); X.globalCompositeOperation = 'source-over';
+  // ring
+  const rc = hsl(L.hues[0] + t * L.cyc * 2, 70, 65); X.save(); X.shadowColor = rc; X.shadowBlur = 24; X.strokeStyle = rc; X.lineWidth = 4; X.beginPath(); X.arc(CX, CY, R, 0, 7); X.stroke();
+  if (S.ring === 'double') { X.globalAlpha = 0.35; X.lineWidth = 2; X.beginPath(); X.arc(CX, CY, R + 18, 0, 7); X.stroke(); } X.restore();
+  // hook + brand + counter
+  const a = Math.min(1, t / 0.6); X.globalAlpha = a; X.font = `64px ${TF}`; X.textAlign = 'center'; X.fillStyle = '#fff'; X.shadowColor = rc; X.shadowBlur = 20; X.fillText(S.hook, W / 2, 300); X.shadowBlur = 0;
+  X.font = `40px ${TF}`; X.fillStyle = rc; X.fillText(`${S.balls.length} BALLS · ${S.SYM}-FOLD`, W / 2, 1560);
+  if (S.brand) { X.font = '600 30px Arial'; X.fillStyle = 'rgba(255,255,255,.55)'; X.fillText('@' + S.brand.toLowerCase().replace(/[^a-z0-9]/g, ''), W / 2, 1720); }
+  X.globalAlpha = 1;
+  const e = t - (S.len - 2.2); if (e > 0) { const k = back(e / 0.5); X.save(); X.translate(W / 2, 1640); X.scale(k, k); X.font = `56px ${TF}`; X.fillStyle = '#fff'; X.shadowColor = rc; X.shadowBlur = 24; X.fillText('FOLLOW FOR MORE ✨', 0, 0); X.restore(); if (!S.endEv) { S.endEv = 1; EV.push({ t, k: 'win' }); } }
+}
+window.frame = (fast) => { step(fast); S.t += 1 / FPS; if (!fast) draw(); return out(fast, S.t >= S.len, { ok: true }); };
+</script></body></html>

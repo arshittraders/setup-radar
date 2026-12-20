@@ -5,7 +5,7 @@ const { spawn, execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const OUT = path.resolve(process.argv[2] || 'ball.mp4'), FPS = 30, SR = 44100; let SEED = Number(process.argv[4]) || 0;
 const HM = process.env.HMODE ? { mode: Number(process.env.HMODE) } : {};
-const FORMATS = ['country', 'floors', 'rings', 'breakout', 'hex', 'overflow', 'lastin', 'grow', 'takeover', 'plinko', 'race', 'quizgrid', 'quiztrack', 'quizmissing', 'quizflag', 'hypno', 'follow', 'oddone', 'wyr', 'lab', 'domino', 'spin', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice', 'glitch', 'biz', 'wave', 'spot'];
+const FORMATS = ['country', 'floors', 'rings', 'breakout', 'hex', 'overflow', 'lastin', 'grow', 'takeover', 'plinko', 'race', 'quizgrid', 'quiztrack', 'quizmissing', 'quizflag', 'hypno', 'follow', 'oddone', 'wyr', 'lab', 'domino', 'spin', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice', 'glitch', 'biz', 'wave', 'spot', 'mandala'];
 let FMT = process.argv[3] || 'country'; if (!FORMATS.includes(FMT)) FMT = FORMATS[Math.floor(Math.random() * FORMATS.length)];
 const PAGE = FMT === 'country' ? 'sim.html' : FMT + '.html';
 
@@ -166,7 +166,7 @@ function synth(events, dur) {   // all sound made in code: ticks, thuds, pops, w
   const Y0 = ST.end === 'top' ? 260 : ST.end === 'center' ? 760 : 1470, EC = '';
   const vf = `[0:v]${look ? look + ',' : ''}tpad=stop_mode=clone:stop_duration=${END},${EC}drawbox=x=0:y=${Y0}:w=iw:h=450:color=black@0.8:t=fill:enable='gte(t,${D})',drawbox=x=0:y=${Y0}:w=iw:h=8:color=${ST.a}@1:t=fill:enable='gte(t,${D})',${dt(L[0], Y0 + 40, 62, 'white')},${dt(L[1], Y0 + 125, 50, ST.b)},drawbox=x=110:y=${Y0 + 220}:w=860:h=125:color=${ST.a}@1:t=fill:enable='gte(t,${D})',${dt(L[2], Y0 + 254, Math.min(60, Math.floor(800 / (String(L[2]).length * 0.7))), ST.t)}[v]`;
   const af = ding ? `[1:a]apad=pad_dur=${END}[a1];[2:a]adelay=${Math.round(dur * 1000)}|${Math.round(dur * 1000)},volume=0.6[a2];[a1][a2]amix=inputs=2:duration=first:normalize=0[a]` : `[1:a]apad=pad_dur=${END}[a]`;
-  const OWN_END = ['follow', 'oddone', 'glitch', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice', 'biz', 'spot'].includes(FMT) || process.env.ENDCARD === '0';   // ENDCARD=0: long episodes (no per-clip end card)   // these pages draw their own question/CTA ending
+  const OWN_END = ['follow', 'oddone', 'glitch', 'spotdiff', 'layers', 'ringcore', 'tipgrow', 'slice', 'biz', 'spot', 'mandala'].includes(FMT) || process.env.ENDCARD === '0';   // ENDCARD=0: long episodes (no per-clip end card)   // these pages draw their own question/CTA ending
   try {
     if (OWN_END) throw new Error('own ending');
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', vid, '-i', wav, ...(ding ? ['-i', ding] : []), '-filter_complex', vf + ';' + af, '-map', '[v]', '-map', '[a]', '-t', (dur + END).toFixed(2), '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '5500k', '-bufsize', '11M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT]);
