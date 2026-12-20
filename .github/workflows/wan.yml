@@ -21,7 +21,7 @@ jobs:
         run: |
           set +x
           T=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=studio-worker" | jq -r .value)
-          U=$(curl -sS -X POST https://ceoehwleopykotddcxxk.supabase.co/functions/v1/studio -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d '{"a":"w_asset","pats":["kaggle.json"]}' | jq -r '.urls["kaggle.json"] // empty')
+          U=$(curl -sS -X POST https://ceoehwleopykotddcxxk.supabase.co/functions/v1/studio -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d '{"action":"w_asset","pats":["kaggle.json"]}' | jq -r '.urls["kaggle.json"] // empty')
           [ -n "$U" ] || { echo "kaggle.json not found in Locker"; exit 1; }
           mkdir -p ~/.kaggle && curl -sS -o ~/.kaggle/kaggle.json "$U" && chmod 600 ~/.kaggle/kaggle.json
           jq -e .username ~/.kaggle/kaggle.json >/dev/null && echo "key ok"
