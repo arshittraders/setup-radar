@@ -307,6 +307,9 @@ window.draw = (t) => {
   const sc = S.scenes[i], nx = S.scenes[i + 1], D = (nx ? nx.t0 : S.total) - sc.t0, lt = t - sc.t0;
   sc._sp = sc.speak || D;
   bg(t);
+  if (sc.bgsrc && IMG[sc.bgsrc]) { const im = IMG[sc.bgsrc], z = 1.08 + 0.08 * clamp(lt / Math.max(1, D)), k = Math.max(W / im.width, H / im.height) * z;
+    X.save(); X.globalAlpha = clamp(lt / 0.35) * (sc.bga ?? 0.55); X.drawImage(im, W / 2 - im.width * k / 2, H / 2 - im.height * k / 2, im.width * k, im.height * k); X.restore();
+    const gr = X.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(5,6,13,.85)'); gr.addColorStop(0.3, 'rgba(5,6,13,.25)'); gr.addColorStop(0.7, 'rgba(5,6,13,.25)'); gr.addColorStop(1, 'rgba(5,6,13,.9)'); X.fillStyle = gr; X.fillRect(0, 0, W, H); }
   // scene out-transition: last 0.18 s shrink + fade
   const out = nx ? clamp((t - (nx.t0 - 0.18)) / 0.18) : 0;
   X.save(); X.globalAlpha = 1 - out; X.translate(W / 2, CY); X.scale(1 - 0.15 * out, 1 - 0.15 * out); X.translate(-W / 2, -CY);
