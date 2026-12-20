@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie, Indian teen girl with ponytail, glasses, yellow sweater and Indian teen boy with curly hair in red jacket standing in a dim laboratory, lightning in the window, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5211
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie, shocked face, close-up, lightning flash, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5212
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with ponytail, glasses, yellow sweater, adjusting her glasses, doubtful face, close-up, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5213
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a big glass jar with a small toy robot model inside on a table, glowing, no people, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5214
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie, Indian teen girl with ponytail, glasses, yellow sweater and Indian teen boy with curly hair in red jacket walking slowly towards a glass jar, seen from behind, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5215
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie, Indian teen girl with ponytail, glasses, yellow sweater and Indian teen boy with curly hair in red jacket whispering together, nervous, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5216
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, ceiling lamps flickering in a dark laboratory, no people, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5217
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a small toy robot model inside a glass jar shaking, close-up, no people, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5218
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie, Indian teen girl with ponytail, glasses, yellow sweater and Indian teen boy with curly hair in red jacket looking closely at a glowing glass jar, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5221
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie, excited face, pointing finger, close-up, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5222
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with ponytail, glasses, yellow sweater with crossed arms, smiling, not convinced, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5223
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an open window with curtains blowing in the wind, rain and lightning, no people, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5224
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie, Indian teen girl with ponytail, glasses, yellow sweater and Indian teen boy with curly hair in red jacket laughing together and packing school bags, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5225
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly hair in red jacket laughing, close-up, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5226
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie, Indian teen girl with ponytail, glasses, yellow sweater and Indian teen boy with curly hair in red jacket walking out of a laboratory door, seen from behind, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5227
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a small toy robot model inside a glass jar with glowing eyes in the dark, close-up, no people, old school science laboratory, rainy night",
+  "out": "cmp-tk-lab2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5228
+ }
+]

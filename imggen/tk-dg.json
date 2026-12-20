@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in green t-shirt, Indian teen girl with wavy brown hair, round glasses, yellow dress and Indian teen boy in red hoodie looking amazed at a big stone sundial, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5111
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in green t-shirt, curious face, close-up, reaching out his hand, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5112
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a big stone sundial glowing with golden magic sparkles, no people, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5113
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in green t-shirt, Indian teen girl with wavy brown hair, round glasses, yellow dress and Indian teen boy in red hoodie surprised, golden swirl of light around them, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5114
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with wavy brown hair, round glasses, yellow dress, wide eyes, listening, close-up, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5115
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy in red hoodie pointing at something far away, excited, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5116
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, happy children playing in a village street seen from far, silhouettes, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5117
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a mysterious shadow of an old man in thick fog, no face, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5118
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian man with long white beard in white robe stepping out of the fog, glowing softly, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5121
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian man with long white beard in white robe pointing at a big stone sundial, Indian teen boy with short black hair in green t-shirt and Indian teen girl with wavy brown hair, round glasses, yellow dress watching, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5122
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with wavy brown hair, round glasses, yellow dress, curious face, close-up, warm light, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5123
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian man with long white beard in white robe with magic sparkles around his hands, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5124
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in green t-shirt, determined face, close-up, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5125
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in green t-shirt, Indian teen girl with wavy brown hair, round glasses, yellow dress and Indian teen boy in red hoodie whispering together in a circle, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5126
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian man with long white beard in white robe smiling gently, portrait, warm light, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5127
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a big stone sundial glowing under the crescent moon, no people, old Indian village, twilight, crescent moon",
+  "out": "cmp-tk-dg2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5128
+ }
+]

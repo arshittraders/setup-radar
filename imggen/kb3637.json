@@ -1,0 +1,146 @@
+[
+ {
+  "prompt": "Lord Krishna with blue skin, peacock feather crown and yellow dhoti walking on a dusty village road behind a young Indian man in white dhoti, back view of the man, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb36p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3600
+ },
+ {
+  "prompt": "a young Indian man in white dhoti caring for a sick old man lying on a mat in a temple rest house, oil lamp, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb36p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3601
+ },
+ {
+  "prompt": "an old Indian man with white beard holding the hand of a young man in front of a Krishna idol in a temple, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb36p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3602
+ },
+ {
+  "prompt": "a rich old Indian man with white beard refusing angrily with raised hand in a village square, a young man in white dhoti pleading, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb36p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3603
+ },
+ {
+  "prompt": "a young Indian man in white dhoti crying with folded hands before a Krishna idol in a temple, oil lamps, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb36p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3604
+ },
+ {
+  "prompt": "Lord Krishna with blue skin, peacock feather crown and yellow dhoti smiling and walking on a forest path at sunset, flute in hand, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb36p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3605
+ },
+ {
+  "prompt": "a tall black stone idol of Lord Krishna with flute standing on golden sand near a village, people bowing with folded hands, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb36p7.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3606
+ },
+ {
+  "prompt": "an old Indian woman with white hair in simple saffron sari laying flower petals on a forest path, morning sunlight, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3700
+ },
+ {
+  "prompt": "a young Indian tribal woman in simple saffron sari sweeping the yard of a forest hermitage, huts and trees, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3701
+ },
+ {
+  "prompt": "an old Indian sage with long white beard blessing a young woman in saffron sari in a forest hermitage, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3702
+ },
+ {
+  "prompt": "a basket full of small red berries and fresh flowers in front of a forest hut, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3703
+ },
+ {
+  "prompt": "an old Indian woman with white hair in simple saffron sari sitting at the door of a forest hut waiting, looking at the path, sunset, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3704
+ },
+ {
+  "prompt": "Lord Rama with blue skin, bow and topknot hair, and Lakshmana, two young princes in bark clothes standing at a forest hut door, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3705
+ },
+ {
+  "prompt": "Lord Rama with blue skin smiling, sitting in a forest hut eating berries, an old Indian woman with white hair in simple saffron sari beside him, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37p7.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 3706
+ },
+ {
+  "prompt": "Lord Krishna with blue skin, peacock feather crown and yellow dhoti walking on a dusty village road behind a young Indian man in white dhoti, back view of the man, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb36p1b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9360
+ },
+ {
+  "prompt": "Lord Krishna with blue skin, peacock feather crown and yellow dhoti smiling and walking on a forest path at sunset, flute in hand, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb36p6b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9365
+ },
+ {
+  "prompt": "Lord Rama with blue skin, bow and topknot hair, and Lakshmana, two young princes in bark clothes standing at a forest hut door, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37p6b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9375
+ },
+ {
+  "prompt": "Lord Rama with blue skin smiling, sitting in a forest hut eating berries, an old Indian woman with white hair in simple saffron sari beside him, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37p7b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9376
+ }
+]

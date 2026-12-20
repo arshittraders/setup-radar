@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in green t-shirt and Indian teen girl with long braid in yellow hoodie sitting on the floor with an old rotary telephone, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5311
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in green t-shirt, naughty smile, dialing an old rotary telephone, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5312
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long braid in yellow hoodie, surprised face, close-up, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5313
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in green t-shirt and Indian teen girl with long braid in yellow hoodie shocked, wide eyes, listening to a telephone handset, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5314
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old rotary telephone glowing with blue light, no people, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5315
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in green t-shirt and Indian teen girl with long braid in yellow hoodie leaning close to a glowing old telephone, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5316
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old telephone handset with blue magic smoke coming out, close-up, no people, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5317
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in green t-shirt and Indian teen girl with long braid in yellow hoodie looking at each other, scared, blue light, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5318
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in green t-shirt and Indian teen girl with long braid in yellow hoodie searching between old trunks and furniture, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5321
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in green t-shirt holding an ancient dusty book, curious, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5322
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long braid in yellow hoodie shining a flashlight in a dark attic, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5323
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an open ancient book with golden glowing pages, close-up, no people, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5324
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in green t-shirt reading aloud from an ancient book, close-up, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5325
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long braid in yellow hoodie nodding, brave face, close-up, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5326
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in green t-shirt and Indian teen girl with long braid in yellow hoodie in a swirl of golden light, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5327
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind smiling transparent blue ghost of an old Indian grandmother floating in golden light, old dusty attic, moonlight from a small window",
+  "out": "cmp-tk-fn2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5328
+ }
+]

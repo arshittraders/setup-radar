@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie, Indian teen girl with long curly hair in yellow dress and Indian teen boy with headphones in red t-shirt cleaning a dusty old attic, mystical warm light",
+  "out": "cmp-tk-gh1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5411
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie holding an old brass bell, amazed, mystical warm light",
+  "out": "cmp-tk-gh1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5412
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie ringing an old brass bell, close-up, mystical warm light",
+  "out": "cmp-tk-gh1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5413
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie, Indian teen girl with long curly hair in yellow dress and Indian teen boy with headphones in red t-shirt surrounded by white smoke, shocked, mystical warm light",
+  "out": "cmp-tk-gh1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5414
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old brass bell glowing, swirling smoke, no people, mystical warm light",
+  "out": "cmp-tk-gh1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5415
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie, Indian teen girl with long curly hair in yellow dress and Indian teen boy with headphones in red t-shirt scared, looking at each other, smoke, mystical warm light",
+  "out": "cmp-tk-gh1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5416
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, blue sneakers sinking into a glowing wooden floor, close-up, mystical warm light",
+  "out": "cmp-tk-gh1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5417
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie, frightened face, close-up, smoke, mystical warm light",
+  "out": "cmp-tk-gh1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5418
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie, Indian teen girl with long curly hair in yellow dress and Indian teen boy with headphones in red t-shirt standing in a magical forest, thinking, mystical warm light",
+  "out": "cmp-tk-gh2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5421
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long curly hair in yellow dress, thoughtful face, finger up, idea, close-up, mystical warm light",
+  "out": "cmp-tk-gh2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5422
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old brass bell hanging from a branch of a huge tree, no people, mystical warm light",
+  "out": "cmp-tk-gh2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5423
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with headphones in red t-shirt helping Indian teen boy with short black hair in blue hoodie climb a tree, mystical warm light",
+  "out": "cmp-tk-gh2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5424
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie on a tree branch reaching for a brass bell, mystical warm light",
+  "out": "cmp-tk-gh2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5425
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie ringing a glowing brass bell on a tree, mystical warm light",
+  "out": "cmp-tk-gh2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5426
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie, Indian teen girl with long curly hair in yellow dress and Indian teen boy with headphones in red t-shirt in swirling golden smoke, hopeful, mystical warm light",
+  "out": "cmp-tk-gh2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5427
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with short black hair in blue hoodie, Indian teen girl with long curly hair in yellow dress and Indian teen boy with headphones in red t-shirt happy and relieved in a cozy bedroom, mystical warm light",
+  "out": "cmp-tk-gh2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 5428
+ }
+]
