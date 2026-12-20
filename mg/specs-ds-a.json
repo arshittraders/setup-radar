@@ -14,7 +14,9 @@
     "ONLINE",
     "BUSINESS?"
    ],
-   "emoji": "🤔"
+   "emoji": "🤔",
+   "bgsrc": "mg/img/ds-sofa.jpg",
+   "bga": 0.7
   },
   {
    "type": "qs",
@@ -46,16 +48,13 @@
    "emoji": "🚀"
   },
   {
-   "type": "store",
+   "type": "img",
+   "src": "mg/img/ds-store.jpg",
+   "w": 820,
+   "h": 1000,
+   "badge": "⏱️ 2 MIN",
    "head": "*2 Minute* Mein Dukaan",
-   "cap": "Sirf *2 minute* mein, apne naam se apni online dukaan banaiye — bas naam, mobile aur PAN card.",
-   "store": "Aapki Dukaan",
-   "timer": "2 MIN",
-   "chips": [
-    "Naam ✓",
-    "Mobile ✓",
-    "PAN ✓"
-   ]
+   "cap": "Sirf *2 minute* mein, apne naam se apni online dukaan banaiye — bas naam, mobile aur PAN card."
   },
   {
    "type": "price",
@@ -74,7 +73,8 @@
      "💰 Aapka munafa",
      "Pehle dikhe"
     ]
-   ]
+   ],
+   "bgsrc": "mg/img/ds-warehouse.jpg"
   },
   {
    "type": "free",
@@ -87,23 +87,30 @@
    ]
   },
   {
-   "type": "share",
+   "type": "img",
+   "src": "mg/img/ds-share.jpg",
+   "w": 820,
+   "h": 1000,
+   "badge": "📤 Share",
    "head": "Link *Share* Karo",
-   "cap": "Apna store link *WhatsApp*, Facebook aur Instagram par share kijiye.",
-   "link": "aapki-dukaan"
+   "cap": "Apna store link *WhatsApp*, Facebook aur Instagram par share kijiye."
   },
   {
    "type": "ship",
    "head": "Order Aaya? *Hum Hain*",
    "cap": "Order aate hi — packing, courier, *cash on delivery* aur tracking, sab hum sambhalenge.",
-   "badge": "Sab hum sambhalenge ✅"
+   "badge": "Sab hum sambhalenge ✅",
+   "bgsrc": "mg/img/ds-delivery.jpg",
+   "bga": 0.6
   },
   {
-   "type": "bank",
+   "type": "img",
+   "src": "mg/img/ds-paid.jpg",
+   "w": 820,
+   "h": 1000,
+   "badge": "💸 Saturday",
    "head": "Munafa *Har Saturday*",
-   "cap": "Har order ka *GST bill*, aur munafa har Saturday seedhe aapke *UPI* mein.",
-   "to": 12450,
-   "badge": "💸 Har Saturday"
+   "cap": "Har order ka *GST bill*, aur munafa har Saturday seedhe aapke *UPI* mein."
   },
   {
    "type": "free",
