@@ -1,0 +1,48 @@
+name: wan
+# Wan2.2 TI2V-5B text→video on a FREE Kaggle GPU (key fetched at runtime from the private Locker via OIDC — never printed).
+# Output: release studio-debug asset wan-<tag>-<i>.mp4 (+ wan-<tag>-log.txt)
+on:
+  workflow_dispatch:
+    inputs:
+      prompts: { description: 'JSON array of prompts', required: true }
+      tag: { description: 'name tag', default: 'test' }
+      size: { description: 'WxH', default: '480x832' }
+      frames: { description: 'frames (4n+1)', default: '73' }
+      steps: { description: 'steps', default: '30' }
+permissions: { contents: write, id-token: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "wan" }
+      - name: Kaggle key (from Locker, not printed)
+        run: |
+          set +x
+          T=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=studio-worker" | jq -r .value)
+          U=$(curl -sS -X POST https://ceoehwleopykotddcxxk.supabase.co/functions/v1/studio -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d '{"a":"w_asset","pats":["kaggle.json"]}' | jq -r '.urls["kaggle.json"] // empty')
+          [ -n "$U" ] || { echo "kaggle.json not found in Locker"; exit 1; }
+          mkdir -p ~/.kaggle && curl -sS -o ~/.kaggle/kaggle.json "$U" && chmod 600 ~/.kaggle/kaggle.json
+          jq -e .username ~/.kaggle/kaggle.json >/dev/null && echo "key ok"
+          pip install -q kaggle
+      - name: Push kernel + wait + fetch
+        env: { GH_TOKEN: '${{ github.token }}', PROMPTS: '${{ inputs.prompts }}' }
+        run: |
+          set +x
+          KU=$(jq -r .username ~/.kaggle/kaggle.json); SLUG=wan22-${{ inputs.tag }}; SLUG=$(echo "$SLUG" | tr 'A-Z_' 'a-z-')
+          W=${{ inputs.size }}; WW=${W%x*}; HH=${W#*x}
+          PAR=$(jq -cn --argjson p "$PROMPTS" --argjson w $WW --argjson h $HH --argjson f ${{ inputs.frames }} --argjson s ${{ inputs.steps }} '{prompts:$p,w:$w,h:$h,frames:$f,steps:$s,seed:42}')
+          mkdir -p k && python3 - "$PAR" <<'PY'
+          import sys; t=open('wan/run_tpl.py').read().replace('__PARAMS__', sys.argv[1]); open('k/run.py','w').write(t)
+          PY
+          jq -n --arg id "$KU/$SLUG" --arg t "$SLUG" '{id:$id,title:$t,code_file:"run.py",language:"python",kernel_type:"script",is_private:true,enable_gpu:true,enable_internet:true,machine_shape:"NvidiaTeslaT4",dataset_sources:[],competition_sources:[],kernel_sources:[]}' > k/kernel-metadata.json
+          kaggle kernels push -p k 2>&1 | sed "s/$KU/<user>/g"
+          for i in $(seq 1 280); do sleep 60; S=$(kaggle kernels status "$KU/$SLUG" 2>&1 | sed "s/$KU/<user>/g"); echo "$i $S"
+            echo "$S" | grep -qiE 'complete|error|cancel' && break; done
+          mkdir -p out && kaggle kernels output "$KU/$SLUG" -p out >/dev/null 2>&1 || true
+          ls -la out | sed "s/$KU/<user>/g"
+          gh release view studio-debug >/dev/null 2>&1 || gh release create studio-debug -t studio-debug -n debug --prerelease
+          for f in out/wan_*.mp4; do [ -f "$f" ] && cp "$f" "wan-${{ inputs.tag }}-$(basename $f .mp4 | sed 's/wan_//').mp4"; done
+          L=$(ls out/*.log 2>/dev/null | head -1); [ -n "$L" ] && sed "s/$KU/<user>/g" "$L" > wan-${{ inputs.tag }}-log.txt
+          ls wan-${{ inputs.tag }}-* 2>/dev/null && gh release upload studio-debug wan-${{ inputs.tag }}-* --clobber
