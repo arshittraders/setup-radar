@@ -101,8 +101,8 @@
    "type": "checks",
    "title": "FARK SAMJHO",
    "items": [
-    "Voice mode: bolkar jawab",
-    "Dictation: likhkar jawab"
+    "Voice mode: bolkar",
+    "Dictation: likhkar"
    ],
    "dt": 1.8,
    "cap": "*Voice mode* se, alag kaise? Wahan Claude, *bolkar* jawab deta hai… aur yahan, *likhkar*."
