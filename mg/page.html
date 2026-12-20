@@ -198,7 +198,7 @@ const SC = {
     const im = IMG[sc.src]; if (!im) return; const w = sc.w || 900, h = sc.h || 900, z = 1.04 + 0.06 * (lt / Math.max(1, D));
     at(W / 2, CY + (sc.dy || 0), pop(lt, 0, `im${i}`, 0.5), -0.015, () => { card(0, 0, w + 24, h + 24, '#ffffff', P.b, 40, 16);
       X.save(); rr(-w / 2, -h / 2, w, h, 30); X.clip(); const k = Math.max(w / im.width, h / im.height) * z; X.drawImage(im, -im.width * k / 2 + (sc.px || 0), -im.height * k / 2 + (sc.py || 0), im.width * k, im.height * k); X.restore(); });
-    if (sc.badge) at(W / 2 + 300, CY - h / 2 + 10 + (sc.dy || 0), pop(lt, 0.5, `imb${i}`), 0.12, () => { card(0, 0, 360, 110, P.hi, '#7a5a00', 30, 10); txt(sc.badge, 0, 4, 48, '#1a1326', 'A'); });
+    if (sc.badge) at(W / 2 + 250, CY - h / 2 + 10 + (sc.dy || 0), pop(lt, 0.5, `imb${i}`), 0.1, () => { card(0, 0, 420, 110, P.hi, '#7a5a00', 30, 10); txtFit(sc.badge, 0, 4, 46, '#1a1326', 'A', 'center', 380); });
   },
   store(sc, lt, D, i) {   // phone with the reseller's store + 2-minute signup chips
     at(W / 2 - 120, CY + 40, pop(lt, 0, `st${i}`, 0.5), -0.04, () => { card(0, 0, 520, 980, '#fff', '#2a2140', 64, 18); X.fillStyle = '#1a1326'; rr(-80, -470, 160, 24, 12); X.fill();

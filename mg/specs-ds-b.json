@@ -26,7 +26,9 @@
      "Returns",
      "RTO"
     ]
-   ]
+   ],
+   "bgsrc": "mg/img/sl-stress.jpg",
+   "bga": 0.6
   },
   {
    "type": "title",
@@ -49,16 +51,14 @@
    ]
   },
   {
-   "type": "chat",
+   "type": "img",
+   "src": "mg/img/sl-photo.jpg",
+   "w": 820,
+   "h": 940,
+   "dy": 90,
+   "badge": "📸 Photo + Rate",
    "head": "WhatsApp Par *Listing*",
-   "cap": "Product ki photo bhejiye, apna rate likhiye — *AI* khud aapki listing bana dega, aur aap panel mein product *live* dekhenge.",
-   "msgs": [
-    ">Hi 👋",
-    "Namaste! 📸 Product photo bhejiye",
-    ">📸 Photo bhej di",
-    ">Rate ₹180",
-    "✨ AI listing ready — LIVE ✅"
-   ]
+   "cap": "Product ki photo bhejiye, apna rate likhiye — *AI* khud aapki listing bana dega, aur aap panel mein product *live* dekhenge."
   },
   {
    "type": "share",
@@ -81,7 +81,8 @@
      "Instagram",
      "#ec4899"
     ]
-   ]
+   ],
+   "bgsrc": "mg/img/sl-sofa.jpg"
   },
   {
    "type": "chat",
@@ -93,26 +94,19 @@
     "Pack karke 'Packed' dabayein",
     ">✅ Packed",
     "🚚 Courier book! Label 👇"
-   ]
+   ],
+   "bgsrc": "mg/img/sl-pack.jpg",
+   "bga": 0.5
   },
   {
-   "type": "ship",
+   "type": "img",
+   "src": "mg/img/sl-van.jpg",
+   "w": 820,
+   "h": 940,
+   "dy": 90,
+   "badge": "🚚 Godown pickup",
    "head": "Pickup *Aapke Godown* Se",
-   "cap": "Hamara courier partner aapke *godown se pickup* karke customer tak delivery karega. Label bhi WhatsApp par hi milega.",
-   "steps": [
-    [
-     "🏭",
-     "Godown se pickup"
-    ],
-    [
-     "🚚",
-     "Customer tak delivery"
-    ],
-    [
-     "🏷️",
-     "Label WhatsApp par"
-    ]
-   ]
+   "cap": "Hamara courier partner aapke *godown se pickup* karke customer tak delivery karega. Label bhi WhatsApp par hi milega."
   },
   {
    "type": "price",
@@ -153,11 +147,14 @@
    ]
   },
   {
-   "type": "bank",
+   "type": "img",
+   "src": "mg/img/sl-laptop.jpg",
+   "w": 820,
+   "h": 940,
+   "dy": 90,
+   "badge": "💸 Har Saturday",
    "head": "Paisa *Har Saturday*",
-   "cap": "Order deliver hote hi paisa aapke wallet mein, aur har *Saturday* seedha aapke bank ya UPI mein.",
-   "to": 24800,
-   "badge": "💸 Har Saturday"
+   "cap": "Order deliver hote hi paisa aapke wallet mein, aur har *Saturday* seedha aapke bank ya UPI mein."
   },
   {
    "type": "title",
