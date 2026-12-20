@@ -9,13 +9,11 @@ from diffusers import WanPipeline, AutoencoderKLWan
 from diffusers.utils import export_to_video
 print('gpu', torch.cuda.get_device_name(0), torch.cuda.device_count(), 'install', int(time.time() - t0), 's', flush=True)
 mid = 'Wan-AI/Wan2.2-TI2V-5B-Diffusers'
-dt = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+dt = torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16   # T4 = sm75 → fp16
 vae = AutoencoderKLWan.from_pretrained(mid, subfolder='vae', torch_dtype=torch.float32, cache_dir='/tmp/hf')
 pipe = WanPipeline.from_pretrained(mid, vae=vae, torch_dtype=dt, cache_dir='/tmp/hf')
 pipe.enable_model_cpu_offload()
 # T4 (16 GB, no flash-attn): avoid the O(n^2) math attention — force memory-efficient SDPA
-try: torch.backends.cuda.enable_math_sdp(False); torch.backends.cuda.enable_flash_sdp(False); torch.backends.cuda.enable_mem_efficient_sdp(True)
-except Exception as e: print('sdp', e)
 try: pipe.transformer.set_attention_backend('_native_efficient')
 except Exception as e: print('backend', e)
 try: pipe.vae.enable_tiling()
