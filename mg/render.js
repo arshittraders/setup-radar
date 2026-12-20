@@ -10,6 +10,7 @@ spec.total = segs[segs.length - 1][1] + LEAD + 1.6;
   const br = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto('file://' + path.join(__dirname, 'page.html')); await pg.evaluate(() => document.fonts.ready);
   await pg.evaluate(async () => { for (const f of ['76px P', '76px A', '76px C', '76px I']) await document.fonts.load(f); });
+  await pg.evaluate((u) => window.loadImgs(u), spec.scenes.filter((x) => x.src).map((x) => x.src));
   await pg.evaluate((s) => window.setup(s), spec);
   if (STILLS) { const TS = STILLS.split(',').map(Number).sort((a, b) => a - b); let k = 0;
     for (let f = 0; k < TS.length; f += 2) { const t = f / FPS; const r = await pg.evaluate((tt) => window.draw(tt), t);

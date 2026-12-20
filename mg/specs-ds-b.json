@@ -1,0 +1,195 @@
+{
+ "seed": 1,
+ "brand": "Kiwtech Dropship",
+ "voice": "mg/voice/ds-b.mp3",
+ "segs": "mg/voice/ds-b-segs.json",
+ "capSz": 74,
+ "headSz": 88,
+ "scenes": [
+  {
+   "type": "pain",
+   "head": "Online Seller? *Pareshan?*",
+   "cap": "Amazon, Flipkart, Meesho, IndiaMART par maal bech rahe hain… aur bhaari *commission*, penalty aur returns se pareshan?",
+   "items": [
+    [
+     "🏬",
+     "Bhaari commission",
+     "%%%"
+    ],
+    [
+     "⚠️",
+     "Penalty",
+     "₹₹₹"
+    ],
+    [
+     "↩️",
+     "Returns",
+     "RTO"
+    ]
+   ]
+  },
+  {
+   "type": "title",
+   "head": "Aapka Rate = *Aapka Paisa*",
+   "cap": "Toh ab apne products bechiye *Kiwtech Dropshipping* par — aapke rate mein se ek rupaya bhi commission nahi katega.",
+   "big": [
+    "0%",
+    "COMMISSION"
+   ],
+   "emoji": "🤝"
+  },
+  {
+   "type": "free",
+   "head": "*Zero* Fees",
+   "cap": "Na registration fees, na listing fees. Bas *WhatsApp* par Hi bhejiye.",
+   "big": "₹0",
+   "sub": [
+    "Registration fee nahi",
+    "Listing fee nahi"
+   ]
+  },
+  {
+   "type": "chat",
+   "head": "WhatsApp Par *Listing*",
+   "cap": "Product ki photo bhejiye, apna rate likhiye — *AI* khud aapki listing bana dega, aur aap panel mein product *live* dekhenge.",
+   "msgs": [
+    ">Hi 👋",
+    "Namaste! 📸 Product photo bhejiye",
+    ">📸 Photo bhej di",
+    ">Rate ₹180",
+    "✨ AI listing ready — LIVE ✅"
+   ]
+  },
+  {
+   "type": "share",
+   "head": "Resellers *Bechenge*",
+   "cap": "Hamare *resellers* aapka product WhatsApp, Facebook aur Instagram par bechenge.",
+   "link": "Aapka product",
+   "apps": [
+    [
+     "💬",
+     "WhatsApp",
+     "#22c55e"
+    ],
+    [
+     "👍",
+     "Facebook",
+     "#3b82f6"
+    ],
+    [
+     "📸",
+     "Instagram",
+     "#ec4899"
+    ]
+   ]
+  },
+  {
+   "type": "chat",
+   "head": "Order Aaya? *Pack Karo*",
+   "cap": "Order aate hi WhatsApp par message aayega — bas product pack karke *Packed* dabaiye.",
+   "title": "Kiwtech Dropship",
+   "msgs": [
+    "📦 Naya order! Jeans × 1",
+    "Pack karke 'Packed' dabayein",
+    ">✅ Packed",
+    "🚚 Courier book! Label 👇"
+   ]
+  },
+  {
+   "type": "ship",
+   "head": "Pickup *Aapke Godown* Se",
+   "cap": "Hamara courier partner aapke *godown se pickup* karke customer tak delivery karega. Label bhi WhatsApp par hi milega.",
+   "steps": [
+    [
+     "🏭",
+     "Godown se pickup"
+    ],
+    [
+     "🚚",
+     "Customer tak delivery"
+    ],
+    [
+     "🏷️",
+     "Label WhatsApp par"
+    ]
+   ]
+  },
+  {
+   "type": "price",
+   "head": "*Fake Orders* Kam",
+   "cap": "Har COD order pehle customer se *WhatsApp par confirm* hota hai — isliye fake orders kam, aur RTO ka courier kharcha *aapka nahi*.",
+   "rows": [
+    [
+     "✅ COD confirm",
+     "WhatsApp par"
+    ],
+    [
+     "🚫 Fake orders",
+     "Kam"
+    ],
+    [
+     "🚚 RTO courier",
+     "Aapka nahi"
+    ]
+   ]
+  },
+  {
+   "type": "price",
+   "head": "*Sasta Rate* = Zyada Orders",
+   "cap": "Jitna *sasta* aapka rate, utne zyada resellers aapka product chunenge — aur utne zyada orders.",
+   "rows": [
+    [
+     "💰 Rate ₹200",
+     "👥 Kam resellers"
+    ],
+    [
+     "💸 Rate ₹160",
+     "👥👥👥 Zyada"
+    ],
+    [
+     "📈 Result",
+     "Zyada orders"
+    ]
+   ]
+  },
+  {
+   "type": "bank",
+   "head": "Paisa *Har Saturday*",
+   "cap": "Order deliver hote hi paisa aapke wallet mein, aur har *Saturday* seedha aapke bank ya UPI mein.",
+   "to": 24800,
+   "badge": "💸 Har Saturday"
+  },
+  {
+   "type": "title",
+   "head": "Bas *GST* Chahiye",
+   "cap": "Bas *GST number* chahiye — aur aaj hi shuru kijiye.",
+   "big": [
+    "GST",
+    "NUMBER"
+   ],
+   "emoji": "🧾"
+  },
+  {
+   "type": "pillars",
+   "head": "*Hero Product* Se Shuru",
+   "cap": "Apne *hero product* se shuruaat kijiye… jitni zyada listing, utne zyada *orders!*",
+   "one": "HERO",
+   "many": [
+    "PRODUCT 1",
+    "PRODUCT 2",
+    "PRODUCT 3",
+    "PRODUCT 4"
+   ],
+   "warnText": "⭐ HERO",
+   "okText": "📈 ZYADA ORDERS",
+   "oneColor": "#F59E0B"
+  },
+  {
+   "type": "cta",
+   "head": "Abhi *WhatsApp* Karo",
+   "cap": "Abhi *WhatsApp* kijiye — number neeche hai.",
+   "handle": "Seller WhatsApp",
+   "link": "+91 82876 01397"
+  }
+ ]
+}

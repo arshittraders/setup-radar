@@ -1,0 +1,145 @@
+{
+ "seed": 2,
+ "brand": "Kiwtech Dropshipping",
+ "voice": "mg/voice/ds-a.mp3",
+ "segs": "mg/voice/ds-a-segs.json",
+ "capSz": 74,
+ "headSz": 88,
+ "scenes": [
+  {
+   "type": "title",
+   "head": "Apna *Online Business*?",
+   "cap": "Apna *online business* shuru karna hai… par samajh nahi aa raha kahan se shuru karein?",
+   "big": [
+    "ONLINE",
+    "BUSINESS?"
+   ],
+   "emoji": "🤔"
+  },
+  {
+   "type": "qs",
+   "head": "Sabse *Bade Sawaal*",
+   "cap": "Maal kahan se laayein? Stock mein *paisa* phasana padega? Packing aur courier kaun karega?",
+   "items": [
+    {
+     "e": "📦",
+     "t": "Maal kahan se?"
+    },
+    {
+     "e": "💸",
+     "t": "Stock mein paisa?"
+    },
+    {
+     "e": "🚚",
+     "t": "Packing & courier?"
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "head": "Jawab Hai 👇",
+   "cap": "In sabka ek jawab hai — *Kiwtech Dropshipping!*",
+   "big": [
+    "KIWTECH",
+    "DROPSHIPPING"
+   ],
+   "emoji": "🚀"
+  },
+  {
+   "type": "store",
+   "head": "*2 Minute* Mein Dukaan",
+   "cap": "Sirf *2 minute* mein, apne naam se apni online dukaan banaiye — bas naam, mobile aur PAN card.",
+   "store": "Aapki Dukaan",
+   "timer": "2 MIN",
+   "chips": [
+    "Naam ✓",
+    "Mobile ✓",
+    "PAN ✓"
+   ]
+  },
+  {
+   "type": "price",
+   "head": "Apna *Daam* Khud Rakho",
+   "cap": "*Wholesale rate* par product chuniye, aur apna daam khud rakhiye — har order par aapka *munafa* pehle hi dikh jayega.",
+   "rows": [
+    [
+     "🏭 Wholesale rate",
+     "₹112"
+    ],
+    [
+     "🏷️ Aapka price",
+     "Aap rakho"
+    ],
+    [
+     "💰 Aapka munafa",
+     "Pehle dikhe"
+    ]
+   ]
+  },
+  {
+   "type": "free",
+   "head": "*Zero* Stock",
+   "cap": "Na stock, na *minimum quantity* — ek piece bhi bech sakte hain.",
+   "big": "1 PCS",
+   "sub": [
+    "❌ Koi stock nahi",
+    "❌ Minimum quantity nahi"
+   ]
+  },
+  {
+   "type": "share",
+   "head": "Link *Share* Karo",
+   "cap": "Apna store link *WhatsApp*, Facebook aur Instagram par share kijiye.",
+   "link": "aapki-dukaan"
+  },
+  {
+   "type": "ship",
+   "head": "Order Aaya? *Hum Hain*",
+   "cap": "Order aate hi — packing, courier, *cash on delivery* aur tracking, sab hum sambhalenge.",
+   "badge": "Sab hum sambhalenge ✅"
+  },
+  {
+   "type": "bank",
+   "head": "Munafa *Har Saturday*",
+   "cap": "Har order ka *GST bill*, aur munafa har Saturday seedhe aapke *UPI* mein.",
+   "to": 12450,
+   "badge": "💸 Har Saturday"
+  },
+  {
+   "type": "free",
+   "head": "Bilkul *FREE*",
+   "cap": "Account aur dukaan, bilkul *FREE!* Koi platform fees nahi.",
+   "big": "FREE",
+   "sub": [
+    "₹0 platform fee",
+    "₹0 dukaan fee"
+   ]
+  },
+  {
+   "type": "price",
+   "head": "*Bulk Rate* Unlock 🔓",
+   "cap": "Zyada bikne lage, toh *bulk rate* unlock kijiye — aur munafa badhaiye.",
+   "rows": [
+    [
+     "📦 Thoda bikta hai",
+     "Normal rate"
+    ],
+    [
+     "📦📦 Zyada bikta hai",
+     "Bulk rate 🔓"
+    ],
+    [
+     "💰 Munafa",
+     "⬆️ Aur zyada"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "head": "Aaj Hi *Shuru Karo*",
+   "cap": "Aaj hi apni dukaan banaiye — link neeche hai. Aapki *business journey* yahin se shuru hoti hai!",
+   "handle": "Apni dukaan — FREE",
+   "link": "dropshipping.kiwtech.in/reseller"
+  }
+ ]
+}
