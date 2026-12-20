@@ -1,0 +1,147 @@
+{
+ "slug": "claude-dictation",
+ "keyword": "MIC",
+ "seed": 32,
+ "accent": [
+  225,
+  60,
+  50
+ ],
+ "accent2": [
+  13,
+  148,
+  136
+ ],
+ "titleword": "MIC",
+ "folder": "MIC",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg3132-Charon.mp3",
+ "segs": "dfg/assets/dfg3132-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "Typing se thak gaye?",
+   "big": [
+    "TYPE MAT",
+    [
+     "BOLO!",
+     "acc"
+    ],
+    "CLAUDE LIKHEGA"
+   ],
+   "sizes": [
+    140,
+    210,
+    105
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Lamba message, *type* karte-karte, angoothe thak gaye? *Bas bolo*… Claude app, khud likh degi!"
+  },
+  {
+   "line": 10,
+   "type": "checks",
+   "title": "DICTATION",
+   "items": [
+    "Free plan par bhi",
+    "Android app",
+    "iPhone app"
+   ],
+   "dt": 0.6,
+   "cap": "Iska naam hai, *Dictation*… Claude ki *mobile app* mein, free plan par bhi."
+  },
+  {
+   "line": 11,
+   "type": "checks",
+   "title": "KAISE SHURU KAREIN?",
+   "items": [
+    "Claude app kholo",
+    "Nayi chat",
+    "Mic button dabao"
+   ],
+   "dt": 0.8,
+   "cap": "App kholo, *nayi chat* shuru karo… aur, *mic wala button* dabao."
+  },
+  {
+   "line": 12,
+   "type": "checks",
+   "title": "BHASHA CHUNO",
+   "items": [
+    "Hindi",
+    "Punjabi, Marathi",
+    "Bengali, Tamil"
+   ],
+   "dt": 0.8,
+   "cap": "Pehli baar mein, *bhasha* chuno… *Hindi bhi hai*! Punjabi, Marathi, Bengali, aur Tamil bhi."
+  },
+  {
+   "line": 13,
+   "type": "chat",
+   "title": "Claude app",
+   "user": "Kal ki meeting ke liye 5 points bana do",
+   "steps": [
+    "Aawaz suni",
+    "Text ban gaya",
+    "Message bheja"
+   ],
+   "step_dt": 0.8,
+   "cap": "Ab jo mann mein hai, *bol do*… phir *teer wala button* dabao, aur message, bhej do."
+  },
+  {
+   "line": 14,
+   "type": "checks",
+   "title": "FARK SAMJHO",
+   "items": [
+    "Voice mode: bolkar jawab",
+    "Dictation: likhkar jawab"
+   ],
+   "dt": 1.8,
+   "cap": "*Voice mode* se, alag kaise? Wahan Claude, *bolkar* jawab deta hai… aur yahan, *likhkar*."
+  },
+  {
+   "line": 15,
+   "type": "settings",
+   "step": "BHASHA BADLO",
+   "path": "Settings › Voice and dictation",
+   "active": 1,
+   "flip": 1.6,
+   "rows": [
+    [
+     "Dictation",
+     true
+    ],
+    [
+     "Language: Hindi",
+     true
+    ]
+   ],
+   "cap": "Bhasha badalni hai? *Settings* kholo, *Voice and dictation* mein jao… aur Language, badal do."
+  },
+  {
+   "line": 16,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Hindi abhi beta mein",
+    "Bhejne se pehle padho"
+   ],
+   "dt": 1.4,
+   "cap": "Bas dhyaan rahe… English ke alawa, baaki bhashayein, abhi *beta* mein hain. Bhejne se pehle, *ek baar padh lo*."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *MIC* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

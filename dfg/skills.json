@@ -349,5 +349,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
+ },
+ {
+  "keyword": "DOCS",
+  "reel": "dfg-31",
+  "used_on": "2026-12-22",
+  "name": "Claude Docs (free)",
+  "repo": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs"
+ },
+ {
+  "keyword": "MIC",
+  "reel": "dfg-32",
+  "used_on": "2026-12-22",
+  "name": "Claude Dictation on mobile (free)",
+  "repo": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
  }
 ]
