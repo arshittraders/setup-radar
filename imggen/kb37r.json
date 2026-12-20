@@ -1,0 +1,34 @@
+[
+ {
+  "prompt": "young Lord Rama with blue skin, long black hair and golden crown, clean shaven, gentle smile, holding a small red berry in his hand, forest hut behind, upper body portrait, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37r0.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9700
+ },
+ {
+  "prompt": "young Lord Rama with blue skin, long black hair and golden crown, clean shaven, gentle smile, holding a small red berry in his hand, forest hut behind, upper body portrait, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37r1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9701
+ },
+ {
+  "prompt": "young Lord Rama with blue skin, long black hair and golden crown, clean shaven, gentle smile, holding a small red berry in his hand, forest hut behind, upper body portrait, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37r2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9702
+ },
+ {
+  "prompt": "close-up of old wrinkled hands offering red berries on a green leaf to the young blue hands of Lord Rama, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb37r3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9703
+ }
+]
