@@ -1,5 +1,6 @@
 # Kaggle GPU kernel: Wan2.2 TI2V-5B (diffusers) text→video. Params are filled in by wan.yml (JSON below).
 import json, os, subprocess, sys, time
+os.environ.setdefault('PYTORCH_CUDA_ALLOC_CONF', 'expandable_segments:True')
 P = json.loads(r'''__PARAMS__''')
 t0 = time.time()
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '-U', 'diffusers>=0.35', 'transformers', 'accelerate', 'ftfy', 'imageio', 'imageio-ffmpeg', 'sentencepiece'], check=True)
@@ -12,6 +13,11 @@ dt = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
 vae = AutoencoderKLWan.from_pretrained(mid, subfolder='vae', torch_dtype=torch.float32, cache_dir='/tmp/hf')
 pipe = WanPipeline.from_pretrained(mid, vae=vae, torch_dtype=dt, cache_dir='/tmp/hf')
 pipe.enable_model_cpu_offload()
+# T4 (16 GB, no flash-attn): avoid the O(n^2) math attention — force memory-efficient SDPA
+try: torch.backends.cuda.enable_math_sdp(False); torch.backends.cuda.enable_flash_sdp(False); torch.backends.cuda.enable_mem_efficient_sdp(True)
+except Exception as e: print('sdp', e)
+try: pipe.transformer.set_attention_backend('_native_efficient')
+except Exception as e: print('backend', e)
 try: pipe.vae.enable_tiling()
 except Exception: pass
 print('loaded', int(time.time() - t0), 's dtype', dt, flush=True)
