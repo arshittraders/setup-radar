@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       jobs: { description: "path to jobs json in repo", required: true, default: "imggen/test.json" }
+      out: { description: "optional repo dir: commit JPGs there instead of the studio-debug release (release limit = 1000 assets)", default: "" }
 permissions: { contents: write }
 jobs:
   g:
@@ -15,5 +16,15 @@ jobs:
         with: { path: "~/.cache/huggingface\n~/.cache/pip", key: hf-sdxl-turbo-v1 }
       - run: bash imggen/setup.sh
       - run: python imggen/sdxl.py "${{ inputs.jobs }}"
-      - env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Commit JPGs to repo (when out is set)
+        if: inputs.out != ''
+        run: |
+          mkdir -p "${{ inputs.out }}"; python -c "
+          import glob; from PIL import Image
+          [Image.open(f).convert('RGB').save('${{ inputs.out }}/'+f[:-4]+'.jpg', quality=92) for f in glob.glob('cmp-*.png')]"
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add --sparse "${{ inputs.out }}"; git commit -qm "imggen: ${{ inputs.jobs }}"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - if: inputs.out == ''
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release upload studio-debug cmp-*.png --clobber -R ${{ github.repository }}
