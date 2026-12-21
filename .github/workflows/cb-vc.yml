@@ -40,6 +40,7 @@ jobs:
       - name: Convert to owner voice
         run: python3 cbtts/vc.py ref.wav "${{ inputs.voices }}" $(python3 -c "import json;print(len(json.load(open('${{ inputs.lines }}'))))") "${{ inputs.tag }}"
       - name: Upload
+        if: inputs.out == ''
         env: { GH_TOKEN: "${{ github.token }}" }
         run: rm -f ref.in ref.wav && gh release upload studio-debug ${{ inputs.tag }}-*.mp3 ${{ inputs.tag }}-*segs.json --clobber
       - name: Commit to repo (optional)

@@ -118,3 +118,4 @@ anything that failed. If something could not be fixed, say so plainly.
   → JPGs are committed to the repo instead (no release needed). Sessions may not create/edit/delete releases; clean-up of old assets needs Himanshu's OK.
 - Krishna: images → `kb/aN/p1..p7.png` (1080x1920), then `python3 kb/build.py N` (audio + timeline) AND `node kb/render.js N` (video, ~8 min) → copy kb/out/kbN.mp4 to ship/.
 - SDXL draws Lord Jagannath wrongly → show temple/light instead. LOOK at every silhouette panel (it once drew a hanging-like figure in a tree → never use).
+- edge-tts.yml: pass `out=heb/v` / `ggb/v` / `tgb/v` → mp3s are committed there (copy to builders/ggw/v, builders/tgw/v). cb-vc.yml with `out` set skips the release upload.

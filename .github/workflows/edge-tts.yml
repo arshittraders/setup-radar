@@ -5,6 +5,7 @@ on:
       dir: { description: "folder with lines.json + tts.py", required: true }
       voice: { description: "voice", default: "hi-IN-MadhurNeural" }
       tag: { description: "release asset name prefix", required: true }
+      out: { description: "optional repo dir: commit the mp3s there, no release upload (release limit 1000 assets)", default: "" }
 permissions:
   contents: write
 jobs:
@@ -20,7 +21,15 @@ jobs:
       - name: Whisper check (does the voice say exactly the script?)
         continue-on-error: true
         run: pip install -q faster-whisper && python ${{ inputs.dir }}/check.py ${{ inputs.dir }}/lines.json && cat out/check.json
-      - env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Commit mp3s to repo (when out is set)
+        if: inputs.out != ''
+        run: |
+          mkdir -p "${{ inputs.out }}" && cp out/*.mp3 "${{ inputs.out }}/"
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add --sparse "${{ inputs.out }}"; git commit -qm "edge-tts: ${{ inputs.tag }}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - if: inputs.out == ''
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           cd out && zip -q ../${{ inputs.tag }}.zip *.mp3 $(ls check.json 2>/dev/null) && cd ..
           gh release view studio-debug >/dev/null 2>&1 || gh release create studio-debug -t studio-debug -n debug --prerelease
