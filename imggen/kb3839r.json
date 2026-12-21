@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "inside of an ancient stone Hindu temple sanctum, bright golden divine light glowing from the doorway, oil lamps, flower garlands, no people, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb38p1r.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8800
+ },
+ {
+  "prompt": "inside of an ancient stone Hindu temple sanctum, bright golden divine light glowing from the doorway, oil lamps, flower garlands, no people, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb38p1s.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8801
+ },
+ {
+  "prompt": "a young Indian boy in yellow dhoti with bright golden halo offering a clay cup to an old weak man with white beard lying on a bed mat, small hut, night, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb38p4r.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8810
+ },
+ {
+  "prompt": "a young Indian boy in yellow dhoti with bright golden halo offering a clay cup to an old weak man with white beard lying on a bed mat, small hut, night, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb38p4s.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8811
+ },
+ {
+  "prompt": "tall ancient white stone Jagannath Puri temple tower with red flag on top, golden sunrise, divine light rays, flower petals falling, no people, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb38p7r.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8820
+ },
+ {
+  "prompt": "tall ancient white stone Jagannath Puri temple tower with red flag on top, golden sunrise, divine light rays, flower petals falling, no people, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb38p7s.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8821
+ },
+ {
+  "prompt": "old brown paper manuscripts with torn edges floating on calm river water, golden sunrise reflections, no flowers, no people, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p1r.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8830
+ },
+ {
+  "prompt": "old brown paper manuscripts with torn edges floating on calm river water, golden sunrise reflections, no flowers, no people, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p1s.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8831
+ },
+ {
+  "prompt": "17th century Marathi village saint, clean-shaven chin with moustache, small white cloth cap, white dhoti, holding a tambura string instrument, singing, villagers with white caps and small cymbals dancing around, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p3r.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8840
+ },
+ {
+  "prompt": "17th century Marathi village saint, clean-shaven chin with moustache, small white cloth cap, white dhoti, holding a tambura string instrument, singing, villagers with white caps and small cymbals dancing around, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p3s.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8841
+ },
+ {
+  "prompt": "17th century Marathi village saint, clean-shaven chin with moustache, small white cloth cap, white dhoti, holding a bundle of old books, standing in a river, sad face, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p4r.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8850
+ },
+ {
+  "prompt": "17th century Marathi village saint, clean-shaven chin with moustache, small white cloth cap, white dhoti, holding a bundle of old books, standing in a river, sad face, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p4s.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8851
+ },
+ {
+  "prompt": "17th century Marathi village saint, clean-shaven chin with moustache, small white cloth cap, white dhoti, holding prayer beads, sitting alone on a river bank with closed eyes, evening, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p5r.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8860
+ },
+ {
+  "prompt": "17th century Marathi village saint, clean-shaven chin with moustache, small white cloth cap, white dhoti, holding prayer beads, sitting alone on a river bank with closed eyes, evening, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p5s.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8861
+ },
+ {
+  "prompt": "Indian village men with white caps and white dhotis bowing down with folded hands before a humble old saint, river bank, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p7r.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8870
+ },
+ {
+  "prompt": "Indian village men with white caps and white dhotis bowing down with folded hands before a humble old saint, river bank, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb39p7s.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 8871
+ }
+]
