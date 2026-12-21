@@ -81,7 +81,137 @@ const SIG = {
     if (Math.abs(c - o) < 5) return null; const dir = c > o ? 1 : -1;
     const sl = dir > 0 ? lo : hi; return { dir, i: 2, entry: c, sl, tgt: p.rr ? c + dir * Math.abs(c - sl) * p.rr : null, zone: { i0: 0, i1: 2, hi, lo } };
   },
+  // ---- 21 Dec 2026: more setups (indicators run on the continuous 5-min series, see indic()) ----
+  pivot(day, p, prev) {   // classic pivot: P = (H+L+C)/3, R1/S1
+    if (!prev) return null; const L = lv(prev), cs = day.c;
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i], b = cs[i - 1]; if (c.hm < p.first) continue;
+      if (p.mode === 'break') { if (b.c <= L.R1 && c.c > L.R1) return fx(1, i, c.c, p, { levels: [{ y: L.R1, label: 'R1' }] }); if (b.c >= L.S1 && c.c < L.S1) return fx(-1, i, c.c, p, { levels: [{ y: L.S1, label: 'S1' }] }); }
+      else { if (c.l <= L.S1 && c.c > L.S1 && c.c > c.o) return fx(1, i, c.c, p, { levels: [{ y: L.S1, label: 'S1' }] }); if (c.h >= L.R1 && c.c < L.R1 && c.c < c.o) return fx(-1, i, c.c, p, { levels: [{ y: L.R1, label: 'R1' }] }); } }
+    return null;
+  },
+  cpr(day, p, prev) {   // price opens above/below the Central Pivot Range, first pullback holds
+    if (!prev) return null; const L = lv(prev), cs = day.c, up = cs[0].o > L.TC, dn = cs[0].o < L.BC; if (!up && !dn) return null;
+    const levels = [{ y: L.TC, label: 'CPR top' }, { y: L.BC, label: 'CPR low' }];
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i]; if (c.hm < p.first) continue;
+      if (up && c.l <= L.TC + p.near && c.c > L.TC && c.c > c.o) return fx(1, i, c.c, p, { levels });
+      if (dn && c.h >= L.BC - p.near && c.c < L.BC && c.c < c.o) return fx(-1, i, c.c, p, { levels }); }
+    return null;
+  },
+  camarilla(day, p, prev) {
+    if (!prev) return null; const L = lv(prev), cs = day.c, H3 = L.C + (L.H - L.L) * 1.1 / 4, L3 = L.C - (L.H - L.L) * 1.1 / 4, H4 = L.C + (L.H - L.L) * 1.1 / 2, L4 = L.C - (L.H - L.L) * 1.1 / 2;
+    if (cs[0].o > H3 || cs[0].o < L3) return null;
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i]; if (c.hm < p.first) continue;
+      if (c.h >= H3 && c.c < H3 && c.c < c.o) return fx(-1, i, c.c, p, { levels: [{ y: H3, label: 'H3' }, { y: H4, label: 'H4' }] });
+      if (c.l <= L3 && c.c > L3 && c.c > c.o) return fx(1, i, c.c, p, { levels: [{ y: L3, label: 'L3' }, { y: L4, label: 'L4' }] }); }
+    return null;
+  },
+  pdfake(day, p, prev) {   // false break of yesterday's high/low
+    if (!prev) return null; const L = lv(prev), cs = day.c, levels = [{ y: L.H, label: 'PDH' }, { y: L.L, label: 'PDL' }];
+    for (let i = 2; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i], b = cs[i - 1];
+      if (b.h > L.H && c.c < L.H && c.c < c.o && cs[0].o < L.H) return fx(-1, i, c.c, p, { levels: [levels[0]] });
+      if (b.l < L.L && c.c > L.L && c.c > c.o && cs[0].o > L.L) return fx(1, i, c.c, p, { levels: [levels[1]] }); }
+    return null;
+  },
+  emapull(day, p) {   // trend (EMA20 vs EMA50) + pullback to EMA20
+    const cs = day.c; for (const c of cs) { c.e1 = c.e20; c.e2 = c.e50; }
+    for (let i = 2; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i]; if (c.hm < p.first || c.e50 == null) continue;
+      if (c.e20 > c.e50 + 2 && c.l <= c.e20 && c.c > c.e20 && c.c > c.o) return fx(1, i, c.c, p, { ema: true });
+      if (c.e20 < c.e50 - 2 && c.h >= c.e20 && c.c < c.e20 && c.c < c.o) return fx(-1, i, c.c, p, { ema: true }); }
+    return null;
+  },
+  rsirev(day, p) {
+    const cs = day.c;
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i], b = cs[i - 1]; if (c.hm < p.first || b.rsi == null) continue;
+      if (b.rsi < p.lo && c.rsi >= p.lo) return fx(1, i, c.c, p, {}); if (b.rsi > 100 - p.lo && c.rsi <= 100 - p.lo) return fx(-1, i, c.c, p, {}); }
+    return null;
+  },
+  rsimom(day, p) {
+    const cs = day.c;
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i], b = cs[i - 1]; if (c.hm < p.first || b.rsi == null) continue;
+      if (b.rsi <= 60 && c.rsi > 60) return fx(1, i, c.c, p, {}); if (b.rsi >= 40 && c.rsi < 40) return fx(-1, i, c.c, p, {}); }
+    return null;
+  },
+  bbrev(day, p) {   // Bollinger (20,2): close outside, then back inside
+    const cs = day.c;
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i], b = cs[i - 1]; if (c.hm < p.first || b.bu == null) continue;
+      if (b.c < b.bl && c.c > c.bl) return fx(1, i, c.c, p, { levels: [{ y: c.bm, label: 'Band ka beech' }] }); if (b.c > b.bu && c.c < c.bu) return fx(-1, i, c.c, p, { levels: [{ y: c.bm, label: 'Band ka beech' }] }); }
+    return null;
+  },
+  supertrend(day, p) {
+    const cs = day.c;
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i], b = cs[i - 1]; if (c.hm < p.first || !b.st || !c.st) continue;
+      if (b.st < 0 && c.st > 0) return fx(1, i, c.c, p, { levels: [{ y: c.stv, label: 'Supertrend' }] }); if (b.st > 0 && c.st < 0) return fx(-1, i, c.c, p, { levels: [{ y: c.stv, label: 'Supertrend' }] }); }
+    return null;
+  },
+  macd(day, p) {
+    const cs = day.c;
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i], b = cs[i - 1]; if (c.hm < p.first || b.mh == null) continue;
+      if (b.mh <= 0 && c.mh > 0) return fx(1, i, c.c, p, {}); if (b.mh >= 0 && c.mh < 0) return fx(-1, i, c.c, p, {}); }
+    return null;
+  },
+  engulf(day, p) {
+    const cs = day.c;
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i], b = cs[i - 1]; if (c.hm < p.first || c.e50 == null) continue; const B = Math.abs(b.c - b.o), C = Math.abs(c.c - c.o); if (B < 4 || C < B * 1.2) continue;
+      const zone = { i0: i - 1, i1: i, hi: Math.max(b.h, c.h), lo: Math.min(b.l, c.l) };
+      if (b.c < b.o && c.c > c.o && c.c >= b.o && c.o <= b.c + 1 && c.c > c.e50) return fx(1, i, c.c, p, { zone });
+      if (b.c > b.o && c.c < c.o && c.c <= b.o && c.o >= b.c - 1 && c.c < c.e50) return fx(-1, i, c.c, p, { zone }); }
+    return null;
+  },
+  pin(day, p) {   // hammer / shooting star at the day's low / high
+    const cs = day.c; let H = cs[0].h, L = cs[0].l;
+    for (let i = 1; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i], r = c.h - c.l, up = c.h - Math.max(c.o, c.c), dn = Math.min(c.o, c.c) - c.l, nl = c.l <= L, nh = c.h >= H; H = Math.max(H, c.h); L = Math.min(L, c.l);
+      if (c.hm < p.first || r < 10) continue; const zone = { i0: i, i1: i, hi: c.h, lo: c.l };
+      if (nl && dn > r * .55 && up < r * .25) return fx(1, i, c.c, p, { zone }); if (nh && up > r * .55 && dn < r * .25) return fx(-1, i, c.c, p, { zone }); }
+    return null;
+  },
+  range(day, p) {   // breakout of the range between two clock times
+    const cs = day.c, a = cs.findIndex(c => c.hm >= p.from), b = cs.findIndex(c => c.hm >= p.to); if (a < 0 || b <= a) return null;
+    const R = cs.slice(a, b), hi = Math.max(...R.map(x => x.h)), lo = Math.min(...R.map(x => x.l)), zone = { i0: a, i1: b - 1, hi, lo };
+    for (let i = b; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i]; if (c.c > hi) return fx(1, i, c.c, p, { zone }); if (c.c < lo) return fx(-1, i, c.c, p, { zone }); }
+    return null;
+  },
+  openhl(day, p) {   // open = low (buy) / open = high (sell) after 15 min
+    const cs = day.c, R = cs.slice(0, 3), hi = Math.max(...R.map(x => x.h)), lo = Math.min(...R.map(x => x.l)), o = cs[0].o, c = R[2].c;
+    if (o - lo <= p.tol && c > o) return fx(1, 2, c, p, { levels: [{ y: o, label: 'Open = Low' }] }); if (hi - o <= p.tol && c < o) return fx(-1, 2, c, p, { levels: [{ y: o, label: 'Open = High' }] });
+    return null;
+  },
+  gapgo(day, p, prev) {
+    if (!prev) return null; const L = lv(prev), cs = day.c, g = (cs[0].o - L.C) / L.C * 100; if (Math.abs(g) < p.gap) return null; const dir = g > 0 ? 1 : -1, R = cs.slice(0, 3), hi = Math.max(...R.map(x => x.h)), lo = Math.min(...R.map(x => x.l));
+    for (let i = 3; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i]; if (dir > 0 ? c.c > hi : c.c < lo) return fx(dir, i, c.c, p, { zone: { i0: 0, i1: 2, hi, lo } }); }
+    return null;
+  },
+  nr(day, p, prev, days, di) {   // yesterday = narrowest range of the last N days → break of the first 15 min
+    if (di < p.n) return null; const rg = d => Math.max(...d.c.map(x => x.h)) - Math.min(...d.c.map(x => x.l)), y = rg(prev); for (let k = 2; k <= p.n; k++) if (rg(days[di - k]) < y) return null;
+    const cs = day.c, R = cs.slice(0, 3), hi = Math.max(...R.map(x => x.h)), lo = Math.min(...R.map(x => x.l));
+    for (let i = 3; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i]; if (c.c > hi) return fx(1, i, c.c, p, { zone: { i0: 0, i1: 2, hi, lo } }); if (c.c < lo) return fx(-1, i, c.c, p, { zone: { i0: 0, i1: 2, hi, lo } }); }
+    return null;
+  },
+  three(day, p) {   // three candles same colour, growing closes → follow or fade
+    const cs = day.c;
+    for (let i = 2; i < cs.length && cs[i].hm <= p.last; i++) { if (cs[i].hm < p.first) continue; const T = [cs[i - 2], cs[i - 1], cs[i]], up = T.every((c, k) => c.c - c.o > p.body && (!k || c.c > T[k - 1].c)), dn = T.every((c, k) => c.o - c.c > p.body && (!k || c.c < T[k - 1].c));
+      if (up || dn) return fx((up ? 1 : -1) * (p.fade ? -1 : 1), i, cs[i].c, p, { zone: { i0: i - 2, i1: i, hi: Math.max(...T.map(c => c.h)), lo: Math.min(...T.map(c => c.l)) } }); }
+    return null;
+  },
+  orbfake(day, p) {   // failed opening-range breakout → trade the other way
+    const cs = day.c, R = cs.slice(0, 3), hi = Math.max(...R.map(x => x.h)), lo = Math.min(...R.map(x => x.l)), zone = { i0: 0, i1: 2, hi, lo }; let b = 0;
+    for (let i = 3; i < cs.length && cs[i].hm <= p.last; i++) { const c = cs[i]; if (!b) { if (c.c > hi) b = 1; else if (c.c < lo) b = -1; continue; }
+      if (b > 0 && c.c < hi - 2) return fx(-1, i, c.c, p, { zone }); if (b < 0 && c.c > lo + 2) return fx(1, i, c.c, p, { zone }); }
+    return null;
+  },
 };
+const fx = (dir, i, entry, p, x) => ({ dir, i, entry, sl: entry - dir * p.sl, tgt: entry + dir * p.sl * p.rr, ...x });
+const lv = prev => { const H = Math.max(...prev.c.map(x => x.h)), L = Math.min(...prev.c.map(x => x.l)), C = prev.c[prev.c.length - 1].c, P = (H + L + C) / 3, a = (H + L) / 2, b = 2 * P - a; return { H, L, C, P, R1: 2 * P - L, S1: 2 * P - H, TC: Math.max(a, b), BC: Math.min(a, b) }; };
+function indic(days) {   // EMA20/50, RSI14, Bollinger 20/2, Supertrend 10/3, MACD 12/26/9 — continuous over all days, no look-ahead
+  const S = days.flatMap(d => d.c); let e20, e50, e12, e26, sg, ag = 0, al = 0, atr = 0, up, dn, dir = 0; const k = n => 2 / (n + 1);
+  S.forEach((c, i) => { const b = S[i - 1]; const E = (v, n, x) => v == null ? x : x * k(n) + v * (1 - k(n));
+    e20 = E(e20, 20, c.c); e50 = E(e50, 50, c.c); e12 = E(e12, 12, c.c); e26 = E(e26, 26, c.c); sg = E(sg, 9, e12 - e26);
+    if (b) { const d = c.c - b.c, tr = Math.max(c.h - c.l, Math.abs(c.h - b.c), Math.abs(c.l - b.c)); ag = (ag * 13 + Math.max(d, 0)) / 14; al = (al * 13 + Math.max(-d, 0)) / 14; atr = i < 11 ? (atr * (i - 1) + tr) / i : (atr * 9 + tr) / 10;
+      const m = (c.h + c.l) / 2, U = m + 3 * atr, D = m - 3 * atr; const pu = up, pd = dn; up = pu == null || U < pu || b.c > pu ? U : pu; dn = pd == null || D > pd || b.c < pd ? D : pd; dir = dir === 0 ? 1 : dir > 0 ? (c.c < dn ? -1 : 1) : (c.c > up ? 1 : -1); }
+    if (i < 60) return;
+    c.e20 = e20; c.e50 = e50; c.mh = e12 - e26 - sg; c.rsi = al ? 100 - 100 / (1 + ag / al) : 100; c.st = dir; c.stv = dir > 0 ? dn : up;
+    const w = S.slice(i - 19, i + 1).map(x => x.c), m = w.reduce((a, x) => a + x, 0) / 20, sd = Math.sqrt(w.reduce((a, x) => a + (x - m) ** 2, 0) / 20); c.bm = m; c.bu = m + 2 * sd; c.bl = m - 2 * sd; });
+}
+
 function simulate(day, s) {
   const cs = day.c;
   for (let k = s.i + 1; k < cs.length; k++) {
@@ -108,7 +238,7 @@ function fill(str, p) {
 function run(days, st, p) {
   const trades = [];
   for (let di = 0; di < days.length; di++) {
-    const day = days[di], s = SIG[st.type](day, p, days[di - 1]); if (!s) continue;
+    const day = days[di], s = SIG[st.type](day, p, days[di - 1], days, di); if (!s) continue;
     const r = simulate(day, s);
     const pts = (r.exit - s.entry) * s.dir - COST_PTS;
     trades.push({ d: day.d, dir: s.dir, entry: +s.entry.toFixed(1), sl: +s.sl.toFixed(1), tgt: s.tgt == null ? null : +s.tgt.toFixed(1), exit: +r.exit.toFixed(1), res: r.res, pts: +pts.toFixed(1), _day: day, _s: s, _r: r });
@@ -143,7 +273,7 @@ const MIN_WIN = 60, MIN_TRADES = 25;
   const to = Date.now() - LAG_DAYS * DAY, from = to - SPAN_DAYS * DAY;
   let cs, src;
   try { cs = await upstox(from, to); src = 'upstox'; } catch (e) { console.error('upstox failed:', e.message); cs = await yahoo(Math.max(from, Date.now() - 59 * DAY), to); src = 'yahoo'; }
-  const days = byDay(cs);
+  const days = byDay(cs); indic(days);
   // only setups that pass: win% >= 60, net > 0 after costs, enough trades. Best variant = highest net.
   const pass = [];
   for (const st of SETUPS) {

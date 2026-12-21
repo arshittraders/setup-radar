@@ -212,5 +212,697 @@
    "Warna 3:15 pe exit"
   ],
   "rulesSay": "9:15 से 9:30 की candle हरी हो तो buy, लाल हो तो sell, 9:30 पर ही entry। Stop loss उस candle का low या high, target risk का {rrSay}, नहीं तो सवा तीन बजे exit।"
+ },
+ {
+  "id": "pivotbreak",
+  "type": "pivot",
+  "name": "Pivot R1/S1 Breakout",
+  "short": "Pivot Break",
+  "p": {
+   "mode": "break",
+   "first": "09:30",
+   "last": "14:00"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Kal ke data se R1 aur S1 nikaalo",
+   "R1 ke upar close → BUY",
+   "S1 ke neeche close → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "कल के high, low और close से pivot के R1 और S1 level निकालो। 5 मिनट की candle R1 के ऊपर close हो तो buy, S1 के नीचे close हो तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "pivotrev",
+  "type": "pivot",
+  "name": "Pivot R1/S1 Reversal",
+  "short": "Pivot Reversal",
+  "p": {
+   "mode": "rev",
+   "first": "09:30",
+   "last": "14:00"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Kal ke data se R1 aur S1 nikaalo",
+   "S1 chhukar hari candle → BUY",
+   "R1 chhukar laal candle → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "कल के data से pivot के R1 और S1 level निकालो। Price S1 छूकर हरी candle के साथ ऊपर close हो तो buy, R1 छूकर लाल candle के साथ नीचे close हो तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "cpr",
+  "type": "cpr",
+  "name": "CPR Pullback Setup",
+  "short": "CPR Pullback",
+  "p": {
+   "first": "09:30",
+   "last": "13:30",
+   "near": 5
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "CPR ke upar khule → sirf BUY",
+   "CPR ke neeche khule → sirf SELL",
+   "CPR tak pullback ka wait, phir entry",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "CPR यानी central pivot range chart पर लगाओ। Market CPR के ऊपर खुले तो सिर्फ buy, नीचे खुले तो सिर्फ sell देखो। Price CPR तक वापस आए और वहीं से मुड़े, तब entry। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "camarilla",
+  "type": "camarilla",
+  "name": "Camarilla H3/L3 Reversal",
+  "short": "Camarilla H3/L3",
+  "p": {
+   "first": "09:30",
+   "last": "14:00"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Camarilla H3 aur L3 level lagao",
+   "L3 se hari candle → BUY",
+   "H3 se laal candle → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "Camarilla pivot के H3 और L3 level लगाओ। Price L3 छूकर हरी candle से ऊपर लौटे तो buy, H3 छूकर लाल candle से नीचे लौटे तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "pdfake",
+  "type": "pdfake",
+  "name": "Previous Day High/Low Fakeout",
+  "short": "PDH / PDL Fakeout",
+  "p": {
+   "last": "13:30"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Kal ka High/Low mark karo",
+   "PDH todkar wapas neeche close → SELL",
+   "PDL todkar wapas upar close → BUY",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "कल का high और low mark करो। Price कल के high को तोड़े, पर अगली candle वापस नीचे close हो जाए तो sell। और कल का low तोड़कर वापस ऊपर close हो तो buy। इसे fakeout कहते हैं। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "ema2050",
+  "type": "emapull",
+  "name": "20/50 EMA Pullback",
+  "short": "20/50 EMA Pullback",
+  "p": {
+   "first": "09:45",
+   "last": "14:00"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "20 EMA, 50 ke upar = uptrend",
+   "20 EMA tak pullback + hari candle → BUY",
+   "Downtrend mein ulta → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "Chart पर 20 और 50 की EMA लगाओ। 20 वाली ऊपर हो तो trend ऊपर का है। Price 20 EMA तक आए और हरी candle से वापस ऊपर close हो तो buy। नीचे के trend में इसका उल्टा, sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "rsi30",
+  "type": "rsirev",
+  "name": "RSI 30/70 Reversal",
+  "short": "RSI 30/70",
+  "p": {
+   "lo": 30,
+   "first": "09:30",
+   "last": "14:30"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "RSI (14) lagao, 5-min chart",
+   "RSI 30 se wapas upar → BUY",
+   "RSI 70 se wapas neeche → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "5 मिनट के chart पर 14 का RSI लगाओ। RSI 30 के नीचे जाकर वापस ऊपर आए तो buy, 70 के ऊपर जाकर वापस नीचे आए तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "rsi60",
+  "type": "rsimom",
+  "name": "RSI 60/40 Momentum",
+  "short": "RSI 60/40",
+  "p": {
+   "first": "09:30",
+   "last": "14:00"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "RSI (14) lagao, 5-min chart",
+   "RSI 60 ke upar nikle → BUY",
+   "RSI 40 ke neeche jaaye → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "14 का RSI लगाओ। RSI 60 के ऊपर निकले तो momentum ऊपर का है, buy। 40 के नीचे जाए तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "bbrev",
+  "type": "bbrev",
+  "name": "Bollinger Band Reversal",
+  "short": "Bollinger Reversal",
+  "p": {
+   "first": "09:30",
+   "last": "14:30"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Bollinger Band (20, 2) lagao",
+   "Neeche wale band se andar lauta → BUY",
+   "Upar wale band se andar lauta → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "20 और 2 वाला Bollinger Band लगाओ। Candle नीचे वाले band के बाहर close होकर, अगली candle में वापस अंदर आए तो buy। ऊपर वाले band के बाहर जाकर वापस अंदर आए तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "supertrend",
+  "type": "supertrend",
+  "name": "Supertrend (10, 3)",
+  "short": "Supertrend 10/3",
+  "p": {
+   "first": "09:30",
+   "last": "14:30"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Supertrend (10, 3) lagao",
+   "Laal se hara hua → BUY",
+   "Hare se laal hua → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "10 और 3 की setting वाला Supertrend लगाओ। Supertrend लाल से हरा हो तो buy, हरे से लाल हो तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "macd",
+  "type": "macd",
+  "name": "MACD Crossover",
+  "short": "MACD Cross",
+  "p": {
+   "first": "09:30",
+   "last": "14:30"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "MACD (12, 26, 9) lagao",
+   "MACD line, signal ke upar → BUY",
+   "Signal ke neeche → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "12, 26, 9 वाला MACD लगाओ। MACD line, signal line को ऊपर की तरफ काटे तो buy, नीचे की तरफ काटे तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "engulf",
+  "type": "engulf",
+  "name": "Engulfing Candle + 50 EMA",
+  "short": "Engulfing + 50 EMA",
+  "p": {
+   "first": "09:30",
+   "last": "14:30"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "50 EMA ke upar bullish engulfing → BUY",
+   "50 EMA ke neeche bearish engulfing → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "जब एक बड़ी candle पिछली उल्टे रंग की candle को पूरा ढक ले, उसे engulfing कहते हैं। Price 50 EMA के ऊपर हो और bullish engulfing बने तो buy, 50 EMA के नीचे bearish engulfing बने तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "pinbar",
+  "type": "pin",
+  "name": "Hammer / Shooting Star",
+  "short": "Hammer & Star",
+  "p": {
+   "first": "09:30",
+   "last": "14:30"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Din ke low par hammer → BUY",
+   "Din ke high par shooting star → SELL",
+   "Entry candle ke close par",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "दिन के सबसे निचले level पर लंबी नीचे वाली wick के साथ hammer बने तो buy। दिन के सबसे ऊपरी level पर shooting star बने तो sell। Entry उसी candle के close पर। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "lunch",
+  "type": "range",
+  "name": "Lunch Range Breakout",
+  "short": "Lunch Breakout",
+  "p": {
+   "from": "12:00",
+   "to": "13:00",
+   "last": "14:30"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "12 se 1 baje ka High/Low mark karo",
+   "1 baje ke baad upar close → BUY",
+   "Neeche close → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "दोपहर 12 से 1 बजे तक market अक्सर शांत रहता है। उस एक घंटे का high और low mark करो। 1 बजे के बाद ऊपर close हो तो buy, नीचे close हो तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "power",
+  "type": "range",
+  "name": "2 PM Range Breakout",
+  "short": "2 PM Breakout",
+  "p": {
+   "from": "13:15",
+   "to": "14:00",
+   "last": "14:45"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "1:15 se 2 baje ka High/Low mark karo",
+   "2 baje ke baad upar close → BUY",
+   "Neeche close → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "सवा एक से 2 बजे तक का high और low mark करो। 2 बजे के बाद 5 मिनट की candle ऊपर close हो तो buy, नीचे close हो तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "mid",
+  "type": "range",
+  "name": "11 AM Range Breakout",
+  "short": "11 AM Breakout",
+  "p": {
+   "from": "10:15",
+   "to": "11:00",
+   "last": "13:30"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "10:15 se 11 baje ka High/Low mark karo",
+   "11 ke baad upar close → BUY",
+   "Neeche close → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "10:15 से 11 बजे तक का high और low mark करो। 11 बजे के बाद ऊपर close हो तो buy, नीचे close हो तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "openhl",
+  "type": "openhl",
+  "name": "Open = High / Open = Low",
+  "short": "Open = High/Low",
+  "p": {
+   "tol": 4
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Pehle 15 min mein Open = Low → BUY",
+   "Open = High → SELL",
+   "Entry 9:30 ke close par",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "पहले 15 मिनट देखो। अगर market अपने open से नीचे गया ही नहीं, यानी open बराबर low, तो buy। Open बराबर high हो तो sell। Entry साढ़े नौ पर। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "gapgo",
+  "type": "gapgo",
+  "name": "Gap and Go",
+  "short": "Gap & Go",
+  "p": {
+   "last": "11:30"
+  },
+  "vary": {
+   "gap": [
+    0.1,
+    0.2
+   ],
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Gap ke saath khule ({gap}%+)",
+   "Gap-up: pehle 15 min ka high toote → BUY",
+   "Gap-down: low toote → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "Market {gap} प्रतिशत या उससे ज़्यादा gap के साथ खुले। Gap up हो और पहले 15 मिनट का high टूटे तो buy। Gap down हो और पहले 15 मिनट का low टूटे तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "nr4",
+  "type": "nr",
+  "name": "NR4 Breakout",
+  "short": "NR4 Breakout",
+  "p": {
+   "n": 4,
+   "last": "12:00"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Kal ki range 4 din mein sabse choti ho",
+   "Aaj pehle 15 min ka high toote → BUY",
+   "Low toote → SELL",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "NR4 का मतलब, कल की range पिछले 4 दिनों में सबसे छोटी थी। ऐसे दिन के बाद, आज पहले 15 मिनट का high टूटे तो buy, low टूटे तो sell। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "three",
+  "type": "three",
+  "name": "3 Candle Momentum",
+  "short": "3 Candle Momentum",
+  "p": {
+   "first": "09:30",
+   "last": "14:00",
+   "body": 4,
+   "fade": 0
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Lagataar 3 hari candle → BUY",
+   "Lagataar 3 laal candle → SELL",
+   "Entry teesri candle ke close par",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "लगातार तीन मज़बूत हरी candles बनें, हर एक पिछली से ऊपर close हो, तो buy। तीन लाल candles बनें तो sell। Entry तीसरी candle के close पर। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "threefade",
+  "type": "three",
+  "name": "3 Candle Reversal",
+  "short": "3 Candle Reversal",
+  "p": {
+   "first": "09:30",
+   "last": "14:00",
+   "body": 4,
+   "fade": 1
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "Lagataar 3 hari candle → SELL",
+   "Lagataar 3 laal candle → BUY",
+   "Thake hue move ke ulta trade",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "लगातार तीन मज़बूत हरी candles के बाद market थकता है, तो sell। लगातार तीन लाल candles के बाद buy। यानी तेज़ move के उल्टा trade। Stop loss {sl} points, target {tgt} points।"
+ },
+ {
+  "id": "orbfake",
+  "type": "orbfake",
+  "name": "Opening Range Fakeout",
+  "short": "ORB Fakeout",
+  "p": {
+   "last": "12:00"
+  },
+  "vary": {
+   "sl": [
+    20,
+    30,
+    40
+   ],
+   "rr": [
+    0.5,
+    0.75,
+    1,
+    1.5
+   ]
+  },
+  "rules": [
+   "9:15–9:30 ka High/Low mark karo",
+   "Upar toot kar andar lauta → SELL",
+   "Neeche toot kar andar lauta → BUY",
+   "SL = {sl} points",
+   "Target = {tgt} points"
+  ],
+  "rulesSay": "9:15 से 9:30 का high और low mark करो। Price ऊपर निकले, पर वापस range के अंदर close हो जाए तो sell। नीचे निकलकर वापस अंदर आए तो buy। यानी फँसे हुए traders के उल्टा। Stop loss {sl} points, target {tgt} points।"
  }
 ]

@@ -60,7 +60,7 @@ jobs:
           rm -f "used/$TAG.json"   # re-making the same day: don't count its own setup
           echo "USED_SETUPS=$(cat used/setup-*[0-9].json 2>/dev/null | jq -r '.setup_id // empty' | grep -v "^$" | tr '\n' ',')" >> $GITHUB_ENV
       - name: Owner clone voice (free — Chatterbox VC, ref from Locker)
-        if: github.event.inputs.clone != '0'
+        if: format('{0}', github.event.inputs.clone) != '0'   # on schedule inputs are null and null == '0' in GitHub expressions → the clone step was always skipped
         run: |
           (pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts) >/dev/null 2>&1 || { echo "chatterbox install failed — default voice"; exit 0; }
           T=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=studio-worker" | jq -r .value)
