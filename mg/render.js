@@ -8,8 +8,8 @@ spec.scenes.forEach((s, i) => { const g = segs[i] || segs[segs.length - 1]; s.t0
 spec.total = segs[segs.length - 1][1] + LEAD + 1.6;
 (async () => {
   const br = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
-  await pg.goto('file://' + path.join(__dirname, 'page.html')); await pg.evaluate(() => document.fonts.ready);
-  await pg.evaluate(async () => { for (const f of ['76px P', '76px A', '76px C', '76px I']) await document.fonts.load(f); });
+  await pg.goto('file://' + path.join(__dirname, spec.page || 'page.html')); await pg.evaluate(() => document.fonts.ready);
+  await pg.evaluate(async (L) => { for (const f of L) await document.fonts.load(f); }, spec.page === 'ui.html' ? ['76px R', '76px S', '76px B', '76px X'] : ['76px P', '76px A', '76px C', '76px I']);
   spec.scenes.forEach((x) => { for (const k of ['src', 'bgsrc']) if (x[k]) x[k] = 'file://' + path.join(ROOT, x[k]); });
   await pg.evaluate((u) => window.loadImgs(u), spec.scenes.flatMap((x) => [x.src, x.bgsrc]).filter(Boolean));
   await pg.evaluate((s) => window.setup(s), spec);

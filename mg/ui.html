@@ -1,0 +1,148 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:R;src:url(fonts/Inter-Regular.otf)}
+@font-face{font-family:S;src:url(fonts/Inter-SemiBold.otf)}
+@font-face{font-family:B;src:url(fonts/Inter-Bold.otf)}
+@font-face{font-family:X;src:url(fonts/Inter-ExtraBold.otf)}
+html,body{margin:0;background:#dbeafe}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Kiwtech "clean UI" explainer: light-blue bubbles, white app-mock cards, step pills, cursor clicks, word captions.
+// Same API as page.html: window.setup(spec), window.draw(t) → {img, ev}. No brand logos: generic emoji tiles + names.
+const C = document.getElementById('c'), Q = C.getContext('2d'), W = 1080, H = 1920, EMO = '"Noto Color Emoji"';
+let S = null, FIRED = new Set(), EV = [], CUR = { t: 0 }, BUB = [];
+const BLUE = '#2563eb', INK = '#0f172a', MUT = '#64748b', LINE = '#e5e7eb', GREEN = '#16a34a', RED = '#dc2626';
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const eo = p => 1 - Math.pow(1 - clamp(p), 3);
+const eio = p => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+const back = p => { p = clamp(p); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+function rng(s) { return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+const IMG = {}; window.loadImgs = (u) => Promise.all(u.map((s) => new Promise((r) => { const im = new Image(); im.onload = () => { IMG[s] = im; r(); }; im.onerror = () => r(); im.src = s; })));
+function fire(key, kind = 'pop') { if (!FIRED.has(key)) { FIRED.add(key); EV.push({ k: kind, t: CUR.t }); } }
+function pop(lt, d, key, dur = 0.45, kind = 'pop') { const p = (lt - d) / dur; if (p >= 0 && key) fire(key, kind); return p <= 0 ? 0 : back(p); }
+function rr(x, y, w, h, r) { Q.beginPath(); Q.roundRect(x, y, w, h, r); }
+function f(sz, w = 'S') { Q.font = `${sz}px ${w}, ${EMO}`; }
+function tx(s, x, y, sz, col = INK, w = 'S', al = 'left', mw = 0) { f(sz, w); if (mw) { const m = Q.measureText(s).width; if (m > mw) f(sz * mw / m, w); } Q.textAlign = al; Q.textBaseline = 'middle'; Q.fillStyle = col; Q.fillText(s, x, y); }
+function tw(s, sz, w = 'S') { f(sz, w); return Q.measureText(s).width; }
+function at(x, y, s, rot, fn, a = 1) { if (s <= 0.001 || a <= 0.001) return; Q.save(); Q.globalAlpha *= clamp(a); Q.translate(x, y); Q.rotate(rot || 0); Q.scale(s, s); fn(); Q.restore(); }
+// white card with soft shadow
+function card(x, y, w, h, r = 34, fill = '#fff') { Q.save(); Q.shadowColor = 'rgba(30,64,120,.18)'; Q.shadowBlur = 60; Q.shadowOffsetY = 22; Q.fillStyle = fill; rr(x, y, w, h, r); Q.fill(); Q.restore(); Q.strokeStyle = 'rgba(15,23,42,.06)'; Q.lineWidth = 2; rr(x, y, w, h, r); Q.stroke(); }
+function tile(x, y, sz, e, c1, c2) { const g = Q.createLinearGradient(x, y, x + sz, y + sz); g.addColorStop(0, c1); g.addColorStop(1, c2); Q.fillStyle = g; rr(x, y, sz, sz, sz * 0.26); Q.fill();
+  Q.font = `${sz * 0.56}px ${EMO}`; Q.textAlign = 'center'; Q.textBaseline = 'middle'; Q.fillText(e, x + sz / 2, y + sz / 2 + sz * 0.03); }
+function pill(x, y, s, bg, col, sz = 26, w = 'B', padx = 22, h = 0) { const m = tw(s, sz, w), hh = h || sz * 1.9; Q.fillStyle = bg; rr(x, y - hh / 2, m + padx * 2, hh, hh / 2); Q.fill(); tx(s, x + padx, y + 1, sz, col, w); return m + padx * 2; }
+function check(x, y, r, col = GREEN, p = 1) { Q.fillStyle = col; Q.beginPath(); Q.arc(x, y, r, 0, 7); Q.fill(); Q.strokeStyle = '#fff'; Q.lineWidth = r * 0.28; Q.lineCap = 'round'; Q.lineJoin = 'round';
+  Q.beginPath(); const a = [x - r * 0.42, y + r * 0.02], b = [x - r * 0.1, y + r * 0.34], c = [x + r * 0.45, y - r * 0.3]; Q.moveTo(...a); const k = clamp(p * 2); Q.lineTo(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k);
+  if (p > .5) { const k2 = clamp(p * 2 - 1); Q.lineTo(b[0] + (c[0] - b[0]) * k2, b[1] + (c[1] - b[1]) * k2); } Q.stroke(); }
+function lines(x, y, w, n, gap = 30, col = '#e2e8f0', p = 1, th = 14) { for (let i = 0; i < n; i++) { const k = clamp(p * n - i); if (k <= 0) break; Q.fillStyle = col; rr(x, y + i * gap, (i === n - 1 ? w * 0.6 : w) * eo(k), th, th / 2); Q.fill(); } }
+function winbar(x, y, w, title) { Q.fillStyle = '#f8fafc'; rr(x, y, w, 64, [34, 34, 0, 0]); Q.fill(); Q.fillStyle = LINE; Q.fillRect(x, y + 63, w, 2);
+  ['#f87171', '#fbbf24', '#4ade80'].forEach((c, i) => { Q.fillStyle = c; Q.beginPath(); Q.arc(x + 36 + i * 30, y + 32, 9, 0, 7); Q.fill(); }); tx(title, x + w / 2, y + 33, 24, MUT, 'S', 'center'); }
+function step(s, lt, key) { const a = pop(lt, 0.05, key, 0.4, 'whoosh'); at(W / 2, 250, 0.8 + 0.2 * a, 0, () => { const m = tw(s, 34, 'B') + 64; Q.fillStyle = '#1e293b'; rr(-m / 2, -34, m, 68, 18); Q.fill(); tx(s, 0, 1, 34, '#fff', 'B', 'center'); }, a); }
+// cursor: keyframes [[t,x,y,click?]] in scene-local time
+function cursor(lt, kf, key) { if (!kf || !kf.length || lt < kf[0][0] - 0.3) return; let x = kf[0][1], y = kf[0][2];
+  for (let i = 0; i < kf.length; i++) { const [t1, x1, y1] = kf[i]; if (lt >= t1) { x = x1; y = y1; } else { const [t0, x0, y0] = kf[i - 1] || kf[0]; const p = eio((lt - t0) / Math.max(0.01, t1 - t0)); x = x0 + (x1 - x0) * p; y = y0 + (y1 - y0) * p; break; } }
+  let press = 0; kf.forEach((k, i) => { if (k[3]) { const d = lt - k[0]; if (d >= 0) fire(key + 'c' + i, 'pop'); if (d >= 0 && d < 0.5) { press = Math.max(press, 1 - d / 0.5);
+    Q.strokeStyle = `rgba(37,99,235,${0.5 * (1 - d / 0.5)})`; Q.lineWidth = 6; Q.beginPath(); Q.arc(k[1], k[2], 20 + 70 * eo(d / 0.5), 0, 7); Q.stroke(); } } });
+  const a = clamp((lt - kf[0][0] + 0.3) / 0.3); at(x, y, 1 - 0.12 * press, 0, () => { Q.shadowColor = 'rgba(0,0,0,.35)'; Q.shadowBlur = 14; Q.shadowOffsetY = 6;
+    Q.beginPath(); Q.moveTo(0, 0); Q.lineTo(0, 58); Q.lineTo(14, 45); Q.lineTo(25, 69); Q.lineTo(35, 64); Q.lineTo(24, 41); Q.lineTo(42, 41); Q.closePath(); Q.fillStyle = '#111'; Q.fill(); Q.shadowColor = 'transparent';
+    Q.strokeStyle = '#fff'; Q.lineWidth = 4; Q.stroke(); }, a); }
+function stamp(lt, d, key, s, x, y, col = RED, rot = -0.18) { const p = (lt - d) / 0.35; if (p < 0) return; fire(key, 'stamp'); const sc = 1 + 1.2 * (1 - eo(p));
+  at(x, y, sc, rot, () => { const m = tw(s, 70, 'X') + 70; Q.strokeStyle = col; Q.lineWidth = 9; rr(-m / 2, -60, m, 120, 22); Q.stroke(); tx(s, 0, 4, 70, col, 'X', 'center'); }, clamp(p * 2)); }
+// ---------- background: soft blue gradient + floating glossy bubbles ----------
+function bg(t) { const g = Q.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d6e8fd'); g.addColorStop(0.5, '#e3effd'); g.addColorStop(1, '#cfe2fb'); Q.fillStyle = g; Q.fillRect(0, 0, W, H);
+  for (const b of BUB) { const y = ((b.y - t * b.v) % (H + 300) + H + 300) % (H + 300) - 150, x = b.x + Math.sin(t * b.w + b.ph) * 18;
+    const rg = Q.createRadialGradient(x - b.r * .35, y - b.r * .35, b.r * .05, x, y, b.r); rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(0.35, 'rgba(255,255,255,.25)'); rg.addColorStop(0.85, 'rgba(147,197,253,.25)'); rg.addColorStop(1, 'rgba(255,255,255,.55)');
+    Q.globalAlpha = b.a; Q.fillStyle = rg; Q.beginPath(); Q.arc(x, y, b.r, 0, 7); Q.fill(); Q.globalAlpha = 1; } }
+// ---------- scenes (card area centre ~ y 860) ----------
+const CY = 860;
+const SC = {
+  // 3 paid apps with ₹ price + big PAID stamp
+  paid(sc, lt) { const T = sc.tools; T.forEach((o, i) => { const a = pop(lt, 0.15 + i * 0.28, 'pd' + i), y = 470 + i * 250;
+      at(W / 2, y + 100, 0.85 + 0.15 * a, 0, () => { card(-400, -100, 800, 200); tile(-360, -62, 124, o.e, o.c1, o.c2); tx(o.n, -205, -18, 54, INK, 'X'); tx(o.s || 'Pro plan', -205, 38, 30, MUT, 'S');
+        const m = tw(o.p, 34, 'X') + 44; Q.fillStyle = '#fee2e2'; rr(370 - m, -28, m, 64, 32); Q.fill(); tx(o.p, 370 - m / 2, 5, 34, RED, 'X', 'center'); }, a); });
+    stamp(lt, 1.35, 'pdst', 'PAID 💸', W / 2, 1300); },
+  // github-like open source list with stars + FREE badges
+  repo(sc, lt) { const a = pop(lt, 0.1, 'rp', 0.5); at(W / 2, CY + 20, 0.9 + 0.1 * a, 0, () => { card(-430, -470, 860, 940); winbar(-430, -470, 860, 'github.com · open source');
+      tx('🔎  free alternative', -370, -340, 34, MUT, 'S'); Q.strokeStyle = LINE; Q.lineWidth = 3; rr(-390, -385, 780, 90, 24); Q.stroke();
+      sc.repos.forEach((o, i) => { const b = pop(lt, 0.6 + i * 0.32, 'rr' + i), y = -200 + i * 200; at(0, y, b, 0, () => { Q.fillStyle = '#f8fafc'; rr(-390, -80, 780, 160, 26); Q.fill();
+        tile(-365, -55, 110, o.e, o.c1, o.c2); tx(o.n, -230, -22, 42, INK, 'X', 'left', 400); tx('⭐ GitHub  ·  Open Source', -230, 30, 28, MUT, 'S');
+        const p = clamp((lt - 1.4 - i * 0.25) / 0.3); if (p > 0) { fire('rf' + i); at(300, 0, back(p), 0, () => { Q.fillStyle = '#dcfce7'; rr(-62, -32, 124, 64, 32); Q.fill(); tx('FREE', 0, 2, 30, GREEN, 'X', 'center'); }); } }, b); }); }, a);
+    cursor(lt, [[0.6, 860, 1500], [1.5, 820, 640], [1.65, 820, 640, 1], [2.4, 900, 1250]], 'rpc'); },
+  // paid → free swap
+  vs(sc, lt) { const a = pop(lt, 0.1, 'v0'), b = pop(lt, 0.9, 'v1', 0.5), o = sc.from, n = sc.to;
+    at(W / 2, 600, 0.85 + 0.15 * a, -0.02, () => { card(-360, -150, 720, 300, 34, '#fff'); tile(-320, -105, 150, o.e, o.c1, o.c2); tx(o.n, -140, -40, 52, INK, 'X', 'left', 470); tx(o.p, -140, 30, 36, RED, 'B');
+      if (lt > 0.7) { const k = eo((lt - 0.7) / 0.3); Q.strokeStyle = RED; Q.lineWidth = 7; Q.beginPath(); Q.moveTo(-140, 30); Q.lineTo(-140 + (tw(o.p, 36, 'B')) * k, 30); Q.stroke(); } }, a * (1 - 0.35 * clamp((lt - 1) / 0.4)));
+    at(W / 2, 830, back(clamp((lt - 0.6) / 0.4)), 0, () => { Q.fillStyle = BLUE; Q.beginPath(); Q.moveTo(-34, -40); Q.lineTo(34, -40); Q.lineTo(34, 0); Q.lineTo(62, 0); Q.lineTo(0, 56); Q.lineTo(-62, 0); Q.lineTo(-34, 0); Q.closePath(); Q.fill(); });
+    at(W / 2, 1110, 0.8 + 0.2 * b, 0.02 * (1 - b), () => { Q.save(); Q.shadowColor = 'rgba(37,99,235,.45)'; Q.shadowBlur = 70; card(-400, -180, 800, 360); Q.restore(); Q.strokeStyle = BLUE; Q.lineWidth = 6; rr(-400, -180, 800, 360, 34); Q.stroke();
+      tile(-355, -125, 170, n.e, n.c1, n.c2); tx(n.n, -150, -50, 56, INK, 'X', 'left', 520); tx(n.s, -150, 18, 32, MUT, 'S', 'left', 520);
+      const m = pill(-150, 92, '✓ FREE · Open Source', '#dcfce7', GREEN, 30, 'X'); }, b);
+    cursor(lt, [[1.0, 900, 1500], [1.9, 760, 1150], [2.05, 760, 1150, 1]], 'vsc'); },
+  // local AI chat window
+  chat(sc, lt) { const a = pop(lt, 0.1, 'ch', 0.5); at(W / 2, CY + 30, 0.9 + 0.1 * a, 0, () => { card(-440, -500, 880, 1000); winbar(-440, -500, 880, 'localhost:3000 · Open WebUI');
+      pill(-400, -385, '🦙 llama3 · Offline ✓', '#eef2ff', BLUE, 28, 'B'); pill(130, -385, '₹0 / month', '#dcfce7', GREEN, 28, 'X');
+      const q = sc.q, k = clamp((lt - 0.5) / 1.0), qs = q.slice(0, Math.floor(q.length * k)); if (k > 0) { const m = Math.min(640, tw(q, 32, 'S') + 60); Q.fillStyle = BLUE; rr(380 - m, -300, m, 90, [30, 30, 6, 30]); Q.fill(); tx(qs, 380 - m + 30, -255, 32, '#fff', 'S'); }
+      const r = clamp((lt - 1.7) / 1.6); if (r > 0) { fire('chr'); tile(-400, -170, 70, '🤖', '#e0e7ff', '#c7d2fe'); Q.fillStyle = '#f1f5f9'; rr(-310, -180, 680, 380, [6, 30, 30, 30]); Q.fill();
+        sc.a.forEach((s, i) => { const kk = clamp(r * sc.a.length - i); if (kk > 0) tx(s.slice(0, Math.ceil(s.length * kk)), -280, -130 + i * 64, 30, INK, 'S', 'left', 620); }); }
+      Q.strokeStyle = LINE; Q.lineWidth = 3; rr(-400, 330, 800, 100, 50); Q.stroke(); tx('Message…', -350, 381, 30, '#94a3b8', 'R'); Q.fillStyle = BLUE; Q.beginPath(); Q.arc(345, 380, 34, 0, 7); Q.fill(); tx('➤', 345, 382, 30, '#fff', 'B', 'center'); }, a);
+    cursor(lt, [[0.3, 900, 1600], [1.3, 880, 1240], [1.45, 880, 1240, 1], [2.6, 960, 1320]], 'chc'); },
+  // design canvas being built
+  design(sc, lt) { const a = pop(lt, 0.1, 'ds', 0.5); at(W / 2, CY + 40, 0.9 + 0.1 * a, 0, () => { card(-450, -520, 900, 1040); winbar(-450, -520, 900, sc.app + ' · design.penpot.app');
+      Q.fillStyle = '#f8fafc'; Q.fillRect(-450, -455, 190, 975); tx('Layers', -425, -410, 26, MUT, 'B'); ['Title', 'Badge', 'Shape', 'Photo', 'Bg'].forEach((s, i) => { const k = clamp((lt - 0.5 - i * 0.3) / 0.3); if (k > 0) tx('▢ ' + s, -425, -350 + i * 56, 26, INK, 'S'); });
+      const X0 = -220, Y0 = -430, PW = 620, PH = 900; Q.fillStyle = '#fff'; Q.strokeStyle = LINE; Q.lineWidth = 3; rr(X0, Y0, PW, PH, 18); Q.stroke();
+      const s1 = eo((lt - 0.4) / 0.5); if (s1 > 0) { const g = Q.createLinearGradient(X0, Y0, X0 + PW, Y0 + PH); g.addColorStop(0, '#fde68a'); g.addColorStop(1, '#f472b6'); Q.globalAlpha = s1; Q.fillStyle = g; rr(X0 + 20, Y0 + 20, PW - 40, PH - 40, 14); Q.fill(); Q.globalAlpha = 1; }
+      const s2 = back(clamp((lt - 0.9) / 0.45)); if (s2 > 0) { fire('dsc'); at(X0 + PW / 2, Y0 + 430, s2, 0, () => { Q.fillStyle = 'rgba(255,255,255,.9)'; Q.beginPath(); Q.arc(0, 0, 170, 0, 7); Q.fill(); Q.font = `170px ${EMO}`; Q.textAlign = 'center'; Q.textBaseline = 'middle'; Q.fillText('👟', 0, 8); }); }
+      const s3 = back(clamp((lt - 1.4) / 0.45)); if (s3 > 0) { fire('dst'); at(X0 + PW / 2, Y0 + 130, s3, 0, () => tx('MEGA SALE', 0, 0, 78, '#1e1b4b', 'X', 'center')); }
+      const s4 = back(clamp((lt - 1.9) / 0.45)); if (s4 > 0) { fire('dsb'); at(X0 + PW / 2, Y0 + 720, s4, -0.05, () => { Q.fillStyle = '#1e1b4b'; rr(-170, -55, 340, 110, 55); Q.fill(); tx('50% OFF', 0, 3, 52, '#fde68a', 'X', 'center'); }); }
+      if (lt > 2.3) { Q.strokeStyle = BLUE; Q.lineWidth = 4; Q.setLineDash([12, 10]); rr(X0 + 155, Y0 + 650, 310, 140, 8); Q.stroke(); Q.setLineDash([]); } }, a);
+    cursor(lt, [[0.6, 950, 1600], [1.4, 720, 680], [1.5, 720, 680, 1], [2.3, 700, 1450], [2.45, 700, 1450, 1]], 'dsk'); },
+  // video editor with timeline
+  video(sc, lt) { const a = pop(lt, 0.1, 'vd', 0.5); at(W / 2, CY + 40, 0.9 + 0.1 * a, 0, () => { card(-450, -520, 900, 1040); winbar(-450, -520, 900, sc.app + ' · video editor');
+      const pv = Q.createLinearGradient(-400, -430, 400, 40); pv.addColorStop(0, '#312e81'); pv.addColorStop(1, '#0ea5e9'); Q.fillStyle = pv; rr(-400, -430, 800, 450, 20); Q.fill();
+      const ph = (lt * 0.9) % 1; Q.font = `150px ${EMO}`; Q.textAlign = 'center'; Q.textBaseline = 'middle'; Q.fillText(['🏖️', '🌄', '🏙️'][Math.floor(lt * 0.9) % 3], 0, -205);
+      Q.fillStyle = 'rgba(255,255,255,.9)'; Q.beginPath(); Q.arc(-340, -10 - 30, 0, 0, 7); Q.fill();
+      const tracks = [['#a78bfa', [0, 0.35, 0.62]], ['#34d399', [0.1, 0.5]], ['#f472b6', [0, 0.8]]]; tracks.forEach(([c, xs], r) => { const y = 120 + r * 110; Q.fillStyle = '#f1f5f9'; rr(-400, y, 800, 84, 14); Q.fill();
+        xs.forEach((x0, j) => { const k = eo((lt - 0.4 - r * 0.25 - j * 0.15) / 0.4); if (k <= 0) return; fire('cl' + r + j); const w = (r === 2 ? 760 : 240) * k; Q.fillStyle = c; rr(-395 + x0 * 760, y + 8, Math.min(w, 760 - x0 * 760), 68, 10); Q.fill(); }); });
+      const px = -400 + 800 * clamp((lt - 0.6) / Math.max(2, (sc._D || 4) - 0.8)); Q.fillStyle = RED; Q.fillRect(px - 2, 100, 5, 330); Q.beginPath(); Q.moveTo(px - 16, 92); Q.lineTo(px + 18, 92); Q.lineTo(px + 1, 115); Q.fill();
+      tx('🎬 Export  ·  1080p  ·  MP4', -400, 470, 30, MUT, 'B'); }, a);
+    stamp(lt, 1.9, 'vdst', 'NO WATERMARK ✓', W / 2, 1290, GREEN, -0.08);
+    cursor(lt, [[0.6, 950, 1600], [1.5, 860, 1330], [1.65, 860, 1330, 1]], 'vdc'); },
+  // three free tools, check marks
+  trio(sc, lt) { sc.tools.forEach((o, i) => { const a = pop(lt, 0.15 + i * 0.25, 'tr' + i), y = 480 + i * 240;
+      at(W / 2, y + 100, 0.85 + 0.15 * a, 0, () => { card(-400, -95, 800, 190); tile(-360, -58, 116, o.e, o.c1, o.c2); tx(o.n, -215, -16, 50, INK, 'X', 'left', 440); tx('Open Source · Free forever', -215, 36, 28, MUT, 'S');
+        const k = clamp((lt - 0.9 - i * 0.25) / 0.35); if (k > 0) { fire('tc' + i); check(330, 0, 44, GREEN, k); } }, a); }); },
+  // comment box: type keyword → post
+  comment(sc, lt) { const a = pop(lt, 0.1, 'cm', 0.5); at(W / 2, CY, 0.9 + 0.1 * a, 0, () => { card(-430, -330, 860, 660); tile(-380, -280, 110, '🌱', '#bbf7d0', '#22c55e'); tx(S.brand, -250, -245, 44, INK, 'X'); tx('3 free tools · links in DM', -250, -195, 28, MUT, 'S');
+      lines(-380, -110, 760, 3, 44, '#e2e8f0', clamp((lt - 0.2) / 0.6), 18);
+      Q.strokeStyle = LINE; Q.lineWidth = 3; rr(-380, 60, 760, 100, 50); Q.stroke(); const kw = sc.kw, k = clamp((lt - 1.0) / 0.6); const s = kw.slice(0, Math.ceil(kw.length * k));
+      if (k > 0) tx(s, -340, 111, 40, INK, 'X'); else tx('Add a comment…', -340, 111, 30, '#94a3b8', 'R');
+      const posted = lt > 2.0; if (posted) fire('cmp'); pill(150, 111, posted ? 'Posted ✓' : 'Post', posted ? '#dcfce7' : BLUE, posted ? GREEN : '#fff', 30, 'X');
+      if (posted) { const p = eo((lt - 2.0) / 0.4); at(0, 240, p, 0, () => { tile(-380, -40, 80, '🙂', '#fde68a', '#f59e0b'); tx('you', -280, -18, 28, MUT, 'B'); tx(kw + '  🔥', -280, 22, 36, INK, 'X'); }); } }, a);
+    cursor(lt, [[0.4, 900, 1500], [0.9, 600, 975], [0.95, 600, 975, 1], [1.8, 760, 975], [1.95, 760, 975, 1]], 'cmc'); },
+  // follow card
+  follow(sc, lt) {
+    if (lt > 1.5) { const p = lt - 1.5; for (let i = 0; i < 26; i++) { const ang = i * 2.4, sp = 300 + (i * 37) % 300, x = W / 2 + Math.cos(ang) * sp * p, y = CY - 60 + Math.sin(ang) * sp * p + 500 * p * p; Q.globalAlpha = clamp(1 - p / 1.4); Q.fillStyle = ['#60a5fa', '#f472b6', '#facc15', '#34d399'][i % 4]; Q.fillRect(x, y, 16, 16); Q.globalAlpha = 1; } }
+    const a = pop(lt, 0.1, 'fl', 0.5); at(W / 2, CY, 0.9 + 0.1 * a, 0, () => { card(-420, -300, 840, 600); tile(-90, -250, 180, '🌱', '#bbf7d0', '#22c55e'); tx(S.brand, 0, -20, 56, INK, 'X', 'center'); tx('Free AI tools · daily', 0, 40, 30, MUT, 'S', 'center');
+      const done = lt > 1.5; if (done) fire('flf', 'stamp'); const k = back(clamp((lt - 1.5) / 0.35)); at(0, 170, done ? 0.9 + 0.1 * k : 1, 0, () => { const s = done ? 'Following ✓' : 'Follow', m = tw(s, 40, 'X') + 120; Q.fillStyle = done ? '#e2e8f0' : BLUE; rr(-m / 2, -50, m, 100, 50); Q.fill(); tx(s, 0, 3, 40, done ? INK : '#fff', 'X', 'center'); }); }, a);
+    cursor(lt, [[0.4, 900, 1500], [1.3, 560, 1050], [1.45, 560, 1050, 1]], 'flc'); },
+};
+// ---------- caption: 1–3 words at a time, blue highlight ----------
+function parts(s) { const o = []; s.split(/(\*[^*]+\*)/).forEach(p => { if (!p) return; o.push(p.startsWith('*') ? { s: p.slice(1, -1), hl: 1 } : { s: p, hl: 0 }); }); return o; }
+function caption(sc, lt) { const ws = sc._w; if (!ws.length) return; const prog = clamp(lt / (sc._sp || 1)); let cur = 0; for (let k = 0; k < ws.length; k++) if (ws[k].a <= prog) cur = k;
+  const G = sc._g, gi = G.findIndex(g => cur >= g[0] && cur < g[1]), grp = ws.slice(G[gi][0], G[gi][1]); const SZ = 76, gap = 22; f(SZ, 'X');
+  const wd = grp.map(w => Q.measureText(w.s).width), tot = wd.reduce((a, b) => a + b, 0) + gap * (grp.length - 1), fit = Math.min(1, 980 / tot);
+  const gs = back(clamp((prog - ws[G[gi][0]].a) * (sc._sp || 1) / 0.18)); Q.save(); Q.translate(W / 2, 1560); Q.scale(fit * (0.85 + 0.15 * gs), fit * (0.85 + 0.15 * gs));
+  let x = -tot / 2; Q.textAlign = 'center'; Q.textBaseline = 'middle'; grp.forEach((w, k) => { f(SZ, 'X'); Q.fillStyle = w.hl ? BLUE : INK; Q.globalAlpha = G[gi][0] + k <= cur ? 1 : 0.25; Q.fillText(w.s, x + wd[k] / 2, 0); Q.globalAlpha = 1; x += wd[k] + gap; }); Q.restore(); }
+// ---------- API ----------
+window.setup = (spec) => { S = spec; const R = rng(spec.seed || 3); FIRED = new Set(); EV = [];
+  BUB = Array.from({ length: 34 }, () => ({ x: R() * W, y: R() * (H + 300), r: 30 + R() * 110, v: 12 + R() * 30, w: 0.3 + R() * 0.6, ph: R() * 6, a: 0.55 + R() * 0.45 }));
+  for (const sc of S.scenes) { const ws = []; parts(sc.cap).forEach(p => p.s.trim().split(/\s+/).filter(Boolean).forEach(s => { if (/^[.,!?…—-]+$/.test(s) && ws.length) ws[ws.length - 1].s += s; else ws.push({ s, hl: p.hl }); })); const tot = ws.reduce((a, w) => a + w.s.length + 2, 0); let acc = 0; ws.forEach(w => { w.a = acc / tot; acc += w.s.length + 2; }); sc._w = ws;
+    f(76, 'X'); sc._g = []; let a = 0, sum = 0; ws.forEach((w, k) => { const ww = Q.measureText(w.s).width + 22; if (k > a && (k - a >= 3 || sum + ww > 900)) { sc._g.push([a, k]); a = k; sum = 0; } sum += ww; }); sc._g.push([a, ws.length]); }
+  return S.scenes.length; };
+window.draw = (t) => { CUR.t = t; let i = 0; for (let k = 0; k < S.scenes.length; k++) if (S.scenes[k].t0 <= t) i = k;
+  const sc = S.scenes[i], nx = S.scenes[i + 1], D = (nx ? nx.t0 : S.total) - sc.t0, lt = t - sc.t0; sc._sp = sc.speak || D; sc._D = D;
+  bg(t); if (sc.step) step(sc.step, lt, 'st' + i);
+  const out = nx ? clamp((t - (nx.t0 - 0.2)) / 0.2) : 0; Q.save(); Q.globalAlpha = 1 - out; Q.translate(W / 2, CY); Q.scale(1 - 0.08 * out, 1 - 0.08 * out); Q.translate(-W / 2, -CY); Q.translate(0, Math.sin(t * 1.2) * 6);
+  SC[sc.type](sc, lt, D, i); Q.restore(); caption(sc, lt);
+  tx('@' + S.brand.toLowerCase().replace(/[^a-z0-9]/g, ''), W / 2, 1860, 28, 'rgba(15,23,42,.35)', 'B', 'center');
+  Q.fillStyle = BLUE; Q.fillRect(0, H - 8, W * t / S.total, 8);
+  const ev = EV; EV = []; return { img: C.toDataURL('image/jpeg', 0.92), ev }; };
+</script></body></html>

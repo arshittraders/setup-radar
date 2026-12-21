@@ -1,0 +1,25 @@
+{
+ "seed": 3, "page": "ui.html", "brand": "Digital For Grow",
+ "voice": "mg/voice/dfgalt-hi-IN-MadhurNeural.mp3", "segs": "mg/voice/dfgalt-hi-IN-MadhurNeural-segs.json",
+ "scenes": [
+  {"type": "paid", "cap": "ChatGPT, Canva, CapCut… inke *paise* dena band karo!",
+   "tools": [{"e": "💬", "n": "ChatGPT", "s": "Plus plan", "p": "₹₹₹/month", "c1": "#d1fae5", "c2": "#10b981"},
+             {"e": "🎨", "n": "Canva", "s": "Pro plan", "p": "₹₹₹/year", "c1": "#e0e7ff", "c2": "#8b5cf6"},
+             {"e": "🎬", "n": "CapCut", "s": "Pro plan", "p": "₹₹₹/month", "c1": "#e5e7eb", "c2": "#111827"}]},
+  {"type": "repo", "cap": "Kyunki *GitHub* par inke *free*, open source version maujood hain.",
+   "repos": [{"e": "🦙", "n": "Open WebUI + Ollama", "st": "100K+", "c1": "#f1f5f9", "c2": "#cbd5e1"},
+             {"e": "🖌️", "n": "Penpot", "st": "30K+", "c1": "#fce7f3", "c2": "#ec4899"},
+             {"e": "🎞️", "n": "Shotcut", "st": "10K+", "c1": "#dbeafe", "c2": "#3b82f6"}]},
+  {"type": "vs", "step": "NO. 1 · CHATGPT → OPEN WEBUI", "cap": "Number 1 — ChatGPT ki jagah, *Open WebUI* aur *Ollama*.",
+   "from": {"e": "💬", "n": "ChatGPT Plus", "p": "₹₹₹ / month", "c1": "#d1fae5", "c2": "#10b981"},
+   "to": {"e": "🦙", "n": "Open WebUI + Ollama", "s": "Apne laptop par AI", "c1": "#f1f5f9", "c2": "#cbd5e1"}},
+  {"type": "chat", "step": "NO. 1 · LAPTOP PAR AI", "cap": "Apne laptop par hi *AI* chalao, bina kisi *monthly plan* ke.",
+   "q": "Mujhe 5 reel ideas do", "a": ["1. Ek din mein 3 AI tools", "2. Free logo kaise banayein", "3. Phone se reel editing", "4. 60 sec mein resume", "5. Free website builder"]},
+  {"type": "design", "step": "NO. 2 · CANVA → PENPOT", "app": "Penpot", "cap": "Number 2 — Canva ki jagah, *Penpot*. Poster, thumbnail, design, sab *free*."},
+  {"type": "video", "step": "NO. 3 · CAPCUT → SHOTCUT", "app": "Shotcut", "cap": "Number 3 — CapCut ki jagah, *Shotcut*. Video editing, bina *watermark*."},
+  {"type": "trio", "cap": "Teeno *open source* hain, yaani hamesha ke liye *free*.",
+   "tools": [{"e": "🦙", "n": "Open WebUI + Ollama", "c1": "#f1f5f9", "c2": "#cbd5e1"}, {"e": "🖌️", "n": "Penpot", "c1": "#fce7f3", "c2": "#ec4899"}, {"e": "🎞️", "n": "Shotcut", "c1": "#dbeafe", "c2": "#3b82f6"}]},
+  {"type": "comment", "kw": "FREE", "cap": "Teeno ke link chahiye? Comment karo *FREE*."},
+  {"type": "follow", "cap": "Aur aise hi free tools ke liye, *Digital For Grow* ko follow karo!"}
+ ]
+}
