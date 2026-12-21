@@ -112,3 +112,9 @@ anything that failed. If something could not be fixed, say so plainly.
   Before writing Tingu scripts: `select username, likes, comments, posted_at, left(caption,100) from style_refs where posted_at > now()-interval '10 days' order by likes desc limit 10`
   → copy only FORMAT/TOPIC/HOOK (e.g. "That one friend in every group", "Average X in a day", "X ❌ Y ✅", festival situation,
   twist ending "wait for the end", "Tag your friend" CTA). Never his jokes, characters, names or catchphrases.
+
+## Images / release limit (21 Dec)
+- Release `studio-debug` hit GitHub's hard limit of 1000 assets → every upload to it failed (HTTP 422). Run imggen.yml with input `out=imggen/out`
+  → JPGs are committed to the repo instead (no release needed). Sessions may not create/edit/delete releases; clean-up of old assets needs Himanshu's OK.
+- Krishna: images → `kb/aN/p1..p7.png` (1080x1920), then `python3 kb/build.py N` (audio + timeline) AND `node kb/render.js N` (video, ~8 min) → copy kb/out/kbN.mp4 to ship/.
+- SDXL draws Lord Jagannath wrongly → show temple/light instead. LOOK at every silhouette panel (it once drew a hanging-like figure in a tree → never use).
