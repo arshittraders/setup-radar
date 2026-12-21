@@ -1,0 +1,138 @@
+{
+ "slug": "claude-android-apps",
+ "keyword": "ALARM",
+ "seed": 34,
+ "accent": [
+  13,
+  148,
+  136
+ ],
+ "accent2": [
+  234,
+  88,
+  12
+ ],
+ "titleword": "ALARM",
+ "folder": "ALARM",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg3334-Charon.mp3",
+ "segs": "dfg/assets/dfg3334-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "Alag-alag app mat kholo",
+   "big": [
+    "ALARM? MEETING?",
+    [
+     "BAS BOLO!",
+     "acc"
+    ],
+    "CLAUDE KAREGA"
+   ],
+   "sizes": [
+    110,
+    180,
+    110
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Android"
+   ],
+   "cap": "*Alarm* lagana ho, ya *meeting* yaad rakhni ho… ab, alag-alag app mat kholo. Bas, *Claude se bolo*!"
+  },
+  {
+   "line": 10,
+   "type": "checks",
+   "title": "CLAUDE + ANDROID",
+   "items": [
+    "Free plan par bhi",
+    "Clock, Calendar",
+    "Messages, Maps"
+   ],
+   "dt": 0.7,
+   "cap": "*Android* par, Claude app… aapke phone ki *apps ke saath*, kaam karti hai. *Har plan* par."
+  },
+  {
+   "line": 11,
+   "type": "chat",
+   "title": "Claude app",
+   "user": "Kal subah 7 baje ka alarm laga do",
+   "steps": [
+    "Baat samjhi",
+    "Clock app",
+    "Alarm set"
+   ],
+   "step_dt": 0.8,
+   "cap": "Jaise, likho… *kal subah, saat baje* ka, alarm laga do. Aur *Clock app* mein, alarm set."
+  },
+  {
+   "line": 12,
+   "type": "chat",
+   "title": "Claude app",
+   "user": "Shukravaar 4 baje meeting jod do",
+   "steps": [
+    "Calendar dekha",
+    "Event banaya"
+   ],
+   "step_dt": 0.9,
+   "cap": "*Calendar* mein, meeting daalni hai? Bolo… *shukravaar, shaam chaar baje*, meeting jod do."
+  },
+  {
+   "line": 13,
+   "type": "checks",
+   "title": "MESSAGE + EMAIL",
+   "items": [
+    "Claude draft banaye",
+    "Aap padho",
+    "Aap hi bhejo"
+   ],
+   "dt": 0.9,
+   "cap": "Message, ya email likhna hai? Claude, *draft* bana deta hai… *aap padho*, aur bhejo khud."
+  },
+  {
+   "line": 14,
+   "type": "usecase",
+   "num": "02",
+   "icon": "title",
+   "title": "Paas mein kya hai?",
+   "sub": "map + raasta",
+   "cap": "Paas mein, *chai ki dukaan* chahiye? *Map* par dikha dega… aur raasta bhi, khol dega."
+  },
+  {
+   "line": 15,
+   "type": "checks",
+   "title": "PERMISSION",
+   "items": [
+    "Calendar",
+    "Location",
+    "Allow once bhi hai"
+   ],
+   "dt": 0.9,
+   "cap": "Pehli baar mein, *calendar* aur *location* ki, permission maangega… chaho, to sirf *ek baar*, allow karo."
+  },
+  {
+   "line": 16,
+   "type": "checks",
+   "title": "DARO MAT",
+   "items": [
+    "Purane message nahi padhta",
+    "Send aap dabate ho"
+   ],
+   "dt": 1.5,
+   "cap": "Aur daro mat… Claude, aapke *purane message*, nahi padhta. Aur *bhejne ka button*, aap hi dabate ho."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *ALARM* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

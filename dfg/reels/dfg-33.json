@@ -1,0 +1,138 @@
+{
+ "slug": "claude-design",
+ "keyword": "DESIGN",
+ "seed": 33,
+ "accent": [
+  219,
+  39,
+  119
+ ],
+ "accent2": [
+  37,
+  99,
+  235
+ ],
+ "titleword": "DESIGN",
+ "folder": "DESIGN",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg3334-Charon.mp3",
+ "segs": "dfg/assets/dfg3334-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Design nahi aata?",
+   "big": [
+    "POSTER",
+    [
+     "BANA DEGA",
+     "acc"
+    ],
+    "CLAUDE"
+   ],
+   "sizes": [
+    170,
+    165,
+    170
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "*Poster* banana hai, par design nahi aata? Koi baat nahi… *Claude* se bolo, wo bana dega!"
+  },
+  {
+   "line": 1,
+   "type": "checks",
+   "title": "CLAUDE DESIGN",
+   "items": [
+    "Free plan par bhi",
+    "Web + desktop",
+    "Mobile app"
+   ],
+   "dt": 0.6,
+   "cap": "Iska naam hai, *Claude Design*… aur ye, *free plan* par bhi hai."
+  },
+  {
+   "line": 2,
+   "type": "chat",
+   "title": "Claude chat",
+   "user": "Meri bakery ka poster banao, pink",
+   "steps": [
+    "Baat samjhi",
+    "Design banaya",
+    "Canvas khula"
+   ],
+   "step_dt": 0.8,
+   "cap": "Chat mein, bas itna likho… *meri bakery ka poster* banao, *gulaabi* rang mein."
+  },
+  {
+   "line": 3,
+   "type": "checks",
+   "title": "KYA-KYA BANEGA?",
+   "items": [
+    "Website ka page",
+    "App ki screen",
+    "Form",
+    "1-page brochure"
+   ],
+   "dt": 0.8,
+   "cap": "Sirf poster nahi… *website* ka page, *app* ki screen, form, ya ek page ka *brochure* bhi."
+  },
+  {
+   "line": 4,
+   "type": "checks",
+   "title": "BADLAAV KARO",
+   "items": [
+    "Chat mein bolo",
+    "Canvas par edit"
+   ],
+   "dt": 1.6,
+   "cap": "Pasand nahi aaya? *Chat mein bolo*… rang badlo, heading badi karo. Ya *canvas* par, khud edit kar lo."
+  },
+  {
+   "line": 5,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Apni photo jodo",
+   "sub": "ya screenshot",
+   "cap": "Apni dukaan ki *photo*, ya *screenshot* bhi, jod do… design, aapke kaam ke hisaab se, banega."
+  },
+  {
+   "line": 6,
+   "type": "checks",
+   "title": "EXPORT KARO",
+   "items": [
+    "PDF",
+    "PPTX",
+    "HTML"
+   ],
+   "dt": 0.6,
+   "cap": "Taiyaar ho gaya? *PDF, PPT*, ya *HTML* mein, export kar lo."
+  },
+  {
+   "line": 7,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Limit jaldi kharch",
+    "Saaf-saaf batao"
+   ],
+   "dt": 1.6,
+   "cap": "Bas dhyaan rakho… bada design, aapki *limit*, jaldi kharch karta hai. Isliye, ek baar mein, *saaf-saaf* batao."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *DESIGN* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
