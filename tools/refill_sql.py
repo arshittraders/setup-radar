@@ -56,7 +56,7 @@ def job(j):
     assert len(yt)<=100,yt
     return dict(ch=ch,f=f,dur=dur,title=title,post_at=f'2026-12-{day}T{tm}:00+05:30',tag=f'refill{day}:{f}',plan=p)
 if __name__=='__main__':
-    day=int(sys.argv[1]);R=[job(j) for j in J if j[0]==day];assert len(R)==10
+    day=int(sys.argv[1]);R=[job(j) for j in J if j[0]==day and (len(sys.argv)<3 or (j[1]==KB)==(sys.argv[2]=='kb'))]
     b=json.dumps(R,ensure_ascii=False);assert '$zz$' not in b
     print(f"""insert into studio_jobs (channel_id,created_by,kind,status,title,part,duration,post_at,ready_at,story_text,video_path,plan)
 select c.id,(select j.created_by from studio_jobs j where j.channel_id=c.id and j.created_by is not null order by j.created_at desc limit 1),'own','ready',r->>'title','',(r->>'dur')::numeric,(r->>'post_at')::timestamptz,now(),r->>'tag','https://raw.githubusercontent.com/arshittraders/setup-radar/main/ship/'||(r->>'f'),r->'plan'
