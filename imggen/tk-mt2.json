@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with glasses, long braid and yellow sweater standing around an old tape recorder on a table, curious, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6500
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with glasses, long braid and yellow sweater pressing a button on an old tape recorder, determined face, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6502
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a wooden wall shaking with dust and cracks, no people, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6504
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a secret wooden door creaking open, dark stone passage behind it, no people, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6506
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with short brown hair in green hoodie looking into a dark stone passage, holding a lantern",
+  "out": "cmp-tk-mt2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6508
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, tall Indian teen boy with red cap and white t-shirt, happy amazed face, close-up, golden light on his face, stone cave",
+  "out": "cmp-tk-mt2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6510
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an open wooden treasure chest full of gold coins, bright golden light, stone cave, no people",
+  "out": "cmp-tk-mt2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6512
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket, Indian teen girl with short brown hair in green hoodie and tall Indian teen boy with red cap and white t-shirt celebrating with raised hands, golden light, stone cave",
+  "out": "cmp-tk-mt2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6514
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with glasses, long braid and yellow sweater standing around an old tape recorder on a table, curious, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt2-1b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6501
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with glasses, long braid and yellow sweater pressing a button on an old tape recorder, determined face, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt2-2b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6503
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a wooden wall shaking with dust and cracks, no people, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt2-3b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6505
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a secret wooden door creaking open, dark stone passage behind it, no people, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt2-4b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6507
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and Indian teen girl with short brown hair in green hoodie looking into a dark stone passage, holding a lantern",
+  "out": "cmp-tk-mt2-5b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6509
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, tall Indian teen boy with red cap and white t-shirt, happy amazed face, close-up, golden light on his face, stone cave",
+  "out": "cmp-tk-mt2-6b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6511
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an open wooden treasure chest full of gold coins, bright golden light, stone cave, no people",
+  "out": "cmp-tk-mt2-7b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6513
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket, Indian teen girl with short brown hair in green hoodie and tall Indian teen boy with red cap and white t-shirt celebrating with raised hands, golden light, stone cave",
+  "out": "cmp-tk-mt2-8b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6515
+ }
+]

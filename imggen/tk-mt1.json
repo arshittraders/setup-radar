@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and three friends looking at a big mountain, seen from behind, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6400
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket, wide eyes, listening, close-up, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6402
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with short brown hair in green hoodie and Indian teen girl with glasses, long braid and yellow sweater whispering, scared and excited, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6404
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, four teen friends walking on a path towards an old wooden cabin, seen from behind, far view, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6406
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old wooden cabin with a broken door, dark inside, no people, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6408
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with glasses, long braid and yellow sweater surprised, looking at an old tape recorder on a table, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6410
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old tape recorder on a wooden table, glowing sound waves, no people, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6412
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a secret door opening in a wooden wall, light coming out, no people, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6414
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket and three friends looking at a big mountain, seen from behind, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-1b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6401
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue denim jacket, wide eyes, listening, close-up, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-2b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6403
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with short brown hair in green hoodie and Indian teen girl with glasses, long braid and yellow sweater whispering, scared and excited, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-3b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6405
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, four teen friends walking on a path towards an old wooden cabin, seen from behind, far view, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-4b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6407
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old wooden cabin with a broken door, dark inside, no people, foggy mountain at night, full moon",
+  "out": "cmp-tk-mt1-5b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6409
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with glasses, long braid and yellow sweater surprised, looking at an old tape recorder on a table, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt1-6b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6411
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old tape recorder on a wooden table, glowing sound waves, no people, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt1-7b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6413
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a secret door opening in a wooden wall, light coming out, no people, inside old wooden cabin, lantern light",
+  "out": "cmp-tk-mt1-8b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6415
+ }
+]

@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie sitting on a bed watching a glowing old television, bedroom at night, blue glow",
+  "out": "cmp-tk-ct1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6200
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old television screen showing colorful swirling spiral shapes, no people, bedroom at night, blue glow",
+  "out": "cmp-tk-ct1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6202
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie amazed, bright white light on their faces, bedroom at night, blue glow",
+  "out": "cmp-tk-ct1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6204
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt covering his eyes with his arm, bright light, bedroom at night, blue glow",
+  "out": "cmp-tk-ct1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6206
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie surprised, looking up, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6208
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, trees hanging from the sky and floating houses upside down, wide view, no people, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6210
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with straight brown hair in red hoodie, wide eyes, amazed, close-up, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6212
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a dark laughing cartoon shadow silhouette with glowing smile, no people, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6214
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie sitting on a bed watching a glowing old television, bedroom at night, blue glow",
+  "out": "cmp-tk-ct1-1b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6201
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old television screen showing colorful swirling spiral shapes, no people, bedroom at night, blue glow",
+  "out": "cmp-tk-ct1-2b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6203
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie amazed, bright white light on their faces, bedroom at night, blue glow",
+  "out": "cmp-tk-ct1-3b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6205
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt covering his eyes with his arm, bright light, bedroom at night, blue glow",
+  "out": "cmp-tk-ct1-4b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6207
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie surprised, looking up, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct1-5b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6209
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, trees hanging from the sky and floating houses upside down, wide view, no people, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct1-6b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6211
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with straight brown hair in red hoodie, wide eyes, amazed, close-up, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct1-7b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6213
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a dark laughing cartoon shadow silhouette with glowing smile, no people, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct1-8b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6215
+ }
+]

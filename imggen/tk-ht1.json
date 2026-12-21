@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket entering, excited, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6000
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old magic hat with golden sparkles on a dusty wooden shelf, no people, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6002
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt wearing an old magic hat, swirling purple mist around him, confused, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6004
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt standing alone, small, seen from behind, wide shot, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6006
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie, worried face, shouting, close-up, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6008
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, tall Indian teen boy with curly hair in green jacket looking at a glowing wristwatch, determined face, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6010
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a spooky white cartoon ghost with glowing eyes floating between trees, no people, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6012
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt, scared face, wide eyes, close-up, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6014
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket entering, excited, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-1b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6001
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, an old magic hat with golden sparkles on a dusty wooden shelf, no people, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-2b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6003
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt wearing an old magic hat, swirling purple mist around him, confused, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-3b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6005
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt standing alone, small, seen from behind, wide shot, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht1-4b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6007
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie, worried face, shouting, close-up, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-5b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6009
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, tall Indian teen boy with curly hair in green jacket looking at a glowing wristwatch, determined face, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht1-6b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6011
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a spooky white cartoon ghost with glowing eyes floating between trees, no people, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht1-7b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6013
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt, scared face, wide eyes, close-up, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht1-8b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6015
+ }
+]

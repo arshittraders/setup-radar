@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket looking at each other, determined, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6100
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie pulling a magic hat with both hands, golden sparkles, effort on her face, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6102
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket shouting, hands around mouth, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6104
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt, happy relieved smile, close-up, warm light, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6106
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket standing close together, planning, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6108
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a spooky white cartoon ghost with glowing eyes floating above a forest path, no people, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6110
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket shouting bravely with raised fists, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6112
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a puff of white smoke, Indian teen boy with messy black hair in blue t-shirt, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket jumping with joy, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6114
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket looking at each other, determined, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-ht2-1b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6101
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie pulling a magic hat with both hands, golden sparkles, effort on her face, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-2b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6103
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket shouting, hands around mouth, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-3b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6105
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt, happy relieved smile, close-up, warm light, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-4b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6107
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue t-shirt, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket standing close together, planning, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-5b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6109
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a spooky white cartoon ghost with glowing eyes floating above a forest path, no people, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-6b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6111
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket shouting bravely with raised fists, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-7b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6113
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a puff of white smoke, Indian teen boy with messy black hair in blue t-shirt, Indian teen girl with long brown hair in pink hoodie and tall Indian teen boy with curly hair in green jacket jumping with joy, dark misty forest at night, moonlight",
+  "out": "cmp-tk-ht2-8b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6115
+ }
+]

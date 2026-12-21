@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans and Indian teen girl with brown ponytail in pink jacket and jeans standing at the door, holding a flashlight, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6600
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a pair of old glowing green shoes on a dusty wooden floor, no people, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6602
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans wearing glowing green shoes, surprised, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6604
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans, worried shocked face, close-up, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6606
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans surrounded by swirling dark shadows, wide shot, dark stormy shadow land, twisted trees, purple sky",
+  "out": "cmp-tk-sh1-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6608
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans, scared face, wide eyes, close-up, dark stormy shadow land, twisted trees, purple sky",
+  "out": "cmp-tk-sh1-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6610
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans holding a pair of glowing green shoes, determined face, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6612
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans and Indian teen girl with brown ponytail in pink jacket and jeans standing together, looking around, scared, dark stormy shadow land, twisted trees, purple sky",
+  "out": "cmp-tk-sh1-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6614
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans and Indian teen girl with brown ponytail in pink jacket and jeans standing at the door, holding a flashlight, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-1b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6601
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a pair of old glowing green shoes on a dusty wooden floor, no people, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-2b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6603
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans wearing glowing green shoes, surprised, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-3b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6605
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans, worried shocked face, close-up, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-4b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6607
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans surrounded by swirling dark shadows, wide shot, dark stormy shadow land, twisted trees, purple sky",
+  "out": "cmp-tk-sh1-5b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6609
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans, scared face, wide eyes, close-up, dark stormy shadow land, twisted trees, purple sky",
+  "out": "cmp-tk-sh1-6b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6611
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans holding a pair of glowing green shoes, determined face, dusty old attic, cobwebs, moonlight from window",
+  "out": "cmp-tk-sh1-7b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6613
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans and Indian teen girl with brown ponytail in pink jacket and jeans standing together, looking around, scared, dark stormy shadow land, twisted trees, purple sky",
+  "out": "cmp-tk-sh1-8b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6615
+ }
+]

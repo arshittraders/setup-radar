@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans looking around amazed, wide shot, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6700
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans, wide eyes, happy excited, close-up, warm light, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6702
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian ghost man with white beard in grey suit, faintly glowing, transparent floating behind a stack of books, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6704
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans talking to kind old Indian ghost man with white beard in grey suit, faintly glowing, transparent, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6706
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian ghost man with white beard in grey suit, faintly glowing, transparent, serious wise face, portrait, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6708
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans and Indian teen girl with brown ponytail in pink jacket and jeans standing together, surprised, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6710
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans and Indian teen girl with brown ponytail in pink jacket and jeans talking, serious determined faces, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6712
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian ghost man with white beard in grey suit, faintly glowing, transparent watching from behind a bookshelf, dark corner, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6714
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans looking around amazed, wide shot, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-1b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6701
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans, wide eyes, happy excited, close-up, warm light, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-2b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6703
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian ghost man with white beard in grey suit, faintly glowing, transparent floating behind a stack of books, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-3b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6705
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with brown ponytail in pink jacket and jeans talking to kind old Indian ghost man with white beard in grey suit, faintly glowing, transparent, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-4b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6707
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian ghost man with white beard in grey suit, faintly glowing, transparent, serious wise face, portrait, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-5b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6709
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans and Indian teen girl with brown ponytail in pink jacket and jeans standing together, surprised, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-6b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6711
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with messy black hair in blue hoodie and jeans and Indian teen girl with brown ponytail in pink jacket and jeans talking, serious determined faces, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-7b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6713
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, kind old Indian ghost man with white beard in grey suit, faintly glowing, transparent watching from behind a bookshelf, dark corner, ancient dusty library, tall bookshelves, lantern light",
+  "out": "cmp-tk-sh2-8b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6715
+ }
+]

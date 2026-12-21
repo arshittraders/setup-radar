@@ -1,0 +1,130 @@
+[
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie walking, looking around, wide shot, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-1.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6300
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, small silhouettes of people walking on an upside-down street in the sky, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-2.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6302
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie searching, determined faces, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-3.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6304
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt pointing at something shining far away, excited, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-4.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6306
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a small smiling Indian boy with curly hair in white kurta, curious eyes, portrait, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-5.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6308
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a large ornate golden key standing in the ground, glowing, no people, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-6.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6310
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with straight brown hair in red hoodie holding a large golden key with both hands, hopeful face, golden light, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-7.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6312
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt looking at a golden key in his hand, shocked face, bedroom at night, blue glow",
+  "out": "cmp-tk-ct2-8.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6314
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie walking, looking around, wide shot, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-1b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6301
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, small silhouettes of people walking on an upside-down street in the sky, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-2b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6303
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt and Indian teen girl with straight brown hair in red hoodie searching, determined faces, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-3b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6305
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt pointing at something shining far away, excited, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-4b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6307
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a small smiling Indian boy with curly hair in white kurta, curious eyes, portrait, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-5b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6309
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, a large ornate golden key standing in the ground, glowing, no people, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-6b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6311
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen girl with straight brown hair in red hoodie holding a large golden key with both hands, hopeful face, golden light, surreal upside-down dream world, purple sky, floating trees hanging downward",
+  "out": "cmp-tk-ct2-7b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6313
+ },
+ {
+  "prompt": "2D Indian cartoon animation still, bold outlines, cel shading, Indian teen boy with curly black hair in green t-shirt looking at a golden key in his hand, shocked face, bedroom at night, blue glow",
+  "out": "cmp-tk-ct2-8b.png",
+  "w": 896,
+  "h": 512,
+  "steps": 4,
+  "seed": 6315
+ }
+]
