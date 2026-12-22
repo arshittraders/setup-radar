@@ -131,7 +131,7 @@ async function bizRender(J, plan) {
   for (const s of B.scenes) if (!/^https?:/.test(s.img) && !fs.existsSync(s.img)) s.img = (B.photos || [])[0] || null;
   // 2) voice: one natural voice for the whole reel
   const voice = fem ? 'Kore' : 'Puck';
-  const style = en ? 'Speak in warm, natural Indian English like a real person from this business talking to a customer face to face — genuine, friendly, gently persuasive, natural pauses. Never robotic, never like an announcer. Say exactly:'
+  const style = B.creator ? 'Speak like an engaging Hindi YouTube Shorts narrator — natural, expressive, matching the mood of the content (curious for facts, warm for stories, devotional for bhakti, playful for comedy), natural pauses, never robotic. Say exactly:' : en ? 'Speak in warm, natural Indian English like a real person from this business talking to a customer face to face — genuine, friendly, gently persuasive, natural pauses. Never robotic, never like an announcer. Say exactly:'
     : 'Speak in natural, warm, conversational Hindi like a real person from this business talking to a customer face to face — genuine, friendly, gently persuasive, with natural pauses and real feeling. Never robotic, never like a radio announcer. Say exactly:';
   const lines = [...B.scenes.map((s) => s.say), B.cta_say || B.cta];
   const W = async (text, v, st) => { await pace(); return sup({ action: 'w_tts', job_id: J.id, text, voice: v, style: st }); };
