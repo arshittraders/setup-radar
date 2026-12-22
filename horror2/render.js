@@ -65,7 +65,8 @@ ff([...inputs, '-filter_complex', filt.join(';'), '-map', '[a]', '-t', TOTAL.toF
   const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await pg.goto('file://' + path.join(__dirname, 'tpl.html')); await pg.evaluate(() => document.fonts.ready);
   await pg.addScriptTag({ content: CAP.CLIENT });
-  await pg.evaluate((d) => window.setup(d), { segs, knocks, scenes: P.scenes, title: P.title, question: P.question, brand: P.brand || '' });
+  await pg.evaluate((d) => window.setup(d), { segs, knocks, scenes: P.scenes, imgs: (P.img_files || []).map((f) => (f ? 'file://' + f : null)), title: P.title, question: P.question, brand: P.brand || '' });
+  await pg.evaluate(() => window.IMGS_READY || true);
   const enc = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', W('audio.m4a'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', W('out.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   const frames = Math.ceil(TOTAL * FPS), thumbF = Math.round(0.9 * FPS);
   for (let f = 0; f < frames; f++) {

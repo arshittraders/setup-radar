@@ -43,6 +43,8 @@ jobs:
           $HOME/vf/bin/pip install -q -U numpy pyarrow "transformers==4.49.0" "datasets==3.3.2" "huggingface_hub<0.30"
           $HOME/vf/bin/pip install -q "torch==2.7.1" "torchaudio==2.7.1" --index-url https://download.pytorch.org/whl/cpu
           $HOME/vf/bin/python -c "import f5_tts, transformers; print('f5 ok')" && echo "F5_PY=$HOME/vf/bin/python" >> $GITHUB_ENV
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\n~/.cache/pip", key: hf-sdxl-turbo-v1 }
       - name: Render (stays on duty ~5h, picks new jobs within a minute)
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |

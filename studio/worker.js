@@ -127,7 +127,7 @@ async function bizRender(J, plan) {
   // 1) images: client photos first, the rest free SDXL-Turbo
   const want = [];
   B.scenes.forEach((s, i) => { const ph = (B.photos || [])[i]; if (ph) s.img = ph; else { s.img = path.join(job, 'img', `s${i}.png`); want.push({ prompt: s.img_prompt || `${B.cat} business in India, warm light, photorealistic`, out: s.img, aspect: '9:16', seed: 101 + i * 7 }); } });
-  if (want.length) { fs.writeFileSync(path.join(job, 'sd.json'), JSON.stringify(want)); try { sh('python3', [path.join(__dirname, '..', 'imggen', 'sdxl.py'), path.join(job, 'sd.json')]); } catch (e) { console.log('sdxl failed', e.message); } }
+  if (want.length) { fs.writeFileSync(path.join(job, 'sd.json'), JSON.stringify(want)); try { if (!global.SD_OK) { sh('bash', [path.join(__dirname, '..', 'imggen', 'setup.sh')]); global.SD_OK = 1; } sh('python3', [path.join(__dirname, '..', 'imggen', 'sdxl.py'), path.join(job, 'sd.json')]); } catch (e) { console.log('sdxl failed', e.message); } }
   for (const s of B.scenes) if (!/^https?:/.test(s.img) && !fs.existsSync(s.img)) s.img = (B.photos || [])[0] || null;
   // 2) voice: one natural voice for the whole reel
   const voice = fem ? 'Kore' : 'Puck';
@@ -210,6 +210,13 @@ async function one() {
         if (!j || !j.pcm) throw new Error('horror voice: ' + JSON.stringify(j).slice(0, 200));
         fs.writeFileSync(path.join(job, `a${i}.pcm`), Buffer.from(j.pcm, 'base64'));
         sh('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String((/rate=(\d+)/.exec(j.mime || '') || [0, 24000])[1]), '-ac', '1', '-i', path.join(job, `a${i}.pcm`), path.join(job, `a${i}.wav`)]); }
+      if ((plan.imgs || []).length) {   // 22 Dec: per-video free SDXL cartoon-horror images (Khauf Daastaan) instead of the 12 code-drawn scenes
+        fs.mkdirSync(path.join(job, 'img'), { recursive: true }); const seed = 1000 + Math.floor(Math.random() * 9e5);
+        const want = plan.imgs.map((pr, k) => ({ prompt: pr, out: path.join(job, 'img', `h${k}.png`), aspect: '9:16', steps: 4, seed: seed + k * 13 }));
+        fs.writeFileSync(path.join(job, 'sd.json'), JSON.stringify(want));
+        try { if (!global.SD_OK) { sh('bash', [path.join(__dirname, '..', 'imggen', 'setup.sh')]); global.SD_OK = 1; } sh('python3', [path.join(__dirname, '..', 'imggen', 'sdxl.py'), path.join(job, 'sd.json')]); } catch (e) { console.log('horror sdxl failed', e.message); }
+        plan.img_files = want.map((w) => (fs.existsSync(w.out) ? w.out : null));
+        if (plan.img_files.filter(Boolean).length < Math.ceil(want.length / 2)) { console.log('horror imgs missing → code scenes'); delete plan.img_files; } }
       fs.writeFileSync(path.join(job, 'story.json'), JSON.stringify(plan));
       sh('node', [path.join(__dirname, '..', 'horror2', 'render.js'), job]);
     } else if (J.kind === 'xr') {   // Explainer Reel (xr/build.mjs, HyperFrames): given voice mp3 + exact word timings (ElevenLabs alignment)
