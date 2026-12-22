@@ -1,0 +1,226 @@
+[
+ {
+  "prompt": "a young Indian village woman in a simple green saree kneeling in prayer before a small glowing shrine in a mud house at dawn, soft divine golden light, oil lamp, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4000
+ },
+ {
+  "prompt": "a young Indian village woman in a simple green saree kneeling in prayer before a small glowing shrine in a mud house at dawn, soft divine golden light, oil lamp, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p1b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9000
+ },
+ {
+  "prompt": "a peaceful Maharashtra village on the bank of a wide river at sunrise, a young woman in green saree carrying a brass water pot, temple spire in distance, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4001
+ },
+ {
+  "prompt": "a peaceful Maharashtra village on the bank of a wide river at sunrise, a young woman in green saree carrying a brass water pot, temple spire in distance, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p2b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9001
+ },
+ {
+  "prompt": "a young Indian woman in green saree grinding grain on a stone chakki in a mud house courtyard, calm devoted face, morning light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4002
+ },
+ {
+  "prompt": "a young Indian woman in green saree grinding grain on a stone chakki in a mud house courtyard, calm devoted face, morning light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p3b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9002
+ },
+ {
+  "prompt": "a long procession of Indian pilgrims in white with saffron flags and small cymbals walking on a village road, a young woman watching from a doorway with longing, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4003
+ },
+ {
+  "prompt": "a long procession of Indian pilgrims in white with saffron flags and small cymbals walking on a village road, a young woman watching from a doorway with longing, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p4b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9003
+ },
+ {
+  "prompt": "a sad young Indian woman in green saree sitting tied with a rope to a wooden pillar inside a dim village house, praying with closed eyes, a ray of soft light falls on her, gentle not scary, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4004
+ },
+ {
+  "prompt": "a sad young Indian woman in green saree sitting tied with a rope to a wooden pillar inside a dim village house, praying with closed eyes, a ray of soft light falls on her, gentle not scary, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p5b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9004
+ },
+ {
+  "prompt": "inside a village house, warm divine golden light fills the room, a glowing graceful figure of light seen from behind gently untying a rope, the young woman in green saree looks up amazed, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4005
+ },
+ {
+  "prompt": "inside a village house, warm divine golden light fills the room, a glowing graceful figure of light seen from behind gently untying a rope, the young woman in green saree looks up amazed, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p6b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9005
+ },
+ {
+  "prompt": "a happy Indian family with folded hands in a clean glowing village courtyard, flowers, oil lamps, a young woman in green saree smiling, joyful devotion, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p7.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4006
+ },
+ {
+  "prompt": "a happy Indian family with folded hands in a clean glowing village courtyard, flowers, oil lamps, a young woman in green saree smiling, joyful devotion, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb40p7b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9006
+ },
+ {
+  "prompt": "an Indian saint in white dhoti and saffron shawl gently pouring water from a small copper pot into the mouth of a tired donkey lying on desert sand, compassion, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p1.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4100
+ },
+ {
+  "prompt": "an Indian saint in white dhoti and saffron shawl gently pouring water from a small copper pot into the mouth of a tired donkey lying on desert sand, compassion, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p1b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9100
+ },
+ {
+  "prompt": "a group of Indian pilgrims in saffron leaving the ghats of an ancient holy city on a river at sunrise, carrying kavad poles with small copper pots, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p2.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4101
+ },
+ {
+  "prompt": "a group of Indian pilgrims in saffron leaving the ghats of an ancient holy city on a river at sunrise, carrying kavad poles with small copper pots, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p2b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9101
+ },
+ {
+  "prompt": "Indian pilgrims walking a long dusty road under a hot sun carrying kavad poles on shoulders, an elderly saint in front with a calm smile, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p3.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4102
+ },
+ {
+  "prompt": "Indian pilgrims walking a long dusty road under a hot sun carrying kavad poles on shoulders, an elderly saint in front with a calm smile, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p3b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9102
+ },
+ {
+  "prompt": "a tired grey donkey lying on hot cracked desert sand under a blazing sun, sad eyes, an empty dusty road, no blood, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p4.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4103
+ },
+ {
+  "prompt": "a tired grey donkey lying on hot cracked desert sand under a blazing sun, sad eyes, an empty dusty road, no blood, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p4b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9103
+ },
+ {
+  "prompt": "an elderly Indian saint in white dhoti kneeling beside a tired donkey on sand, gently stroking its head, worried pilgrims standing behind him, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p5.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4104
+ },
+ {
+  "prompt": "an elderly Indian saint in white dhoti kneeling beside a tired donkey on sand, gently stroking its head, worried pilgrims standing behind him, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p5b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9104
+ },
+ {
+  "prompt": "a grey donkey standing up happily on desert sand, an elderly Indian saint smiling with an empty copper pot, pilgrims amazed, soft golden light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p6.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4105
+ },
+ {
+  "prompt": "a grey donkey standing up happily on desert sand, an elderly Indian saint smiling with an empty copper pot, pilgrims amazed, soft golden light, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p6b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9105
+ },
+ {
+  "prompt": "a glowing ancient stone Shiva lingam with flowers and bel leaves in a temple by the sea, oil lamps, divine golden light, no people, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p7.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 4106
+ },
+ {
+  "prompt": "a glowing ancient stone Shiva lingam with flowers and bel leaves in a temple by the sea, oil lamps, divine golden light, no people, rich painterly Indian devotional art, warm golden light, saffron and gold palette, highly detailed oil painting",
+  "out": "cmp-kb41p7b.png",
+  "w": 576,
+  "h": 1024,
+  "steps": 4,
+  "seed": 9106
+ }
+]
