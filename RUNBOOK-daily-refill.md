@@ -119,3 +119,10 @@ anything that failed. If something could not be fixed, say so plainly.
 - Krishna: images → `kb/aN/p1..p7.png` (1080x1920), then `python3 kb/build.py N` (audio + timeline) AND `node kb/render.js N` (video, ~8 min) → copy kb/out/kbN.mp4 to ship/.
 - SDXL draws Lord Jagannath wrongly → show temple/light instead. LOOK at every silhouette panel (it once drew a hanging-like figure in a tree → never use).
 - edge-tts.yml: pass `out=heb/v` / `ggb/v` / `tgb/v` → mp3s are committed there (copy to builders/ggw/v, builders/tgw/v). cb-vc.yml with `out` set skips the release upload.
+
+## AI credits out (22 Dec)
+- Gemini prepaid (402) + OpenAI (no credits) both empty → Agam News w_news fails. Fallback: dispatch news-daily.yml with
+  `sample=1 fetch_only=1` (commits news/manual/req.json with today's picked headlines), write the script yourself into
+  news/manual/agam-MMDD.json as {"script": {date_hi, intro, items[{city, tag, headline, text, src, img}], outro}} (same rules as
+  w_news: only facts in headline/snippet, neutral, no names in crime, town once), requeue the error job, dispatch with `script=<path>`.
+- Krishna/DFG/History voices: use edge source (kb-free `edge`, cb-vc edge) — works without Gemini.
