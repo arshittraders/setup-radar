@@ -14,6 +14,8 @@ on:
     inputs:
       sample: { required: false, default: '' }
       free: { required: false, default: '' }   # '1' = free Gemini voice (story + fixed lines) instead of the ElevenLabs clone
+      fetch_only: { required: false, default: '' }   # '1' (with sample=1) = only fetch+pick headlines → commit news/manual/req.json (when AI credits are out)
+      script: { required: false, default: '' }   # repo path to a hand-written {"script": {...}} → used instead of w_news (Gemini/OpenAI)
 permissions: { contents: write, id-token: write }
 concurrency: { group: news-daily, cancel-in-progress: false }
 jobs:
@@ -48,7 +50,8 @@ jobs:
           TOWNS="$(P towns)"; case "$TOWNS" in *Punjab*) ;; *) TOWNS="$TOWNS,Punjab";; esac
           python3 sr/news/fetch.py "$TOWNS" w/items.json
           python3 sr/news/pick.py w/items.json "$TOWNS" "$(P n)" w/req.json
-          node sr/news/call.js w_news w/req.json > w/resp.json
+          if [ "${{ inputs.fetch_only }}" = "1" ]; then mkdir -p sr/news/manual && cp w/req.json sr/news/manual/req.json && cd sr && git config user.name news-bot && git config user.email news-bot@users.noreply.github.com && git add news/manual/req.json && git commit -qm "news: manual req.json" && git pull -q --rebase && git push -q; exit 0; fi
+          if [ -n "${{ inputs.script }}" ]; then cp "sr/${{ inputs.script }}" w/resp.json; else node sr/news/call.js w_news w/req.json > w/resp.json; fi
           python3 - <<'PY'
           import json; s = json.load(open('w/resp.json'))['script']; j = json.load(open('w/job.json'))
           if j['plan'].get('date_hi'): s['date_hi'] = j['plan']['date_hi']
