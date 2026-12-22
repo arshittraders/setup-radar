@@ -371,5 +371,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile"
+ },
+ {
+  "keyword": "WRITE",
+  "reel": "dfg-35",
+  "used_on": "2026-12-24",
+  "name": "Claude Quick write (free, Desktop)",
+  "repo": "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop"
+ },
+ {
+  "keyword": "MAC",
+  "reel": "dfg-36",
+  "used_on": "2026-12-24",
+  "name": "Claude Quick entry on Mac (free)",
+  "repo": "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac"
  }
 ]

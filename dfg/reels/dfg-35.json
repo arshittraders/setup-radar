@@ -1,0 +1,139 @@
+{
+ "slug": "claude-quick-write",
+ "keyword": "WRITE",
+ "seed": 35,
+ "accent": [
+  79,
+  70,
+  229
+ ],
+ "accent2": [
+  22,
+  163,
+  74
+ ],
+ "titleword": "WRITE",
+ "folder": "WRITE",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg3536-Charon.mp3",
+ "segs": "dfg/assets/dfg3536-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Typing se thak gaye?",
+   "big": [
+    "BOLO",
+    [
+     "CLAUDE LIKHEGA",
+     "acc"
+    ],
+    "KAHIN BHI"
+   ],
+   "sizes": [
+    180,
+    120,
+    150
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Desktop app"
+   ],
+   "cap": "*Email* type karte-karte, ungliyaan thak gayi? Ab *bolo*… aur Claude, aapke *cursor* par, khud likh dega!"
+  },
+  {
+   "line": 1,
+   "type": "checks",
+   "title": "QUICK WRITE",
+   "items": [
+    "Free plan par bhi",
+    "Windows + Mac",
+    "Claude Desktop app"
+   ],
+   "dt": 0.7,
+   "cap": "Iska naam hai, *Quick write*… Claude *Desktop* app mein. Free plan par bhi, *Windows* aur *Mac*, dono par."
+  },
+  {
+   "line": 2,
+   "type": "settings",
+   "step": "CHALU KARO",
+   "path": "Settings › Desktop app › Quick write",
+   "active": 0,
+   "flip": 2.0,
+   "rows": [
+    [
+     "Dictate anywhere",
+     false
+    ]
+   ],
+   "cap": "Chalu karna aasan: *Settings* mein, Desktop app kholo… aur *Dictate anywhere*, ON kar do."
+  },
+  {
+   "line": 3,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Right Ctrl dabao",
+   "sub": "bolo + chhod do",
+   "cap": "Ab, Windows par, *Right Ctrl* dabakar rakho… bolo, aur chhod do. Aapke shabd, *wahin type* ho jayenge."
+  },
+  {
+   "line": 4,
+   "type": "chat",
+   "title": "Quick write",
+   "user": "Is message ka pyaar se jawab likho",
+   "steps": [
+    "Right Ctrl + Right Shift",
+    "Jawab taiyaar"
+   ],
+   "step_dt": 0.9,
+   "cap": "Jawab likhwana hai? *Right Ctrl* aur *Right Shift*, dabakar bolo… is message ka, *pyaar se* jawab likho."
+  },
+  {
+   "line": 5,
+   "type": "chat",
+   "title": "Quick write",
+   "user": "Ise chhota aur saaf kar do",
+   "steps": [
+    "Text select kiya",
+    "Naya text"
+   ],
+   "step_dt": 0.9,
+   "cap": "Koi line badalni hai? Pehle use *select* karo, phir bolo… ise, *chhota aur saaf* kar do."
+  },
+  {
+   "line": 6,
+   "type": "checks",
+   "title": "GALTI HO GAYI?",
+   "items": [
+    "Esc dabao",
+    "Kaam cancel"
+   ],
+   "dt": 0.8,
+   "cap": "Galti se daba diya? Bas, *Esc* dabao… aur kaam, *cancel*."
+  },
+  {
+   "line": 7,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Password field mein nahi",
+    "Bhejne se pehle padho"
+   ],
+   "dt": 1.6,
+   "cap": "Aur ye, *password* wali jagah par, kabhi type nahi karta. Phir bhi, bhejne se pehle, ek baar *padh* zaroor lena."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *WRITE* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "slug": "claude-quick-entry-mac",
+ "keyword": "MAC",
+ "seed": 36,
+ "accent": [
+  234,
+  88,
+  12
+ ],
+ "accent2": [
+  8,
+  145,
+  178
+ ],
+ "titleword": "MAC",
+ "folder": "MAC",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg3536-Charon.mp3",
+ "segs": "dfg/assets/dfg3536-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "Mac users ke liye",
+   "big": [
+    "APP MAT",
+    [
+     "BADLO",
+     "acc"
+    ],
+    "CLAUDE YAHIN"
+   ],
+   "sizes": [
+    150,
+    190,
+    130
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Mac"
+   ],
+   "cap": "*Mac* par kaam karte-karte, Claude se kuch poochhna hai? *App badalne* ki zaroorat nahi!"
+  },
+  {
+   "line": 10,
+   "type": "checks",
+   "title": "QUICK ENTRY",
+   "items": [
+    "Free plan par bhi",
+    "Claude Desktop app",
+    "Sirf Mac"
+   ],
+   "dt": 0.7,
+   "cap": "Iska naam hai, *Quick entry*… Mac par, Claude Desktop app mein. Aur ye, *free plan* par bhi hai."
+  },
+  {
+   "line": 11,
+   "type": "usecase",
+   "num": "01",
+   "icon": "rocket",
+   "title": "Option 2 baar",
+   "sub": "chhota box khulega",
+   "cap": "Kisi bhi app mein, *Option* key ko, *do baar* dabao… aur Claude ka, chhota sa box, khul jayega."
+  },
+  {
+   "line": 12,
+   "type": "chat",
+   "title": "Quick entry",
+   "user": "Excel mein VLOOKUP kaise lagaun?",
+   "steps": [
+    "Enter dabaya",
+    "Nayi chat"
+   ],
+   "step_dt": 0.8,
+   "cap": "Sawaal likho, *Enter* dabao… aur *nayi chat*, shuru."
+  },
+  {
+   "line": 13,
+   "type": "checks",
+   "title": "SCREENSHOT",
+   "items": [
+    "Hissa gher lo",
+    "Message mein juda"
+   ],
+   "dt": 1.2,
+   "cap": "Screen par koi *error*, ya chart dikh raha hai? Mouse se, us hisse ko *gher lo*… screenshot, seedhe message mein jud jayega."
+  },
+  {
+   "line": 14,
+   "type": "usecase",
+   "num": "02",
+   "icon": "folder",
+   "title": "Window share",
+   "sub": "click karo bas",
+   "cap": "Ya kisi app ki, *window* par click karo… uska poora content, Claude ko *mil jayega*."
+  },
+  {
+   "line": 15,
+   "type": "checks",
+   "title": "BOLKAR POOCHHO",
+   "items": [
+    "Caps Lock dabao",
+    "Bolo",
+    "Caps Lock = stop"
+   ],
+   "dt": 0.9,
+   "cap": "Type nahi karna? *Caps Lock* dabao, bolo… aur phir se, Caps Lock dabakar, *rok do*."
+  },
+  {
+   "line": 16,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Screen recording permission",
+    "Sirf Mac par"
+   ],
+   "dt": 1.4,
+   "cap": "Bas, pehli baar, *screen recording* ki, permission deni hogi. Aur ye, *sirf Mac* par hai."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *MAC* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
