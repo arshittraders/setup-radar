@@ -227,7 +227,7 @@ async function one() {
         sh('ffmpeg', ['-y', '-v', 'error', '-i', path.join(job, 'voice.mp3'), '-ac', '1', '-ar', '44100', path.join(job, 'voice_al.wav')]);
         sh('ffmpeg', ['-y', '-v', 'error', '-i', path.join(job, 'voice_al.wav'), '-c:a', 'libmp3lame', '-q:a', '2', path.join(job, 'voice.mp3')]);   // WhatsApp ogg/m4a → real mp3
         const CAP = require('../shorts/captions'); W = (await CAP.wordTimes(path.join(job, 'voice_al.wav'), S.lines.map((l) => l.text).join(' '))).map((x) => ({ start: +x.s.toFixed(3), end: +x.e.toFixed(3), word: x.w })); }
-      else {   // free voice: Gemini TTS per line (Studio w_tts) → trimmed wavs + 0.4 s gaps; segs come from exact durations
+      else if (!plan.voice_url) {   // free voice: Gemini TTS per line (Studio w_tts)  [23 Dec fix: was a bare else → client/EL voice got replaced by Gemini] → trimmed wavs + 0.4 s gaps; segs come from exact durations
         const parts = [], dur = (f) => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();
         let t = 0; freeSegs = [];
         const W = async (text, voice, style) => { await pace(); return sup({ action: 'w_tts', job_id: J.id, text, voice, style }); };
