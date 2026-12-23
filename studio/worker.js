@@ -248,6 +248,16 @@ async function one() {
       // line windows from the word list (TTS text = line texts joined by blank lines, so word order == line token order)
       let k = 0; const segs = freeSegs || (plan.segs && plan.segs.length === S.lines.length ? plan.segs : null) || S.lines.map((l) => { const n = String(l.text).split(/\s+/).filter(Boolean).length; const a = W[Math.min(k, W.length - 1)], b = W[Math.min(k + n - 1, W.length - 1)]; k += n; return [+(a ? a.start : 0).toFixed(2), +(b ? b.end : 0).toFixed(2)]; });
       if (!W.length && !freeSegs && !(plan.segs && plan.segs.length === S.lines.length)) throw new Error('xr: no word timings');
+      const xrImgs = [];   // 23 Dec: per-scene illustrations (reel clients) — Gemini image (w_img), free SDXL fallback
+      if ((plan.imgs || []).some(Boolean)) {
+        const sdNeed = [];
+        for (let i = 0; i < S.lines.length; i++) { const pr = plan.imgs[i]; if (!pr) continue; const out = path.join(job, `xi${i}.png`);
+          try { await pace(); const r = await sup({ action: 'w_img', job_id: J.id, prompt: pr, aspect: '1:1' }); if (r && r.url) { fs.writeFileSync(out, Buffer.from(await (await fetch(r.url)).arrayBuffer())); xrImgs[i] = out; continue; } console.log('xr img', i, JSON.stringify(r).slice(0, 160)); } catch (e) { console.log('xr img err', i, e.message); }
+          sdNeed.push({ prompt: pr, out, aspect: '1:1', steps: 4, seed: 4242 + i * 7 }); }
+        if (sdNeed.length) { try { if (!global.SD_OK) { sh('bash', [path.join(R, 'imggen', 'setup.sh')]); global.SD_OK = 1; } fs.writeFileSync(path.join(job, 'xsd.json'), JSON.stringify(sdNeed)); sh('python3', [path.join(R, 'imggen', 'sdxl.py'), path.join(job, 'xsd.json')]); } catch (e) { console.log('xr sdxl', e.message); }
+          for (const x of sdNeed) if (fs.existsSync(x.out)) xrImgs[S.lines.findIndex((_, k) => path.join(job, `xi${k}.png`) === x.out)] = x.out; }
+        S.lines.forEach((l, i) => { if (xrImgs[i]) l.img = `assets/xi${i}.png`; else delete l.img; });
+      }
       for (const [f, v] of [['script.json', S], ['segs.json', segs], ['words.json', W]]) fs.writeFileSync(path.join(job, f), JSON.stringify(v));
       const P = (f) => path.join(job, f);
       sh('python3', [path.join(R, 'graphic', 'mix.py'), P('voice.mp3'), P('sfx.json'), P('mix.wav'), P('amp.json')]);
@@ -255,6 +265,7 @@ async function one() {
       fs.copyFileSync(P('proj/sfx.json'), P('sfx.json'));
       sh('python3', [path.join(R, 'graphic', 'mix.py'), P('voice.mp3'), P('sfx.json'), P('mix.wav'), P('amp.json')]);
       fs.mkdirSync(P('proj/assets'), { recursive: true }); fs.copyFileSync(P('mix.wav'), P('proj/assets/mix.wav'));
+      xrImgs.forEach((f, i) => { if (f) fs.copyFileSync(f, P(`proj/assets/xi${i}.png`)); });
       execFileSync('npx', ['-y', 'hyperframes@latest', 'render', '--quality', 'delivery', '-o', P('out.mp4')], { cwd: P('proj'), stdio: ['ignore', 'inherit', 'inherit'], timeout: 30 * 60e3, env: { ...process.env, HYPERFRAMES_NO_TELEMETRY: '1', DO_NOT_TRACK: '1', HYPERFRAMES_NO_UPDATE_CHECK: '1' } });
       sh('ffmpeg', ['-y', '-v', 'error', '-ss', '7.5', '-i', P('out.mp4'), '-frames:v', '1', '-q:v', '3', P('thumb.jpg')]);
     } else if (J.kind === 'toon') await toonRender(J, plan); else {

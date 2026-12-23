@@ -83,8 +83,35 @@ const bgJS = (id, th, dur) => th === 'ray'
 // ---------- widgets (all on white cards, dark text) ----------
 const CARD = `background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(20,10,60,.22),0 2px 0 rgba(255,255,255,.6) inset;color:#16122B`;
 const SFX = [];
+// 23 Dec: picture scene — big illustrated card (Ken Burns + tilt-in + flash), headline sticker, emoji sticker, key-word punch
+function photo(id, l, dur, start, w) {
+  const head = String(w.head || (w.items && w.items[0] && (Array.isArray(w.items[0]) ? w.items[0][1] : w.items[0])) || '').slice(0, 40);
+  const emo = w.emoji || pick(['⚡', '🔥', '💡', '🚨', '👀', '😱', '🎯', '🧠']);
+  const tilt = pick([-5, 5, -3, 4]), zx = pick([-30, 30, 0]), zy = pick([-24, 0, 20]);
+  const css = `#${id} .ph{position:absolute;left:70px;right:70px;top:430px;height:960px;border-radius:44px;overflow:hidden;box-shadow:0 40px 90px rgba(10,6,40,.35);border:12px solid #fff;background:#111}
+    #${id} .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+    #${id} .ph .gl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+    #${id} .ph .fl{position:absolute;inset:0;background:#fff;opacity:0}
+    #${id} .ps{position:absolute;left:110px;right:110px;top:1270px;text-align:center}
+    #${id} .ps span{display:inline-block;padding:16px 34px;border-radius:22px;background:${P.acc};color:#fff;font:900 46px/1.15 Montserrat;box-shadow:0 14px 34px rgba(0,0,0,.3);transform:rotate(${-tilt / 2}deg)}
+    #${id} .pe{position:absolute;right:40px;top:380px;width:170px;height:170px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font:110px/1 'Noto Color Emoji','Apple Color Emoji',sans-serif;box-shadow:0 18px 40px rgba(0,0,0,.25)}`;
+  const html = `<div class="ph" id="${id}-ph"><img id="${id}-im" src="${l.img}"><div class="gl"></div><div class="fl" id="${id}-fl"></div></div>
+    ${head ? `<div class="ps" id="${id}-ps"><span>${esc(head)}</span></div>` : ''}<div class="pe" id="${id}-pe">${emo}</div>`;
+  const kt = (l.words || []).filter((x) => x.key).map((x) => r2(Math.max(0.3, x.st - start))).slice(0, 3);
+  const js = `tl.fromTo('#${id}-ph',{scale:.55,rotation:${tilt * 2},opacity:0,y:120},{scale:1,rotation:${tilt / 3},opacity:1,y:0,duration:.55,ease:'back.out(1.6)'},.05);
+    tl.fromTo('#${id}-fl',{opacity:.85},{opacity:0,duration:.35},.12);
+    tl.fromTo('#${id}-im',{scale:1.22,x:${zx},y:${zy}},{scale:1.04,x:${-zx / 2},y:${-zy / 2},duration:${r2(Math.max(1, dur))},ease:'none'},0);
+    tl.to('#${id}-ph',{rotation:${-tilt / 3},duration:${r2(Math.max(1, dur - 0.6))},ease:'sine.inOut'},.6);
+    ${head ? `tl.fromTo('#${id}-ps',{y:80,scale:.4,opacity:0},{y:0,scale:1,opacity:1,duration:.35,ease:'back.out(2.4)'},.45);` : ''}
+    tl.fromTo('#${id}-pe',{scale:0,rotation:-90},{scale:1,rotation:0,duration:.4,ease:'back.out(3)'},.6);
+    tl.to('#${id}-pe',{y:-18,duration:.6,yoyo:true,repeat:${Math.max(1, Math.floor(dur / 1.2))},ease:'sine.inOut'},1);
+    ${kt.map((t) => `tl.fromTo('#${id}-ph',{scale:1.06},{scale:1,duration:.25,ease:'power2.out'},${t});`).join('')}`;
+  SFX.push({ t: Math.max(0, start + 0.08), cat: 'pop', g: 0.35 });
+  return { css, html, js };
+}
 function widget(id, l, dur, start) {
   const w = l.w || { type: 'fact', emoji: '✨' };
+  if (l.img && w.type !== 'end') return photo(id, l, dur, start, w);
   const T = w.type;
   // reveal times for n items spread through the line (or from word index w.at[k])
   const spread = (n) => Array.from({ length: n }, (_, k) => {
