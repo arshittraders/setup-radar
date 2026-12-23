@@ -393,5 +393,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac"
+ },
+ {
+  "keyword": "EDIT",
+  "reel": "dfg-37",
+  "used_on": "2026-12-25",
+  "name": "Claude Edit message + response versions (free)",
+  "repo": "https://support.claude.com/en/collections/18031977-conversation-management",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/collections/18031977-conversation-management"
+ },
+ {
+  "keyword": "SHORTCUT",
+  "reel": "dfg-38",
+  "used_on": "2026-12-25",
+  "name": "Claude Docs keyboard shortcuts (free)",
+  "repo": "https://support.claude.com/en/articles/17458093-claude-docs-keyboard-shortcuts",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/17458093-claude-docs-keyboard-shortcuts"
  }
 ]

@@ -1,0 +1,124 @@
+{
+ "slug": "claude-docs-shortcuts",
+ "keyword": "SHORTCUT",
+ "seed": 38,
+ "accent": [
+  37,
+  99,
+  235
+ ],
+ "accent2": [
+  234,
+  179,
+  8
+ ],
+ "titleword": "SHORTCUT",
+ "folder": "SHORTCUT",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg3738-Charon.mp3",
+ "segs": "dfg/assets/dfg3738-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "Claude Docs users",
+   "big": [
+    "MOUSE",
+    [
+     "CHHODO",
+     "acc"
+    ],
+    "6 SHORTCUT"
+   ],
+   "sizes": [
+    150,
+    180,
+    130
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Docs"
+   ],
+   "cap": "*Claude Docs* mein, mouse chhodo… ye *6 shortcut*, aapka kaam, bahut tez kar denge!"
+  },
+  {
+   "line": 10,
+   "type": "checks",
+   "title": "CLAUDE DOCS",
+   "items": [
+    "Free plan par bhi",
+    "Windows + Mac"
+   ],
+   "dt": 0.8,
+   "cap": "Claude Docs, *free plan* par bhi hai… aur ye shortcut, *Windows aur Mac*, dono par chalte hain."
+  },
+  {
+   "line": 11,
+   "type": "usecase",
+   "num": "01",
+   "icon": "rocket",
+   "title": "/  dabao",
+   "sub": "heading, list, table",
+   "cap": "Pehla: *slash* dabao… heading, list, table, jo chahiye, wahi daal do."
+  },
+  {
+   "line": 12,
+   "type": "usecase",
+   "num": "02",
+   "icon": "folder",
+   "title": "Ctrl+Alt+1",
+   "sub": "badi heading (2 = chhoti)",
+   "cap": "Doosra: *Ctrl, Alt, aur 1*… seedha, badi heading. *2* dabao, to chhoti heading."
+  },
+  {
+   "line": 13,
+   "type": "usecase",
+   "num": "03",
+   "icon": "reel",
+   "title": "Ctrl+Shift+8",
+   "sub": "bullet list (9 = checklist)",
+   "cap": "Teesra: *Ctrl, Shift, 8*… bullet list. Aur *9* dabao, to *checklist*!"
+  },
+  {
+   "line": 14,
+   "type": "usecase",
+   "num": "04",
+   "icon": "rocket",
+   "title": "Ctrl+Alt+M",
+   "sub": "line par comment",
+   "cap": "Chautha: *Ctrl, Alt, M*… chuni hui line par, seedha *comment*."
+  },
+  {
+   "line": 15,
+   "type": "usecase",
+   "num": "05",
+   "icon": "folder",
+   "title": "@ mention",
+   "sub": "kisi ko bhi tag",
+   "cap": "Paanchvaan: *@* ka nishaan lagao… aur kisi ko bhi, *mention* karo."
+  },
+  {
+   "line": 16,
+   "type": "checks",
+   "title": "06 · Ctrl + /",
+   "items": [
+    "Saare shortcut ki list",
+    "Mac: Cmd + Option"
+   ],
+   "dt": 1.2,
+   "cap": "Aur chhatha, sabse kaam ka: *Ctrl, slash*… saare shortcut ki *poori list*! Mac par, Ctrl ki jagah *Command*, aur Alt ki jagah *Option*."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "list DM mein",
+   "cap": "*Follow* karo, aur comment mein *SHORTCUT* likho — poori list main aapko DM mein bhej dunga!"
+  }
+ ]
+}

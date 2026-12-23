@@ -1,0 +1,130 @@
+{
+ "slug": "claude-edit-message",
+ "keyword": "EDIT",
+ "seed": 37,
+ "accent": [
+  22,
+  163,
+  74
+ ],
+ "accent2": [
+  219,
+  39,
+  119
+ ],
+ "titleword": "EDIT",
+ "folder": "EDIT",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg3738-Charon.mp3",
+ "segs": "dfg/assets/dfg3738-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Galat jawab mila?",
+   "big": [
+    "NAYI CHAT",
+    [
+     "MAT KHOLO",
+     "acc"
+    ],
+    "BAS EDIT"
+   ],
+   "sizes": [
+    140,
+    170,
+    150
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free"
+   ],
+   "cap": "Claude ka jawab, *pasand nahi* aaya? Nayi chat mat kholo… bas, apna sawaal *badal do*!"
+  },
+  {
+   "line": 1,
+   "type": "checks",
+   "title": "EDIT MESSAGE",
+   "items": [
+    "Har chat mein",
+    "Free plan par bhi",
+    "Web, app, mobile"
+   ],
+   "dt": 0.7,
+   "cap": "Har chat mein, ye chhota sa feature hai… *Edit message*. Aur ye, *free plan* par bhi chalta hai."
+  },
+  {
+   "line": 2,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Pencil dabao",
+   "sub": "mobile: message dabakar rakho",
+   "cap": "Apne message par mouse le jao… aur *pencil* wale Edit button par click karo. Mobile par, message ko *dabakar rakho*."
+  },
+  {
+   "line": 3,
+   "type": "chat",
+   "title": "Edit",
+   "user": "Isse 3 line mein samjhao",
+   "steps": [
+    "Save dabaya",
+    "Naya jawab"
+   ],
+   "step_dt": 0.8,
+   "cap": "Sawaal badlo, aur *Save* dabao… Claude, wahin se, *naya jawab* likh dega."
+  },
+  {
+   "line": 4,
+   "type": "checks",
+   "title": "PURANA BHI SAFE",
+   "items": [
+    "< 1/2 >  < 2/2 >",
+    "Dono jawab saved"
+   ],
+   "dt": 1.0,
+   "cap": "Purana jawab, *khoya nahi*! Message ke neeche, teer ke nishaan aayenge… *1/2, 2/2*."
+  },
+  {
+   "line": 5,
+   "type": "usecase",
+   "num": "02",
+   "icon": "folder",
+   "title": "Aage-peeche",
+   "sub": "jo achha lage, wahi rakho",
+   "cap": "Teer dabakar, dono jawabon mein, *aage-peeche* ja sakte ho… jo achha lage, wahi rakho."
+  },
+  {
+   "line": 6,
+   "type": "usecase",
+   "num": "03",
+   "icon": "rocket",
+   "title": "Bina badle Save",
+   "sub": "naya jawab, same sawaal",
+   "cap": "Sawaal wahi rakhna hai? Bina badle, *Save* daba do… aur ek, *naya jawab* le lo."
+  },
+  {
+   "line": 7,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Sirf apna message",
+    "Claude ka jawab nahi"
+   ],
+   "dt": 1.2,
+   "cap": "Bas dhyaan rahe, sirf *apna message* edit hota hai… Claude ka jawab nahi."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *EDIT* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
