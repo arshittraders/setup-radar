@@ -415,5 +415,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/17458093-claude-docs-keyboard-shortcuts"
+ },
+ {
+  "keyword": "PLUGIN",
+  "reel": "dfg-39",
+  "used_on": "2026-12-26",
+  "name": "Claude Plugins page (free, web/desktop)",
+  "repo": "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page"
+ },
+ {
+  "keyword": "SHARE",
+  "reel": "dfg-40",
+  "used_on": "2026-12-26",
+  "name": "Share Claude docs/slides/sheets by link (free, 30-day account)",
+  "repo": "https://support.claude.com/en/articles/9547008-share-artifacts",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/9547008-share-artifacts"
  }
 ]

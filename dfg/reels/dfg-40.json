@@ -1,0 +1,146 @@
+{
+ "slug": "claude-share-link",
+ "keyword": "SHARE",
+ "seed": 40,
+ "accent": [
+  13,
+  148,
+  136
+ ],
+ "accent2": [
+  220,
+  38,
+  38
+ ],
+ "titleword": "SHARE",
+ "folder": "SHARE",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg3940-Charon.mp3",
+ "segs": "dfg/assets/dfg3940-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 9,
+   "type": "hook",
+   "tag": "Screenshot mat bhejo!",
+   "big": [
+    "DOC YA SLIDE",
+    [
+     "LINK SE",
+     "acc"
+    ],
+    "SHARE KARO"
+   ],
+   "sizes": [
+    130,
+    190,
+    140
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Claude se bana *doc ya slide*, dost ko dikhana hai? Screenshot mat bhejo… seedha *link* bhejo!"
+  },
+  {
+   "line": 10,
+   "type": "checks",
+   "title": "FREE PLAN PAR BHI",
+   "items": [
+    "Docs, Slides, Sheets",
+    "Account 30+ din purana"
+   ],
+   "dt": 0.7,
+   "cap": "Free plan par bhi, *Docs, Slides* aur *Sheets*… link se share ho jaate hain. Bas account kam se kam *30 din* purana ho."
+  },
+  {
+   "line": 11,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Share dabao",
+   "sub": "artifact kholkar",
+   "cap": "Pehla: apna artifact kholo… aur *Share* button dabao."
+  },
+  {
+   "line": 12,
+   "type": "settings",
+   "step": "STEP 2",
+   "path": "Share › Kaun khol sakta hai",
+   "active": 1,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Only you",
+     false
+    ],
+    [
+     "Anyone with the link",
+     true
+    ]
+   ],
+   "cap": "Doosra: jahan likha hai *Only you*… wo menu kholo, aur chuno *Anyone with the link*."
+  },
+  {
+   "line": 13,
+   "type": "usecase",
+   "num": "03",
+   "icon": "rocket",
+   "title": "Link copy karo",
+   "sub": "Sheets ke liye sign-in",
+   "cap": "Teesra: *link copy* karo, aur kisi ko bhi bhej do… zyadatar bina sign-in ke khul jaate hain. Bas *Sheets* ke liye sign-in chahiye."
+  },
+  {
+   "line": 14,
+   "type": "checks",
+   "title": "DHYAAN RAKHO",
+   "items": [
+    "Web / Desktop se",
+    "Mobile app se nahi"
+   ],
+   "dt": 0.8,
+   "cap": "Sharing badalni ho, to… *web* ya *desktop app* se hi hogi. Mobile app se, nahi."
+  },
+  {
+   "line": 15,
+   "type": "settings",
+   "step": "SHARE BAND",
+   "path": "Shared › Copy link",
+   "active": 0,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Only people invited",
+     true
+    ],
+    [
+     "Anyone with the link",
+     false
+    ]
+   ],
+   "cap": "Share band karna hai? *Shared* dabao… aur wapas *Only people invited* chun lo."
+  },
+  {
+   "line": 16,
+   "type": "checks",
+   "title": "PAKKA BAND?",
+   "items": [
+    "Chat delete se nahi",
+    "Artifact delete karo"
+   ],
+   "dt": 0.9,
+   "cap": "Dhyaan rahe, sirf *chat delete* karne se share band ho, ye zaroori nahi… pakka karna hai, to *artifact hi delete* karo."
+  },
+  {
+   "line": 17,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *SHARE* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "slug": "claude-plugins-page",
+ "keyword": "PLUGIN",
+ "seed": 39,
+ "accent": [
+  124,
+  58,
+  237
+ ],
+ "accent2": [
+  234,
+  88,
+  12
+ ],
+ "titleword": "PLUGIN",
+ "folder": "PLUGIN",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg3940-Charon.mp3",
+ "segs": "dfg/assets/dfg3940-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Skills kahan gaye?",
+   "big": [
+    "SAB KUCH",
+    [
+     "EK JAGAH",
+     "acc"
+    ],
+    "PLUGINS"
+   ],
+   "sizes": [
+    140,
+    180,
+    150
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Claude mein *skills* aur *connector* dhoondhte-dhoondhte confuse? Ab sab kuch, *ek hi jagah* hai!"
+  },
+  {
+   "line": 1,
+   "type": "checks",
+   "title": "PLUGINS PAGE",
+   "items": [
+    "Free plan par bhi",
+    "Web + Desktop app"
+   ],
+   "dt": 0.7,
+   "cap": "Naya *Plugins page*… aur ye, *free plan* par bhi aa gaya hai. Web aur desktop app, dono par."
+  },
+  {
+   "line": 2,
+   "type": "usecase",
+   "num": "01",
+   "icon": "folder",
+   "title": "Customize → Plugins",
+   "sub": "claude.ai/plugins",
+   "cap": "Sidebar mein jo pehle *Customize* tha… ab uska naam hai *Plugins*. Ya seedha kholo *claude.ai/plugins*."
+  },
+  {
+   "line": 3,
+   "type": "checks",
+   "title": "3 TAB, 1 PAGE",
+   "items": [
+    "Skills",
+    "Connectors",
+    "Plugins"
+   ],
+   "dt": 0.6,
+   "cap": "Purane *Skills, Connectors* aur *Plugins* ke teen tab… ab *ek hi page* mein mil gaye."
+  },
+  {
+   "line": 4,
+   "type": "usecase",
+   "num": "02",
+   "icon": "title",
+   "title": "Your plugins › Show all",
+   "sub": "sab ek list mein",
+   "cap": "*Your plugins* mein *Show all* dabao… aapke saare plugin, ek hi list mein."
+  },
+  {
+   "line": 5,
+   "type": "settings",
+   "step": "QUICK FILTER",
+   "path": "Your plugins",
+   "active": 0,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Sirf Skills",
+     true
+    ],
+    [
+     "Sirf Connectors",
+     false
+    ]
+   ],
+   "cap": "*Quick filter* se… sirf *skills*, ya sirf *connectors* dekh lo."
+  },
+  {
+   "line": 6,
+   "type": "checks",
+   "title": "LABEL DEKHO",
+   "items": [
+    "Verified",
+    "Community"
+   ],
+   "dt": 0.8,
+   "cap": "Public plugin par label bhi dikhta hai… *Verified*, ya *Community*."
+  },
+  {
+   "line": 7,
+   "type": "chat",
+   "title": "Claude chat",
+   "user": "/",
+   "steps": [
+    "+ button",
+    "ya / type karo",
+    "Skill chalu"
+   ],
+   "step_dt": 0.7,
+   "cap": "Chat mein skill chalani hai? *Plus* button dabao, ya */* type karo. Jo pehle se install tha, sab *waise hi* rahega."
+  },
+  {
+   "line": 8,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *PLUGIN* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
