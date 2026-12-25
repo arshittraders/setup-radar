@@ -437,5 +437,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/9547008-share-artifacts"
+ },
+ {
+  "keyword": "FONT",
+  "reel": "dfg-41",
+  "used_on": "2026-12-27",
+  "name": "Claude Appearance: theme + interface/response fonts (all accounts)",
+  "repo": "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings"
+ },
+ {
+  "keyword": "LIMIT",
+  "reel": "dfg-42",
+  "used_on": "2026-12-27",
+  "name": "Free plan usage limit (5-hour session reset) + tips",
+  "repo": "https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": "https://support.claude.com/en/articles/8602283-about-free-claude-usage"
  }
 ]

@@ -1,0 +1,140 @@
+{
+ "slug": "claude-font-theme",
+ "keyword": "FONT",
+ "seed": 41,
+ "accent": [
+  37,
+  99,
+  235
+ ],
+ "accent2": [
+  219,
+  39,
+  119
+ ],
+ "titleword": "FONT",
+ "folder": "FONT",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg4142-Charon.mp3",
+ "segs": "dfg/assets/dfg4142-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Aankhen thak gayi?",
+   "big": [
+    "EK SETTING",
+    "BADLO",
+    [
+     "PADHNA AASAAN",
+     "acc"
+    ]
+   ],
+   "sizes": [
+    140,
+    170,
+    120
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Claude ki screen par padhte-padhte *aankhen thak* jaati hain? Ek chhoti si *setting* badlo… aur padhna aasaan!"
+  },
+  {
+   "line": 1,
+   "type": "usecase",
+   "num": "01",
+   "icon": "folder",
+   "title": "Settings › Appearance",
+   "sub": "har account, free bhi",
+   "cap": "Ye har account ki setting hai… *free plan* par bhi. Settings mein *Appearance* kholo."
+  },
+  {
+   "line": 2,
+   "type": "settings",
+   "step": "THEME",
+   "path": "Settings › Appearance",
+   "active": 2,
+   "flip": 1.0,
+   "rows": [
+    [
+     "System",
+     false
+    ],
+    [
+     "Light",
+     false
+    ],
+    [
+     "Dark",
+     true
+    ]
+   ],
+   "cap": "Pehla: *Theme*… System, Light, ya *Dark*. Raat mein padhte ho, to Dark chun lo."
+  },
+  {
+   "line": 3,
+   "type": "checks",
+   "title": "INTERFACE FONT",
+   "items": [
+    "Default",
+    "Anthropic Sans",
+    "System"
+   ],
+   "dt": 0.6,
+   "cap": "Doosra: *Interface font*… Default, *Anthropic Sans*, ya aapke phone-computer wala *System* font."
+  },
+  {
+   "line": 4,
+   "type": "checks",
+   "title": "PADHNE MEIN AASAAN",
+   "items": [
+    "OpenDyslexic",
+    "Atkinson Hyperlegible"
+   ],
+   "dt": 0.9,
+   "cap": "Aur yahan do khaas font bhi hain… *OpenDyslexic* aur *Atkinson Hyperlegible*… jinhe padhne mein dikkat hoti hai, unke liye."
+  },
+  {
+   "line": 5,
+   "type": "settings",
+   "step": "RESPONSE FONT",
+   "path": "Claude ke jawab ka font",
+   "active": 1,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Match interface",
+     false
+    ],
+    [
+     "Anthropic Serif",
+     true
+    ]
+   ],
+   "cap": "Teesra: *Response font*… yaani Claude ke jawab ka font. *Match interface*, ya kitaab jaisa *Anthropic Serif*."
+  },
+  {
+   "line": 6,
+   "type": "usecase",
+   "num": "04",
+   "icon": "title",
+   "title": "iPhone app",
+   "sub": "Settings › Appearance › Response font",
+   "cap": "*iPhone app* mein bhi… Settings, phir Appearance, aur *Response font*."
+  },
+  {
+   "line": 7,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *FONT* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "slug": "claude-free-limit-tips",
+ "keyword": "LIMIT",
+ "seed": 42,
+ "accent": [
+  22,
+  163,
+  74
+ ],
+ "accent2": [
+  234,
+  88,
+  12
+ ],
+ "titleword": "LIMIT",
+ "folder": "LIMIT",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg4142-Charon.mp3",
+ "segs": "dfg/assets/dfg4142-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 8,
+   "type": "hook",
+   "tag": "Limit khatam?",
+   "big": [
+    "GHABRAO",
+    [
+     "MAT!",
+     "acc"
+    ],
+    "5 GHANTE"
+   ],
+   "sizes": [
+    150,
+    200,
+    150
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free plan"
+   ],
+   "cap": "Free Claude mein beech mein hi *limit khatam* ho jaati hai? Ghabrao mat… ye *hamesha ke liye* nahi hai!"
+  },
+  {
+   "line": 9,
+   "type": "usecase",
+   "num": "5h",
+   "icon": "rocket",
+   "title": "Har 5 ghante reset",
+   "sub": "session wali limit",
+   "cap": "Free plan mein *session wali limit* hai… jo har *paanch ghante* mein reset hoti hai."
+  },
+  {
+   "line": 10,
+   "type": "checks",
+   "title": "LIMIT AAYI?",
+   "items": [
+    "Claude khud batata hai",
+    "Thoda ruko, phir shuru"
+   ],
+   "dt": 0.8,
+   "cap": "Limit aane par Claude *khud bata* deta hai… bas thoda ruko, phir dobara shuru karo."
+  },
+  {
+   "line": 11,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Naya kaam = nayi chat",
+   "sub": "lambi chat zyada khaati hai",
+   "cap": "Pehli tip: *naya kaam, nayi chat* mein… bahut lambi chat *zyada limit* khaati hai."
+  },
+  {
+   "line": 12,
+   "type": "chat",
+   "title": "Nayi chat",
+   "user": "Pichli baat ka short: …",
+   "steps": [
+    "Nayi chat kholo",
+    "Zaroori baat chhote mein",
+    "Kaam chalu"
+   ],
+   "step_dt": 0.7,
+   "cap": "Doosri tip: limit ke paas ho aur chat lambi ho gayi… to *nayi chat* shuru karo, aur bas *zaroori baat* chhote mein bata do."
+  },
+  {
+   "line": 13,
+   "type": "settings",
+   "step": "TIP 3",
+   "path": "Connected apps",
+   "active": 0,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Jo app abhi nahi chahiye",
+     false
+    ],
+    [
+     "Jo kaam ka hai",
+     true
+    ]
+   ],
+   "cap": "Teesri tip: jo *connected apps* abhi nahi chahiye… unhe *band* kar do."
+  },
+  {
+   "line": 14,
+   "type": "checks",
+   "title": "TIP 4",
+   "items": [
+    "Taaza info nahi chahiye?",
+    "Bolo: search mat karo"
+   ],
+   "dt": 0.8,
+   "cap": "Aur jab *taaza jaankari* nahi chahiye… to Claude ko bol do, *web search mat karna*."
+  },
+  {
+   "line": 15,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *LIMIT* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
