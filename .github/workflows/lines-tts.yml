@@ -5,6 +5,7 @@ on:
       lines: { default: "cbtts/maa-chintu.json" }
       tag: { default: "lines" }
       only: { description: "0-based line indices to (re)make, comma list", default: "" }
+      out: { description: "optional repo dir: commit mp3s there (release downloads blocked in sandbox)", default: "" }
 permissions: { contents: write, id-token: write }
 jobs:
   t:
@@ -17,5 +18,13 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip >/dev/null
       - run: node cbtts/lines_tts.js "${{ inputs.lines }}" out
         env: { ONLY: "${{ inputs.only }}" }
-      - env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Commit to repo (optional)
+        if: inputs.out != ''
+        run: |
+          git sparse-checkout add "${{ inputs.out }}"; mkdir -p "${{ inputs.out }}" && cp out/*.mp3 "${{ inputs.out }}/"
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add "${{ inputs.out }}"; git commit -qm "lines-tts: ${{ inputs.tag }}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - if: inputs.out == ''
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: cd out && zip -q ../${{ inputs.tag }}.zip *.mp3 && cd .. && gh release upload studio-debug ${{ inputs.tag }}.zip --clobber -R ${{ github.repository }}
