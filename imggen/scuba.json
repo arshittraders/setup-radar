@@ -1,0 +1,74 @@
+[
+ {
+  "out": "cmp-sc-sea.png",
+  "aspect": "9:16",
+  "seed": 300,
+  "prompt": "tropical turquoise sea near Pattaya Thailand, small dive boat anchored, overcast dramatic sky, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-trip.png",
+  "aspect": "9:16",
+  "seed": 301,
+  "prompt": "silhouettes of a group of friends walking on a Thailand beach at sunset, backs to camera, palm trees, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-deck.png",
+  "aspect": "9:16",
+  "seed": 302,
+  "prompt": "scuba diving gear on a boat deck, oxygen tank, regulator, mask and fins, ocean in background, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-descend.png",
+  "aspect": "9:16",
+  "seed": 303,
+  "prompt": "underwater view of a scuba diver from behind descending into deep blue water, sun rays from surface, bubbles, faces not visible, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-regulator.png",
+  "aspect": "9:16",
+  "seed": 304,
+  "prompt": "close up of a scuba regulator mouthpiece with bubbles underwater, blue tone, dramatic, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-rail.png",
+  "aspect": "9:16",
+  "seed": 305,
+  "prompt": "rusty metal railing underwater in murky blue-green sea water, empty, eerie atmosphere, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-empty.png",
+  "aspect": "9:16",
+  "seed": 306,
+  "prompt": "empty deep ocean water, dark blue, floating particles, ominous silence, light fading, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-search.png",
+  "aspect": "9:16",
+  "seed": 307,
+  "prompt": "rescue boats and navy divers searching the sea, orange life jackets, cloudy sky, wide shot, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-divers.png",
+  "aspect": "9:16",
+  "seed": 308,
+  "prompt": "rescue scuba divers underwater with flashlights searching near sea floor, dark water, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-shadow.png",
+  "aspect": "9:16",
+  "seed": 309,
+  "prompt": "large dark shadow of an unknown shape in deep murky ocean water, mysterious, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-office.png",
+  "aspect": "9:16",
+  "seed": 310,
+  "prompt": "closed small tourist dive shop on a Thailand beach, shutters down, gloomy, empty, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ },
+ {
+  "out": "cmp-sc-pray.png",
+  "aspect": "9:16",
+  "seed": 311,
+  "prompt": "hands joined in prayer with a lit diya oil lamp, dark background, warm glow, emotional, cinematic photo, moody, realistic, vertical 9:16, no text, no logo"
+ }
+]
