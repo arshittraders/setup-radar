@@ -459,5 +459,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": "https://support.claude.com/en/articles/8602283-about-free-claude-usage"
+ },
+ {
+  "keyword": "HINDI",
+  "reel": "dfg-43",
+  "used_on": "2026-12-28",
+  "name": "Claude interface in Hindi (Profile › Language) + reply in any language",
+  "repo": "https://support.claude.com/en/articles/10769299-using-claude-in-your-preferred-language",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": ""
+ },
+ {
+  "keyword": "WIDGET",
+  "reel": "dfg-44",
+  "used_on": "2026-12-28",
+  "name": "Claude widget on Android home screen (chat, camera, mic; Android 8+)",
+  "repo": "https://support.claude.com/en/articles/10534883-use-the-claude-widget-on-android",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": ""
  }
 ]

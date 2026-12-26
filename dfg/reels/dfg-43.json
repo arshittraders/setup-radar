@@ -1,0 +1,133 @@
+{
+ "slug": "claude-hindi-language",
+ "keyword": "HINDI",
+ "seed": 43,
+ "accent": [
+  234,
+  88,
+  12
+ ],
+ "accent2": [
+  22,
+  163,
+  74
+ ],
+ "titleword": "HINDI",
+ "folder": "HINDI",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg4344-Charon.mp3",
+ "segs": "dfg/assets/dfg4344-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Kya aap jaante ho?",
+   "big": [
+    "CLAUDE",
+    [
+     "HINDI MEIN!",
+     "acc"
+    ],
+    "BUTTON • MENU"
+   ],
+   "sizes": [
+    150,
+    190,
+    110
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "Free"
+   ],
+   "cap": "Kya aap jaante ho… Claude ki poori screen *Hindi* mein bhi chal sakti hai? Button, menu, sab kuch… *Hindi* mein!"
+  },
+  {
+   "line": 1,
+   "type": "usecase",
+   "num": "01",
+   "icon": "folder",
+   "title": "Profile icon",
+   "sub": "neeche baayein kone mein (web/desktop)",
+   "cap": "Web ya desktop par, *neeche baayein* kone mein, apne *profile icon* par click karo."
+  },
+  {
+   "line": 2,
+   "type": "settings",
+   "step": "LANGUAGE",
+   "path": "Profile › Language",
+   "active": 1,
+   "flip": 1.0,
+   "rows": [
+    [
+     "English",
+     false
+    ],
+    [
+     "Hindi",
+     true
+    ],
+    [
+     "Japanese",
+     false
+    ]
+   ],
+   "cap": "Phir *Language* mein jao… aur *Hindi* chun lo. Screen apne aap badal jaayegi."
+  },
+  {
+   "line": 3,
+   "type": "checks",
+   "title": "11 BHASHAYEIN",
+   "items": [
+    "Hindi",
+    "English",
+    "Japanese, Korean",
+    "Spanish"
+   ],
+   "dt": 0.6,
+   "cap": "Hindi ke saath kul *11 bhashayein* hain… jaise English, Japanese, Korean aur Spanish."
+  },
+  {
+   "line": 4,
+   "type": "chat",
+   "title": "Nayi chat",
+   "user": "Mujhe Hindi mein samjhao…",
+   "steps": [
+    "Aap Hindi mein likho",
+    "Claude Hindi mein jawab"
+   ],
+   "step_dt": 0.7,
+   "cap": "Aur chat ke liye koi setting nahi chahiye… aap jis *bhasha* mein likhoge, Claude *usi bhasha* mein jawab dega."
+  },
+  {
+   "line": 5,
+   "type": "settings",
+   "step": "VOICE",
+   "path": "Settings › Voice › Spoken language",
+   "active": 0,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Hindi",
+     true
+    ],
+    [
+     "English",
+     false
+    ]
+   ],
+   "cap": "Bolkar baat karte ho? To settings mein *Voice* ki *Spoken language* bhi apni bhasha par rakh do."
+  },
+  {
+   "line": 6,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *HINDI* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}
