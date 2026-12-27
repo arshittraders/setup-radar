@@ -1,0 +1,15 @@
+name: en-pub
+# Job-Ready English Kit — public bits only: landing-page audio samples + ad voiceovers (free edge-tts). Commits english/out/.
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  vo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "english" }
+      - run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q edge-tts && python3 english/advo.py
+          git config user.name Claude-2; git config user.email claude@kiwtech.in
+          git add english/out && git commit -qm "english kit samples + ad VO" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done

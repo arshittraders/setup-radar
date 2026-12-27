@@ -1,0 +1,8 @@
+{"ads": {
+ "A": "Interview में पूछा, Tell me about yourself... और दिमाग़ blank? अब नहीं! Job-Ready English Kit. रोज़ सिर्फ़ पंद्रह मिनट, तीस दिन. छह सौ रोज़ के वाक्य, हिंदी उच्चारण के साथ. ऑडियो प्रैक्टिस. सौ से ज़्यादा इंटरव्यू सवाल-जवाब. और पाँच रिज़्यूमे टेम्पलेट. सब कुछ सिर्फ़ एक सौ निन्यानवे रुपये में. अभी डाउनलोड करें.",
+ "B": "English समझ आती है... पर बोलते वक़्त words नहीं मिलते? रोज़ पंद्रह मिनट सुनिए और बोलिए. तीस दिन का Job-Ready English Kit. हर वाक्य का हिंदी मतलब और उच्चारण. ऑडियो के साथ प्रैक्टिस. इंटरव्यू के तैयार जवाब और रिज़्यूमे भी. सिर्फ़ एक सौ निन्यानवे रुपये. नीचे बटन दबाइए.",
+ "C": "हिंदी में सोचते हो, और English बोलने में झिझक होती है? आप अकेले नहीं हो. Job-Ready English Kit से रोज़ बोलने की आदत डालिए. तीन हज़ार वाक्य, ऑडियो, इंटरव्यू पैक, ऑफ़िस मैसेज और रिज़्यूमे. एक बार लीजिए, हमेशा काम आएगा. सिर्फ़ एक सौ निन्यानवे रुपये."
+},
+"sample": [["Tell me about yourself.", "en-IN-PrabhatNeural"], ["My name is Rahul Kumar. I am from Kanpur. I completed my B Com this year. I am good at computers and talking to people. I am looking for a job where I can learn and grow.", "en-IN-NeerjaNeural"]],
+"sample_day": [["I am looking for a job.", "मुझे नौकरी की तलाश है।"], ["Could you please repeat that?", "क्या आप वह दोबारा बोल सकते हैं?"], ["I can speak English now.", "अब मैं अंग्रेज़ी बोल सकता हूँ।"]]
+}
