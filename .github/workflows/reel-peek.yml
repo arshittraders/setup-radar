@@ -31,11 +31,13 @@ jobs:
             J=$(ls /tmp/r/*.info.json | head -1); [ -n "$J" ] && jq -r '"uploader=\(.uploader // .channel // "")\ntitle=\(.title // "")\nlikes=\(.like_count // "")\nviews=\(.view_count // "")\ncomments=\(.comment_count // "")\n---caption---\n\(.description // "")"' "$J" >> "$D/info.txt"
             N=24; ffmpeg -v error -y -i /tmp/r/v.mp4 -vf "fps=$N/$DUR,scale=270:-2,tile=6x4:padding=4:color=white" -frames:v 1 -q:v 4 "$D/sheet.jpg"
             ffmpeg -v error -y -i /tmp/r/v.mp4 -vf "fps=1,scale=180:-2,tile=10x6" -frames:v 1 -q:v 5 "$D/sheet-1s.jpg" || true
-            python - "$D" <<'PY'
-          import sys
+            ffmpeg -v error -y -i /tmp/r/v.mp4 -vn -ac 1 -ar 16000 -f f32le /tmp/r/a.raw || true
+            python - "$D" <<'PY' || echo "transcript failed" > "$D/transcript.txt"
+          import sys, numpy as np
           from faster_whisper import WhisperModel
+          a=np.fromfile("/tmp/r/a.raw", dtype=np.float32)
           m=WhisperModel("small", device="cpu", compute_type="int8")
-          segs,info=m.transcribe("/tmp/r/v.mp4", vad_filter=True)
+          segs,info=m.transcribe(a, vad_filter=True)
           with open(sys.argv[1]+"/transcript.txt","w") as f:
               f.write(f"lang={info.language} p={info.language_probability:.2f}\n")
               for s in segs: f.write(f"[{s.start:5.1f}-{s.end:5.1f}] {s.text.strip()}\n")
