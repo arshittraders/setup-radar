@@ -1,0 +1,119 @@
+{
+ "slug": "claude-siri-shortcuts",
+ "keyword": "SIRI",
+ "seed": 46,
+ "accent": [
+  37,
+  99,
+  235
+ ],
+ "accent2": [
+  234,
+  179,
+  8
+ ],
+ "titleword": "SIRI",
+ "folder": "SIRI",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg4546-Charon.mp3",
+ "segs": "dfg/assets/dfg4546-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 7,
+   "type": "hook",
+   "tag": "App kholna zaroori nahi!",
+   "big": [
+    "SIRI SE BOLO",
+    [
+     "ASK CLAUDE",
+     "acc"
+    ],
+    "iPHONE TRICK"
+   ],
+   "sizes": [
+    130,
+    170,
+    120
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "iPhone"
+   ],
+   "cap": "iPhone par Claude se baat karne ke liye *app kholna* zaroori nahi… bas *Siri* se bolo, *Ask Claude*!"
+  },
+  {
+   "line": 8,
+   "type": "checks",
+   "title": "ASK CLAUDE KAHAN?",
+   "items": [
+    "Siri",
+    "Spotlight search"
+   ],
+   "dt": 0.6,
+   "cap": "*Ask Claude* Spotlight search mein bhi hai… aur *Siri* se bhi seedhe kaam karta hai."
+  },
+  {
+   "line": 9,
+   "type": "usecase",
+   "num": "01",
+   "icon": "reel",
+   "title": "Share menu",
+   "sub": "text seedhe Claude ko bhejo",
+   "cap": "Koi bhi lamba message ya article padh rahe ho? *Share menu* se seedhe Claude ko bhej do."
+  },
+  {
+   "line": 10,
+   "type": "settings",
+   "step": "SHORTCUTS",
+   "path": "Shortcuts app › naya shortcut",
+   "active": 1,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Share",
+     true
+    ],
+    [
+     "Ask Claude",
+     true
+    ]
+   ],
+   "cap": "Aur *Shortcuts* app mein apna automation banao… pehle *Share* action, phir *Ask Claude* action."
+  },
+  {
+   "line": 11,
+   "type": "chat",
+   "title": "Ask Claude",
+   "user": "Is text ka saar batao…",
+   "steps": [
+    "Naam rakho",
+    "Share sheet mein jodo"
+   ],
+   "step_dt": 0.7,
+   "cap": "Prompt mein likho, is text ka *saar* batao… naam rakho, aur Share sheet mein jod do. Ab ek tap mein *summary*!"
+  },
+  {
+   "line": 12,
+   "type": "checks",
+   "title": "DHYAN RAHE",
+   "items": [
+    "Usage limit mein ginti",
+    "iOS 18 ya naya"
+   ],
+   "dt": 0.7,
+   "cap": "Bas dhyan rahe, ye messages bhi aapki *usage limit* mein gine jaate hain… aur ye *iOS 18* se chalta hai."
+  },
+  {
+   "line": 13,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *SIRI* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

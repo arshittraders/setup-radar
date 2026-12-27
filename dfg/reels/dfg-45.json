@@ -1,0 +1,124 @@
+{
+ "slug": "claude-iphone-lock-screen",
+ "keyword": "IPHONE",
+ "seed": 45,
+ "accent": [
+  219,
+  39,
+  119
+ ],
+ "accent2": [
+  13,
+  148,
+  136
+ ],
+ "titleword": "IPHONE",
+ "folder": "IPHONE",
+ "format": "feature",
+ "head": "FREE CLAUDE FEATURE",
+ "atempo": 1.2,
+ "chip": "",
+ "gap": 0.3,
+ "tail": 3.4,
+ "voice": "dfg/assets/dfg4546-Charon.mp3",
+ "segs": "dfg/assets/dfg4546-Charon-segs.json",
+ "scenes": [
+  {
+   "line": 0,
+   "type": "hook",
+   "tag": "Unlock bhi mat karo!",
+   "big": [
+    "LOCK SCREEN",
+    [
+     "SE CLAUDE",
+     "acc"
+    ],
+    "1 TAP MEIN"
+   ],
+   "sizes": [
+    130,
+    170,
+    120
+   ],
+   "box": 1,
+   "badges": [
+    "₹0",
+    "iPhone"
+   ],
+   "cap": "iPhone par Claude kholne ke liye phone *unlock* bhi mat karo… *lock screen* se hi ek tap mein khul jaayega!"
+  },
+  {
+   "line": 1,
+   "type": "usecase",
+   "num": "01",
+   "icon": "title",
+   "title": "Lock screen dabao",
+   "sub": "Customize › Lock Screen",
+   "cap": "Lock screen ko *dabakar* rakho… *Customize* par tap karo, aur phir *Lock Screen* chuno."
+  },
+  {
+   "line": 2,
+   "type": "settings",
+   "step": "LOCK SCREEN",
+   "path": "Customize › neeche ka gol khaana",
+   "active": 0,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Open Claude",
+     true
+    ],
+    [
+     "Done",
+     false
+    ]
+   ],
+   "cap": "Neeche ke *gol khaane* par tap karo… *Open Claude* jodo, aur *Done* daba do."
+  },
+  {
+   "line": 3,
+   "type": "usecase",
+   "num": "02",
+   "icon": "folder",
+   "title": "Control Center",
+   "sub": "Add a Control › Open Claude",
+   "cap": "*Control Center* mein bhi laga sakte ho… upar daayein se neeche kheencho, *Add a Control* chuno, aur Open Claude jod do."
+  },
+  {
+   "line": 4,
+   "type": "settings",
+   "step": "ACTION BUTTON",
+   "path": "Settings › Action Button › Controls",
+   "active": 0,
+   "flip": 1.0,
+   "rows": [
+    [
+     "Open Claude",
+     true
+    ],
+    [
+     "Camera",
+     false
+    ]
+   ],
+   "cap": "Naye iPhone mein *Action button* hai? Settings mein Action Button kholo, *Controls* chuno, aur Open Claude laga do."
+  },
+  {
+   "line": 5,
+   "type": "checks",
+   "title": "KAUN SA iPHONE?",
+   "items": [
+    "iOS 18 ya naya",
+    "Claude app free"
+   ],
+   "dt": 0.7,
+   "cap": "Ye sab *iOS 18* ya usse naye iPhone par chalta hai… aur Claude app bilkul *free* hai."
+  },
+  {
+   "line": 6,
+   "type": "end",
+   "dm": "guide DM mein",
+   "cap": "*Follow* karo, aur comment mein *IPHONE* likho — poori guide main aapko DM mein bhej dunga!"
+  }
+ ]
+}

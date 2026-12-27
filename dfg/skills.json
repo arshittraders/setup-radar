@@ -481,5 +481,27 @@
   "stars_at_check": 0,
   "hi": "",
   "help": ""
+ },
+ {
+  "keyword": "IPHONE",
+  "reel": "dfg-45",
+  "used_on": "2026-12-29",
+  "name": "Open Claude from iPhone Lock Screen / Control Center / Action button (iOS 18+)",
+  "repo": "https://support.claude.com/en/articles/10302511-access-claude-for-ios-on-your-lock-screen-control-center-and-action-button",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": ""
+ },
+ {
+  "keyword": "SIRI",
+  "reel": "dfg-46",
+  "used_on": "2026-12-29",
+  "name": "Ask Claude via Siri / Spotlight / Share menu + Shortcuts (iOS 18+)",
+  "repo": "https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios",
+  "license": "-",
+  "stars_at_check": 0,
+  "hi": "",
+  "help": ""
  }
 ]
