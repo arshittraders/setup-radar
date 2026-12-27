@@ -1,0 +1,16 @@
+lang=en p=1.00
+[  0.0-  3.3] You asked Claude for a night train, and it gave you this.
+[  3.3-  4.8] Ten words fix it.
+[  4.8-  8.3] Procedural modeling gives the box a real face.
+[  8.3- 11.3] PBR materials turn plastic into steel.
+[ 11.3- 14.1] Shadow mapping puts 80 tons on the rails.
+[ 14.1- 16.9] GPU instancing builds the whole street.
+[ 16.9- 20.0] Emissive materials wake the lights.
+[ 20.0- 22.9] Planar reflections turn the road into a mirror.
+[ 22.9- 25.7] Volumetric light makes the air visible.
+[ 25.7- 28.8] Rain particles let the storm in.
+[ 28.8- 31.3] Motion blur lets you feel the speed.
+[ 31.3- 34.2] And color grading makes it a film.
+[ 34.2- 35.4] Same train.
+[ 35.4- 37.0] Ten better words.
+[ 37.0- 39.2] Comment train, and I'll send you the prompt.

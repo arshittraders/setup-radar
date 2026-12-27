@@ -1,0 +1,27 @@
+duration=41.400000
+uploader=Ömer | Prompting Expert
+title=Video by omeraksu.ai
+likes=2735
+views=
+comments=1265
+---caption---
+Claude Code built this night train in three.js from flat colors, and each word below adds one thing:
+
+- Procedural modeling: the box gets a real face
+- PBR materials: plastic turns into steel
+- Shadow mapping: 80 tons land on the rails
+- GPU instancing: a whole street appears
+- Emissive materials: the lamps wake up
+- Planar reflections: the road becomes a mirror
+- Volumetric light: the air becomes visible
+- Rain particles: the storm moves in
+- Motion blur: you feel the speed
+- Color grading: it becomes a film
+
+Worth knowing: add them one at a time, in this order, and check the picture after each.
+
+The train never changed. Only the words did.
+
+Comment TRAIN and I'll send you the exact prompt 👇
+
+#claude #threejs #webgl #shaders #creativecoding
