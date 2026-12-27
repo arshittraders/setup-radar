@@ -1,11 +1,16 @@
 import asyncio, json, os, subprocess, edge_tts
 D = json.load(open("english/lines.json")); O = "english/out"; os.makedirs(O, exist_ok=True)
 async def say(text, voice, path, rate="+0%"):
-    c = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary"); words = []
+    for k in range(8):
+        try: return await say1(text, voice, path, rate, k % 2 == 0)
+        except Exception as e: print("retry", k, voice, e); await asyncio.sleep(3 + 4 * k)
+    raise SystemExit("tts failed " + voice)
+async def say1(text, voice, path, rate, wb):
+    c = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary") if wb else edge_tts.Communicate(text, voice, rate=rate); words = []
     with open(path, "wb") as f:
         async for ch in c.stream():
             if ch["type"] == "audio": f.write(ch["data"])
-            elif ch["type"] == "WordBoundary": words.append([ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]])
+            elif ch["type"] in ("WordBoundary", "SentenceBoundary"): words.append([ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]])
     return words
 def sil(s, p): subprocess.run(["ffmpeg","-v","error","-y","-f","lavfi","-i","anullsrc=r=24000:cl=mono","-t",str(s),p], check=True)
 def cat(parts, out):
