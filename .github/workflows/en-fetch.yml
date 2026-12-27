@@ -1,0 +1,16 @@
+name: en-fetch
+# Fetch public files listed in a request json (.fetch[{url,name}], .out) into the repo — sparse checkout, fast.
+on: { workflow_dispatch: { inputs: { req: { required: true } } } }
+permissions: { contents: write }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "english", filter: "blob:none" }
+      - run: |
+          R="${{ inputs.req }}"; OUT=$(jq -r .out "$R"); mkdir -p "$OUT"
+          for k in $(seq 0 $(( $(jq '.fetch|length' "$R") - 1 ))); do curl -sfL "$(jq -r ".fetch[$k].url" "$R")" -o "$OUT/$(jq -r ".fetch[$k].name" "$R")" || echo "fetch $k failed"; done
+          ls -la "$OUT"; git config user.name Claude-2; git config user.email claude@kiwtech.in
+          git add "$OUT" && git commit -qm "en-fetch" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
