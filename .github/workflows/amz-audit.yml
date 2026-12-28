@@ -1,0 +1,24 @@
+name: amz-audit
+# Kiwtech free Amazon audit PDFs (Shreya "amz" lane). Kicked by studio/worker.js amzKick when amz_audits has queued rows;
+# the 10-min schedule is only a fallback (first step peeks and exits in seconds when nothing is queued).
+on:
+  workflow_dispatch: {}
+  schedule: [{ cron: '*/10 * * * *' }]
+  push: { paths: ['probe/amz-audit.kick'] }
+permissions:
+  id-token: write
+  contents: read
+concurrency: { group: amz-audit, cancel-in-progress: false }
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: probe, sparse-checkout-cone-mode: true, fetch-depth: 1 }
+      - id: peek
+        run: node -e "require('./probe/amz-audit.js').peek().then(n=>{console.log('queued',n);require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'q='+n+'\n')})"
+      - if: steps.peek.outputs.q != '0'
+        run: npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - if: steps.peek.outputs.q != '0'
+        run: node probe/amz-audit.js

@@ -369,12 +369,26 @@ async function factKick() {
     console.log('facts-daily kicked', d.status);
   } catch (e) { console.error('factKick', e); }
 }
+// Amazon free audit (28 Dec): queued amz_audits rows → dispatch amz-audit.yml (Playwright + PDF). Checked every 2 min.
+let amzChk = 0;
+async function amzKick() {
+  const tk = process.env.GH_TOKEN, repo = process.env.GITHUB_REPOSITORY; if (!tk || !repo) return;
+  if (Date.now() - amzChk < 2 * 60e3) return; amzChk = Date.now();
+  const H = { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' };
+  try {
+    const p = await sup({ action: 'w_amz_peek' }); if (!p.queued) return;
+    const r = await (await fetch(`https://api.github.com/repos/${repo}/actions/workflows/amz-audit.yml/runs?per_page=3`, { headers: H })).json();
+    if ((r.workflow_runs || []).some((x) => x.status !== 'completed')) return;
+    const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/amz-audit.yml/dispatches`, { method: 'POST', headers: H, body: JSON.stringify({ ref: 'main' }) });
+    console.log('amz-audit kicked', d.status);
+  } catch (e) { console.error('amzKick', e); }
+}
 (async () => {
   // stay on duty (GitHub cron is slow): pick up new jobs within ~1 min for up to STAY minutes
   const t0 = Date.now(), STAY = Number(process.env.STAY_MIN || 0) * 60e3; let n = 0;
   for (;;) {
     if (await one()) { n++; continue; }
-    if (!process.env.KIND) { await newsKick(); await mktKick(); await factKick(); }
+    if (!process.env.KIND) { await newsKick(); await mktKick(); await factKick(); await amzKick(); }
     if (Date.now() - t0 > STAY) break;
     await new Promise(r => setTimeout(r, 60e3));
   }
