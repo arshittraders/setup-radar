@@ -1,0 +1,16 @@
+name: amz-report
+on:
+  workflow_dispatch: { inputs: { asin: { required: true } } }
+  push:
+    paths: ['probe/amz-report.asin']
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: probe, sparse-checkout-cone-mode: true, fetch-depth: 1 }
+      - run: |
+          npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          A="${{ github.event.inputs.asin }}"; [ -z "$A" ] && A=$(cat probe/amz-report.asin)
+          ASIN=$A node probe/amz-report.js
