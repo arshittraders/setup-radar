@@ -1,0 +1,22 @@
+name: amz-probe
+on:
+  workflow_dispatch: {}
+  push:
+    paths: ['.github/workflows/amz-probe.yml', 'probe/amz-probe.js']
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: curl test
+        run: |
+          for A in B0HX3FM9P5 B0HWDBG8VN; do
+            code=$(curl -s -o /tmp/$A.html -w '%{http_code}' -L --compressed "https://www.amazon.in/dp/$A" \
+              -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+              -H 'accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'accept-language: en-IN,en;q=0.9')
+            echo "CURL $A http=$code size=$(wc -c </tmp/$A.html) title=$(grep -c productTitle /tmp/$A.html) captcha=$(grep -ci 'captcha' /tmp/$A.html)"
+          done
+      - name: playwright test
+        run: |
+          npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          node probe/amz-probe.js
