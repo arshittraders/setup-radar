@@ -1,0 +1,40 @@
+name: ig-profile-peek
+# Learn from a public Instagram profile: list posts, then per reel caption + Hindi transcript (no media kept). Output = workflow artifact only (not committed).
+on:
+  workflow_dispatch:
+    inputs:
+      user: { description: "instagram username", required: true }
+      max: { description: "max posts", default: "80" }
+permissions: { contents: read }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { n: "${{ steps.l.outputs.n }}" }
+    steps:
+      - run: pip install -q -U "yt-dlp[default]" instaloader
+      - id: l
+        env: { U: "${{ inputs.user }}", MAX: "${{ inputs.max }}" }
+        run: |
+          set +e; mkdir -p out
+          yt-dlp --flat-playlist -J "https://www.instagram.com/$U/" > out/yt.json 2> out/yt.err; echo "yt-dlp rc=$?"; head -c 600 out/yt.err
+          python - <<'PY'
+          import json,os
+          u=os.environ['U']; urls=[]
+          try:
+              d=json.load(open('out/yt.json')); urls=[e.get('url') or ('https://www.instagram.com/p/'+e['id']+'/') for e in d.get('entries',[])]
+          except Exception as e: print('yt list fail',e)
+          if not urls:
+              try:
+                  import instaloader
+                  L=instaloader.Instaloader(download_pictures=False,download_videos=False,save_metadata=False)
+                  p=instaloader.Profile.from_username(L.context,u)
+                  for i,po in enumerate(p.get_posts()):
+                      urls.append('https://www.instagram.com/p/'+po.shortcode+'/')
+                      if i>=int(os.environ['MAX'])-1: break
+              except Exception as e: print('instaloader fail',e)
+          urls=urls[:int(os.environ['MAX'])]
+          open('out/urls.txt','w').write('\n'.join(urls)); print('N',len(urls))
+          open(os.environ['GITHUB_OUTPUT'],'a').write(f"n={len(urls)}\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: list, path: out }
