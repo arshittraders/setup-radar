@@ -12,4 +12,4 @@ jobs:
       - run: |
           R=$(git diff --name-only HEAD~1 HEAD | grep 'req.json$' | head -1); [ -z "$R" ] && exit 0; OUT=$(jq -r .out "$R"); mkdir -p "$OUT"
           for k in $(seq 0 $(( $(jq '.fetch|length' "$R") - 1 ))); do curl -sfL "$(jq -r ".fetch[$k].url" "$R")" -o "$OUT/$(jq -r ".fetch[$k].name" "$R")" || echo "fetch $k failed"; done
-          git config user.name Claude-2; git config user.email claude@kiwtech.in; git add "$OUT" && git commit -qm "asset-fetch" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+          git config user.name Claude-2; git config user.email claude@kiwtech.in; git add --sparse "$OUT" && git commit -qm "asset-fetch" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
