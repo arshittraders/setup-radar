@@ -1,0 +1,382 @@
+[
+{
+"anim": "Stand_Talking_Angry",
+"text": "Arre bhai... ruko, ruko!",
+"cap": "Arre bhai... ruko, ruko!",
+"shot": "med",
+"sfx": [
+{
+"at": 0,
+"cat": "whoosh",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_with_Hands_Open",
+"text": "Pehle yeh BATTI band karo,",
+"cap": "Pehle yeh BATTI band karo,",
+"shot": "close",
+"ins": [
+{
+"img": "bulb",
+"at": 0.05,
+"d": 1.9,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.3,
+"cat": "click",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Headache_Relief",
+"text": "bijli ka BILL aata hai!",
+"cap": "bijli ka BILL aata hai!",
+"shot": "med",
+"fx": "bp",
+"sfx": [
+{
+"at": 0.1,
+"cat": "heart",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_Passionately",
+"text": "Haan toh suno... main hoon KIWTECH ka maalik!",
+"cap": "Haan toh suno... main hoon KIWTECH ka maalik!",
+"shot": "med",
+"ins": [
+{
+"img": "owner",
+"at": 0.35,
+"d": 1.9,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.4,
+"cat": "ding",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_with_Hands_Open",
+"text": "Zindagi bhar ek-ek PAISA bachaya hai...",
+"cap": "Zindagi bhar ek-ek PAISA bachaya hai...",
+"shot": "wide",
+"fx": "coins",
+"sfx": [
+{
+"at": 0.3,
+"cat": "coin",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_Passionately",
+"text": "Sellers ka paisa bhi bachana jaanta hoon!",
+"cap": "Sellers ka paisa bhi bachana jaanta hoon!",
+"shot": "close"
+},
+{
+"anim": "Talk_with_Hands_Open",
+"text": "Amazon pe listing daal di,",
+"cap": "Amazon pe listing daal di,",
+"shot": "med",
+"sfx": [
+{
+"at": 0.1,
+"cat": "paper",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Stand_Talking_Angry",
+"text": "ads pe paisa phoonk diya... aur ORDERS?",
+"cap": "ads pe paisa phoonk diya... aur ORDERS?",
+"shot": "med",
+"ins": [
+{
+"img": "zero",
+"at": 0.5,
+"d": 1.9,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.55,
+"cat": "fail",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Headache_Relief",
+"text": "ZERO! Aise paise paani mein nahi bahaate!",
+"cap": "ZERO! Aise paise paani mein nahi bahaate!",
+"shot": "close",
+"fx": "bp",
+"sfx": [
+{
+"at": 0.0,
+"cat": "impact",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_Passionately",
+"text": "Hum KAAM karne wale log hain, baatein banane wale nahi!",
+"cap": "Hum KAAM karne wale log hain, baatein banane wale nahi!",
+"shot": "med",
+"sfx": [
+{
+"at": 0.05,
+"cat": "drum",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_with_Hands_Open",
+"text": "Listing theek, sahi keywords, A+ content!",
+"cap": "Listing theek, sahi keywords, A+ content!",
+"shot": "wide",
+"ins": [
+{
+"img": "list",
+"at": 0.0,
+"d": 4.13,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.05,
+"cat": "pop",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_Passionately",
+"text": "Ads sirf wahan, jahan se ORDER aata hai!",
+"cap": "Ads sirf wahan, jahan se ORDER aata hai!",
+"shot": "med",
+"sfx": [
+{
+"at": 0.1,
+"cat": "whoosh",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Stand_Talking_Angry",
+"text": "Ek rupaya bhi FAALTU nahi!",
+"cap": "Ek rupaya bhi FAALTU nahi!",
+"shot": "close",
+"ins": [
+{
+"img": "rupee",
+"at": 0.05,
+"d": 1.7,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.1,
+"cat": "coin",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_with_Hands_Open",
+"text": "Roz ki REPORT: views, visits, orders!",
+"cap": "Roz ki REPORT: views, visits, orders!",
+"shot": "med",
+"ins": [
+{
+"img": "report",
+"at": 0.0,
+"d": 3.84,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.1,
+"cat": "type",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_Passionately",
+"text": "15 din mein farak KHUD dekh lena!",
+"cap": "15 din mein farak KHUD dekh lena!",
+"shot": "close",
+"sfx": [
+{
+"at": 0.5,
+"cat": "ding",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_with_Hands_Open",
+"text": "150+ sellers saath hain, data poora PRIVATE!",
+"cap": "150+ sellers saath hain, data poora PRIVATE!",
+"shot": "wide",
+"ins": [
+{
+"img": "sellers",
+"at": 0.05,
+"d": 4.28,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.1,
+"cat": "pop",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_Passionately",
+"text": "1 mahina ₹4,999 · 3 mahine ₹12,999",
+"cap": "1 mahina ₹4,999 · 3 mahine ₹12,999",
+"shot": "med",
+"ins": [
+{
+"img": "price",
+"at": 0.0,
+"d": 7.69,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.1,
+"cat": "coin",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_with_Hands_Open",
+"text": "Aur sabse badhiya baat? Pehli audit report FREE!",
+"cap": "Aur sabse badhiya baat? Pehli audit report FREE!",
+"shot": "close",
+"ins": [
+{
+"img": "free",
+"at": 0.5,
+"d": 1.82,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.55,
+"cat": "magic",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Headache_Relief",
+"text": "Haan FREE! Mujhse free sunna... BADI baat hai!",
+"cap": "Haan FREE! Mujhse free sunna... BADI baat hai!",
+"shot": "med",
+"fx": "bp",
+"sfx": [
+{
+"at": 0.1,
+"cat": "boing",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Talk_with_Hands_Open",
+"text": "Neeche button dabao, product ka LINK bhejo!",
+"cap": "Neeche button dabao, product ka LINK bhejo!",
+"shot": "med",
+"ins": [
+{
+"img": "cta",
+"at": 0.1,
+"d": 2.01,
+"sz": 600,
+"x": 540,
+"y": 430,
+"r": -0.03
+}
+],
+"sfx": [
+{
+"at": 0.12,
+"cat": "pop",
+"g": 0.3
+}
+]
+},
+{
+"anim": "Stand_Talking_Angry",
+"text": "Chalo chalo, TIME bhi paisa hai!",
+"cap": "Chalo chalo, TIME bhi paisa hai!",
+"shot": "wide",
+"sfx": [
+{
+"at": 0.2,
+"cat": "whoosh",
+"g": 0.3
+}
+]
+}
+]

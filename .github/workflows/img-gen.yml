@@ -24,12 +24,12 @@ jobs:
         run: |
           bash imggen/setup.sh
           jq --arg o "${{ inputs.tag }}.png" '. + {out: $o}' "${{ inputs.req }}" > /tmp/j.json && python imggen/sdxl.py /tmp/j.json
-          [ -s "${{ inputs.tag }}.png" ] && gh release upload studio-debug "${{ inputs.tag }}.png" --clobber -R ${{ github.repository }}
+          [ -s "${{ inputs.tag }}.png" ] && gh release upload studio-debug "${{ inputs.tag }}.png" --clobber -R ${{ github.repository }} || echo "release upload failed (ok)"
       - if: inputs.engine == 'gemini'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           U=$(node news/call.js w_img "${{ inputs.req }}" | jq -r '.url // empty'); [ -n "$U" ] || exit 1
-          curl -sL "$U" -o "${{ inputs.tag }}.png" && file "${{ inputs.tag }}.png" && gh release upload studio-debug "${{ inputs.tag }}.png" --clobber -R ${{ github.repository }}
+          curl -sL "$U" -o "${{ inputs.tag }}.png" && file "${{ inputs.tag }}.png" && gh release upload studio-debug "${{ inputs.tag }}.png" --clobber -R ${{ github.repository }} || echo "release upload failed (ok)"
       - name: Commit to repo (optional)
         if: inputs.out != ''
         run: |

@@ -163,10 +163,10 @@ window.frame=(t,amp,vis)=>{
     cx.save(); cx.globalAlpha=a; cx.translate(170,300); const s=back(lt/0.35); cx.scale(s,s); cx.fillStyle='#fff'; cx.beginPath(); cx.roundRect(-110,-70,220,140,26); cx.fill();
     cx.fillStyle='#d81b1b'; cx.font='900 64px Arial'; cx.textAlign='center'; cx.fillText('BP',0,0); const lv=Math.min(1,lt/1.2); cx.fillRect(-80,22,160*lv,22); cx.strokeStyle='#d81b1b'; cx.lineWidth=4; cx.strokeRect(-80,22,160,22); cx.restore(); }
   // insert card (pop in, tilt, hold, pop out)
-  for(const s of T){ if(!s.ins||!imgs[s.ins.img]) continue; const t0=s.start+(s.end-s.start)*s.ins.at, d=1.7, k=t-t0; if(k<0||k>d) continue;
-    const sIn=back(k/0.3), sOut=k>d-0.25?Math.max(0,(d-k)/0.25):1, sc=sIn*sOut; const im=imgs[s.ins.img], sz=540;
-    cx.save(); cx.translate(W-215,330+Math.sin(k*5)*6); cx.rotate(0.06+0.03*Math.sin(k*6)); cx.scale(sc,sc); cx.shadowColor='rgba(0,0,0,0.38)'; cx.shadowBlur=36; cx.shadowOffsetY=18;
-    cx.drawImage(im,-sz/2,-sz/2,sz,sz); cx.restore(); }
+  for(const s of T){ for(const q of (Array.isArray(s.ins)?s.ins:s.ins?[s.ins]:[])){ if(!imgs[q.img]) continue; const t0=s.start+(s.end-s.start)*q.at, d=q.d||1.7, k=t-t0; if(k<0||k>d) continue;
+    const sIn=back(k/0.3), sOut=k>d-0.25?Math.max(0,(d-k)/0.25):1, sc=sIn*sOut; const im=imgs[q.img], sz=q.sz||540;
+    cx.save(); cx.translate(q.x??W-215,(q.y??330)+Math.sin(k*5)*6); cx.rotate((q.r??0.06)+0.03*Math.sin(k*6)); cx.scale(sc,sc); cx.shadowColor='rgba(0,0,0,0.38)'; cx.shadowBlur=36; cx.shadowOffsetY=18;
+    cx.drawImage(im,-sz/2,-sz/2*im.height/im.width,sz,sz*im.height/im.width); cx.restore(); } }
   // coins burst from the potli (around hips, front-left)
   if(L&&L.fx==='coins'&&hips){ hips.getWorldPosition(v); const [px,py]=proj(v.clone().add(new THREE.Vector3(0.2,-0.02,0.18)));
     for(let i=0;i<9;i++){ const k=lt-0.25*ld-i*0.07; if(k<0||k>1.3) continue; const ang=-Math.PI/2+(i-4)*0.32, sp=520;
