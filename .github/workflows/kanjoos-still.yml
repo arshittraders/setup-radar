@@ -35,7 +35,7 @@ jobs:
           cd kanjoos && curl -sSfL -o ku.glb "$(echo "$R" | jq -r '.urls["${{ inputs.glb }}"]')"
           if [ -n "${{ inputs.glb2 }}" ]; then curl -sSfL -o ku2.glb "$(echo "$R" | jq -r '.urls["${{ inputs.glb2 }}"]')"; fi
           if [ -n "$VOICE_URL" ]; then curl -sSfL -o voice.mp3 "$VOICE_URL"; else curl -sSfL -o voice.mp3 "$(echo "$R" | jq -r '.urls["${{ inputs.voice }}"]')"; fi
-          cp bg/ku-room1.png bg.png; ls -la ku.glb voice.mp3
+          cp bg/ku-godown.png bg.png; ls -la ku.glb voice.mp3
           python3 segs.py voice.mp3 5 "${{ inputs.script }}"
       - name: Stills
         env: { GH_TOKEN: "${{ github.token }}", EXTRA: "${{ inputs.env }}" }
@@ -44,4 +44,4 @@ jobs:
           export $EXTRA
           SCRIPT='${{ inputs.script }}' FULL=voice.mp3 SEGS=segs.json STILLS='${{ inputs.stills }}' node render.js x bg.png x.mp4
           for f in still_*.jpg; do cp "$f" "../${{ inputs.tag }}_${f#still_}"; done; cd ..; ls ${{ inputs.tag }}_*.jpg
-          gh release upload studio-debug ${{ inputs.tag }}_*.jpg --clobber
+          mkdir -p peek/stills && cp ${{ inputs.tag }}_*.jpg peek/stills/ && git config user.name studio-bot && git config user.email studio-bot@users.noreply.github.com && git sparse-checkout add peek/stills && git add --sparse peek/stills && git commit -qm "stills ${{ inputs.tag }}" && for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 4; done
