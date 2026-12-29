@@ -19,8 +19,13 @@ const STOP = new Set('for and with the pack pcs piece pieces set of in on to a a
 
 async function scrape(ctx, asin) {
   const p = await ctx.newPage(); const out = { asin };
-  await p.goto('https://www.amazon.in/dp/' + asin + '?th=1&psc=1', { waitUntil: 'domcontentloaded', timeout: 60000 }); await sleep(2500);   // 29 Dec: bare /dp/ now gives a 'Continue shopping' interstitial to datacenter IPs
-  if (/Continue shopping/i.test(await p.evaluate(() => document.body.innerText.slice(0, 300)).catch(() => ''))) { await p.click('button, input[type=submit]').catch(() => {}); await sleep(2500); }
+  // 29 Dec: datacenter IPs get a 'Continue shopping' interstitial / 'Page Not Found' on the first hit → warm up, click through, try other URLs
+  if (!ctx._warm) { await p.goto('https://www.amazon.in/', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {}); await sleep(1500); await p.click('button, input[type=submit]').catch(() => {}); await sleep(1500); ctx._warm = 1; }
+  for (const u of ['/dp/' + asin + '?th=1&psc=1', '/gp/product/' + asin + '?psc=1', '/dp/' + asin]) {
+    await p.goto('https://www.amazon.in' + u, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {}); await sleep(2500);
+    const tx = await p.evaluate(() => document.title + ' ' + document.body.innerText.slice(0, 400)).catch(() => '');
+    if (/Continue shopping/i.test(tx) && !/productTitle/.test(await p.content())) { await p.click('button, input[type=submit]').catch(() => {}); await sleep(3000); }
+    if (await p.$('#productTitle')) break; console.log('retry url', asin, u, tx.slice(0, 80).replace(/\s+/g, ' ')); }
   out.dp = await p.evaluate(() => {
     const T = (s) => (document.querySelector(s)?.textContent || '').replace(/\s+/g, ' ').trim(); const H = document.documentElement.innerHTML;
     const det = {}; document.querySelectorAll('#productDetails_techSpec_section_1 tr, #productDetails_detailBullets_sections1 tr, #detailBullets_feature_div li, #productOverview_feature_div tr').forEach((r) => {
