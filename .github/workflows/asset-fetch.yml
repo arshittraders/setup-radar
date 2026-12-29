@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: ads/price99, fetch-depth: 2 }
+        with: { sparse-checkout: "ads/*/req.json", sparse-checkout-cone-mode: false, fetch-depth: 2 }
       - run: |
           R=$(git diff --name-only HEAD~1 HEAD | grep 'req.json$' | head -1); [ -z "$R" ] && exit 0; OUT=$(jq -r .out "$R"); mkdir -p "$OUT"
           for k in $(seq 0 $(( $(jq '.fetch|length' "$R") - 1 ))); do curl -sfL "$(jq -r ".fetch[$k].url" "$R")" -o "$OUT/$(jq -r ".fetch[$k].name" "$R")" || echo "fetch $k failed"; done
