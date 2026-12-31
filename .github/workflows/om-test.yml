@@ -1,0 +1,29 @@
+name: om-test
+on:
+  workflow_dispatch:
+    inputs:
+      dir: { description: "plan folder", default: "om/apollo" }
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "om" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          git clone -q --depth 1 https://github.com/calesthio/OpenMontage.git
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          pip install -q edge-tts requests pillow pyyaml
+          ls /usr/share/fonts/truetype/noto | grep -i devanagari | head
+      - run: python om/build.py ${{ inputs.dir }} out
+      - name: commit result
+        if: always()
+        run: |
+          D=${{ inputs.dir }}/out; mkdir -p $D; cp out/final.mp4 out/log.json $D/ 2>/dev/null || true; cp out/c0.png $D/ 2>/dev/null || true
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
+          git add --sparse $D; git commit -qm "om-test: ${{ inputs.dir }}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
