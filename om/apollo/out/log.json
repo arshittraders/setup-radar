@@ -1,0 +1,75 @@
+{
+ "scenes": [
+  {
+   "src": "nasa",
+   "q": "Apollo 11 launch 1969",
+   "score": 3,
+   "tags": "HQ-194, Eagle Has Landed: The Flight of Apollo 11 HQ-194 - 1969 - Color - 28.5 minutes. This film tells the story of the",
+   "url": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-The_Flight_of_Apollo_11_The_Eagle_Has_Landed_HS_from_Film_JSC-DVC_1928",
+   "lic": "NASA Media Usage Guidelines (public domain with caveats)",
+   "text": "16 जुलाई 1969... अमेरिका के फ्लोरिडा से एक विशाल रॉकेट आसमान की तरफ उठा।",
+   "secs": 8.53
+  },
+  {
+   "src": "wikimedia",
+   "q": "Apollo 11 crew 1969",
+   "score": 5,
+   "tags": "President Nixon telephones the Apollo 11 crew on the Moon President Richard Nixon speaks to Apollo 11 crewmembers Neil A",
+   "url": "https://commons.wikimedia.org/wiki/File:President_Nixon_telephones_the_Apollo_11_crew_on_the_Moon.ogv",
+   "lic": "Public domain",
+   "text": "इस रॉकेट में तीन लोग थे — नील आर्मस्ट्रांग, बज़ एल्ड्रिन और माइकल कॉलिन्स।",
+   "secs": 6.3
+  },
+  {
+   "src": "wikimedia",
+   "q": "Apollo 11 lunar module",
+   "score": 4,
+   "tags": "A New Look at the Apollo 11 Landing Site xUcYQ7slmRw Apollo 11 landed on the Moon on July 20th, 1969, a little after 4:0",
+   "url": "https://commons.wikimedia.org/wiki/File:A_New_Look_at_the_Apollo_11_Landing_Site_xUcYQ7slmRw.webm",
+   "lic": "Public domain",
+   "text": "चार दिन के सफर के बाद, उनका छोटा सा यान ईगल चाँद की तरफ उतरने लगा।",
+   "secs": 6.27
+  },
+  {
+   "src": "nasa",
+   "q": "Apollo 11 landing 1969",
+   "score": 4,
+   "tags": "KSC-04-S-00294 On July 20, 1969, the world watched in awe as humans made history on the Moon. Thirty-five years ago, Apo",
+   "url": "https://images.nasa.gov/details/ksc_080504_apollo",
+   "lic": "NASA Media Usage Guidelines (public domain with caveats)",
+   "text": "ईंधन लगभग खत्म हो चुका था... फिर भी आर्मस्ट्रांग ने यान को सुरक्षित उतार दिया।",
+   "secs": 7.4
+  },
+  {
+   "src": "wikimedia",
+   "q": "Apollo 11 moonwalk",
+   "score": 5,
+   "tags": "Restored Apollo 11 Moonwalk - Original NASA EVA Mission Video - Walking on the Moon Original Mission Video as aired in J",
+   "url": "https://commons.wikimedia.org/wiki/File:Restored_Apollo_11_Moonwalk_-_Original_NASA_EVA_Mission_Video_-_Walking_on_the_Moon.webm",
+   "lic": "Public domain",
+   "text": "21 जुलाई को आर्मस्ट्रांग ने चाँद पर पहला कदम रखा, और दुनिया ने इसे टीवी पर लाइव देखा।",
+   "secs": 7.62
+  },
+  {
+   "src": "archive_org",
+   "q": "Apollo 11 flag",
+   "score": 3,
+   "tags": "Moon Hoax -Disney Stagehand Asks If Lift Crane Is In Photos Astronauts Took In Fake Moon Bay Disney Stagehand Asks if th",
+   "url": "https://archive.org/details/moon-hoax-disney-stagehand-asks-if-lift-crane-is-in-photos-astronauts-took-in-fake-moon-bay",
+   "lic": "Public Domain / CC (archive.org — verify per item)",
+   "text": "उन्होंने कहा — ये एक इंसान का छोटा सा कदम है, पर इंसानियत के लिए एक बड़ी छलांग।",
+   "secs": 7.21
+  },
+  {
+   "src": "wikimedia",
+   "q": "Apollo 11 recovery",
+   "score": 3,
+   "tags": "Apollo 12 Mission Summary and Highlights - featuring Splashdown with President Nixon (KSC-1969-MH-NAS01-0001-Apollo 12 M",
+   "url": "https://commons.wikimedia.org/wiki/File:Apollo_12_Mission_Summary_and_Highlights_-_featuring_Splashdown_with_President_Nixon_(KSC-1969-MH-NAS01-0001-Apollo_12_Mission_Summary_Highlights_Splashdown_with_President_Nixon-HM_3599).webm",
+   "lic": "Public domain",
+   "text": "चौबीस जुलाई को तीनों सुरक्षित धरती पर लौट आए। इतिहास बन चुका था।",
+   "secs": 6.95
+  }
+ ],
+ "secs": 50.3
+}
