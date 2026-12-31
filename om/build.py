@@ -1,6 +1,6 @@
 """OpenMontage-style test: real archival clips (NASA / Archive.org / Wikimedia via OpenMontage adapters)
 + Hindi edge-tts voice + Devanagari captions -> 1080x1920 reel. Usage: python om/build.py om/apollo OUTDIR"""
-import asyncio, json, os, subprocess, sys, traceback
+import asyncio, json, os, re, subprocess, sys, traceback
 from pathlib import Path
 sys.path.insert(0, os.environ.get("OM_DIR", "OpenMontage"))
 from tools.video.stock_sources import get_source
@@ -17,7 +17,14 @@ log = {"scenes": []}
 def sh(*a): subprocess.run(a, check=True, capture_output=True)
 def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(p)]).decode().strip())
 
-async def tts(t, p): await edge_tts.Communicate(t, P["voice"], rate=P.get("rate","+0%")).save(str(p))
+async def _tts(t, p, v): await edge_tts.Communicate(t, v, rate=P.get("rate","+0%")).save(str(p))
+def tts_retry(t, p):
+    import time
+    for k in range(6):
+        v = P["voice"] if k < 4 else "hi-IN-SwaraNeural"
+        try: asyncio.run(_tts(t, p, v)); return
+        except Exception as e: print("tts retry", k, e); time.sleep(4 + 4*k)
+    raise SystemExit("tts failed")
 
 def caption(text, p, title=None):
     im = Image.new("RGBA", (W, H), (0,0,0,0)); d = ImageDraw.Draw(im)
@@ -39,22 +46,27 @@ for n in ["nasa", "archive_org", "wikimedia"]:
     except Exception as e: print("no source", n, e)
 used = set(); parts = []
 for i, sc in enumerate(P["scenes"]):
-    a = OUT / f"v{i}.mp3"; asyncio.run(tts(sc["text"], a)); T = dur(a) + 0.25
-    clip = None; info = {}
+    a = OUT / f"v{i}.mp3"; tts_retry(sc["text"], a); T = dur(a) + 0.25
+    clip = None; info = {}; pool = []
+    must = [w.lower() for w in sc.get("must", [])]; bad = re.compile(sc.get("bad", r"interview|anniversary|20[0-2][0-9]|19[7-9][0-9]|press conference|briefing"), re.I)
     for q in sc["q"]:
         for s in srcs:
-            try: cands = s.search(q, SearchFilters(kind="video", per_page=10))
+            try: cands = s.search(q, SearchFilters(kind="video", per_page=15))
             except Exception as e: print("search err", s.name, q, e); continue
             for c in cands:
-                if c.clip_id in used or (c.duration and c.duration < 3): continue
-                fp = OUT / f"raw{i}{Path(c.download_url.split('?')[0]).suffix or '.mp4'}"
-                try:
-                    s.download(c, fp)
-                    if fp.stat().st_size < 50_000 or dur(fp) < 2: continue
-                    clip = fp; used.add(c.clip_id); info = {"src": s.name, "q": q, "url": c.source_url, "lic": c.license, "creator": c.creator}; break
-                except Exception as e: print("dl err", c.download_url, e)
-            if clip: break
-        if clip: break
+                tags = (c.source_tags or "") + " " + c.source_url
+                if c.clip_id in used or (c.duration and c.duration < 3) or bad.search(tags): continue
+                sc_ = sum(1 for w in must if w in tags.lower()) + (1 if "1969" in tags else 0)
+                pool.append((sc_, s, c, q))
+    pool.sort(key=lambda x: -x[0])
+    print(i, "pool", [(x[0], x[1].name, (x[2].source_tags or "")[:70]) for x in pool[:6]])
+    for sc_, s, c, q in pool[:8]:
+        fp = OUT / f"raw{i}{Path(c.download_url.split('?')[0]).suffix or '.mp4'}"
+        try:
+            s.download(c, fp)
+            if fp.stat().st_size < 50_000 or dur(fp) < 2: continue
+            clip = fp; used.add(c.clip_id); info = {"src": s.name, "q": q, "score": sc_, "tags": (c.source_tags or "")[:120], "url": c.source_url, "lic": c.license}; break
+        except Exception as e: print("dl err", c.download_url, e)
     print(i, info)
     cap = OUT / f"c{i}.png"; caption(sc["cap"], cap, P["title"] if i == 0 else None)
     seg = OUT / f"s{i}.mp4"
