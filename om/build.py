@@ -36,8 +36,8 @@ def caption(text, p, title=None):
         ft = ImageFont.truetype(FONT, 58, layout_engine=ImageFont.Layout.RAQM); t2 = d.textlength(title, font=ft)
         d.rounded_rectangle(((W-t2)/2-30, 150, (W+t2)/2+30, 250), 30, fill=(255,196,0,240))
         d.text(((W-t2)/2, 158), title, font=ft, fill=(25,20,10))
-    fb = ImageFont.truetype(FONT, 40, layout_engine=ImageFont.Layout.RAQM)
-    d.text((W-330, H-110), "History Ek Min Mein", font=fb, fill=(255,255,255,200))
+    fb = ImageFont.truetype(os.environ.get("LFONT", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"), 34)
+    d.text((W-400, H-100), "History Ek Min Mein", font=fb, fill=(255,255,255,200))
     im.save(p)
 
 srcs = []
@@ -48,7 +48,7 @@ used = set(); parts = []
 for i, sc in enumerate(P["scenes"]):
     a = OUT / f"v{i}.mp3"; tts_retry(sc["text"], a); T = dur(a) + 0.25
     clip = None; info = {}; pool = []
-    must = [w.lower() for w in sc.get("must", [])]; bad = re.compile(sc.get("bad", r"interview|anniversary|20[0-2][0-9]|19[7-9][0-9]|press conference|briefing"), re.I)
+    must = [w.lower() for w in sc.get("must", [])]; bad = re.compile(sc.get("bad", r"interview|anniversary|20[0-2][0-9]|19[7-9][0-9]|press conference|briefing|hoax|fake|conspiracy|disney|apollo 1[2-7]|summary|subtitle|caption"), re.I)
     for q in sc["q"]:
         for s in srcs:
             try: cands = s.search(q, SearchFilters(kind="video", per_page=15))

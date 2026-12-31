@@ -59,7 +59,7 @@
   },
   {
    "text": "21 जुलाई को आर्मस्ट्रांग ने चाँद पर पहला कदम रखा, और दुनिया ने इसे टीवी पर लाइव देखा।",
-   "cap": "पहला कदम 🌕",
+   "cap": "पहला कदम",
    "q": [
     "Apollo 11 moonwalk",
     "Apollo 11 EVA"
@@ -76,14 +76,14 @@
    "text": "उन्होंने कहा — ये एक इंसान का छोटा सा कदम है, पर इंसानियत के लिए एक बड़ी छलांग।",
    "cap": "एक बड़ी छलांग",
    "q": [
-    "Apollo 11 flag",
-    "Apollo 11 EVA footage"
+    "Apollo 11 EVA flag planting",
+    "Buzz Aldrin flag moon 1969"
    ],
    "must": [
     "apollo 11",
     "flag",
-    "eva",
-    "moon"
+    "aldrin",
+    "eva"
    ]
   },
   {

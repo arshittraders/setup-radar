@@ -16,7 +16,7 @@ jobs:
         with: { python-version: '3.11' }
       - run: |
           git clone -q --depth 1 https://github.com/calesthio/OpenMontage.git
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core >/dev/null
           pip install -q edge-tts requests pillow pyyaml
           ls /usr/share/fonts/truetype/noto | grep -i devanagari | head
       - run: python om/build.py ${{ inputs.dir }} out
