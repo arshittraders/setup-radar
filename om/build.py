@@ -41,14 +41,14 @@ def caption(text, p, title=None):
     im.save(p)
 
 srcs = []
-for n in ["nasa", "archive_org", "wikimedia"]:
+for n in os.environ.get("OM_SRC", "nasa,wikimedia").split(","):
     try: s = get_source(n); srcs.append(s); print(n, "available", s.is_available())
     except Exception as e: print("no source", n, e)
 used = set(); parts = []
 for i, sc in enumerate(P["scenes"]):
     a = OUT / f"v{i}.mp3"; tts_retry(sc["text"], a); T = dur(a) + 0.25
     clip = None; info = {}; pool = []
-    must = [w.lower() for w in sc.get("must", [])]; bad = re.compile(sc.get("bad", r"interview|anniversary|20[0-2][0-9]|19[7-9][0-9]|press conference|briefing|hoax|fake|conspiracy|disney|apollo 1[2-7]|summary|subtitle|caption"), re.I)
+    must = [w.lower() for w in sc.get("must", [])]; bad = re.compile(sc.get("bad", r"interview|anniversary|20[0-2][0-9]|19[7-9][0-9]|press conference|briefing|hoax|fake|conspiracy|disney|apollo 1[2-7]|summary|subtitle|caption|admits|never went|tiktok|reaction"), re.I)
     for q in sc["q"]:
         for s in srcs:
             try: cands = s.search(q, SearchFilters(kind="video", per_page=15))
