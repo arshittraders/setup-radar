@@ -1,0 +1,168 @@
+[
+ {
+  "anim": "Stand_Talking_Angry",
+  "hi": "ऐ! पैसे खर्च करने से पहले... मुफ़्त में आज़माओ!",
+  "text": "Ae! Paise kharch karne se pehle... FREE mein aazmao!",
+  "cap": "Ae! Paise kharch karne se pehle... FREE mein aazmao!",
+  "shot": "close",
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "whoosh",
+    "g": 0.3
+   }
+  ],
+  "fx": "bp"
+ },
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "मैं हूँ कंजूस अंकल, और ये है Kiwtech का Amazon AI Lister।",
+  "text": "Main Kanjoos Uncle — ye hai Kiwtech Amazon AI Lister",
+  "cap": "Main Kanjoos Uncle — ye hai Kiwtech Amazon AI Lister",
+  "shot": "med",
+  "ins": [
+   {
+    "img": "tool",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "ding",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Talk_Passionately",
+  "hi": "असली amazon.in keywords, AI से title, bullets और listing score।",
+  "text": "Asli amazon.in keywords + AI title, bullets, score",
+  "cap": "Asli amazon.in keywords + AI title, bullets, score",
+  "shot": "close",
+  "ins": [
+   {
+    "img": "ai",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "paper",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "Photos से listing की images भी बना देता है।",
+  "text": "Photos se listing images bhi!",
+  "cap": "Photos se listing images bhi!",
+  "shot": "med",
+  "ins": [
+   {
+    "img": "img",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "click",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Talk_Passionately",
+  "hi": "और सबसे बढ़िया बात... पूरे तीस मिनट बिल्कुल free! ना पैसा, ना card।",
+  "text": "30 MINUTE bilkul FREE — na paisa, na card!",
+  "cap": "30 MINUTE bilkul FREE — na paisa, na card!",
+  "shot": "close",
+  "ins": [
+   {
+    "img": "free30",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "coin",
+    "g": 0.3
+   }
+  ],
+  "fx": "coins"
+ },
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "बस tool download करो, Seller Central खोलो, trial अपने आप चालू!",
+  "text": "Download karo — trial apne aap chalu!",
+  "cap": "Download karo — trial apne aap chalu!",
+  "shot": "med",
+  "ins": [
+   {
+    "img": "dl",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "click",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Stand_Talking_Angry",
+  "hi": "मुफ़्त की चीज़ छोड़ना? ये तो कंजूसी के ख़िलाफ़ है! नीचे बटन दबाओ।",
+  "text": "Free cheez chhodna? Kanjoosi ke khilaf! Neeche button dabao",
+  "cap": "Free cheez chhodna? Kanjoosi ke khilaf! Neeche button dabao",
+  "shot": "wide",
+  "ins": [
+   {
+    "img": "cta",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "whoosh",
+    "g": 0.3
+   }
+  ]
+ }
+]

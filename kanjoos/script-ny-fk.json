@@ -1,0 +1,168 @@
+[
+ {
+  "anim": "Stand_Talking_Angry",
+  "hi": "रुको रुको! Flipkart की listing बिगड़ी पड़ी है?",
+  "text": "Ruko! Flipkart ki listing bigdi padi hai?",
+  "cap": "Ruko! Flipkart ki listing bigdi padi hai?",
+  "shot": "close",
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "whoosh",
+    "g": 0.3
+   }
+  ],
+  "fx": "bp"
+ },
+ {
+  "anim": "Talk_with_Left_Hand_on_Hip",
+  "hi": "जग्गू मिस्त्री ठीक कर देगा... पर इस बार पाने से नहीं, AI से!",
+  "text": "Jaggu mistri theek karega... is baar AI se!",
+  "cap": "Jaggu mistri theek karega... is baar AI se!",
+  "shot": "med",
+  "ins": [
+   {
+    "img": "tool",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "click",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "Product की details डालो, title, key features, description, सब form में अपने आप भर जाता है।",
+  "text": "Details daalo — poora form apne aap bhar jata hai",
+  "cap": "Details daalo — poora form apne aap bhar jata hai",
+  "shot": "close",
+  "ins": [
+   {
+    "img": "ai",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "paper",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Shrug",
+  "hi": "कहाँ कमी है? Listing score सब बता देता है।",
+  "text": "Kahan kami hai? Listing score bata deta hai",
+  "cap": "Kahan kami hai? Listing score bata deta hai",
+  "shot": "med",
+  "ins": [
+   {
+    "img": "score",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "ding",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "एक बार listing बनाओ, template save करो, अगली बार एक click में!",
+  "text": "Template save karo — agli baar 1 click!",
+  "cap": "Template save karo — agli baar 1 click!",
+  "shot": "med",
+  "ins": [
+   {
+    "img": "tpl",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "click",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Half_Squat_with_Thumb_Up",
+  "hi": "और New Year धमाका! सिर्फ़ नौ रुपये में दो दिन का full trial!",
+  "text": "NEW YEAR DHAMAKA — ₹9 mein 2 din trial!",
+  "cap": "NEW YEAR DHAMAKA — ₹9 mein 2 din trial!",
+  "shot": "close",
+  "ins": [
+   {
+    "img": "nine",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "whoosh",
+    "g": 0.3
+   }
+  ],
+  "fx": "bp"
+ },
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "जुगाड़ नहीं, पक्का काम! नीचे बटन दबाओ।",
+  "text": "Jugaad nahi, pakka kaam! Neeche button dabao",
+  "cap": "Jugaad nahi, pakka kaam! Neeche button dabao",
+  "shot": "wide",
+  "ins": [
+   {
+    "img": "cta",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "ding",
+    "g": 0.3
+   }
+  ]
+ }
+]

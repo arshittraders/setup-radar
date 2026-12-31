@@ -1,0 +1,193 @@
+[
+ {
+  "anim": "Talk_Passionately",
+  "hi": "अरे सुनो सुनो! शर्मा जी की बहू... Meesho पे रोज़ नई-नई listing डाल रही है!",
+  "text": "Arre suno suno! Sharma ji ki bahu... Meesho pe roz nayi listing!",
+  "cap": "Arre suno suno! Sharma ji ki bahu... Meesho pe roz nayi listing!",
+  "shot": "close",
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "whoosh",
+    "g": 0.3
+   }
+  ],
+  "fx": "bp"
+ },
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "मैंने पूछा, इतनी जल्दी कैसे? बोली, Kiwtech E-Com Tool!",
+  "text": "Maine poocha kaise? Boli — Kiwtech E-Com Tool!",
+  "cap": "Maine poocha kaise? Boli — Kiwtech E-Com Tool!",
+  "shot": "med",
+  "ins": [
+   {
+    "img": "tool",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "ding",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Talk_Passionately",
+  "hi": "बस फोटो डालो, AI खुद title, description और keywords भर देता है।",
+  "text": "Photo daalo — AI title, description, keywords bhar deta hai",
+  "cap": "Photo daalo — AI title, description, keywords bhar deta hai",
+  "shot": "close",
+  "ins": [
+   {
+    "img": "ai",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "click",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "और keywords भी असली, जो buyers सच में Meesho पे search करते हैं!",
+  "text": "Asli keywords — jo buyers sach mein search karte hain!",
+  "cap": "Asli keywords — jo buyers sach mein search karte hain!",
+  "shot": "med",
+  "ins": [
+   {
+    "img": "kw",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "paper",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Headache_Relief",
+  "hi": "ऊपर से shipping कम करने वाला optimizer भी!",
+  "text": "Shipping kam karne wala optimizer bhi!",
+  "cap": "Shipping kam karne wala optimizer bhi!",
+  "shot": "med",
+  "ins": [
+   {
+    "img": "ship",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "coin",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Talk_Passionately",
+  "hi": "और सुनो... New Year धमाका!",
+  "text": "Aur suno... NEW YEAR DHAMAKA!",
+  "cap": "Aur suno... NEW YEAR DHAMAKA!",
+  "shot": "close",
+  "ins": [
+   {
+    "img": "ny",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "whoosh",
+    "g": 0.3
+   }
+  ],
+  "fx": "bp"
+ },
+ {
+  "anim": "Talk_with_Hands_Open",
+  "hi": "सिर्फ़ नौ रुपये में, पूरे दो दिन का trial!",
+  "text": "Sirf ₹9 mein — poore 2 din ka trial!",
+  "cap": "Sirf ₹9 mein — poore 2 din ka trial!",
+  "shot": "close",
+  "ins": [
+   {
+    "img": "nine",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "ding",
+    "g": 0.3
+   }
+  ]
+ },
+ {
+  "anim": "Stand_Talking_Angry",
+  "hi": "किसी को बताना मत... बस नीचे बटन दबाओ, अभी trial लो!",
+  "text": "Kisi ko batana mat... neeche button dabao!",
+  "cap": "Kisi ko batana mat... neeche button dabao!",
+  "shot": "wide",
+  "ins": [
+   {
+    "img": "cta",
+    "at": 0.15,
+    "d": 2.2,
+    "sz": 560,
+    "x": 540,
+    "y": 1180,
+    "r": -0.03
+   }
+  ],
+  "sfx": [
+   {
+    "at": 0.1,
+    "cat": "whoosh",
+    "g": 0.3
+   }
+  ]
+ }
+]

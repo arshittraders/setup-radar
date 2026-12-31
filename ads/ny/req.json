@@ -1,0 +1,4 @@
+{"out": "ads/ny", "fetch": [
+ {"url": "https://ceoehwleopykotddcxxk.supabase.co/storage/v1/object/public/studio/xr/rc/own-ny-ms-1798718603640.mp3", "name": "ms-raw.mp3"},
+ {"url": "https://ceoehwleopykotddcxxk.supabase.co/storage/v1/object/public/studio/xr/rc/own-ny-fk-1798718602828.mp3", "name": "fk-raw.mp3"},
+ {"url": "https://ceoehwleopykotddcxxk.supabase.co/storage/v1/object/public/studio/xr/rc/own-ny-az-1798718588960.mp3", "name": "az-raw.mp3"}], "n": 3}
