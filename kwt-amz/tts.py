@@ -1,8 +1,9 @@
 """edge-tts: lines.json -> OUT/<name>.mp3 (free Microsoft neural voice)."""
 import sys, json, asyncio, edge_tts
 LINES = json.load(open(sys.argv[1]))
-OUT = sys.argv[2]
-V = sys.argv[3] if len(sys.argv) > 3 else "hi-IN-MadhurNeural"
+# workflow aise call karta hai: tts.py lines.json <voice> <outdir>
+V = sys.argv[2] if len(sys.argv) > 2 else "hi-IN-MadhurNeural"
+OUT = sys.argv[3] if len(sys.argv) > 3 else "out"
 
 
 async def go():
