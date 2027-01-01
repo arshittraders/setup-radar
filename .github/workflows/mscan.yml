@@ -1,0 +1,18 @@
+name: meesho-scan
+on:
+  workflow_dispatch:
+    inputs:
+      terms: { description: 'extra search terms, comma', required: false, default: '' }
+permissions: { contents: write }
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: TERMS="${{ inputs.terms }}" node mscan/scan.js
+      - run: |
+          git config user.name Claude-2; git config user.email claude@kiwtech.in
+          git add mscan/out && git commit -qm "meesho scan" && git pull -q --rebase && git push -q || true
