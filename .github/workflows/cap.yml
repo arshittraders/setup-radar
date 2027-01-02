@@ -1,0 +1,31 @@
+name: cap
+# Kiwtech Caption Studio (studio.kiwtech.in/reel.html): user's own video -> word captions (faster-whisper) in 1 of 20
+# styles (libass), optional text-behind-person (rembg) + effect. Kicked by studio/worker.js capKick; 10-min schedule = fallback.
+# User videos are NEVER committed: downloaded from a signed URL, rendered, uploaded back to private storage.
+on:
+  workflow_dispatch: {}
+  schedule: [{ cron: '*/10 * * * *' }]
+permissions: { id-token: write, contents: read }
+concurrency: { group: cap, cancel-in-progress: false }
+jobs:
+  cap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: cap, fetch-depth: 1 }
+      - id: peek
+        run: node cap/run.js peek
+      - if: steps.peek.outputs.q != '0'
+        uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\n~/.cache/pip\n~/.u2net\ncap/fonts", key: cap-v1 }
+      - if: steps.peek.outputs.q != '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper "rembg[cpu]" pillow indic_transliteration
+          mkdir -p cap/fonts && cd cap/fonts
+          for f in anton/Anton-Regular.ttf bangers/Bangers-Regular.ttf poppins/Poppins-ExtraBold.ttf poppins/Poppins-SemiBold.ttf bebasneue/BebasNeue-Regular.ttf archivoblack/ArchivoBlack-Regular.ttf dmserifdisplay/DMSerifDisplay-Italic.ttf hind/Hind-Bold.ttf mukta/Mukta-ExtraBold.ttf kalam/Kalam-Bold.ttf rozhaone/RozhaOne-Regular.ttf; do
+            [ -s "$(basename $f)" ] || curl -sSfL -o "$(basename $f)" "https://raw.githubusercontent.com/google/fonts/main/ofl/$f"; done; ls
+      - if: steps.peek.outputs.q != '0'
+        env: { CAP_MODEL: medium }
+        run: node cap/run.js

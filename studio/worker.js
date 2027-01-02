@@ -383,12 +383,27 @@ async function amzKick() {
     console.log('amz-audit kicked', d.status);
   } catch (e) { console.error('amzKick', e); }
 }
+// Caption Studio (2 Jan 2027): queued cap_jobs → dispatch cap.yml (whisper + libass + rembg). Checked every minute.
+let capChk = 0;
+async function capKick() {
+  const tk = process.env.GH_TOKEN, repo = process.env.GITHUB_REPOSITORY; if (!tk || !repo) return;
+  if (Date.now() - capChk < 50e3) return; capChk = Date.now();
+  const H = { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' };
+  try {
+    const p = await sup({ action: 'w_cap_peek' }); if (!p.queued) return;
+    const r = await (await fetch(`https://api.github.com/repos/${repo}/actions/workflows/cap.yml/runs?per_page=3`, { headers: H })).json();
+    if ((r.workflow_runs || []).some((x) => x.status !== 'completed')) return;
+    const d = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/cap.yml/dispatches`, { method: 'POST', headers: H, body: JSON.stringify({ ref: 'main' }) });
+    console.log('cap kicked', d.status);
+  } catch (e) { console.error('capKick', e); }
+}
 (async () => {
   // stay on duty (GitHub cron is slow): pick up new jobs within ~1 min for up to STAY minutes
   const t0 = Date.now(), STAY = Number(process.env.STAY_MIN || 0) * 60e3; let n = 0;
   for (;;) {
+    if (!process.env.KIND) await capKick();   // fast lane: captions shouldn't wait behind long renders
     if (await one()) { n++; continue; }
-    if (!process.env.KIND) { await newsKick(); await mktKick(); await factKick(); await amzKick(); }
+    if (!process.env.KIND) { await newsKick(); await mktKick(); await factKick(); await amzKick(); await capKick(); }
     if (Date.now() - t0 > STAY) break;
     await new Promise(r => setTimeout(r, 60e3));
   }
