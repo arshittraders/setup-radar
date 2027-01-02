@@ -22,13 +22,18 @@ if (process.argv[2] === 'peek') { sup({ action: 'w_cap_peek' }).then((p) => { co
 (async () => {
   for (let n = 0; n < 8; n++) {
     const { job } = await sup({ action: 'w_cap_claim' }); if (!job) break;
-    const d = fs.mkdtempSync('/tmp/cj-'), src = path.join(d, 'src.mp4'), out = path.join(d, 'out.mp4'), th = path.join(d, 'th.jpg');
+    const d = fs.mkdtempSync('/tmp/cj-'), out = path.join(d, 'out.mp4'), th = path.join(d, 'th.jpg');
     try {
-      console.log('job', job.id, JSON.stringify(job.opts));
-      const r = await fetch(job.src); if (!r.ok) throw new Error('video download ' + r.status); fs.writeFileSync(src, Buffer.from(await r.arrayBuffer()));
-      const res = JSON.parse(execFileSync('python', ['cap/cap.py', src, out, th, JSON.stringify(job.opts)], { encoding: 'utf8', maxBuffer: 64e6, timeout: 20 * 60e3 }).trim().split('\n').pop());
+      console.log('job', job.id, JSON.stringify({ ...job.opts, media: (job.opts.media || []).length, edit: !!job.opts.edit }));
+      const files = [];
+      for (const [i, m] of (job.media || [{ url: job.src, ext: 'mp4' }]).entries()) {
+        const f = path.join(d, `m${i}.` + String(m.ext || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5));
+        const r = await fetch(m.url); if (!r.ok) throw new Error('media download ' + r.status); fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); files.push(f);
+      }
+      const { media, ...opts } = job.opts;
+      const res = JSON.parse(execFileSync('python3', ['cap/cap.py', out, th, JSON.stringify(opts), ...files], { encoding: 'utf8', maxBuffer: 64e6, timeout: 30 * 60e3 }).trim().split('\n').pop());
       await put(job.up.video.url, out, 'video/mp4'); await put(job.up.thumb.url, th, 'image/jpeg');
-      await sup({ action: 'w_cap_done', id: job.id, out_path: job.up.video.path, thumb_path: job.up.thumb.path, dur: res.dur, words: res.words });
+      await sup({ action: 'w_cap_done', id: job.id, out_path: job.up.video.path, thumb_path: job.up.thumb.path, dur: res.dur, words: res.lines });
       console.log('done', job.id, res.dur, res.lang, res.n);
     } catch (e) {
       const m = String(e.stderr || e.message || e).slice(-300); console.log('fail', job.id, m);
