@@ -1,0 +1,30 @@
+name: transcribe
+# Audio (draft release asset, private) -> faster-whisper transcript with word timings -> uploaded back to the same draft release (never committed).
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: "draft release tag", required: true }
+      asset: { description: "audio file name in that release", required: true }
+      lang: { description: "language", default: "hi" }
+      model: { description: "whisper model", default: "medium" }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: tr-whisper-${{ inputs.model }}-v1 }
+      - run: pip install -q faster-whisper
+      - env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}", A: "${{ inputs.asset }}", L: "${{ inputs.lang }}", M: "${{ inputs.model }}" }
+        run: |
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$A" -D /tmp/in
+          python - <<'PY'
+          import os, json
+          from faster_whisper import WhisperModel
+          m = WhisperModel(os.environ["M"], device="cpu", compute_type="int8")
+          segs, info = m.transcribe("/tmp/in/" + os.environ["A"], language=os.environ["L"], vad_filter=True, word_timestamps=True)
+          out = [{"s": s.start, "e": s.end, "t": s.text.strip(), "w": [{"s": w.start, "e": w.end, "w": w.word} for w in (s.words or [])]} for s in segs]
+          json.dump(out, open("/tmp/transcript.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          gh release upload "$TAG" /tmp/transcript.json --clobber -R "$GITHUB_REPOSITORY"
