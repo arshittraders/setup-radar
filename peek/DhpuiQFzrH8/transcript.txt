@@ -1,0 +1,11 @@
+lang=en p=0.90
+[  0.0-  2.8] Your reel isn't boring. Your first three seconds are.
+[  2.8-  4.1] Here's how editors fix it.
+[  4.1-  5.5] One, cut the hello.
+[  5.5-  8.6] Start on your most shocking line, not your introduction.
+[  8.6- 11.1] Two, change something every two seconds.
+[ 11.1- 13.8] A zoom, a caption, a sound.
+[ 13.8- 15.5] Three, kill the silence.
+[ 15.5- 18.0] Every pause is a door out of your video.
+[ 18.0- 20.1] Save this before your next upload.
+[ 20.1- 21.6] And follow for part two.
